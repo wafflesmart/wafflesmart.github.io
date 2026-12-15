@@ -6,7 +6,10 @@
     "cover": "lost-peace.jpg",
     "comment": "",
     "status": "finished",
-    "tags": ["history", "cold-war"]
+    "tags": [
+      "history",
+      "cold-war"
+    ]
   },
   {
     "type": "music",
@@ -15,7 +18,10 @@
     "cover": "outkast-southernplayalisticadillacmuzik.jpg",
     "comment": "",
     "status": "finished",
-    "tags": ["music", "culture"]
+    "tags": [
+      "music",
+      "culture"
+    ]
   },
   {
     "type": "book",
@@ -24,7 +30,9 @@
     "cover": "mere-christianity.jpg",
     "comment": "",
     "status": "finished",
-    "tags": ["religion"]
+    "tags": [
+      "religion"
+    ]
   },
   {
     "type": "book",
@@ -33,7 +41,10 @@
     "cover": "age-of-revolutions.jpg",
     "comment": "",
     "status": "finished",
-    "tags": ["history", "politics"]
+    "tags": [
+      "history",
+      "politics"
+    ]
   },
   {
     "type": "book",
@@ -42,7 +53,9 @@
     "cover": "thinking-historically.jpg",
     "comment": "",
     "status": "finished",
-    "tags": ["history"]
+    "tags": [
+      "history"
+    ]
   },
   {
     "type": "music",
@@ -51,7 +64,9 @@
     "cover": "sailors-guide-to-earth.jpg",
     "comment": "",
     "status": "finished",
-    "tags": ["music"]
+    "tags": [
+      "music"
+    ]
   },
   {
     "type": "movie",
@@ -60,7 +75,9 @@
     "cover": "2001-space-odyssey.jpg",
     "comment": "",
     "status": "finished",
-    "tags": ["culture"]
+    "tags": [
+      "culture"
+    ]
   },
   {
     "type": "speech",
@@ -70,6 +87,903 @@
     "link": "https://www.abrahamlincolnonline.org/lincoln/speeches/lyceum.htm",
     "comment": "",
     "status": "finished",
-    "tags": ["history", "politics"]
+    "tags": [
+      "history",
+      "politics"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "On the Road: The Original Scroll",
+    "creator": "Jack Kerouac",
+    "cover": "on-the-road-original-scroll.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Cat's Cradle",
+    "creator": "Kurt Vonnegut",
+    "cover": "cats-cradle.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Generation Kill",
+    "creator": "Evan Wright",
+    "cover": "generation-kill.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Nine Stories",
+    "creator": "J.D. Salinger",
+    "cover": "nine-stories.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Blood Meridian",
+    "creator": "Cormac McCarthy",
+    "cover": "blood-meridian.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "2001: A Space Odyssey",
+    "creator": "Arthur C. Clarke",
+    "cover": "2001-space-odyssey-novel.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Fear and Loathing in Las Vegas",
+    "creator": "Hunter S. Thompson",
+    "cover": "fear-and-loathing.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Slaughterhouse-Five",
+    "creator": "Kurt Vonnegut",
+    "cover": "slaughterhouse-five.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Personal Memoirs of U.S. Grant",
+    "creator": "Ulysses S. Grant",
+    "cover": "grant-memoirs.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Team of Rivals",
+    "creator": "Doris Kearns Goodwin",
+    "cover": "team-of-rivals.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "history",
+      "politics"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Battle Cry of Freedom",
+    "creator": "James M. McPherson",
+    "cover": "battle-cry-of-freedom.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "The Demon of Unrest",
+    "creator": "Erik Larson",
+    "cover": "demon-of-unrest.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "In the Garden of Beasts",
+    "creator": "Erik Larson",
+    "cover": "in-the-garden-of-beasts.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "history",
+      "berlin"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "World Order",
+    "creator": "Henry Kissinger",
+    "cover": "world-order.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "history",
+      "politics"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Diplomacy",
+    "creator": "Henry Kissinger",
+    "cover": "diplomacy.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "history",
+      "politics"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "The Fountainhead",
+    "creator": "Ayn Rand",
+    "cover": "the-fountainhead.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "The Rise and Fall of Peace on Earth",
+    "creator": "Michael Mandelbaum",
+    "cover": "rise-and-fall-of-peace-on-earth.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "history",
+      "politics"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "The Power of Myth",
+    "creator": "Joseph Campbell",
+    "cover": "power-of-myth.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "religion",
+      "culture"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "A People's History of the United States",
+    "creator": "Howard Zinn",
+    "cover": "peoples-history.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "The Mouse That Roared",
+    "creator": "Leonard Wibberley",
+    "cover": "mouse-that-roared.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Project Hail Mary",
+    "creator": "Andy Weir",
+    "cover": "project-hail-mary.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Unholy Night",
+    "creator": "Seth Grahame-Smith",
+    "cover": "unholy-night.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Adventures of Huckleberry Finn",
+    "creator": "Mark Twain",
+    "cover": "huckleberry-finn.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Midnight in the Garden of Good and Evil",
+    "creator": "John Berendt",
+    "cover": "midnight-garden.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "The Devil in the White City",
+    "creator": "Erik Larson",
+    "cover": "devil-in-the-white-city.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Sea of Tranquility",
+    "creator": "Emily St. John Mandel",
+    "cover": "sea-of-tranquility.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "A Farewell to Arms",
+    "creator": "Ernest Hemingway",
+    "cover": "farewell-to-arms.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "To Kill a Mockingbird",
+    "creator": "Harper Lee",
+    "cover": "to-kill-a-mockingbird.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Macbeth",
+    "creator": "William Shakespeare",
+    "cover": "macbeth.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "A Midsummer Night's Dream",
+    "creator": "William Shakespeare",
+    "cover": "midsummer-nights-dream.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Frankenstein",
+    "creator": "Mary Shelley",
+    "cover": "frankenstein.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "The Bully Pulpit",
+    "creator": "Doris Kearns Goodwin",
+    "cover": "bully-pulpit.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "history",
+      "politics"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Revolution and Papacy, 1769-1846",
+    "creator": "E.E.Y. Hales",
+    "cover": "revolution-and-papacy.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "history",
+      "religion"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "The Autobiography of Malcolm X",
+    "creator": "Malcolm X and Alex Haley",
+    "cover": "autobiography-of-malcolm-x.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "history",
+      "politics"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Inferno",
+    "creator": "Dan Brown",
+    "cover": "inferno.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "The Lost Symbol",
+    "creator": "Dan Brown",
+    "cover": "lost-symbol.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "The Screwtape Letters",
+    "creator": "C.S. Lewis",
+    "cover": "screwtape-letters.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "religion"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "A Promised Land",
+    "creator": "Barack Obama",
+    "cover": "a-promised-land.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "politics"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Player Piano",
+    "creator": "Kurt Vonnegut",
+    "cover": "player-piano.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Love in the Time of Cholera",
+    "creator": "Gabriel García Márquez",
+    "cover": "love-in-the-time-of-cholera.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "The Shining",
+    "creator": "Stephen King",
+    "cover": "the-shining.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Siddhartha",
+    "creator": "Hermann Hesse",
+    "cover": "siddhartha.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "religion",
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Alexander Hamilton",
+    "creator": "Ron Chernow",
+    "cover": "alexander-hamilton.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Global Capitalism: Its Fall and Rise in the Twentieth Century",
+    "creator": "Jeffry A. Frieden",
+    "cover": "global-capitalism.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Chip War",
+    "creator": "Chris Miller",
+    "cover": "chip-war.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "history",
+      "politics"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Technology and the Rise of Great Powers",
+    "creator": "Jeffrey Ding",
+    "cover": "technology-and-great-powers.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "politics"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "The Age of AI",
+    "creator": "Henry A. Kissinger, Eric Schmidt, Daniel Huttenlocher",
+    "cover": "age-of-ai.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "politics"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Paris 1919",
+    "creator": "Margaret MacMillan",
+    "cover": "paris-1919.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "history",
+      "paris"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "West Asia: A New American Grand Strategy in the Middle East",
+    "creator": "Mohammed Soliman",
+    "cover": "west-asia.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "politics"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "The Characters",
+    "creator": "Theophrastus",
+    "cover": "characters-of-theophrastus.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Sun Yat-sen",
+    "creator": "Marie-Claire Bergère",
+    "cover": "sun-yat-sen.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Of Paradise and Power",
+    "creator": "Robert Kagan",
+    "cover": "of-paradise-and-power.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "politics"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "'Salem's Lot",
+    "creator": "Stephen King",
+    "cover": "salems-lot.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "The Goldfinch",
+    "creator": "Donna Tartt",
+    "cover": "the-goldfinch.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "One Hundred Years of Solitude",
+    "creator": "Gabriel García Márquez",
+    "cover": "one-hundred-years-of-solitude.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Brave New World",
+    "creator": "Aldous Huxley",
+    "cover": "brave-new-world.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Animal Farm",
+    "creator": "George Orwell",
+    "cover": "animal-farm.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction",
+      "politics"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "The Alchemist",
+    "creator": "Paulo Coelho",
+    "cover": "the-alchemist.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "1984",
+    "creator": "George Orwell",
+    "cover": "1984.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction",
+      "politics"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "The Martian",
+    "creator": "Andy Weir",
+    "cover": "the-martian.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Ready Player One",
+    "creator": "Ernest Cline",
+    "cover": "ready-player-one.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Ender's Game",
+    "creator": "Orson Scott Card",
+    "cover": "enders-game.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Dune Messiah",
+    "creator": "Frank Herbert",
+    "cover": "dune-messiah.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Dune",
+    "creator": "Frank Herbert",
+    "cover": "dune.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "A Dance with Dragons",
+    "creator": "George R.R. Martin",
+    "cover": "dance-with-dragons.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "A Feast for Crows",
+    "creator": "George R.R. Martin",
+    "cover": "feast-for-crows.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "A Storm of Swords",
+    "creator": "George R.R. Martin",
+    "cover": "storm-of-swords.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "A Clash of Kings",
+    "creator": "George R.R. Martin",
+    "cover": "clash-of-kings.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "A Game of Thrones",
+    "creator": "George R.R. Martin",
+    "cover": "game-of-thrones.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "The Two Towers",
+    "creator": "J.R.R. Tolkien",
+    "cover": "two-towers.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "The Fellowship of the Ring",
+    "creator": "J.R.R. Tolkien",
+    "cover": "fellowship-of-the-ring.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "The Hobbit",
+    "creator": "J.R.R. Tolkien",
+    "cover": "the-hobbit.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Patient Zero",
+    "creator": "Jonathan Maberry",
+    "cover": "patient-zero.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "World War Z",
+    "creator": "Max Brooks",
+    "cover": "world-war-z.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Halo: First Strike",
+    "creator": "Eric Nylund",
+    "cover": "halo-first-strike.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Halo: The Flood",
+    "creator": "William C. Dietz",
+    "cover": "halo-the-flood.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Halo: The Fall of Reach",
+    "creator": "Eric Nylund",
+    "cover": "halo-fall-of-reach.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Dracula",
+    "creator": "Bram Stoker",
+    "cover": "dracula.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "Patton: Old Blood and Guts",
+    "creator": "Trevor Royle",
+    "cover": "patton.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "type": "book",
+    "title": "The Book Thief",
+    "creator": "Markus Zusak",
+    "cover": "the-book-thief.jpg",
+    "comment": "",
+    "status": "finished",
+    "tags": [
+      "fiction"
+    ]
   }
 ]
