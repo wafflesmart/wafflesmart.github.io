@@ -14,7 +14,7 @@ To add a new post:
    Your content here...
    ```
 
-3. **Update posts.json** - Add an entry for your new post:
+3. **Update `/output/posts.json`** (the list the site reads) - Add an entry for your new post:
    ```json
    {
      "slug": "my-new-post",
