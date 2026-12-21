@@ -66,7 +66,7 @@ function checkSchemas(root, data, errors) {
 /** [{ where, item }] for every item in every array source. */
 function allItems(data) {
   const rows = [];
-  for (const name of ['posts', 'photos', 'intake', 'series', 'syllabi', 'annotations']) {
+  for (const name of ['posts', 'photos', 'bookshelf', 'intake', 'series', 'syllabi', 'annotations']) {
     (Array.isArray(data[name]) ? data[name] : []).forEach((item, i) => {
       rows.push({ name, where: `${data.paths[name]}[${i}]`, item });
     });
@@ -108,6 +108,7 @@ function checkSlugs(data, errors) {
   reportDuplicates('writing', WRITING_SOURCES.flatMap((n) => (data[n] || []).map((x) => x.slug)), errors);
   reportDuplicates('data/series.json', (data.series || []).map((x) => x.slug), errors);
   reportDuplicates('photos', (data.photos || []).map((x) => x.file), errors);
+  reportDuplicates('bookshelf', (data.bookshelf || []).map((x) => x.file), errors);
   reportDuplicates('intake', (data.intake || []).map((x) => x.slug || MKE.slugify(x.title)), errors);
 }
 
@@ -134,9 +135,22 @@ function checkImages(root, data, errors) {
   (data.intake || []).forEach((item, i) => {
     if (item.cover) requireFile(root, `intake/covers/${item.cover}`, `${data.paths.intake}[${i}]`, errors);
   });
-  (data.photos || []).forEach((photo, i) => {
-    for (const key of ['file', 'thumb', 'display']) {
-      if (photo[key]) requireFile(root, `photos/${photo[key]}`, `${data.paths.photos}[${i}]`, errors);
+  checkPhotoCatalog(root, data, 'photos', 'photos', errors);
+  checkPhotoCatalog(root, data, 'bookshelf', 'photos/bookshelf', errors);
+}
+
+/**
+ * Published photos are served as two stripped copies, thumb and display, with paths
+ * relative to the catalog's folder. "file" is the original's name and is never served.
+ * Drafts have no copies yet and are not shown, so they are skipped.
+ */
+function checkPhotoCatalog(root, data, name, folder, errors) {
+  (data[name] || []).forEach((photo, i) => {
+    if (photo.status === 'draft' || photo.status === 'approved') return;
+    const where = `${data.paths[name]}[${i}]`;
+    for (const key of ['thumb', 'display']) {
+      if (!photo[key]) errors.push(`${where}: published photo has no ${key} (run the photo intake)`);
+      else requireFile(root, `${folder}/${photo[key]}`, where, errors);
     }
   });
 }

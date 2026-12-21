@@ -16,6 +16,7 @@ export const SCHEMAS = {
   site: 'site.schema.json',
   posts: 'writing.schema.json',
   photos: 'capture.schema.json',
+  bookshelf: 'capture.schema.json',
   intake: 'intake.schema.json',
   tags: 'tags.schema.json',
   series: 'series.schema.json',

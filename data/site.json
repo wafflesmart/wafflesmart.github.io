@@ -17,6 +17,7 @@
   "sources": {
     "posts": "/output/posts.json",
     "photos": "/captures/photos/photos.json",
+    "bookshelf": "/photos/bookshelf/bookshelf.json",
     "intake": "/intake/intake.json",
     "tags": "/tags.json",
     "series": "/data/series.json",
@@ -31,6 +32,7 @@
     "syllabus": { "path": "/output/", "label": "Syllabus", "feed": true },
     "series": { "path": "/output/", "label": "Series", "feed": false },
     "capture": { "path": "/captures/", "label": "Photo", "feed": false },
+    "bookshelf": { "path": "/photos/bookshelf/", "label": "Bookshelf", "feed": false },
     "intake": { "path": "/intake/", "label": "Intake", "feed": false }
   }
 }

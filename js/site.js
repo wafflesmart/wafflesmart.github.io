@@ -18,6 +18,7 @@
     site: '/data/site.json',
     posts: '/output/posts.json',
     photos: '/captures/photos/photos.json',
+    bookshelf: '/photos/bookshelf/bookshelf.json',
     intake: '/intake/intake.json',
     tags: '/tags.json',
     series: '/data/series.json',
@@ -111,11 +112,25 @@
     return node;
   }
 
-  /** <span class="status status--draft">Draft</span>, or null when there is no status. */
-  function statusLabel(status) {
+  /** "in-progress" -> "In progress"; unknown statuses pass through. */
+  function statusText(status) {
+    var key = normalizeStatus(status);
+    return STATUS_LABELS[key] || key;
+  }
+
+  /**
+   * <span class="status status--draft">Draft</span>, or null when there is no status.
+   * className replaces the default classes, e.g. 'post-status draft' for the older look.
+   */
+  function statusLabel(status, className) {
     var key = normalizeStatus(status);
     if (!key) return null;
-    return el('span', { class: 'status status--' + key, text: STATUS_LABELS[key] || key });
+    return el('span', { class: className || 'status status--' + key, text: statusText(key) });
+  }
+
+  /** Link to one tag on the tags page. */
+  function tagUrl(tag) {
+    return '/tags/?tag=' + encodeURIComponent(tag);
   }
 
   /** A row of tag links. tagsMap is tags.json; unknown tags fall back to the key. */
@@ -125,7 +140,7 @@
       var info = map[tag] || {};
       return el('a', {
         class: 'tag-chip',
-        href: '/tags/#' + encodeURIComponent(tag),
+        href: tagUrl(tag),
         title: info.description || null,
         style: info.color ? '--tag-color: ' + info.color : null,
         text: info.label || tag
@@ -155,11 +170,11 @@
     return fetchJSON(url).catch(function () { return fallback; });
   }
 
-  /** Loads every data file. Resolves to { site, tags, posts, photos, intake, series, syllabi, annotations }. */
+  /** Loads every data file. Resolves to { site, tags, posts, photos, bookshelf, intake, series, syllabi, annotations }. */
   function loadData() {
     return fetchOptional(DEFAULT_SOURCES.site, {}).then(function (site) {
       var sources = Object.assign({}, DEFAULT_SOURCES, site.sources || {});
-      var names = ['tags', 'posts', 'photos', 'intake', 'series', 'syllabi', 'annotations'];
+      var names = ['tags', 'posts', 'photos', 'bookshelf', 'intake', 'series', 'syllabi', 'annotations'];
       return Promise.all(names.map(function (name) {
         return fetchOptional(sources[name], name === 'tags' ? {} : []);
       })).then(function (results) {
@@ -194,6 +209,9 @@
       status: normalizeStatus(fields.status),
       summary: fields.summary || '',
       thumb: fields.thumb || null,
+      display: fields.display || null,
+      width: fields.width || null,
+      height: fields.height || null,
       series: fields.series || null,
       part: fields.part || null
     };
@@ -231,9 +249,31 @@
     });
   }
 
-  /** Photos are numbered oldest first, the same way the captures page does. */
+  /** "thumbs/a b.jpg" under "/photos/" -> "/photos/thumbs/a%20b.jpg". Null when there is no path. */
+  function photoUrl(base, relativePath) {
+    if (!relativePath) return null;
+    return base + String(relativePath).split('/').map(encodeURIComponent).join('/');
+  }
+
+  /** Published photos only: drafts from the intake script are left out. */
+  function publishedPhotos(photos) {
+    return (photos || []).filter(function (photo) {
+      return photo && photo.status !== 'draft' && photo.status !== 'approved';
+    });
+  }
+
+  /** "Berlin, Nov 2025": place and month, the way the captures viewer labels a photo. */
+  function placeDate(photo) {
+    var date = toISODate(photo.date);
+    return [photo.location, date ? formatDate(date.slice(0, 7)) : null].filter(Boolean).join(', ');
+  }
+
+  /**
+   * Captures (captures/photos/photos.json). Paths in thumb and display are relative to
+   * /photos/. Photos are numbered oldest first, the same way the captures page does.
+   */
   function captureEntries(photos, site) {
-    var sorted = photos
+    var sorted = publishedPhotos(photos)
       .map(function (photo, index) { return { photo: photo, index: index }; })
       .sort(function (a, b) { return compareText(a.photo.date, b.photo.date) || a.index - b.index; });
     return sorted.map(function (row, i) {
@@ -242,14 +282,45 @@
       return entry({
         type: 'capture',
         kind: 'photo',
-        slug: slugify(photo.file),
+        slug: photo.id || slugify(photo.file),
         title: 'Capture #' + number,
         date: toISODate(photo.date),
         url: typePath(site, 'capture', '/captures/'),
         tags: photo.tags,
         status: photo.status || 'published',
-        summary: photo.caption || [photo.location, photo.section].filter(Boolean).join(', '),
-        thumb: '/photos/' + (photo.thumb || encodeURIComponent(photo.file))
+        summary: photo.caption || placeDate(photo) || photo.section || '',
+        thumb: photoUrl('/photos/', photo.thumb),
+        display: photoUrl('/photos/', photo.display),
+        width: photo.width,
+        height: photo.height
+      });
+    });
+  }
+
+  /**
+   * Bookshelf photos (photos/bookshelf/bookshelf.json). Paths are relative to
+   * /photos/bookshelf/. There is no bookshelf page yet, so an entry links to its
+   * display copy.
+   */
+  function bookshelfEntries(photos, site) {
+    var base = typePath(site, 'bookshelf', '/photos/bookshelf/');
+    return publishedPhotos(photos).map(function (photo) {
+      var date = toISODate(photo.date);
+      var display = photoUrl(base, photo.display);
+      return entry({
+        type: 'bookshelf',
+        kind: 'photo',
+        slug: photo.id || slugify(photo.file),
+        title: photo.caption || ('Bookshelf' + (date ? ', ' + formatDate(date.slice(0, 7)) : '')),
+        date: date,
+        url: display,
+        tags: photo.tags,
+        status: photo.status || 'published',
+        summary: photo.caption || '',
+        thumb: photoUrl(base, photo.thumb),
+        display: display,
+        width: photo.width,
+        height: photo.height
       });
     });
   }
@@ -270,7 +341,7 @@
       tags: item.tags,
       status: item.status,
       summary: item.comment || (item.type ? item.type + creator : ''),
-      thumb: item.cover ? '/intake/covers/' + item.cover : null
+      thumb: photoUrl('/intake/covers/', item.cover)
     });
   }
 
@@ -289,7 +360,8 @@
 
   /**
    * Merges every content file into one list of entries with the same shape:
-   * { type, kind, slug, title, date, url, tags, status, summary, thumb, series, part }.
+   * { type, kind, slug, title, date, url, tags, status, summary, thumb, display, width,
+   *   height, series, part }. Image paths are site URLs (/photos/thumbs/...).
    * Accepts old field names (description, "Jan 2026" dates, "in progress").
    */
   function normalizeAll(data) {
@@ -300,6 +372,7 @@
       .concat((data.syllabi || []).map(function (s) { return writingEntry(s, site, 'syllabus'); }))
       .concat((data.annotations || []).map(function (a) { return writingEntry(a, site, 'annotation'); }))
       .concat(captureEntries(data.photos || [], site))
+      .concat(bookshelfEntries(data.bookshelf || [], site))
       .concat((data.intake || []).map(function (i) { return intakeEntry(i, site); }));
     return entries.sort(compareEntries);
   }
@@ -324,13 +397,19 @@
     normalizeStatus: normalizeStatus,
     slugify: slugify,
     el: el,
+    statusText: statusText,
     statusLabel: statusLabel,
+    tagUrl: tagUrl,
     tagChips: tagChips,
+    photoUrl: photoUrl,
+    publishedPhotos: publishedPhotos,
+    placeDate: placeDate,
     fetchJSON: fetchJSON,
     loadData: loadData,
     loadAll: loadAll,
     normalizeAll: normalizeAll,
     byTag: byTag,
+    compareEntries: compareEntries,
     STATUS_LABELS: STATUS_LABELS
   };
 });

@@ -12,6 +12,9 @@
     "status": "idea",
     "summary": "The world in six 50-year slices, from 1730 to 2030.",
     "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
     "series": null,
     "part": null
   },
@@ -26,6 +29,9 @@
     "status": "draft",
     "summary": "",
     "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
     "series": null,
     "part": null
   },
@@ -40,6 +46,9 @@
     "status": "draft",
     "summary": "",
     "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
     "series": null,
     "part": null
   },
@@ -54,8 +63,11 @@
       "berlin"
     ],
     "status": "published",
-    "summary": "Berlin, 11.25 | BER-PAR",
-    "thumb": "/photos/File%2000001.jpeg",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/file-00001.jpg",
+    "display": "/photos/display/file-00001.jpg",
+    "width": 1325,
+    "height": 2000,
     "series": null,
     "part": null
   },
@@ -70,8 +82,11 @@
       "berlin"
     ],
     "status": "published",
-    "summary": "Berlin, 11.25 | BER-PAR",
-    "thumb": "/photos/File%2000002.jpeg",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/file-00002.jpg",
+    "display": "/photos/display/file-00002.jpg",
+    "width": 2000,
+    "height": 1325,
     "series": null,
     "part": null
   },
@@ -86,8 +101,11 @@
       "berlin"
     ],
     "status": "published",
-    "summary": "Berlin, 11.25 | BER-PAR",
-    "thumb": "/photos/File%2000003.jpeg",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/file-00003.jpg",
+    "display": "/photos/display/file-00003.jpg",
+    "width": 1325,
+    "height": 2000,
     "series": null,
     "part": null
   },
@@ -102,8 +120,11 @@
       "berlin"
     ],
     "status": "published",
-    "summary": "Berlin, 11.25 | BER-PAR",
-    "thumb": "/photos/File%2000004.jpeg",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/file-00004.jpg",
+    "display": "/photos/display/file-00004.jpg",
+    "width": 1325,
+    "height": 2000,
     "series": null,
     "part": null
   },
@@ -118,8 +139,11 @@
       "berlin"
     ],
     "status": "published",
-    "summary": "Berlin, 11.25 | BER-PAR",
-    "thumb": "/photos/File%2000005.jpeg",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/file-00005.jpg",
+    "display": "/photos/display/file-00005.jpg",
+    "width": 1325,
+    "height": 2000,
     "series": null,
     "part": null
   },
@@ -134,8 +158,11 @@
       "paris"
     ],
     "status": "published",
-    "summary": "Paris, 11.25 | BER-PAR",
-    "thumb": "/photos/File%2000006.jpeg",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/file-00006.jpg",
+    "display": "/photos/display/file-00006.jpg",
+    "width": 2000,
+    "height": 1325,
     "series": null,
     "part": null
   },
@@ -150,8 +177,11 @@
       "paris"
     ],
     "status": "published",
-    "summary": "Paris, 11.25 | BER-PAR",
-    "thumb": "/photos/File%2000007.jpeg",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/file-00007.jpg",
+    "display": "/photos/display/file-00007.jpg",
+    "width": 2000,
+    "height": 1325,
     "series": null,
     "part": null
   },
@@ -166,8 +196,11 @@
       "paris"
     ],
     "status": "published",
-    "summary": "Paris, 11.25 | BER-PAR",
-    "thumb": "/photos/File%2000008.jpeg",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/file-00008.jpg",
+    "display": "/photos/display/file-00008.jpg",
+    "width": 2000,
+    "height": 1325,
     "series": null,
     "part": null
   },
@@ -182,8 +215,11 @@
       "paris"
     ],
     "status": "published",
-    "summary": "Paris, 11.25 | BER-PAR",
-    "thumb": "/photos/File%2000009.jpeg",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/file-00009.jpg",
+    "display": "/photos/display/file-00009.jpg",
+    "width": 2000,
+    "height": 1325,
     "series": null,
     "part": null
   },
@@ -198,8 +234,11 @@
       "paris"
     ],
     "status": "published",
-    "summary": "Paris, 11.25 | BER-PAR",
-    "thumb": "/photos/File%2000010.jpeg",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/file-00010.jpg",
+    "display": "/photos/display/file-00010.jpg",
+    "width": 1325,
+    "height": 2000,
     "series": null,
     "part": null
   },
@@ -218,6 +257,9 @@
     "status": "in-progress",
     "summary": "Notes on American domestic unrest, geopolitical tensions, and cultural soul-searching from the Cold War era through the 1980s.",
     "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
     "series": "thinking-historically",
     "part": 1
   },
@@ -234,6 +276,9 @@
     "status": "in-progress",
     "summary": "Notes on reading the present through the past.",
     "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
     "series": null,
     "part": null
   },
@@ -250,6 +295,9 @@
     "status": "finished",
     "summary": "movie",
     "thumb": "/intake/covers/2001-space-odyssey.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
     "series": null,
     "part": null
   },
@@ -266,6 +314,9 @@
     "status": "finished",
     "summary": "music by Sturgill Simpson",
     "thumb": "/intake/covers/sailors-guide-to-earth.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
     "series": null,
     "part": null
   },
@@ -283,6 +334,9 @@
     "status": "finished",
     "summary": "speech by Abraham Lincoln",
     "thumb": "/intake/covers/lincoln-lyceum-address.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
     "series": null,
     "part": null
   },
@@ -300,6 +354,9 @@
     "status": "finished",
     "summary": "book by Fareed Zakaria",
     "thumb": "/intake/covers/age-of-revolutions.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
     "series": null,
     "part": null
   },
@@ -316,6 +373,9 @@
     "status": "finished",
     "summary": "book by C.S. Lewis",
     "thumb": "/intake/covers/mere-christianity.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
     "series": null,
     "part": null
   },
@@ -333,6 +393,9 @@
     "status": "finished",
     "summary": "music by OutKast",
     "thumb": "/intake/covers/outkast-southernplayalisticadillacmuzik.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
     "series": null,
     "part": null
   },
@@ -350,6 +413,9 @@
     "status": "finished",
     "summary": "book by Robert Dallek",
     "thumb": "/intake/covers/lost-peace.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
     "series": null,
     "part": null
   },
@@ -366,6 +432,9 @@
     "status": "finished",
     "summary": "book by Francis J. Gavin",
     "thumb": "/intake/covers/thinking-historically.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
     "series": null,
     "part": null
   }

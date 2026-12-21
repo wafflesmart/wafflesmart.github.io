@@ -2,12 +2,13 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://wafflesmart.github.io/schemas/capture.schema.json",
   "title": "Capture",
-  "description": "captures/photos/photos.json. Paths in file, thumb and display are relative to /photos/. The derivative fields (thumb, display, sizes, sourceSha256, status) come from scripts/intake-photos.mjs and are optional.",
+  "description": "captures/photos/photos.json and photos/bookshelf/bookshelf.json. file is the original's name (never served). thumb and display are relative to the catalog's photo folder: /photos/ for captures, /photos/bookshelf/ for the bookshelf. The derivative fields (thumb, display, sizes, sourceSha256, status) come from scripts/intake-photos.mjs and are optional.",
   "type": "array",
   "items": {
     "type": "object",
     "required": ["file", "date"],
     "properties": {
+      "id": { "type": "string" },
       "file": { "type": "string", "minLength": 1 },
       "section": { "type": "string", "description": "Trip or set, e.g. '11.25 | BER-PAR'." },
       "date": { "$ref": "entry.schema.json#/$defs/isoDate" },

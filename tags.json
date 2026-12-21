@@ -6,5 +6,6 @@
   "paris": {"label": "Paris", "color": "#8a5a6a", "description": "Photos and notes from Paris."},
   "religion": {"label": "Religion", "color": "#6a7a5a", "description": "Faith, belief and the books about them."},
   "politics": {"label": "Politics", "color": "#8a6a5a", "description": "Government, power and statecraft."},
-  "music": {"label": "Music", "color": "#5a6a8a", "description": "Albums, songs and playlists."}
+  "music": {"label": "Music", "color": "#5a6a8a", "description": "Albums, songs and playlists."},
+  "bookshelf": {"label": "Bookshelf", "color": "#7a6a5a", "description": "Photos of the bookshelf."}
 }

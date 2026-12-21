@@ -50,7 +50,10 @@ test('normalizeAll tolerates old post fields and sorts newest first', () => {
       { slug: 'old', title: 'Old', date: 'Sep 2025', status: 'in progress', description: 'From description' },
       { slug: 'new', type: 'research', title: 'New', date: '2026-01', status: 'draft', summary: 'S' },
     ],
-    photos: [{ file: 'A B.jpeg', date: '2025-11-25', tags: ['berlin'] }],
+    photos: [
+      { file: 'A B.jpeg', date: '2025-11-25', tags: ['berlin'], thumb: 'thumbs/a b.jpg', display: 'display/a b.jpg', width: 2000, height: 1325 },
+      { file: 'C.jpeg', date: '2025-12-01', status: 'draft' },
+    ],
     intake: [{ type: 'book', title: 'A Book', cover: 'a.jpg', status: 'finished' }],
   });
   assert.deepEqual(entries.map((e) => e.slug), ['new', 'a-b-jpeg', 'old', 'a-book']);
@@ -60,9 +63,37 @@ test('normalizeAll tolerates old post fields and sorts newest first', () => {
   assert.equal(old.status, 'in-progress');
   assert.equal(old.summary, 'From description');
   assert.equal(old.url, '/output/old/');
-  assert.equal(entries[1].thumb, '/photos/A%20B.jpeg');
+  assert.equal(entries[1].thumb, '/photos/thumbs/a%20b.jpg');
+  assert.equal(entries[1].display, '/photos/display/a%20b.jpg');
+  assert.equal(entries[1].width, 2000);
+  assert.equal(entries[1].summary, 'Nov 2025');
   assert.equal(entries[3].thumb, '/intake/covers/a.jpg');
   assert.deepEqual(Object.keys(MKE.byTag(entries)), ['berlin']);
+});
+
+test('normalizeAll includes published bookshelf photos', () => {
+  const entries = MKE.normalizeAll({
+    site: { types: { bookshelf: { path: '/photos/bookshelf/', label: 'Bookshelf' } } },
+    bookshelf: [
+      { id: 'shelf-1', file: 'IMG_1.HEIC', date: '2026-02-03', tags: ['bookshelf'], status: 'published',
+        thumb: 'thumbs/shelf-1.jpg', display: 'display/shelf-1.jpg' },
+      { id: 'shelf-2', file: 'IMG_2.HEIC', date: '2026-02-04', tags: ['bookshelf'], status: 'draft' },
+    ],
+  });
+  assert.equal(entries.length, 1);
+  const shelf = entries[0];
+  assert.equal(shelf.type, 'bookshelf');
+  assert.equal(shelf.slug, 'shelf-1');
+  assert.equal(shelf.title, 'Bookshelf, Feb 2026');
+  assert.equal(shelf.thumb, '/photos/bookshelf/thumbs/shelf-1.jpg');
+  assert.equal(shelf.url, '/photos/bookshelf/display/shelf-1.jpg');
+  assert.deepEqual(Object.keys(MKE.byTag(entries)), ['bookshelf']);
+});
+
+test('statusText and tagUrl', () => {
+  assert.equal(MKE.statusText('in progress'), 'In progress');
+  assert.equal(MKE.statusText('odd'), 'odd');
+  assert.equal(MKE.tagUrl('cold-war'), '/tags/?tag=cold-war');
 });
 
 // ---------- validator ----------
@@ -121,6 +152,24 @@ test('check-site finds unknown tags, series, missing pages and broken links', ()
     assert.match(errors, /page \/output\/ghost\/ does not exist/);
     assert.match(errors, /broken.html: link "\/nowhere\/" does not resolve/);
     assert.match(errors, /broken.html: link "pic.png" does not resolve/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('check-site wants thumb and display copies for published photos', () => {
+  const dir = copyRepo();
+  try {
+    const path = join(dir, 'captures/photos/photos.json');
+    const photos = JSON.parse(readFileSync(path, 'utf8'));
+    delete photos[0].display;
+    photos[1].thumb = 'thumbs/missing.jpg';
+    photos.push({ file: 'New.jpeg', date: '2026-01-01', status: 'draft' });
+    writeFileSync(path, JSON.stringify(photos));
+    const errors = runChecks(dir).join('\n');
+    assert.match(errors, /photos.json\[0\]: published photo has no display/);
+    assert.match(errors, /photos.json\[1\]: file photos\/thumbs\/missing.jpg does not exist/);
+    assert.doesNotMatch(errors, /New.jpeg/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
