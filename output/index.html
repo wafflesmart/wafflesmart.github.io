@@ -30,6 +30,7 @@
         </main>
     </div>
 
+    <script src="/js/site.js"></script>
     <script>
         var tagsData = {};
 
@@ -53,7 +54,7 @@
                     var li = document.createElement('li');
 
                     // Build status class
-                    var statusClass = post.status ? post.status.replace(' ', '-') : '';
+                    var statusClass = MKE.normalizeStatus(post.status);
 
                     // Title row with status and date
                     var titleRow = document.createElement('div');
@@ -69,7 +70,7 @@
                     if (post.status) {
                         var statusBadge = document.createElement('span');
                         statusBadge.className = 'post-status ' + statusClass;
-                        statusBadge.textContent = post.status;
+                        statusBadge.textContent = MKE.STATUS_LABELS[statusClass] || post.status;
                         titleSpan.appendChild(statusBadge);
                     }
 
@@ -88,17 +89,18 @@
 
                     var dateSpan = document.createElement('span');
                     dateSpan.className = 'date';
-                    dateSpan.textContent = post.date;
+                    dateSpan.textContent = MKE.formatDate(post.date);
 
                     titleRow.appendChild(titleSpan);
                     titleRow.appendChild(dateSpan);
                     li.appendChild(titleRow);
 
                     // Add description if present
-                    if (post.description) {
+                    var summary = post.summary || post.description;
+                    if (summary) {
                         var descDiv = document.createElement('div');
                         descDiv.className = 'post-description';
-                        descDiv.textContent = post.description;
+                        descDiv.textContent = summary;
                         li.appendChild(descDiv);
                     }
 
