@@ -1,0 +1,1975 @@
+[
+  {
+    "type": "series",
+    "kind": "series",
+    "slug": "world-by-the-slice",
+    "title": "World by the Slice",
+    "date": "2026-12",
+    "url": "/series/?id=world-by-the-slice",
+    "tags": [
+      "history"
+    ],
+    "status": "idea",
+    "summary": "The world in six 50-year slices, from 1730 to 2030.",
+    "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "essay",
+    "kind": "essay",
+    "slug": "under-construction",
+    "title": "Under Construction",
+    "date": "2026-01",
+    "url": "/output/under-construction/",
+    "tags": [],
+    "status": "draft",
+    "summary": "",
+    "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "essay",
+    "kind": "essay",
+    "slug": "under-construction-02",
+    "title": "Under Construction 02",
+    "date": "2026-01",
+    "url": "/output/under-construction-02/",
+    "tags": [],
+    "status": "draft",
+    "summary": "",
+    "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "file-00001-jpeg",
+    "title": "Capture #001",
+    "date": "2025-11-25",
+    "url": "/captures/",
+    "tags": [
+      "berlin"
+    ],
+    "status": "published",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/file-00001.jpg",
+    "display": "/photos/display/file-00001.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "file-00002-jpeg",
+    "title": "Capture #002",
+    "date": "2025-11-25",
+    "url": "/captures/",
+    "tags": [
+      "berlin"
+    ],
+    "status": "published",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/file-00002.jpg",
+    "display": "/photos/display/file-00002.jpg",
+    "width": 2000,
+    "height": 1325,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "file-00003-jpeg",
+    "title": "Capture #003",
+    "date": "2025-11-25",
+    "url": "/captures/",
+    "tags": [
+      "berlin"
+    ],
+    "status": "published",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/file-00003.jpg",
+    "display": "/photos/display/file-00003.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "file-00004-jpeg",
+    "title": "Capture #004",
+    "date": "2025-11-25",
+    "url": "/captures/",
+    "tags": [
+      "berlin"
+    ],
+    "status": "published",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/file-00004.jpg",
+    "display": "/photos/display/file-00004.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "file-00005-jpeg",
+    "title": "Capture #005",
+    "date": "2025-11-25",
+    "url": "/captures/",
+    "tags": [
+      "berlin"
+    ],
+    "status": "published",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/file-00005.jpg",
+    "display": "/photos/display/file-00005.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "file-00006-jpeg",
+    "title": "Capture #006",
+    "date": "2025-11-25",
+    "url": "/captures/",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/file-00006.jpg",
+    "display": "/photos/display/file-00006.jpg",
+    "width": 2000,
+    "height": 1325,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "file-00007-jpeg",
+    "title": "Capture #007",
+    "date": "2025-11-25",
+    "url": "/captures/",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/file-00007.jpg",
+    "display": "/photos/display/file-00007.jpg",
+    "width": 2000,
+    "height": 1325,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "file-00008-jpeg",
+    "title": "Capture #008",
+    "date": "2025-11-25",
+    "url": "/captures/",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/file-00008.jpg",
+    "display": "/photos/display/file-00008.jpg",
+    "width": 2000,
+    "height": 1325,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "file-00009-jpeg",
+    "title": "Capture #009",
+    "date": "2025-11-25",
+    "url": "/captures/",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/file-00009.jpg",
+    "display": "/photos/display/file-00009.jpg",
+    "width": 2000,
+    "height": 1325,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "file-00010-jpeg",
+    "title": "Capture #010",
+    "date": "2025-11-25",
+    "url": "/captures/",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/file-00010.jpg",
+    "display": "/photos/display/file-00010.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "research",
+    "kind": "research",
+    "slug": "thinking-historically-01",
+    "title": "Thinking Historically 01.",
+    "date": "2025-09",
+    "url": "/output/thinking-historically-01/",
+    "tags": [
+      "history",
+      "cold-war",
+      "culture"
+    ],
+    "status": "in-progress",
+    "summary": "Notes on American domestic unrest, geopolitical tensions, and cultural soul-searching from the Cold War era through the 1980s.",
+    "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": "thinking-historically",
+    "part": 1
+  },
+  {
+    "type": "series",
+    "kind": "series",
+    "slug": "thinking-historically",
+    "title": "Thinking Historically",
+    "date": "2025-09",
+    "url": "/series/?id=thinking-historically",
+    "tags": [
+      "history"
+    ],
+    "status": "in-progress",
+    "summary": "Notes on reading the present through the past.",
+    "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "salem-s-lot",
+    "title": "'Salem's Lot",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Stephen King",
+    "thumb": "/intake/covers/salems-lot.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "1984",
+    "title": "1984",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction",
+      "politics"
+    ],
+    "status": "finished",
+    "summary": "book by George Orwell",
+    "thumb": "/intake/covers/1984.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "movie",
+    "slug": "2001-a-space-odyssey",
+    "title": "2001: A Space Odyssey",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "culture"
+    ],
+    "status": "finished",
+    "summary": "movie",
+    "thumb": "/intake/covers/2001-space-odyssey.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "2001-a-space-odyssey-novel",
+    "title": "2001: A Space Odyssey",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Arthur C. Clarke",
+    "thumb": "/intake/covers/2001-space-odyssey-novel.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "a-clash-of-kings",
+    "title": "A Clash of Kings",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by George R.R. Martin",
+    "thumb": "/intake/covers/clash-of-kings.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "a-dance-with-dragons",
+    "title": "A Dance with Dragons",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by George R.R. Martin",
+    "thumb": "/intake/covers/dance-with-dragons.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "a-farewell-to-arms",
+    "title": "A Farewell to Arms",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Ernest Hemingway",
+    "thumb": "/intake/covers/farewell-to-arms.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "a-feast-for-crows",
+    "title": "A Feast for Crows",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by George R.R. Martin",
+    "thumb": "/intake/covers/feast-for-crows.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "a-game-of-thrones",
+    "title": "A Game of Thrones",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by George R.R. Martin",
+    "thumb": "/intake/covers/game-of-thrones.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "a-midsummer-night-s-dream",
+    "title": "A Midsummer Night's Dream",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by William Shakespeare",
+    "thumb": "/intake/covers/midsummer-nights-dream.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "a-people-s-history-of-the-united-states",
+    "title": "A People's History of the United States",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history"
+    ],
+    "status": "finished",
+    "summary": "book by Howard Zinn",
+    "thumb": "/intake/covers/peoples-history.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "a-promised-land",
+    "title": "A Promised Land",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "politics"
+    ],
+    "status": "finished",
+    "summary": "book by Barack Obama",
+    "thumb": "/intake/covers/a-promised-land.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "a-sailor-s-guide-to-earth",
+    "title": "A Sailor's Guide to Earth",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "music"
+    ],
+    "status": "finished",
+    "summary": "music by Sturgill Simpson",
+    "thumb": "/intake/covers/sailors-guide-to-earth.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "a-storm-of-swords",
+    "title": "A Storm of Swords",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by George R.R. Martin",
+    "thumb": "/intake/covers/storm-of-swords.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "speech",
+    "slug": "abraham-lincoln-s-lyceum-address",
+    "title": "Abraham Lincoln's Lyceum Address",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history",
+      "politics"
+    ],
+    "status": "finished",
+    "summary": "speech by Abraham Lincoln",
+    "thumb": "/intake/covers/lincoln-lyceum-address.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "adventures-of-huckleberry-finn",
+    "title": "Adventures of Huckleberry Finn",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Mark Twain",
+    "thumb": "/intake/covers/huckleberry-finn.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "age-of-revolutions-progress-and-backlash-from-1600-to-the-present",
+    "title": "Age of Revolutions: Progress and Backlash from 1600 to the Present",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history",
+      "politics"
+    ],
+    "status": "finished",
+    "summary": "book by Fareed Zakaria",
+    "thumb": "/intake/covers/age-of-revolutions.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "alexander-hamilton",
+    "title": "Alexander Hamilton",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history"
+    ],
+    "status": "finished",
+    "summary": "book by Ron Chernow",
+    "thumb": "/intake/covers/alexander-hamilton.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "animal-farm",
+    "title": "Animal Farm",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction",
+      "politics"
+    ],
+    "status": "finished",
+    "summary": "book by George Orwell",
+    "thumb": "/intake/covers/animal-farm.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "battle-cry-of-freedom",
+    "title": "Battle Cry of Freedom",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history"
+    ],
+    "status": "finished",
+    "summary": "book by James M. McPherson",
+    "thumb": "/intake/covers/battle-cry-of-freedom.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "blood-meridian",
+    "title": "Blood Meridian",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Cormac McCarthy",
+    "thumb": "/intake/covers/blood-meridian.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "brave-new-world",
+    "title": "Brave New World",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Aldous Huxley",
+    "thumb": "/intake/covers/brave-new-world.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "cat-s-cradle",
+    "title": "Cat's Cradle",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Kurt Vonnegut",
+    "thumb": "/intake/covers/cats-cradle.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "chip-war",
+    "title": "Chip War",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history",
+      "politics"
+    ],
+    "status": "finished",
+    "summary": "book by Chris Miller",
+    "thumb": "/intake/covers/chip-war.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "diplomacy",
+    "title": "Diplomacy",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history",
+      "politics"
+    ],
+    "status": "finished",
+    "summary": "book by Henry Kissinger",
+    "thumb": "/intake/covers/diplomacy.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "dracula",
+    "title": "Dracula",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Bram Stoker",
+    "thumb": "/intake/covers/dracula.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "dune",
+    "title": "Dune",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Frank Herbert",
+    "thumb": "/intake/covers/dune.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "dune-messiah",
+    "title": "Dune Messiah",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Frank Herbert",
+    "thumb": "/intake/covers/dune-messiah.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "ender-s-game",
+    "title": "Ender's Game",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Orson Scott Card",
+    "thumb": "/intake/covers/enders-game.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "fear-and-loathing-in-las-vegas",
+    "title": "Fear and Loathing in Las Vegas",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Hunter S. Thompson",
+    "thumb": "/intake/covers/fear-and-loathing.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "frankenstein",
+    "title": "Frankenstein",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Mary Shelley",
+    "thumb": "/intake/covers/frankenstein.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "generation-kill",
+    "title": "Generation Kill",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history"
+    ],
+    "status": "finished",
+    "summary": "book by Evan Wright",
+    "thumb": "/intake/covers/generation-kill.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "global-capitalism-its-fall-and-rise-in-the-twentieth-century",
+    "title": "Global Capitalism: Its Fall and Rise in the Twentieth Century",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history"
+    ],
+    "status": "finished",
+    "summary": "book by Jeffry A. Frieden",
+    "thumb": "/intake/covers/global-capitalism.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "halo-first-strike",
+    "title": "Halo: First Strike",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Eric Nylund",
+    "thumb": "/intake/covers/halo-first-strike.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "halo-the-fall-of-reach",
+    "title": "Halo: The Fall of Reach",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Eric Nylund",
+    "thumb": "/intake/covers/halo-fall-of-reach.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "halo-the-flood",
+    "title": "Halo: The Flood",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by William C. Dietz",
+    "thumb": "/intake/covers/halo-the-flood.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "in-the-garden-of-beasts",
+    "title": "In the Garden of Beasts",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history",
+      "berlin"
+    ],
+    "status": "finished",
+    "summary": "book by Erik Larson",
+    "thumb": "/intake/covers/in-the-garden-of-beasts.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "inferno",
+    "title": "Inferno",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Dan Brown",
+    "thumb": "/intake/covers/inferno.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "love-in-the-time-of-cholera",
+    "title": "Love in the Time of Cholera",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Gabriel García Márquez",
+    "thumb": "/intake/covers/love-in-the-time-of-cholera.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "macbeth",
+    "title": "Macbeth",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by William Shakespeare",
+    "thumb": "/intake/covers/macbeth.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "mere-christianity",
+    "title": "Mere Christianity",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "religion"
+    ],
+    "status": "finished",
+    "summary": "book by C.S. Lewis",
+    "thumb": "/intake/covers/mere-christianity.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "midnight-in-the-garden-of-good-and-evil",
+    "title": "Midnight in the Garden of Good and Evil",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by John Berendt",
+    "thumb": "/intake/covers/midnight-garden.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "nine-stories",
+    "title": "Nine Stories",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by J.D. Salinger",
+    "thumb": "/intake/covers/nine-stories.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "of-paradise-and-power",
+    "title": "Of Paradise and Power",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "politics"
+    ],
+    "status": "finished",
+    "summary": "book by Robert Kagan",
+    "thumb": "/intake/covers/of-paradise-and-power.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "on-the-road-the-original-scroll",
+    "title": "On the Road: The Original Scroll",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Jack Kerouac",
+    "thumb": "/intake/covers/on-the-road-original-scroll.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "one-hundred-years-of-solitude",
+    "title": "One Hundred Years of Solitude",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Gabriel García Márquez",
+    "thumb": "/intake/covers/one-hundred-years-of-solitude.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "paris-1919",
+    "title": "Paris 1919",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history",
+      "paris"
+    ],
+    "status": "finished",
+    "summary": "book by Margaret MacMillan",
+    "thumb": "/intake/covers/paris-1919.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "patient-zero",
+    "title": "Patient Zero",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Jonathan Maberry",
+    "thumb": "/intake/covers/patient-zero.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "patton-old-blood-and-guts",
+    "title": "Patton: Old Blood and Guts",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history"
+    ],
+    "status": "finished",
+    "summary": "book by Trevor Royle",
+    "thumb": "/intake/covers/patton.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "personal-memoirs-of-u-s-grant",
+    "title": "Personal Memoirs of U.S. Grant",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history"
+    ],
+    "status": "finished",
+    "summary": "book by Ulysses S. Grant",
+    "thumb": "/intake/covers/grant-memoirs.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "player-piano",
+    "title": "Player Piano",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Kurt Vonnegut",
+    "thumb": "/intake/covers/player-piano.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "project-hail-mary",
+    "title": "Project Hail Mary",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Andy Weir",
+    "thumb": "/intake/covers/project-hail-mary.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "ready-player-one",
+    "title": "Ready Player One",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Ernest Cline",
+    "thumb": "/intake/covers/ready-player-one.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "revolution-and-papacy-1769-1846",
+    "title": "Revolution and Papacy, 1769-1846",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history",
+      "religion"
+    ],
+    "status": "finished",
+    "summary": "book by E.E.Y. Hales",
+    "thumb": "/intake/covers/revolution-and-papacy.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "sea-of-tranquility",
+    "title": "Sea of Tranquility",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Emily St. John Mandel",
+    "thumb": "/intake/covers/sea-of-tranquility.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "siddhartha",
+    "title": "Siddhartha",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "religion",
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Hermann Hesse",
+    "thumb": "/intake/covers/siddhartha.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "slaughterhouse-five",
+    "title": "Slaughterhouse-Five",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Kurt Vonnegut",
+    "thumb": "/intake/covers/slaughterhouse-five.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "southernplayalisticadillacmuzik",
+    "title": "Southernplayalisticadillacmuzik",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "music",
+      "culture"
+    ],
+    "status": "finished",
+    "summary": "music by OutKast",
+    "thumb": "/intake/covers/outkast-southernplayalisticadillacmuzik.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "sun-yat-sen",
+    "title": "Sun Yat-sen",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history"
+    ],
+    "status": "finished",
+    "summary": "book by Marie-Claire Bergère",
+    "thumb": "/intake/covers/sun-yat-sen.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "team-of-rivals",
+    "title": "Team of Rivals",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history",
+      "politics"
+    ],
+    "status": "finished",
+    "summary": "book by Doris Kearns Goodwin",
+    "thumb": "/intake/covers/team-of-rivals.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "technology-and-the-rise-of-great-powers",
+    "title": "Technology and the Rise of Great Powers",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "politics"
+    ],
+    "status": "finished",
+    "summary": "book by Jeffrey Ding",
+    "thumb": "/intake/covers/technology-and-great-powers.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-age-of-ai",
+    "title": "The Age of AI",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "politics"
+    ],
+    "status": "finished",
+    "summary": "book by Henry A. Kissinger, Eric Schmidt, Daniel Huttenlocher",
+    "thumb": "/intake/covers/age-of-ai.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-alchemist",
+    "title": "The Alchemist",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Paulo Coelho",
+    "thumb": "/intake/covers/the-alchemist.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-autobiography-of-malcolm-x",
+    "title": "The Autobiography of Malcolm X",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history",
+      "politics"
+    ],
+    "status": "finished",
+    "summary": "book by Malcolm X and Alex Haley",
+    "thumb": "/intake/covers/autobiography-of-malcolm-x.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-book-thief",
+    "title": "The Book Thief",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Markus Zusak",
+    "thumb": "/intake/covers/the-book-thief.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-bully-pulpit",
+    "title": "The Bully Pulpit",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history",
+      "politics"
+    ],
+    "status": "finished",
+    "summary": "book by Doris Kearns Goodwin",
+    "thumb": "/intake/covers/bully-pulpit.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-characters",
+    "title": "The Characters",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Theophrastus",
+    "thumb": "/intake/covers/characters-of-theophrastus.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-demon-of-unrest",
+    "title": "The Demon of Unrest",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history"
+    ],
+    "status": "finished",
+    "summary": "book by Erik Larson",
+    "thumb": "/intake/covers/demon-of-unrest.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-devil-in-the-white-city",
+    "title": "The Devil in the White City",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history"
+    ],
+    "status": "finished",
+    "summary": "book by Erik Larson",
+    "thumb": "/intake/covers/devil-in-the-white-city.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-fellowship-of-the-ring",
+    "title": "The Fellowship of the Ring",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by J.R.R. Tolkien",
+    "thumb": "/intake/covers/fellowship-of-the-ring.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-fountainhead",
+    "title": "The Fountainhead",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Ayn Rand",
+    "thumb": "/intake/covers/the-fountainhead.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-goldfinch",
+    "title": "The Goldfinch",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Donna Tartt",
+    "thumb": "/intake/covers/the-goldfinch.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-hobbit",
+    "title": "The Hobbit",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by J.R.R. Tolkien",
+    "thumb": "/intake/covers/the-hobbit.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-lost-peace-leadership-in-a-time-of-horror-and-hope-1945-1953",
+    "title": "The Lost Peace: Leadership in a Time of Horror and Hope, 1945-1953",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history",
+      "cold-war"
+    ],
+    "status": "finished",
+    "summary": "book by Robert Dallek",
+    "thumb": "/intake/covers/lost-peace.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-lost-symbol",
+    "title": "The Lost Symbol",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Dan Brown",
+    "thumb": "/intake/covers/lost-symbol.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-martian",
+    "title": "The Martian",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Andy Weir",
+    "thumb": "/intake/covers/the-martian.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-mouse-that-roared",
+    "title": "The Mouse That Roared",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Leonard Wibberley",
+    "thumb": "/intake/covers/mouse-that-roared.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-power-of-myth",
+    "title": "The Power of Myth",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "religion",
+      "culture"
+    ],
+    "status": "finished",
+    "summary": "book by Joseph Campbell",
+    "thumb": "/intake/covers/power-of-myth.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-rise-and-fall-of-peace-on-earth",
+    "title": "The Rise and Fall of Peace on Earth",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history",
+      "politics"
+    ],
+    "status": "finished",
+    "summary": "book by Michael Mandelbaum",
+    "thumb": "/intake/covers/rise-and-fall-of-peace-on-earth.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-screwtape-letters",
+    "title": "The Screwtape Letters",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "religion"
+    ],
+    "status": "finished",
+    "summary": "book by C.S. Lewis",
+    "thumb": "/intake/covers/screwtape-letters.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-shining",
+    "title": "The Shining",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Stephen King",
+    "thumb": "/intake/covers/the-shining.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-two-towers",
+    "title": "The Two Towers",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by J.R.R. Tolkien",
+    "thumb": "/intake/covers/two-towers.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "thinking-historically-a-guide-to-statecraft-and-strategy",
+    "title": "Thinking Historically: A Guide to Statecraft and Strategy",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history"
+    ],
+    "status": "finished",
+    "summary": "book by Francis J. Gavin",
+    "thumb": "/intake/covers/thinking-historically.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "to-kill-a-mockingbird",
+    "title": "To Kill a Mockingbird",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Harper Lee",
+    "thumb": "/intake/covers/to-kill-a-mockingbird.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "unholy-night",
+    "title": "Unholy Night",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Seth Grahame-Smith",
+    "thumb": "/intake/covers/unholy-night.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "west-asia-a-new-american-grand-strategy-in-the-middle-east",
+    "title": "West Asia: A New American Grand Strategy in the Middle East",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "politics"
+    ],
+    "status": "finished",
+    "summary": "book by Mohammed Soliman",
+    "thumb": "/intake/covers/west-asia.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "world-order",
+    "title": "World Order",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history",
+      "politics"
+    ],
+    "status": "finished",
+    "summary": "book by Henry Kissinger",
+    "thumb": "/intake/covers/world-order.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "world-war-z",
+    "title": "World War Z",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "finished",
+    "summary": "book by Max Brooks",
+    "thumb": "/intake/covers/world-war-z.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  }
+]

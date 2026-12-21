@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wafflesmart.github.io/schemas/writing.schema.json",
+  "title": "Writing",
+  "description": "output/posts.json: an array of essays, research notes and comments.",
+  "type": "array",
+  "items": {
+    "allOf": [{ "$ref": "entry.schema.json" }],
+    "required": ["slug", "type", "title", "date", "status"],
+    "properties": {
+      "type": { "enum": ["essay", "research", "comment"] },
+      "related_intake": { "type": "array", "items": { "type": "string" } },
+      "related_captures": { "type": "array", "items": { "type": "string" } }
+    }
+  }
+}

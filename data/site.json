@@ -1,0 +1,38 @@
+{
+  "title": "MKE",
+  "description": "Placeholder: a one-line description of the site goes here.",
+  "author": "MKE",
+  "license": {
+    "name": "CC BY-NC 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+  },
+  "baseUrl": "https://wafflesmart.github.io",
+  "nav": [
+    { "label": "Output", "path": "/output/" },
+    { "label": "Captures", "path": "/captures/" },
+    { "label": "Intake", "path": "/intake/" },
+    { "label": "Tags", "path": "/tags/" },
+    { "label": "About", "path": "/about/" }
+  ],
+  "sources": {
+    "posts": "/output/posts.json",
+    "photos": "/captures/photos/photos.json",
+    "bookshelf": "/photos/bookshelf/bookshelf.json",
+    "intake": "/intake/intake.json",
+    "tags": "/tags.json",
+    "series": "/data/series.json",
+    "syllabi": "/data/syllabi.json",
+    "annotations": "/data/annotations.json"
+  },
+  "types": {
+    "essay": { "path": "/output/", "label": "Essay", "feed": true },
+    "research": { "path": "/output/", "label": "Research", "feed": true },
+    "comment": { "path": "/output/", "label": "Comment", "feed": true },
+    "annotation": { "path": "/annotations/", "page": "/annotations/playlist.html?id=", "label": "Annotation", "feed": true },
+    "syllabus": { "path": "/syllabi/", "page": "/syllabi/course.html?id=", "label": "Syllabus", "feed": true },
+    "series": { "path": "/series/", "page": "/series/?id=", "label": "Series", "feed": false },
+    "capture": { "path": "/captures/", "label": "Photo", "feed": false },
+    "bookshelf": { "path": "/photos/bookshelf/", "label": "Bookshelf", "feed": false },
+    "intake": { "path": "/intake/", "label": "Intake", "feed": false }
+  }
+}

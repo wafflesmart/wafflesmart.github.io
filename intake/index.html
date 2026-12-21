@@ -4,23 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Intake – MKE</title>
+    <meta name="description" content="Books, videos, and other things taken in, with short comments.">
+    <!-- mke:head -->
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="alternate" type="application/atom+xml" title="MKE" href="/feed.xml">
+    <meta property="og:site_name" content="MKE">
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <!-- /mke:head -->
+    <link rel="canonical" href="https://wafflesmart.github.io/intake/">
+    <meta property="og:title" content="Intake – MKE">
+    <meta property="og:description" content="Books, videos, and other things taken in, with short comments.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://wafflesmart.github.io/intake/">
 </head>
 <body>
     <div class="container">
+        <!-- mke:sidebar -->
         <aside class="sidebar">
             <a href="/" class="sidebar-logo">MKE</a>
             <ul class="sidebar-nav">
                 <li><a href="/output/">Output</a></li>
                 <li><a href="/captures/">Captures</a></li>
-                <li><a href="/intake/" class="active">Intake</a></li>
+                <li><a href="/intake/" class="active" aria-current="page">Intake</a></li>
                 <li><a href="/tags/">Tags</a></li>
                 <li><a href="/about/">About</a></li>
             </ul>
             <div class="sidebar-footer">
-                <span class="last-updated">Updated Feb 2026</span>
+                <span class="last-updated">Updated <time datetime="2026-12">Dec 2026</time></span>
             </div>
         </aside>
+        <!-- /mke:sidebar -->
 
         <main class="main">
             <h1>Intake</h1>
@@ -43,7 +59,7 @@
             </div>
 
             <div class="intake-grid" id="intake-grid">
-                <p style="color:#999;">Loading...</p>
+                <p class="muted">Loading...</p>
             </div>
         </main>
     </div>
@@ -52,6 +68,17 @@
         var currentTypeFilter = 'all';
         var currentStatusFilter = 'all';
         var tagsData = {};
+
+        // intake.json is hand-edited: escape it before it goes into markup.
+        function esc(value) {
+            return String(value == null ? '' : value)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function safeLink(value) {
+            return typeof value === 'string' && /^(https?:\/\/|\/)/.test(value) ? value : null;
+        }
 
         // Fetch tags first, then items
         fetch('/tags.json')
@@ -90,7 +117,7 @@
             })
             .catch(function() {
                 document.getElementById('intake-grid').innerHTML =
-                    '<p style="color:#999;">No items yet.</p>';
+                    '<p class="muted">No items yet.</p>';
             });
 
         function renderTags(tags) {
@@ -98,7 +125,7 @@
             var html = '<div class="tags-container">';
             tags.forEach(function(tag) {
                 var tagInfo = tagsData[tag] || { label: tag, color: '#666' };
-                html += '<a href="/tags/#' + tag + '" class="tag-pill" style="background:' + tagInfo.color + '">' + tagInfo.label + '</a>';
+                html += '<a href="/tags/?tag=' + encodeURIComponent(tag) + '" class="tag-pill" style="background:' + esc(tagInfo.color) + '">' + esc(tagInfo.label) + '</a>';
             });
             html += '</div>';
             return html;
@@ -115,7 +142,7 @@
             });
 
             if (filtered.length === 0) {
-                grid.innerHTML = '<p style="color:#999;">No items in this category.</p>';
+                grid.innerHTML = '<p class="muted">No items in this category.</p>';
                 return;
             }
 
@@ -128,13 +155,14 @@
                 var isTextOnly = !hasCover && ['video', 'speech'].indexOf(item.type) > -1;
 
                 // Build title (with optional link)
-                var titleHtml = item.link
-                    ? '<a href="' + item.link + '" target="_blank">' + item.title + '</a>'
-                    : item.title;
+                var link = safeLink(item.link);
+                var titleHtml = link
+                    ? '<a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(item.title) + '</a>'
+                    : esc(item.title);
 
                 // Build status badge
                 var statusBadge = item.status
-                    ? '<span class="status-badge">' + item.status + '</span>'
+                    ? '<span class="status-badge">' + esc(item.status) + '</span>'
                     : '';
 
                 // Build tags
@@ -160,8 +188,8 @@
                     back.innerHTML =
                         statusBadge +
                         '<div class="card-title">' + titleHtml + '</div>' +
-                        (item.creator ? '<div class="card-creator">' + item.creator + '</div>' : '') +
-                        (item.comment ? '<div class="card-comment">' + item.comment + '</div>' : '') +
+                        (item.creator ? '<div class="card-creator">' + esc(item.creator) + '</div>' : '') +
+                        (item.comment ? '<div class="card-comment">' + esc(item.comment) + '</div>' : '') +
                         tagsHtml;
 
                     inner.appendChild(front);
@@ -172,8 +200,8 @@
                     card.classList.add('text-card');
                     card.innerHTML =
                         '<div class="card-title">' + titleHtml + '</div>' +
-                        (item.creator ? '<div class="card-creator">' + item.creator + '</div>' : '') +
-                        (item.comment ? '<div class="card-comment">' + item.comment + '</div>' : '') +
+                        (item.creator ? '<div class="card-creator">' + esc(item.creator) + '</div>' : '') +
+                        (item.comment ? '<div class="card-comment">' + esc(item.comment) + '</div>' : '') +
                         tagsHtml;
                 }
 

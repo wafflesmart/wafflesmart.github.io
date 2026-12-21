@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wafflesmart.github.io/schemas/series.schema.json",
+  "title": "Series",
+  "description": "data/series.json: multi-part research or essay series.",
+  "type": "array",
+  "items": {
+    "allOf": [{ "$ref": "entry.schema.json" }],
+    "required": ["slug", "type", "title", "date", "status", "parts"],
+    "properties": {
+      "type": { "const": "series" },
+      "method": { "type": "string", "description": "Short note on how the series is researched and written. Blank lines split paragraphs." },
+      "parts": { "type": "array", "items": { "$ref": "#/$defs/part" } }
+    }
+  },
+  "$defs": {
+    "part": {
+      "type": "object",
+      "required": ["part", "title", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "part": { "type": "integer", "minimum": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "slug": { "$ref": "entry.schema.json#/$defs/slug", "description": "Slug of the writing entry for this part, once it exists." },
+        "status": { "$ref": "entry.schema.json#/$defs/status" },
+        "years": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
+        "summary": { "type": "string" }
+      }
+    }
+  }
+}

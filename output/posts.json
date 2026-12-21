@@ -1,32 +1,43 @@
 [
   {
     "slug": "under-construction-02",
+    "type": "essay",
     "title": "Under Construction 02",
-    "date": "Jan 2026",
+    "date": "2026-01",
     "status": "draft",
-    "description": "",
+    "summary": "",
     "tags": [],
     "related_intake": [],
     "related_captures": []
   },
   {
     "slug": "under-construction",
+    "type": "essay",
     "title": "Under Construction",
-    "date": "Jan 2026",
+    "date": "2026-01",
     "status": "draft",
-    "description": "",
+    "summary": "",
     "tags": [],
     "related_intake": [],
     "related_captures": []
   },
   {
     "slug": "thinking-historically-01",
+    "type": "research",
     "title": "Thinking Historically 01.",
-    "date": "Sep 2025",
-    "status": "in progress",
-    "description": "Notes on American domestic unrest, geopolitical tensions, and cultural soul-searching from the Cold War era through the 1980s.",
-    "tags": ["history", "cold-war", "culture"],
-    "related_intake": ["Thinking Historically"],
+    "date": "2025-09",
+    "status": "in-progress",
+    "summary": "Notes on American domestic unrest, geopolitical tensions, and cultural soul-searching from the Cold War era through the 1980s.",
+    "tags": [
+      "history",
+      "cold-war",
+      "culture"
+    ],
+    "series": "thinking-historically",
+    "part": 1,
+    "related_intake": [
+      "Thinking Historically"
+    ],
     "related_captures": []
   }
 ]

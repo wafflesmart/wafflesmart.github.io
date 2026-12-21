@@ -4,10 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MKE</title>
+    <meta name="description" content="Matthew's personal site: writing, photographs, and notes on what he is reading and watching.">
+    <!-- mke:head -->
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="alternate" type="application/atom+xml" title="MKE" href="/feed.xml">
+    <meta property="og:site_name" content="MKE">
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <!-- /mke:head -->
+    <link rel="canonical" href="https://wafflesmart.github.io/">
+    <meta property="og:title" content="MKE">
+    <meta property="og:description" content="Matthew's personal site: writing, photographs, and notes on what he is reading and watching.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://wafflesmart.github.io/">
 </head>
 <body>
     <div class="container">
+        <!-- mke:sidebar -->
         <aside class="sidebar">
             <a href="/" class="sidebar-logo">MKE</a>
             <ul class="sidebar-nav">
@@ -18,9 +33,10 @@
                 <li><a href="/about/">About</a></li>
             </ul>
             <div class="sidebar-footer">
-                <span class="last-updated">Updated Feb 2026</span>
+                <span class="last-updated">Updated <time datetime="2026-12">Dec 2026</time></span>
             </div>
         </aside>
+        <!-- /mke:sidebar -->
 
         <main class="main">
             <!-- Output Section -->
@@ -29,7 +45,7 @@
                 <a href="/output/">→</a>
             </div>
             <ul class="post-list" id="output-preview">
-                <li><p style="color:#999;">Loading...</p></li>
+                <li><p class="muted">Loading...</p></li>
             </ul>
 
             <!-- Captures Section -->
@@ -52,7 +68,19 @@
         </main>
     </div>
 
+    <script src="/js/site.js"></script>
     <script>
+        function placeDateCaption(photo) {
+            var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            var parts = [];
+            if (photo.location) parts.push(photo.location);
+            if (photo.date && photo.date.length >= 7) {
+                var month = parseInt(photo.date.slice(5, 7), 10);
+                if (month >= 1 && month <= 12) parts.push(months[month - 1] + ' ' + photo.date.slice(0, 4));
+            }
+            return parts.join(', ');
+        }
+
         // Load Output
         fetch('/output/posts.json')
             .then(function(response) { return response.json(); })
@@ -61,37 +89,42 @@
                 list.innerHTML = '';
 
                 if (posts.length === 0) {
-                    list.innerHTML = '<li><p style="color:#999;">No posts yet.</p></li>';
+                    list.innerHTML = '<li><p class="muted">No posts yet.</p></li>';
                     return;
                 }
 
                 posts.forEach(function(post) {
                     var li = document.createElement('li');
 
+                    var title = document.createElement('span');
                     var link = document.createElement('a');
                     link.href = '/output/' + post.slug + '/';
                     link.textContent = post.title;
+                    title.appendChild(link);
+                    var status = MKE.normalizeStatus(post.status);
+                    if (status && status !== 'published') title.appendChild(MKE.statusLabel(status));
 
                     var date = document.createElement('span');
                     date.className = 'date';
-                    date.textContent = post.date;
+                    date.textContent = MKE.formatDate(post.date);
 
-                    li.appendChild(link);
+                    li.appendChild(title);
                     li.appendChild(date);
                     list.appendChild(li);
                 });
             })
             .catch(function() {
                 document.getElementById('output-preview').innerHTML =
-                    '<li><p style="color:#999;">No posts yet.</p></li>';
+                    '<li><p class="muted">No posts yet.</p></li>';
             });
 
         // Load Captures
         fetch('/captures/photos/photos.json')
             .then(function(response) { return response.json(); })
             .then(function(photos) {
+                photos = MKE.publishedPhotos(photos);
                 photos.sort(function(a, b) {
-                    return new Date(a.date) - new Date(b.date);
+                    return String(a.date).localeCompare(String(b.date));
                 });
 
                 photos.forEach(function(photo, index) {
@@ -109,9 +142,14 @@
                     var container = document.createElement('div');
                     container.className = 'capture-preview-item';
 
+                    if (!photo.thumb) return;
                     var img = document.createElement('img');
-                    img.src = '/photos/' + encodeURIComponent(photo.file);
-                    img.alt = 'Capture #' + photo.number;
+                    img.src = MKE.photoUrl('/photos/', photo.thumb);
+                    img.alt = placeDateCaption(photo) || ('Capture #' + photo.number);
+                    if (photo.thumbWidth) img.width = photo.thumbWidth;
+                    if (photo.thumbHeight) img.height = photo.thumbHeight;
+                    img.loading = 'lazy';
+                    img.decoding = 'async';
 
                     var num = document.createElement('span');
                     num.className = 'capture-number';
@@ -125,7 +163,7 @@
             })
             .catch(function() {
                 document.getElementById('captures-preview').innerHTML =
-                    '<p style="color:#999;">No captures yet.</p>';
+                    '<p class="muted">No captures yet.</p>';
             });
 
         // Load Intake (with thumbnails)
@@ -153,7 +191,7 @@
             })
             .catch(function() {
                 document.getElementById('intake-preview').innerHTML =
-                    '<p style="color:#999;">No items yet.</p>';
+                    '<p class="muted">No items yet.</p>';
             });
     </script>
 </body>
