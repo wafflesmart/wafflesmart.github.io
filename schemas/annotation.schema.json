@@ -9,7 +9,8 @@
     "required": ["slug", "type", "title", "date", "status", "kind", "source", "notes"],
     "properties": {
       "type": { "const": "annotation" },
-      "kind": { "enum": ["playlist", "album", "book", "film", "speech"] },
+      "kind": { "enum": ["playlist", "album", "book", "film", "speech", "quotes"] },
+      "intro": { "type": "string", "description": "Why this exists. Blank lines split paragraphs." },
       "source": {
         "type": "object",
         "required": ["title"],
@@ -19,7 +20,8 @@
           "creator": { "type": "string" },
           "link": { "$ref": "entry.schema.json#/$defs/link" },
           "spotify": { "type": "string", "pattern": "^https://open\\.spotify\\.com/" },
-          "cover": { "type": "string" }
+          "cover": { "type": "string" },
+          "intake": { "type": "string", "description": "Title of a matching intake item." }
         }
       },
       "notes": { "type": "array", "items": { "$ref": "#/$defs/note" } }
@@ -35,6 +37,7 @@
         "creator": { "type": "string" },
         "where": { "type": "string", "description": "Page, timestamp or track number." },
         "link": { "$ref": "entry.schema.json#/$defs/link" },
+        "intake": { "type": "string", "description": "Title of a matching intake item (for a quote from a book)." },
         "note": { "type": "string" }
       }
     }

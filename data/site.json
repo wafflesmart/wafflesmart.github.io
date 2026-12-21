@@ -27,9 +27,9 @@
     "essay": { "path": "/output/", "label": "Essay", "feed": true },
     "research": { "path": "/output/", "label": "Research", "feed": true },
     "comment": { "path": "/output/", "label": "Comment", "feed": true },
-    "annotation": { "path": "/output/", "label": "Annotation", "feed": true },
-    "syllabus": { "path": "/output/", "label": "Syllabus", "feed": true },
-    "series": { "path": "/output/", "label": "Series", "feed": false },
+    "annotation": { "path": "/annotations/", "page": "/annotations/playlist.html?id=", "label": "Annotation", "feed": true },
+    "syllabus": { "path": "/syllabi/", "page": "/syllabi/course.html?id=", "label": "Syllabus", "feed": true },
+    "series": { "path": "/series/", "page": "/series/?id=", "label": "Series", "feed": false },
     "capture": { "path": "/captures/", "label": "Photo", "feed": false },
     "intake": { "path": "/intake/", "label": "Intake", "feed": false }
   }

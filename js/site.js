@@ -182,6 +182,16 @@
     return (types[type] && types[type].path) || fallback;
   }
 
+  /**
+   * Where an entry lives. A type with "page" in data/site.json (e.g. "/syllabi/course.html?id=")
+   * is served by one data-driven page; otherwise each entry has its own folder: path + slug + "/".
+   */
+  function entryUrl(site, type, slug, fallback) {
+    var types = (site && site.types) || {};
+    if (types[type] && types[type].page) return types[type].page + encodeURIComponent(slug);
+    return typePath(site, type, fallback) + slug + '/';
+  }
+
   function entry(fields) {
     return {
       type: fields.type,
@@ -208,7 +218,7 @@
       slug: item.slug,
       title: item.title,
       date: toISODate(item.date),
-      url: status === 'idea' ? null : typePath(site, type, '/output/') + item.slug + '/',
+      url: status === 'idea' ? null : entryUrl(site, type, item.slug, '/output/'),
       tags: item.tags,
       status: status,
       summary: item.summary || item.description,
@@ -219,12 +229,15 @@
 
   function seriesEntry(item, site) {
     var first = (item.parts || []).filter(function (p) { return p.slug; })[0];
+    var types = (site && site.types) || {};
+    var url = types.series && types.series.page ? entryUrl(site, 'series', item.slug, '/output/')
+      : first ? typePath(site, 'essay', '/output/') + first.slug + '/' : null;
     return entry({
       type: 'series',
       slug: item.slug,
       title: item.title,
       date: toISODate(item.date),
-      url: first ? typePath(site, 'essay', '/output/') + first.slug + '/' : null,
+      url: url,
       tags: item.tags,
       status: item.status,
       summary: item.summary || item.description
@@ -323,6 +336,7 @@
     toISODate: toISODate,
     normalizeStatus: normalizeStatus,
     slugify: slugify,
+    entryUrl: entryUrl,
     el: el,
     statusLabel: statusLabel,
     tagChips: tagChips,

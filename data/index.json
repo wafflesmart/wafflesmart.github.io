@@ -5,7 +5,7 @@
     "slug": "world-by-the-slice",
     "title": "World by the Slice",
     "date": "2026-12",
-    "url": null,
+    "url": "/series/?id=world-by-the-slice",
     "tags": [
       "history"
     ],
@@ -55,7 +55,7 @@
     ],
     "status": "published",
     "summary": "Berlin, 11.25 | BER-PAR",
-    "thumb": "/photos/File%2000001.jpeg",
+    "thumb": "/photos/thumbs/file-00001.jpg",
     "series": null,
     "part": null
   },
@@ -71,7 +71,7 @@
     ],
     "status": "published",
     "summary": "Berlin, 11.25 | BER-PAR",
-    "thumb": "/photos/File%2000002.jpeg",
+    "thumb": "/photos/thumbs/file-00002.jpg",
     "series": null,
     "part": null
   },
@@ -87,7 +87,7 @@
     ],
     "status": "published",
     "summary": "Berlin, 11.25 | BER-PAR",
-    "thumb": "/photos/File%2000003.jpeg",
+    "thumb": "/photos/thumbs/file-00003.jpg",
     "series": null,
     "part": null
   },
@@ -103,7 +103,7 @@
     ],
     "status": "published",
     "summary": "Berlin, 11.25 | BER-PAR",
-    "thumb": "/photos/File%2000004.jpeg",
+    "thumb": "/photos/thumbs/file-00004.jpg",
     "series": null,
     "part": null
   },
@@ -119,7 +119,7 @@
     ],
     "status": "published",
     "summary": "Berlin, 11.25 | BER-PAR",
-    "thumb": "/photos/File%2000005.jpeg",
+    "thumb": "/photos/thumbs/file-00005.jpg",
     "series": null,
     "part": null
   },
@@ -135,7 +135,7 @@
     ],
     "status": "published",
     "summary": "Paris, 11.25 | BER-PAR",
-    "thumb": "/photos/File%2000006.jpeg",
+    "thumb": "/photos/thumbs/file-00006.jpg",
     "series": null,
     "part": null
   },
@@ -151,7 +151,7 @@
     ],
     "status": "published",
     "summary": "Paris, 11.25 | BER-PAR",
-    "thumb": "/photos/File%2000007.jpeg",
+    "thumb": "/photos/thumbs/file-00007.jpg",
     "series": null,
     "part": null
   },
@@ -167,7 +167,7 @@
     ],
     "status": "published",
     "summary": "Paris, 11.25 | BER-PAR",
-    "thumb": "/photos/File%2000008.jpeg",
+    "thumb": "/photos/thumbs/file-00008.jpg",
     "series": null,
     "part": null
   },
@@ -183,7 +183,7 @@
     ],
     "status": "published",
     "summary": "Paris, 11.25 | BER-PAR",
-    "thumb": "/photos/File%2000009.jpeg",
+    "thumb": "/photos/thumbs/file-00009.jpg",
     "series": null,
     "part": null
   },
@@ -199,7 +199,7 @@
     ],
     "status": "published",
     "summary": "Paris, 11.25 | BER-PAR",
-    "thumb": "/photos/File%2000010.jpeg",
+    "thumb": "/photos/thumbs/file-00010.jpg",
     "series": null,
     "part": null
   },
@@ -227,7 +227,7 @@
     "slug": "thinking-historically",
     "title": "Thinking Historically",
     "date": "2025-09",
-    "url": "/output/thinking-historically-01/",
+    "url": "/series/?id=thinking-historically",
     "tags": [
       "history"
     ],

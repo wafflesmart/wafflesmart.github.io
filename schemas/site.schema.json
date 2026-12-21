@@ -40,6 +40,7 @@
         "properties": {
           "path": { "type": "string", "pattern": "^/.*/$" },
           "label": { "type": "string", "minLength": 1 },
+          "page": { "type": "string", "pattern": "^/", "description": "Optional data-driven page; the entry URL is page + slug, e.g. /syllabi/course.html?id=" },
           "feed": { "type": "boolean" }
         }
       }

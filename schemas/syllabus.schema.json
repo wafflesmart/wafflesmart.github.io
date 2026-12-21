@@ -9,6 +9,7 @@
     "required": ["slug", "type", "title", "date", "status", "weeks"],
     "properties": {
       "type": { "const": "syllabus" },
+      "premise": { "type": "string", "description": "What the course is for. Blank lines split paragraphs." },
       "weeks": { "type": "array", "items": { "$ref": "#/$defs/week" } }
     }
   },
