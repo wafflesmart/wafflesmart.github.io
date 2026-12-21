@@ -8,7 +8,9 @@
     --text: #1a1a1a;
     --text-secondary: #666;
     --text-muted: #999;
+    --text-body: #333;
     --border: #eee;
+    --surface: #f5f5f5;
 }
 
 /* Dark mode */
@@ -17,8 +19,10 @@
         --bg: #1a1a1a;
         --text: #e0e0e0;
         --text-secondary: #aaa;
-        --text-muted: #777;
+        --text-muted: #8a8a8a;
+        --text-body: #ccc;
         --border: #333;
+        --surface: #2a2a2a;
     }
 }
 
@@ -140,7 +144,16 @@ h2 {
 
 p {
     margin-bottom: 1rem;
-    color: #333;
+    color: var(--text-body);
+}
+
+/* Utility classes */
+.muted {
+    color: var(--text-muted);
+}
+
+.post-date {
+    margin-bottom: 2rem;
 }
 
 a {
@@ -564,7 +577,7 @@ article ul ul {
 }
 
 .flip-card-front {
-    background: #f5f5f5;
+    background: var(--surface);
 }
 
 .flip-card-front img {
@@ -612,7 +625,7 @@ article ul ul {
 
 /* Text card (for videos/speeches) */
 .intake-card.text-card {
-    background: #f5f5f5;
+    background: var(--surface);
     border-radius: 4px;
     padding: 0.75rem;
     height: 210px;
@@ -692,14 +705,14 @@ article ul ul {
 }
 
 .post-content code {
-    background: #f5f5f5;
+    background: var(--surface);
     padding: 0.2rem 0.4rem;
     border-radius: 3px;
     font-size: 0.9em;
 }
 
 .post-content pre {
-    background: #f5f5f5;
+    background: var(--surface);
     padding: 1rem;
     border-radius: 4px;
     overflow-x: auto;
@@ -784,7 +797,8 @@ article ul ul {
         padding: 1.5rem;
         display: flex;
         align-items: center;
-        gap: 2rem;
+        flex-wrap: wrap;
+        gap: 0.75rem 2rem;
     }
 
     .sidebar-logo {
@@ -793,7 +807,8 @@ article ul ul {
 
     .sidebar-nav {
         display: flex;
-        gap: 1.25rem;
+        flex-wrap: wrap;
+        gap: 0.25rem 1.25rem;
     }
 
     .sidebar-nav li {

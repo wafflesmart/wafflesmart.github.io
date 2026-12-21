@@ -4,6 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Captures – MKE</title>
+    <meta name="description" content="Photographs, grouped by place.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="canonical" href="https://wafflesmart.github.io/captures/">
+    <meta property="og:title" content="Captures – MKE">
+    <meta property="og:description" content="Photographs, grouped by place.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MKE">
+    <meta property="og:url" content="https://wafflesmart.github.io/captures/">
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -31,7 +41,7 @@
             </div>
 
             <div id="captures-container">
-                <p style="color:#999;">Loading captures...</p>
+                <p class="muted">Loading captures...</p>
             </div>
         </main>
     </div>
@@ -105,7 +115,7 @@
             .catch(function(err) {
                 console.error(err);
                 document.getElementById('captures-container').innerHTML =
-                    '<p style="color:#999;">No captures yet.</p>';
+                    '<p class="muted">No captures yet.</p>';
             });
 
         function buildLocationFilters(photos) {
@@ -158,7 +168,7 @@
             container.innerHTML = '';
 
             if (filtered.length === 0) {
-                container.innerHTML = '<p style="color:#999;">No captures in this location.</p>';
+                container.innerHTML = '<p class="muted">No captures in this location.</p>';
                 return;
             }
 

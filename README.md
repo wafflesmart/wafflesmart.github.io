@@ -1,6 +1,45 @@
-# terminus.github.io
+# MKE
 
-Personal site. Plain HTML, CSS, and JavaScript. Captures is the photo archive.
+Matthew's personal website, live at https://wafflesmart.github.io. It is a plain
+static site: ordinary web pages with no framework and no build step to run the
+site itself. GitHub Pages serves the files exactly as they are in this repo.
+
+## What is where
+
+- `index.html` - the home page
+- `output/` - writing (list in `output/posts.json`, one folder per piece)
+- `captures/` - photographs, grouped by place (`captures/photos/photos.json`)
+- `intake/` - books, videos and other things taken in (`intake/intake.json`)
+- `tags/` and `tags.json` - the tags page and the tag names and colors
+- `about/` - the about page
+- `photos/` - published photo copies (thumbnails and display size, metadata removed)
+- `data/`, `schemas/` - shared site settings, series list, and the rules each data file must follow
+- `js/site.js`, `css/components.css` - shared page helpers and small shared styles
+- `scripts/` - local helper scripts (photo intake, site check, build)
+- `photo-intake/` - where new photos wait for approval (originals never get committed)
+- `css/style.css` - the main styling, including dark mode
+- `404.html` - the "Nothing here." page
+- `favicon.svg`, `apple-touch-icon.png` - the site icon
+- `robots.txt` - tells search engines they are welcome
+- `docs/` - planning notes
+
+## Preview on your computer
+
+1. Open a terminal in this folder.
+2. Run `python3 -m http.server 8000`
+3. Open http://localhost:8000 in a browser.
+4. Press Ctrl+C in the terminal to stop.
+
+Opening the HTML files by double-clicking will not work properly, because the
+pages load their data files from the site root.
+
+## Checks before a commit
+
+```bash
+node scripts/check-site.mjs   # data files, tags, links, images
+node scripts/build.mjs        # rebuild data/index.json, feed.xml, sitemap.xml
+node scripts/test-site.mjs
+```
 
 ## Adding photos
 
