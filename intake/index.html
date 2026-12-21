@@ -4,6 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Intake – MKE</title>
+    <meta name="description" content="Books, videos, and other things taken in, with short comments.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="canonical" href="https://wafflesmart.github.io/intake/">
+    <meta property="og:title" content="Intake – MKE">
+    <meta property="og:description" content="Books, videos, and other things taken in, with short comments.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MKE">
+    <meta property="og:url" content="https://wafflesmart.github.io/intake/">
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -43,7 +53,7 @@
             </div>
 
             <div class="intake-grid" id="intake-grid">
-                <p style="color:#999;">Loading...</p>
+                <p class="muted">Loading...</p>
             </div>
         </main>
     </div>
@@ -90,7 +100,7 @@
             })
             .catch(function() {
                 document.getElementById('intake-grid').innerHTML =
-                    '<p style="color:#999;">No items yet.</p>';
+                    '<p class="muted">No items yet.</p>';
             });
 
         function renderTags(tags) {
@@ -115,7 +125,7 @@
             });
 
             if (filtered.length === 0) {
-                grid.innerHTML = '<p style="color:#999;">No items in this category.</p>';
+                grid.innerHTML = '<p class="muted">No items in this category.</p>';
                 return;
             }
 

@@ -4,6 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MKE</title>
+    <meta name="description" content="Matthew's personal site: writing, photographs, and notes on what he is reading and watching.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="canonical" href="https://wafflesmart.github.io/">
+    <meta property="og:title" content="MKE">
+    <meta property="og:description" content="Matthew's personal site: writing, photographs, and notes on what he is reading and watching.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MKE">
+    <meta property="og:url" content="https://wafflesmart.github.io/">
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -29,7 +39,7 @@
                 <a href="/output/">→</a>
             </div>
             <ul class="post-list" id="output-preview">
-                <li><p style="color:#999;">Loading...</p></li>
+                <li><p class="muted">Loading...</p></li>
             </ul>
 
             <!-- Captures Section -->
@@ -61,7 +71,7 @@
                 list.innerHTML = '';
 
                 if (posts.length === 0) {
-                    list.innerHTML = '<li><p style="color:#999;">No posts yet.</p></li>';
+                    list.innerHTML = '<li><p class="muted">No posts yet.</p></li>';
                     return;
                 }
 
@@ -83,7 +93,7 @@
             })
             .catch(function() {
                 document.getElementById('output-preview').innerHTML =
-                    '<li><p style="color:#999;">No posts yet.</p></li>';
+                    '<li><p class="muted">No posts yet.</p></li>';
             });
 
         // Load Captures
@@ -125,7 +135,7 @@
             })
             .catch(function() {
                 document.getElementById('captures-preview').innerHTML =
-                    '<p style="color:#999;">No captures yet.</p>';
+                    '<p class="muted">No captures yet.</p>';
             });
 
         // Load Intake (with thumbnails)
@@ -153,7 +163,7 @@
             })
             .catch(function() {
                 document.getElementById('intake-preview').innerHTML =
-                    '<p style="color:#999;">No items yet.</p>';
+                    '<p class="muted">No items yet.</p>';
             });
     </script>
 </body>

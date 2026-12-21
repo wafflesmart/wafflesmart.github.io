@@ -4,6 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Output – MKE</title>
+    <meta name="description" content="Essays and notes in progress.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="canonical" href="https://wafflesmart.github.io/output/">
+    <meta property="og:title" content="Output – MKE">
+    <meta property="og:description" content="Essays and notes in progress.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MKE">
+    <meta property="og:url" content="https://wafflesmart.github.io/output/">
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -25,7 +35,7 @@
         <main class="main">
             <h1>Output</h1>
             <ul class="post-list" id="post-list">
-                <li><p style="color:#999;">Loading...</p></li>
+                <li><p class="muted">Loading...</p></li>
             </ul>
         </main>
     </div>
@@ -45,7 +55,7 @@
                 list.innerHTML = '';
 
                 if (posts.length === 0) {
-                    list.innerHTML = '<li><p style="color:#999;">No posts yet.</p></li>';
+                    list.innerHTML = '<li><p class="muted">No posts yet.</p></li>';
                     return;
                 }
 
@@ -107,7 +117,7 @@
             })
             .catch(function() {
                 document.getElementById('post-list').innerHTML =
-                    '<li><p style="color:#999;">No posts yet.</p></li>';
+                    '<li><p class="muted">No posts yet.</p></li>';
             });
     </script>
 </body>

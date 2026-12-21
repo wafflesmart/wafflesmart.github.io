@@ -4,6 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tags – MKE</title>
+    <meta name="description" content="Everything on the site grouped by topic.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="canonical" href="https://wafflesmart.github.io/tags/">
+    <meta property="og:title" content="Tags – MKE">
+    <meta property="og:description" content="Everything on the site grouped by topic.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MKE">
+    <meta property="og:url" content="https://wafflesmart.github.io/tags/">
     <link rel="stylesheet" href="/css/style.css">
     <style>
         .tag-section {
@@ -62,7 +72,7 @@
         <main class="main">
             <h1>Tags</h1>
             <div id="tags-container">
-                <p style="color:#999;">Loading...</p>
+                <p class="muted">Loading...</p>
             </div>
         </main>
     </div>
@@ -100,7 +110,7 @@
         .catch(function(err) {
             console.error(err);
             document.getElementById('tags-container').innerHTML =
-                '<p style="color:#999;">Error loading tags.</p>';
+                '<p class="muted">Error loading tags.</p>';
         });
 
         function renderTags() {
@@ -159,7 +169,7 @@
             var sortedTags = Object.keys(tagGroups).sort();
 
             if (sortedTags.length === 0) {
-                container.innerHTML = '<p style="color:#999;">No tagged items yet.</p>';
+                container.innerHTML = '<p class="muted">No tagged items yet.</p>';
                 return;
             }
 
