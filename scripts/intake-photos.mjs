@@ -9,6 +9,8 @@
  * Published files are resized JPEGs with metadata removed.
  *
  *   node scripts/intake-photos.mjs                 # draft, then publish approved
+ *   node scripts/intake-photos.mjs --collection bookshelf
+ *   node scripts/intake-photos.mjs --collection covers
  *   node scripts/intake-photos.mjs --geocode       # also ask Nominatim for unknown places
  *   node scripts/intake-photos.mjs --strip-existing
  *   node scripts/intake-photos.mjs --check-public
@@ -17,7 +19,7 @@
 import crypto from 'crypto';
 import { execFileSync } from 'child_process';
 import fs from 'fs/promises';
-import { existsSync } from 'fs';
+import { existsSync, readdirSync } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import exifr from 'exifr';
@@ -107,19 +109,70 @@ const PLACES = [
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-function pathsFromEnv() {
+// Where each kind of photo goes. Every collection uses the same steps:
+// read metadata, write a draft, wait for "status": "approved", then publish
+// stripped and resized copies.
+//   captures   street and travel photos, shown on the Captures page
+//   bookshelf  photos of the bookshelf, published to photos/bookshelf/
+//   covers     book covers photographed by hand, published to intake/covers/
+//              and added to intake/intake.json
+const SIZES_THUMB_DISPLAY = [
+  { key: 'thumb', dir: 'thumbs', edge: THUMB_EDGE, quality: THUMB_QUALITY },
+  { key: 'display', dir: 'display', edge: DISPLAY_EDGE, quality: DISPLAY_QUALITY },
+];
+const COLLECTIONS = {
+  captures: {
+    intakeDir: '',
+    publicDir: 'photos',
+    catalog: path.join('captures', 'photos', 'photos.json'),
+    sizes: SIZES_THUMB_DISPLAY,
+    usesPlace: true,
+    tags: [],
+  },
+  bookshelf: {
+    intakeDir: 'bookshelf',
+    publicDir: path.join('photos', 'bookshelf'),
+    catalog: path.join('photos', 'bookshelf', 'bookshelf.json'),
+    sizes: SIZES_THUMB_DISPLAY,
+    usesPlace: false,
+    tags: ['bookshelf'],
+  },
+  covers: {
+    intakeDir: 'covers',
+    publicDir: path.join('intake', 'covers'),
+    catalog: path.join('intake', 'intake.json'),
+    sizes: [{ key: 'cover', dir: '', edge: 1000, quality: 82 }],
+    usesPlace: false,
+    tags: [],
+    needsTitle: true,
+  },
+};
+
+// Every folder the site serves images from. --check-public scans all of them.
+const PUBLIC_IMAGE_DIRS = [...new Set(Object.values(COLLECTIONS).map((c) => c.publicDir))];
+
+function pathsFromEnv(collectionName = 'captures') {
+  const collection = COLLECTIONS[collectionName];
+  if (!collection) {
+    throw new Error(`Unknown collection "${collectionName}". Use one of: ${Object.keys(COLLECTIONS).join(', ')}`);
+  }
   const root = process.env.INTAKE_ROOT
     ? path.resolve(process.env.INTAKE_ROOT)
     : rootDir;
+  const intakeBase = path.join(root, 'photo-intake', collection.intakeDir);
+  // The INTAKE_* folder overrides are for tests of the captures collection.
+  const env = collectionName === 'captures' ? process.env : {};
   return {
     root,
-    originals: process.env.INTAKE_ORIGINALS || path.join(root, 'photo-intake', 'originals'),
-    privateDir: process.env.INTAKE_PRIVATE || path.join(root, 'photo-intake', 'private'),
-    drafts: process.env.INTAKE_DRAFTS || path.join(root, 'photo-intake', 'drafts'),
-    publicDir: process.env.INTAKE_PUBLIC || path.join(root, 'photos'),
-    photosJson: process.env.INTAKE_PHOTOS_JSON || path.join(root, 'captures', 'photos', 'photos.json'),
-    review: process.env.INTAKE_REVIEW || path.join(root, 'photo-intake', 'drafts', 'REVIEW.md'),
-    geocodeCache: process.env.INTAKE_GEOCODE_CACHE || path.join(root, 'photo-intake', 'private', 'geocode-cache.json'),
+    collectionName,
+    collection,
+    originals: env.INTAKE_ORIGINALS || path.join(intakeBase, 'originals'),
+    privateDir: env.INTAKE_PRIVATE || path.join(intakeBase, 'private'),
+    drafts: env.INTAKE_DRAFTS || path.join(intakeBase, 'drafts'),
+    publicDir: env.INTAKE_PUBLIC || path.join(root, collection.publicDir),
+    photosJson: env.INTAKE_PHOTOS_JSON || path.join(root, collection.catalog),
+    review: env.INTAKE_REVIEW || path.join(intakeBase, 'drafts', 'REVIEW.md'),
+    geocodeCache: env.INTAKE_GEOCODE_CACHE || path.join(intakeBase, 'private', 'geocode-cache.json'),
   };
 }
 
@@ -442,7 +495,8 @@ function sameList(a, b) {
   return JSON.stringify(a || []) === JSON.stringify(b || []);
 }
 
-function buildDraft(record, suggestion, previous) {
+function buildDraft(record, fullSuggestion, previous) {
+  const { extra = {}, ...suggestion } = fullSuggestion;
   if (!previous) {
     const draft = {
       id: record.id,
@@ -455,10 +509,11 @@ function buildDraft(record, suggestion, previous) {
       section: suggestion.section,
       caption: '',
       tags: suggestion.tags.slice(),
+      ...extra,
     };
     if (record.camera) draft.camera = record.camera;
     if (record.dateSource === 'file-modified') {
-      draft.dateNote = 'No capture date in the file. This is the file modified date — correct it before approving.';
+      draft.dateNote = 'No capture date in the file. This is the file modified date. Correct it before approving.';
     }
     assertNoGps(draft, `draft ${record.id}`);
     return draft;
@@ -477,7 +532,7 @@ function buildDraft(record, suggestion, previous) {
   if (sectionUntouched) next.section = suggestion.section;
   if (tagsUntouched) next.tags = suggestion.tags.slice();
   if (record.dateSource === 'file-modified' && !next.dateNote) {
-    next.dateNote = 'No capture date in the file. This is the file modified date — correct it before approving.';
+    next.dateNote = 'No capture date in the file. This is the file modified date. Correct it before approving.';
   }
   assertNoGps(next, `draft ${record.id}`);
   return next;
@@ -500,7 +555,7 @@ function reviewMarkdown(drafts) {
     return lines.join('\n');
   }
   for (const draft of open) {
-    lines.push(`## ${draft.id} — ${draft.status}`);
+    lines.push(`## ${draft.id}: ${draft.status}`);
     lines.push('');
     lines.push(`- Source: ${draft.sourceFile}`);
     lines.push(`- Date: ${draft.date || 'unknown'}`);
@@ -509,7 +564,7 @@ function reviewMarkdown(drafts) {
     lines.push(`- Suggested place: ${draft.suggested?.location || ''}`);
     lines.push(`- Suggested series: ${draft.suggested?.section || ''}`);
     lines.push(`- Suggested tags: ${(draft.suggested?.tags || []).join(', ') || '(none)'}`);
-    lines.push(`- Caption: ${draft.caption || '(blank — viewer will use place and date)'}`);
+    lines.push(`- Caption: ${draft.caption || '(blank, viewer will use place and date)'}`);
     lines.push(`- Sidecar: \`photo-intake/drafts/${draft.id}.json\``);
     lines.push('');
   }
@@ -581,13 +636,23 @@ async function writeDerivative(input, output, maxEdge, quality) {
   }
 }
 
-function seedSlugs(photos) {
+function seedSlugs(photos, paths) {
   const used = new Set();
   for (const photo of photos) {
-    for (const key of ['thumb', 'display']) {
+    for (const key of ['thumb', 'display', 'cover']) {
       if (!photo[key]) continue;
       const base = path.basename(photo[key]).replace(/\.jpe?g$/i, '');
       used.add(base);
+    }
+  }
+  // Never overwrite a file that is already published, even if no catalog entry names it.
+  if (paths) {
+    for (const size of paths.collection.sizes) {
+      const dir = path.join(paths.publicDir, size.dir);
+      if (!existsSync(dir)) continue;
+      for (const name of readdirSync(dir)) {
+        if (/\.jpe?g$/i.test(name)) used.add(name.replace(/\.jpe?g$/i, ''));
+      }
     }
   }
   return used;
@@ -611,29 +676,54 @@ async function publishImages(draft, paths, slugUsed) {
   if (!(await exists(source))) {
     throw new Error(`Missing original for ${draft.sourceFile}. It belongs in the originals folder, which is not deployed.`);
   }
-  if (!draft.slug) draft.slug = allocateSlug(path.basename(draft.sourceFile), slugUsed);
-  else slugUsed.add(draft.slug);
-  const thumbAbs = path.join(paths.publicDir, 'thumbs', `${draft.slug}.jpg`);
-  const displayAbs = path.join(paths.publicDir, 'display', `${draft.slug}.jpg`);
-  const thumb = await writeDerivative(source, thumbAbs, THUMB_EDGE, THUMB_QUALITY);
-  const display = await writeDerivative(source, displayAbs, DISPLAY_EDGE, DISPLAY_QUALITY);
-  if (Math.max(thumb.width, thumb.height) > THUMB_EDGE) {
-    throw new Error(`Thumb for ${draft.sourceFile} is larger than ${THUMB_EDGE}px`);
+  if (!draft.slug) {
+    const name = paths.collection.needsTitle && draft.title ? draft.title : path.basename(draft.sourceFile);
+    draft.slug = allocateSlug(name, slugUsed);
+  } else {
+    slugUsed.add(draft.slug);
   }
-  if (Math.max(display.width, display.height) > DISPLAY_EDGE) {
-    throw new Error(`Display copy for ${draft.sourceFile} is larger than ${DISPLAY_EDGE}px`);
+  const images = {};
+  for (const size of paths.collection.sizes) {
+    const rel = size.dir ? posixJoin(size.dir, `${draft.slug}.jpg`) : `${draft.slug}.jpg`;
+    const info = await writeDerivative(source, path.join(paths.publicDir, ...rel.split('/')), size.edge, size.quality);
+    if (Math.max(info.width, info.height) > size.edge) {
+      throw new Error(`${size.key} copy of ${draft.sourceFile} is larger than ${size.edge}px`);
+    }
+    images[size.key] = rel;
+    if (size.key === 'thumb') {
+      images.thumbWidth = info.width;
+      images.thumbHeight = info.height;
+    } else {
+      images.width = info.width;
+      images.height = info.height;
+    }
   }
-  return {
-    thumb: posixJoin('thumbs', `${draft.slug}.jpg`),
-    display: posixJoin('display', `${draft.slug}.jpg`),
-    width: display.width,
-    height: display.height,
-    thumbWidth: thumb.width,
-    thumbHeight: thumb.height,
-  };
+  return images;
 }
 
-function upsertPublic(photos, draft, images) {
+function upsertCover(items, draft, images) {
+  if (!images) return;
+  const entry = {
+    type: draft.type || 'book',
+    title: draft.title,
+    creator: draft.creator || '',
+    cover: images.cover,
+    comment: draft.caption || '',
+    status: draft.intakeStatus || 'finished',
+    tags: Array.isArray(draft.tags) ? draft.tags : [],
+    sourceSha256: draft.sha256,
+  };
+  assertPublished(entry, draft.sourceFile);
+  const index = items.findIndex((item) => item.sourceSha256 === draft.sha256 || item.cover === entry.cover);
+  if (index === -1) items.push(entry);
+  else items[index] = { ...items[index], ...entry };
+}
+
+function upsertPublic(photos, draft, images, paths) {
+  if (paths && paths.collectionName === 'covers') {
+    upsertCover(photos, draft, images);
+    return;
+  }
   const entry = {
     id: draft.id,
     file: draft.sourceFile,
@@ -664,8 +754,9 @@ async function loadPrivateRecords(dir) {
   return records;
 }
 
-async function intake({ geocode }) {
-  const paths = pathsFromEnv();
+async function intake({ geocode, collectionName }) {
+  const paths = pathsFromEnv(collectionName);
+  const { collection } = paths;
   await fs.mkdir(paths.originals, { recursive: true });
   await fs.mkdir(paths.privateDir, { recursive: true });
   await fs.mkdir(paths.drafts, { recursive: true });
@@ -705,8 +796,9 @@ async function intake({ geocode }) {
       date: meta.date,
       dateSource: meta.dateSource,
       camera: meta.camera,
-      latitude: meta.latitude,
-      longitude: meta.longitude,
+      // Bookshelf and cover photos are taken at home. Their GPS is never kept, not even privately.
+      latitude: collection.usesPlace ? meta.latitude : null,
+      longitude: collection.usesPlace ? meta.longitude : null,
     };
     await writeJson(privatePath, record);
     added += 1;
@@ -714,23 +806,32 @@ async function intake({ geocode }) {
   }
 
   const records = await loadPrivateRecords(paths.privateDir);
-  const cache = geocode ? await loadGeocodeCache(paths.geocodeCache) : {};
-  const placeById = await placesForRecords(records, {
-    geocode,
-    cache,
-    cacheFile: paths.geocodeCache,
-  });
-  const sectionById = sectionsForRecords(records, placeById);
+  const useGeocode = geocode && collection.usesPlace;
+  const cache = useGeocode ? await loadGeocodeCache(paths.geocodeCache) : {};
+  const placeById = collection.usesPlace
+    ? await placesForRecords(records, { geocode: useGeocode, cache, cacheFile: paths.geocodeCache })
+    : new Map();
+  const sectionById = collection.usesPlace ? sectionsForRecords(records, placeById) : new Map();
 
   const drafts = [];
   for (const record of records) {
     const place = placeById.get(record.id);
-    const suggestion = {
-      location: place.name,
-      section: sectionById.get(record.id),
-      caption: '',
-      tags: placeTag(place.name),
-    };
+    const suggestion = collection.usesPlace
+      ? {
+        location: place.name,
+        section: sectionById.get(record.id),
+        caption: '',
+        tags: placeTag(place.name),
+      }
+      : {
+        location: '',
+        section: '',
+        caption: '',
+        tags: collection.tags.slice(),
+      };
+    if (collection.needsTitle) {
+      suggestion.extra = { type: 'book', title: '', creator: '', intakeStatus: 'finished' };
+    }
     const draftPath = path.join(paths.drafts, `${record.id}.json`);
     const previous = await readJson(draftPath, null);
     const draft = buildDraft(record, suggestion, previous);
@@ -742,7 +843,7 @@ async function intake({ geocode }) {
 
   const photos = await readJson(paths.photosJson, []);
   if (!Array.isArray(photos)) throw new Error('photos.json is not an array');
-  const slugUsed = seedSlugs(photos);
+  const slugUsed = seedSlugs(photos, paths);
   let published = 0;
   for (const draft of drafts) {
     if (draft.status === 'published') {
@@ -750,21 +851,25 @@ async function intake({ geocode }) {
       continue;
     }
     if (draft.status !== 'approved') {
-      upsertPublic(photos, draft, null);
+      upsertPublic(photos, draft, null, paths);
       continue;
     }
-    if (!draft.location || draft.location === 'Unknown place' || !draft.section) {
+    if (collection.usesPlace && (!draft.location || draft.location === 'Unknown place' || !draft.section)) {
       console.warn(`Not publishing ${draft.sourceFile}: set a real place and series, then approve again.`);
-      upsertPublic(photos, draft, null);
+      upsertPublic(photos, draft, null, paths);
+      continue;
+    }
+    if (collection.needsTitle && !String(draft.title || '').trim()) {
+      console.warn(`Not publishing ${draft.sourceFile}: set the book title, then approve again.`);
       continue;
     }
     const images = await publishImages(draft, paths, slugUsed);
     draft.status = 'published';
     assertNoGps(draft, `draft ${draft.id}`);
     await writeJson(path.join(paths.drafts, `${draft.id}.json`), draft);
-    upsertPublic(photos, draft, images);
+    upsertPublic(photos, draft, images, paths);
     published += 1;
-    console.log(`Published ${draft.sourceFile} → ${images.display}`);
+    console.log(`Published ${draft.sourceFile} → ${images.display || images.cover}`);
   }
   assertPublished(photos, 'photos.json');
   await writeJson(paths.photosJson, photos);
@@ -954,56 +1059,77 @@ async function sumExisting(files) {
   return total;
 }
 
-async function checkPublic() {
-  const paths = pathsFromEnv();
-  const photos = await readJson(paths.photosJson, []);
-  assertPublished(photos, 'photos.json');
-  const problems = [];
-  if (await exists(paths.drafts)) {
-    for (const name of await fs.readdir(paths.drafts)) {
-      const full = path.join(paths.drafts, name);
-      if (name.endsWith('.json')) {
-        try {
-          assertNoGps(JSON.parse(await fs.readFile(full, 'utf8')), name);
-        } catch (error) {
-          problems.push(error.message);
-        }
-      } else if (name.endsWith('.md')) {
-        const text = await fs.readFile(full, 'utf8');
-        if (COORD_PAIR.test(text) || /latitude|longitude|\bGPS\b/i.test(text)) {
-          problems.push(`${name} contains coordinates`);
-        }
-      }
-    }
-  }
-  async function walkPublic(dir) {
-    if (!(await exists(dir))) return;
-    for (const ent of await fs.readdir(dir, { withFileTypes: true })) {
-      const full = path.join(dir, ent.name);
-      if (ent.isDirectory()) {
-        await walkPublic(full);
-        continue;
-      }
-      if (!/\.jpe?g$/i.test(ent.name)) continue;
+async function checkDrafts(dir, problems) {
+  if (!(await exists(dir))) return;
+  for (const name of await fs.readdir(dir)) {
+    const full = path.join(dir, name);
+    if (name.endsWith('.json')) {
       try {
-        await assertCleanJpeg(full);
+        assertNoGps(JSON.parse(await fs.readFile(full, 'utf8')), name);
       } catch (error) {
         problems.push(error.message);
       }
+    } else if (name.endsWith('.md')) {
+      const text = await fs.readFile(full, 'utf8');
+      if (COORD_PAIR.test(text) || /latitude|longitude|\bGPS\b/i.test(text)) {
+        problems.push(`${name} contains coordinates`);
+      }
     }
   }
-  await walkPublic(paths.publicDir);
-  const rootImages = existsSync(paths.publicDir)
-    ? (await fs.readdir(paths.publicDir)).filter((name) => INPUT_EXT.has(path.extname(name).toLowerCase()))
+}
+
+async function walkPublic(dir, problems) {
+  if (!(await exists(dir))) return;
+  for (const ent of await fs.readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, ent.name);
+    if (ent.isDirectory()) {
+      await walkPublic(full, problems);
+      continue;
+    }
+    if (!/\.jpe?g$/i.test(ent.name)) {
+      if (INPUT_EXT.has(path.extname(ent.name).toLowerCase())) {
+        problems.push(`Only stripped JPEGs belong in public folders: ${path.relative(rootDir, full)}`);
+      }
+      continue;
+    }
+    try {
+      await assertCleanJpeg(full);
+    } catch (error) {
+      problems.push(`${error.message} (${path.relative(rootDir, full)})`);
+    }
+  }
+}
+
+async function checkPublic() {
+  const problems = [];
+  const scanned = new Set();
+  for (const name of Object.keys(COLLECTIONS)) {
+    const paths = pathsFromEnv(name);
+    try {
+      assertPublished(await readJson(paths.photosJson, []), path.basename(paths.photosJson));
+    } catch (error) {
+      problems.push(error.message);
+    }
+    await checkDrafts(paths.drafts, problems);
+    // photos/ contains photos/bookshelf/, so a folder is only walked once.
+    const covered = [...scanned].some((dir) => paths.publicDir === dir || paths.publicDir.startsWith(dir + path.sep));
+    if (!covered) {
+      scanned.add(paths.publicDir);
+      await walkPublic(paths.publicDir, problems);
+    }
+  }
+  const capturesPaths = pathsFromEnv('captures');
+  const rootImages = existsSync(capturesPaths.publicDir)
+    ? (await fs.readdir(capturesPaths.publicDir)).filter((name) => INPUT_EXT.has(path.extname(name).toLowerCase()))
     : [];
   if (rootImages.length) {
     problems.push(`Full-size images are still in the public photos folder: ${rootImages.join(', ')}`);
   }
-  if (paths.root === rootDir) {
+  if (capturesPaths.root === rootDir) {
     try {
       const tracked = execFileSync(
         'git',
-        ['ls-files', '--', 'photo-intake/originals', 'photo-intake/private'],
+        ['ls-files', '--', ':(glob)photo-intake/**/originals/**', ':(glob)photo-intake/**/private/**'],
         { cwd: rootDir, encoding: 'utf8' },
       );
       const leaked = tracked.split('\n').map((line) => line.trim()).filter((line) => line && !line.endsWith('.gitkeep'));
@@ -1017,15 +1143,18 @@ async function checkPublic() {
     process.exitCode = 1;
     return;
   }
-  console.log('Public images and photo data have no GPS or other embedded metadata.');
+  console.log(`Public images in ${PUBLIC_IMAGE_DIRS.join(', ')} and photo data have no GPS or other embedded metadata.`);
 }
 
-const args = new Set(process.argv.slice(2));
+const argv = process.argv.slice(2);
+const args = new Set(argv);
+const collectionFlag = argv.indexOf('--collection');
+const collectionName = collectionFlag === -1 ? 'captures' : argv[collectionFlag + 1];
 const run = args.has('--strip-existing')
   ? stripExisting
   : args.has('--check-public')
     ? checkPublic
-    : () => intake({ geocode: args.has('--geocode') });
+    : () => intake({ geocode: args.has('--geocode'), collectionName });
 
 run().catch((error) => {
   console.error(error.stack || error.message);

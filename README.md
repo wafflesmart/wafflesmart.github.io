@@ -6,9 +6,11 @@ Personal site. Plain HTML, CSS, and JavaScript. Captures is the photo archive.
 
 Originals stay on your machine. The site only receives a thumbnail and a web-sized JPEG, both with metadata removed.
 
-1. Drop new photos, metadata included, into `photo-intake/originals/`. That folder is gitignored and is not deployed to GitHub Pages or Vercel.
+1. Drop new photos, metadata included, into `photo-intake/originals/`. That folder is gitignored and is not deployed to GitHub Pages.
 2. Run `npm --prefix scripts install` once, then `npm --prefix scripts run intake`. The script reads the date, camera, and GPS, suggests a place and a series, and writes a draft sidecar in `photo-intake/drafts/`. Coordinates stay in `photo-intake/private/`, which is gitignored.
 3. Edit the sidecar (an assistant can do this). Set the place, series, caption, and tags, then set `"status": "approved"` and run the intake command again. Approved photos are resized, stripped, and added to Captures. Drafts stay off the site.
+
+Bookshelf photos and book covers you photograph use the same steps with `npm --prefix scripts run intake:bookshelf` or `intake:covers`. See `photo-intake/README.md`.
 
 The viewer shows `Place, Month Year` from the location and date. Leave `caption` blank unless you want a few extra words. More detail is in `photo-intake/README.md`.
 
