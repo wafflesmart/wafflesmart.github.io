@@ -1,0 +1,45 @@
+# Groundwork plan (overnight, Dec 21 2026)
+
+Direction-neutral plumbing that every option in `docs/fable/02-REBUILD-PROPOSAL.md` needs.
+Nothing here picks the site's identity, home page, or section names. Those live in one
+config file (`data/site.json`) so the Fable decision becomes a small edit.
+
+Rules: plain static site on GitHub Pages, no framework, no paid service, quiet design,
+no AI imagery, photo metadata stripped. Node scripts are local helpers only (zero or
+free npm deps in `scripts/`); their output is committed, GitHub Pages serves plain files.
+
+## Content model (shared by everything)
+
+Every item on the site is an **entry**. Common fields:
+
+| field | required | notes |
+|---|---|---|
+| `slug` | yes (writing) | URL-safe id, unique within its type |
+| `type` | yes | `essay`, `research`, `comment`, `annotation`, `syllabus`, `capture`, `intake` |
+| `title` | yes | |
+| `date` | yes | ISO: `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. Display format is done in JS |
+| `updated` | no | ISO date |
+| `status` | yes | `idea`, `draft`, `in-progress`, `published` (intake keeps its own: `finished`, `reading`, `want`) |
+| `summary` | no | one or two sentences; used for meta description and lists |
+| `tags` | no | keys from `tags.json` |
+| `series` | no | key from `data/series.json` (e.g. `world-by-the-slice`) |
+| `part` | no | number within the series |
+
+Existing files keep their paths: `output/posts.json` (writing), `captures/photos/photos.json`,
+`intake/intake.json`, `tags.json`. New: `data/site.json`, `data/series.json`,
+`schemas/*.schema.json`, and a generated `data/index.json` that merges everything for the
+tags page, feeds, and search.
+
+## Pieces
+
+1. Photo pipeline: PR #28 rebased onto current main (stripped thumbs + display copies,
+   intake script, `npm --prefix scripts run check`), extended for bookshelf photos.
+2. Content model: schemas, migration of existing JSON, `scripts/check-site.mjs` validator,
+   `js/site.js` shared loader and render helpers, `scripts/build.mjs` that writes
+   `data/index.json`, `feed.xml`, `sitemap.xml`, and stamps the shared sidebar/head into pages.
+3. Basics: `404.html`, typographic favicon, meta descriptions and Open Graph, dark mode fixes,
+   `robots.txt`, auto "Updated" date.
+4. Templates: essay page, series index, series part, syllabus, playlist annotation, plus
+   `scripts/new.mjs` to scaffold one; status labels and a quiet draft notice.
+5. Tags across all content types on the tags page.
+6. CI: a free GitHub Actions check that runs the validator and photo check on PRs.
