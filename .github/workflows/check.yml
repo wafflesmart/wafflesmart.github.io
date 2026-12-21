@@ -25,6 +25,8 @@ jobs:
         run: node scripts/check-site.mjs
       - name: Site tests
         run: node scripts/test-site.mjs
+      - name: Scaffolder tests
+        run: node scripts/test-new.mjs
       - name: Install photo script dependencies
         run: npm ci --prefix scripts
       - name: Photo intake tests
