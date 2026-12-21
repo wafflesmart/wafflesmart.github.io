@@ -114,7 +114,7 @@
             var html = '<div class="tags-container">';
             tags.forEach(function(tag) {
                 var tagInfo = tagsData[tag] || { label: tag, color: '#666' };
-                html += '<a href="/tags/#' + tag + '" class="tag-pill" style="background:' + tagInfo.color + '">' + tagInfo.label + '</a>';
+                html += '<a href="/tags/?tag=' + encodeURIComponent(tag) + '" class="tag-pill" style="background:' + tagInfo.color + '">' + tagInfo.label + '</a>';
             });
             html += '</div>';
             return html;

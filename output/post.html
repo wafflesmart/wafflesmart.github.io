@@ -46,52 +46,88 @@
         </main>
     </div>
 
+    <script src="/js/site.js"></script>
     <script>
-        var params = new URLSearchParams(window.location.search);
-        var slug = params.get('slug');
+        // Older Markdown posts: /output/post.html?slug=<slug> reads /output/posts/<slug>.md.
+        // Title, description and Open Graph tags come from the post's entry in output/posts.json.
+        var slug = new URLSearchParams(window.location.search).get('slug');
+
+        function setMeta(selector, attribute, value) {
+            var node = document.querySelector(selector);
+            if (node && value) node.setAttribute(attribute, value);
+        }
+
+        function applyMeta(site, post, title) {
+            var siteTitle = site.title || 'MKE';
+            var pageTitle = title + ' – ' + siteTitle;
+            var description = (post && (post.summary || post.description)) || ('A piece of writing from ' + siteTitle + '.');
+            var url = (site.baseUrl || '') + '/output/post.html?slug=' + encodeURIComponent(slug);
+            document.title = pageTitle;
+            setMeta('meta[name="description"]', 'content', description);
+            setMeta('meta[property="og:title"]', 'content', pageTitle);
+            setMeta('meta[property="og:description"]', 'content', description);
+            setMeta('meta[property="og:type"]', 'content', 'article');
+            setMeta('meta[property="og:url"]', 'content', url);
+            setMeta('link[rel="canonical"]', 'href', url);
+        }
+
+        function renderMarkdown(text) {
+            if (window.marked) return marked.parse(text);
+            // The Markdown library is loaded from a CDN; without it, show plain paragraphs.
+            return text.split(/\n{2,}/).map(function(p) { return '<p>' + MKE.escapeHTML(p) + '</p>'; }).join('');
+        }
+
+        function findPost(data) {
+            var all = [].concat(data.posts || [], data.syllabi || [], data.annotations || []);
+            return all.filter(function(p) { return p.slug === slug; })[0] || null;
+        }
 
         if (!slug) {
             window.location.href = '/output/';
         } else {
-            fetch('/output/posts/' + slug + '.md')
-                .then(function(response) {
-                    if (!response.ok) throw new Error('Not found');
-                    return response.text();
-                })
-                .then(function(md) {
-                    // Parse frontmatter
-                    var frontmatterMatch = md.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
-                    var title = slug;
-                    var date = '';
-                    var content = md;
+            MKE.loadData().then(function(data) {
+                var site = data.site || {};
+                var post = findPost(data);
+                if (post) applyMeta(site, post, post.title);
 
-                    if (frontmatterMatch) {
-                        var frontmatter = frontmatterMatch[1];
-                        content = frontmatterMatch[2];
+                return fetch('/output/posts/' + encodeURIComponent(slug) + '.md')
+                    .then(function(response) {
+                        if (!response.ok) throw new Error('Not found');
+                        return response.text();
+                    })
+                    .then(function(md) {
+                        var match = md.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+                        var content = match ? match[2] : md;
+                        var front = match ? match[1] : '';
+                        var titleMatch = front.match(/title:\s*(.+)/);
+                        var dateMatch = front.match(/date:\s*(.+)/);
+                        var title = (post && post.title) || (titleMatch && titleMatch[1].trim()) || slug;
+                        var date = (post && post.date) || (dateMatch && MKE.toISODate(dateMatch[1].trim().slice(0, 10))) || '';
+                        applyMeta(site, post, title);
 
-                        var titleMatch = frontmatter.match(/title:\s*(.+)/);
-                        if (titleMatch) title = titleMatch[1].trim();
-
-                        var dateMatch = frontmatter.match(/date:\s*(.+)/);
-                        if (dateMatch) {
-                            var d = new Date(dateMatch[1].trim());
-                            var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-                                          'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-                            date = d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+                        var article = document.getElementById('article');
+                        article.innerHTML = '';
+                        var heading = MKE.el('h1', { text: title });
+                        var status = post && MKE.normalizeStatus(post.status);
+                        if (status && status !== 'published') heading.appendChild(MKE.statusLabel(status));
+                        article.appendChild(heading);
+                        article.appendChild(MKE.el('p', { class: 'muted post-date', text: MKE.formatDate(date) }));
+                        var body = MKE.el('div', { class: 'post-content' });
+                        body.innerHTML = renderMarkdown(content);
+                        article.appendChild(body);
+                    })
+                    .catch(function() {
+                        // No Markdown file: a post that has its own page lives there.
+                        var entry = post && MKE.normalizeAll({ site: site, posts: [post] })[0];
+                        if (entry && entry.url) {
+                            window.location.replace(entry.url);
+                            return;
                         }
-                    }
-
-                    document.title = title + ' – MKE';
-
-                    var article = document.getElementById('article');
-                    article.innerHTML = '<h1>' + title + '</h1>' +
-                        '<p class="muted post-date">' + date + '</p>' +
-                        '<div class="post-content">' + marked.parse(content) + '</div>';
-                })
-                .catch(function() {
-                    document.getElementById('article').innerHTML =
-                        '<h1>Post Not Found</h1><p><a href="/output/">← Back to Output</a></p>';
-                });
+                        document.title = 'Not found – ' + (site.title || 'MKE');
+                        document.getElementById('article').innerHTML =
+                            '<h1>Post Not Found</h1><p><a href="/output/">← Back to Output</a></p>';
+                    });
+            });
         }
     </script>
 </body>
