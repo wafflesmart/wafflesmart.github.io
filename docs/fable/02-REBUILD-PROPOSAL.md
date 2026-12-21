@@ -10,11 +10,9 @@ Why this order: the About page sets the voice; World by the Slice proves the res
 
 ## The shape of the new site
 
-| Shelf | Holds | Each item is | Source |
-|---|---|---|---|
-| Essays | Self-portraits (ATLien, Hoosier, American, District Dweller), Comments (ATL hoops), Annotations (playlists, book quotes) | A page with a status: idea, draft, published | You write; Claude helps outline and edit |
-| Research | World by the Slice (6 slices), Thinking Historically, China retaliation, Syllabi | A series page plus one page per part, with sources and a method note | Your exec research build produces the draft; you approve |
-| Captures & Intake | Photos by trip, bookshelf, books, music, films, speeches | A grid with your note on each item | Your uploads, stripped and approved one by one |
+- **Essays:** self-portraits (ATLien, Hoosier, American, District Dweller), comments (ATL hoops), annotations (playlists, book quotes). Each page has a status: idea, draft or published. You write; Claude helps outline and edit.
+- **Research:** World by the Slice (6 slices), Thinking Historically, China retaliation, syllabi. A series page plus one page per part, with sources and a short method note. Your exec research build drafts; you approve.
+- **Captures & Intake:** photos by trip, bookshelf, books, music, films, speeches. A grid with your note on each item. Your uploads, stripped and approved one by one.
 
 One tag system runs across all three. Every page shows its status and date, so drafts can be public without pretending to be finished. That matches how you already work: "Under Construction" becomes a feature, not an apology.
 
@@ -46,7 +44,7 @@ Ranked by fit with your rules (quiet, static, no paid services without OK).
 | [Frontend Design plugin](https://claude.com/marketplace/plugins/frontend-design) (Anthropic) | Makes Claude pick a deliberate visual direction (type, spacing, color) instead of generic layouts | **Best first add.** Free, works on a static site |
 | Playwright (already in cloud sessions) | Claude screenshots pages on a phone-size screen and checks its own work | **Use on every visual change.** Nothing to install |
 | [Vercel plugin](https://vercel.com/docs/agent-resources/vercel-plugin) | 40 skills: performance, deploys, previews, domains, security headers, a Vercel MCP server | Good if you keep the Vercel mirror. Most of it targets Next.js apps you don't need yet |
-| [Blender MCP](https://blendermcp.org/) plus three.js | Export a small Blender model to glTF and show it on one page with three.js (a free library) | **Later, one page only.** A single quiet 3D piece, such as a bookshelf or an Atlanta skyline, fits; a 3D home page does not |
+| [Blender MCP](https://github.com/ahujasid/blender-mcp) plus three.js | Export a small Blender model to glTF and show it on one page with three.js (a free library) | **Later, one page only.** A single quiet 3D piece, such as a bookshelf or an Atlanta skyline, fits; a 3D home page does not |
 | Unreal Engine 5.9 | Rendered films and stills | Use it to make video or stills for the site, not to run on the site |
 | Design skills already here (design critique, accessibility review) | A second look at layout and contrast before you see it | Use before each PR |
 
@@ -64,4 +62,4 @@ On Vercel: keep GitHub Pages as the live site and Vercel as the preview mirror f
 
 - [Vercel plugin README](https://raw.githubusercontent.com/vercel/vercel-plugin/main/README.md) and [docs](https://vercel.com/docs/agent-resources/vercel-plugin)
 - [Frontend Design plugin](https://claude.com/marketplace/plugins/frontend-design)
-- [Blender MCP](https://blendermcp.org/) and [Blender to three.js workflow tips (Codrops, Aug 2026)](https://tympanus.net/codrops/2026/08/24/blender-to-three-js-and-back-10-tips-for-a-better-workflow)
+- [Blender MCP](https://github.com/ahujasid/blender-mcp) and [Blender to three.js workflow tips (Codrops, Aug 2026)](https://tympanus.net/codrops/2026/08/24/blender-to-three-js-and-back-10-tips-for-a-better-workflow)
