@@ -20,41 +20,63 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://wafflesmart.github.io/tags/">
     <style>
-        .tag-section {
+        .tag-index {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem 0.9rem;
             margin-bottom: 2.5rem;
         }
-        .tag-section-title {
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            padding: 0.25rem 0.5rem;
-            display: inline-block;
-            border-radius: 3px;
-            color: #fff;
-        }
-        .tag-items {
-            margin-left: 0.5rem;
-        }
-        .tag-item {
-            padding: 0.3rem 0;
+        .tag-index .tag-chip { font-size: 0.8rem; }
+        .tag-index .tag-chip[aria-current] { color: var(--text); font-weight: 600; }
+        .tag-count { color: var(--text-muted); font-size: 0.7rem; margin-left: 0.15rem; }
+        .tag-section { margin-bottom: 3rem; }
+        .tag-heading {
             display: flex;
-            align-items: baseline;
+            align-items: center;
             gap: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
         }
-        .tag-item-type {
+        .tag-heading::before {
+            content: "";
+            width: 0.6rem;
+            height: 0.6rem;
+            border-radius: 50%;
+            background: var(--tag-color, var(--text-muted));
+        }
+        .tag-heading a { color: var(--text); text-decoration: none; }
+        .tag-heading a:hover { text-decoration: underline; }
+        .tag-description { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem; }
+        .tag-type {
             font-size: 0.7rem;
+            font-weight: 400;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             color: var(--text-muted);
-            min-width: 60px;
+            margin: 1.25rem 0 0.4rem;
         }
-        .tag-item a {
-            color: var(--text);
-            text-decoration: none;
+        .tag-list { list-style: none; }
+        .tag-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            padding: 0.3rem 0;
         }
-        .tag-item a:hover {
-            text-decoration: underline;
+        .tag-list a { color: var(--text); text-decoration: none; }
+        .tag-list a:hover { text-decoration: underline; }
+        .tag-list .tag-kind { color: var(--text-muted); font-size: 0.8rem; margin-left: 0.4rem; }
+        .tag-list .date { color: var(--text-muted); font-size: 0.85rem; white-space: nowrap; }
+        .tag-photos { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+        .tag-photos img {
+            display: block;
+            height: 72px;
+            width: auto;
+            background: var(--surface);
         }
+        .tag-back { font-size: 0.85rem; margin-bottom: 1.5rem; }
+        .tag-back a { color: var(--text-secondary); }
     </style>
 </head>
 <body>
@@ -77,150 +99,127 @@
 
         <main class="main">
             <h1>Tags</h1>
+            <nav class="tag-index" id="tag-index" aria-label="All tags"></nav>
             <div id="tags-container">
                 <p class="muted">Loading...</p>
             </div>
         </main>
     </div>
 
+    <script src="/js/site.js"></script>
     <script>
-        var tagsData = {};
-        var intakeItems = [];
-        var postsData = [];
-        var photosData = [];
+        // Everything tagged, from every data file: writing, research, photos, bookshelf
+        // and intake. /tags/?tag=berlin shows one tag; /tags/ shows them all.
+        var PHOTO_TYPES = { capture: true, bookshelf: true };
 
-        // Fetch all data
-        Promise.all([
-            fetch('/tags.json').then(function(r) { return r.json(); }),
-            fetch('/intake/intake.json').then(function(r) { return r.json(); }),
-            fetch('/output/posts.json').then(function(r) { return r.json(); }),
-            fetch('/captures/photos/photos.json').then(function(r) { return r.json(); })
-        ])
-        .then(function(results) {
-            tagsData = results[0];
-            intakeItems = results[1];
-            postsData = results[2];
-            photosData = results[3].filter(function(photo) {
-                return photo.status !== 'draft';
-            }).sort(function(a, b) {
-                return String(a.date).localeCompare(String(b.date));
-            });
+        function selectedTag() {
+            var tag = new URLSearchParams(window.location.search).get('tag');
+            if (!tag && window.location.hash) tag = decodeURIComponent(window.location.hash.slice(1));
+            return tag || null;
+        }
 
-            renderTags();
+        function typeOrder(site, groups) {
+            var known = Object.keys((site && site.types) || {});
+            var extra = Object.keys(groups).filter(function(t) { return known.indexOf(t) < 0; }).sort();
+            return known.concat(extra).filter(function(t) { return groups[t]; });
+        }
 
-            // Handle hash navigation
-            if (window.location.hash) {
-                var tagId = window.location.hash.substring(1);
-                var element = document.getElementById('tag-' + tagId);
-                if (element) {
-                    element.scrollIntoView({ behavior: 'smooth' });
-                }
-            }
-        })
-        .catch(function(err) {
-            console.error(err);
-            document.getElementById('tags-container').innerHTML =
-                '<p class="muted">Error loading tags.</p>';
-        });
+        function typeLabel(site, type) {
+            var info = ((site && site.types) || {})[type];
+            return (info && info.label) || type;
+        }
 
-        function renderTags() {
-            var container = document.getElementById('tags-container');
-            container.innerHTML = '';
-
-            // Group items by tag
-            var tagGroups = {};
-
-            // Process intake items
-            intakeItems.forEach(function(item) {
-                if (item.tags && item.tags.length > 0) {
-                    item.tags.forEach(function(tag) {
-                        if (!tagGroups[tag]) tagGroups[tag] = [];
-                        tagGroups[tag].push({
-                            type: 'intake',
-                            typeLabel: item.type,
-                            title: item.title,
-                            link: '/intake/'
-                        });
-                    });
-                }
-            });
-
-            // Process posts
-            postsData.forEach(function(post) {
-                if (post.tags && post.tags.length > 0) {
-                    post.tags.forEach(function(tag) {
-                        if (!tagGroups[tag]) tagGroups[tag] = [];
-                        tagGroups[tag].push({
-                            type: 'output',
-                            typeLabel: 'post',
-                            title: post.title,
-                            link: '/output/' + post.slug + '/'
-                        });
-                    });
-                }
-            });
-
-            // Process photos
-            photosData.forEach(function(photo, index) {
-                if (photo.tags && photo.tags.length > 0) {
-                    photo.tags.forEach(function(tag) {
-                        if (!tagGroups[tag]) tagGroups[tag] = [];
-                        tagGroups[tag].push({
-                            type: 'capture',
-                            typeLabel: 'photo',
-                            title: 'Capture #' + String(index + 1).padStart(3, '0'),
-                            link: '/captures/'
-                        });
-                    });
-                }
-            });
-
-            // Sort tags alphabetically
-            var sortedTags = Object.keys(tagGroups).sort();
-
-            if (sortedTags.length === 0) {
-                container.innerHTML = '<p class="muted">No tagged items yet.</p>';
-                return;
-            }
-
-            sortedTags.forEach(function(tag) {
-                var tagInfo = tagsData[tag] || { label: tag, color: '#666' };
-                var items = tagGroups[tag];
-
-                var section = document.createElement('div');
-                section.className = 'tag-section';
-                section.id = 'tag-' + tag;
-
-                var title = document.createElement('h2');
-                title.className = 'tag-section-title';
-                title.style.background = tagInfo.color;
-                title.textContent = tagInfo.label;
-                section.appendChild(title);
-
-                var itemsList = document.createElement('div');
-                itemsList.className = 'tag-items';
-
-                items.forEach(function(item) {
-                    var itemDiv = document.createElement('div');
-                    itemDiv.className = 'tag-item';
-
-                    var typeSpan = document.createElement('span');
-                    typeSpan.className = 'tag-item-type';
-                    typeSpan.textContent = item.typeLabel;
-
-                    var link = document.createElement('a');
-                    link.href = item.link;
-                    link.textContent = item.title;
-
-                    itemDiv.appendChild(typeSpan);
-                    itemDiv.appendChild(link);
-                    itemsList.appendChild(itemDiv);
-                });
-
-                section.appendChild(itemsList);
-                container.appendChild(section);
+        function renderIndex(byTag, tagsMap, current) {
+            var nav = document.getElementById('tag-index');
+            nav.innerHTML = '';
+            Object.keys(byTag).forEach(function(tag) {
+                var chip = MKE.tagChips([tag], tagsMap).firstChild;
+                if (tag === current) chip.setAttribute('aria-current', 'page');
+                chip.appendChild(MKE.el('span', { class: 'tag-count', text: String(byTag[tag].length) }));
+                nav.appendChild(chip);
             });
         }
+
+        function renderItem(entry) {
+            var title = entry.url
+                ? MKE.el('a', { href: entry.url, text: entry.title })
+                : MKE.el('span', { text: entry.title });
+            var left = MKE.el('span', null, [title]);
+            if (entry.type === 'intake' && entry.kind) {
+                left.appendChild(MKE.el('span', { class: 'tag-kind', text: entry.kind }));
+            }
+            if (entry.status && entry.status !== 'published') left.appendChild(MKE.statusLabel(entry.status));
+            return MKE.el('li', null, [left, MKE.el('span', { class: 'date', text: MKE.formatDate(entry.date) })]);
+        }
+
+        function renderPhotos(entries) {
+            return MKE.el('div', { class: 'tag-photos' }, entries.filter(function(e) { return e.thumb; }).map(function(e) {
+                var img = MKE.el('img', {
+                    src: e.thumb,
+                    alt: e.summary ? e.title + ', ' + e.summary : e.title,
+                    loading: 'lazy',
+                    decoding: 'async'
+                });
+                return MKE.el('a', { href: e.url || e.display || e.thumb, title: e.summary || e.title }, [img]);
+            }));
+        }
+
+        function renderSection(tag, entries, tagsMap, site, single) {
+            var info = tagsMap[tag] || {};
+            var section = MKE.el('section', { class: 'tag-section', id: 'tag-' + tag });
+            var heading = MKE.el('h2', {
+                class: 'tag-heading',
+                style: info.color ? '--tag-color: ' + info.color : null
+            }, [single ? (info.label || tag) : MKE.el('a', { href: MKE.tagUrl(tag), text: info.label || tag })]);
+            section.appendChild(heading);
+            if (info.description) section.appendChild(MKE.el('p', { class: 'tag-description', text: info.description }));
+
+            var groups = {};
+            entries.forEach(function(e) { (groups[e.type] = groups[e.type] || []).push(e); });
+            typeOrder(site, groups).forEach(function(type) {
+                var items = groups[type];
+                section.appendChild(MKE.el('h3', { class: 'tag-type', text: typeLabel(site, type) + ' · ' + items.length }));
+                if (PHOTO_TYPES[type]) section.appendChild(renderPhotos(items));
+                else section.appendChild(MKE.el('ul', { class: 'tag-list' }, items.map(renderItem)));
+            });
+            return section;
+        }
+
+        MKE.loadData()
+            .then(function(data) {
+                var tagsMap = data.tags || {};
+                var site = data.site || {};
+                var byTag = MKE.byTag(MKE.normalizeAll(data));
+                var current = selectedTag();
+                var container = document.getElementById('tags-container');
+                container.innerHTML = '';
+                renderIndex(byTag, tagsMap, current);
+
+                if (current) {
+                    var label = (tagsMap[current] && tagsMap[current].label) || current;
+                    document.title = label + ' – Tags – ' + (site.title || 'MKE');
+                    container.appendChild(MKE.el('p', { class: 'tag-back' }, [MKE.el('a', { href: '/tags/', text: '← All tags' })]));
+                    if (byTag[current]) {
+                        container.appendChild(renderSection(current, byTag[current], tagsMap, site, true));
+                    } else {
+                        container.appendChild(MKE.el('p', { class: 'muted', text: tagsMap[current] ? 'Nothing is tagged ' + label + ' yet.' : 'There is no tag called "' + current + '".' }));
+                    }
+                    return;
+                }
+
+                var tags = Object.keys(byTag);
+                if (!tags.length) {
+                    container.appendChild(MKE.el('p', { class: 'muted', text: 'No tagged items yet.' }));
+                    return;
+                }
+                tags.forEach(function(tag) {
+                    container.appendChild(renderSection(tag, byTag[tag], tagsMap, site, false));
+                });
+            })
+            .catch(function(err) {
+                console.error(err);
+                document.getElementById('tags-container').innerHTML = '<p class="muted">Error loading tags.</p>';
+            });
     </script>
 </body>
 </html>
