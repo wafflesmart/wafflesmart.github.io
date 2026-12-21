@@ -1,0 +1,33 @@
+# Checks the site on every pull request and push. Free GitHub Actions minutes;
+# it only reads the repo and runs the local check scripts. It deploys nothing:
+# GitHub Pages keeps serving the committed files as before.
+name: Check site
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: scripts/package-lock.json
+      - name: Data, links and stamped page chrome
+        run: node scripts/check-site.mjs
+      - name: Site tests
+        run: node scripts/test-site.mjs
+      - name: Install photo script dependencies
+        run: npm ci --prefix scripts
+      - name: Photo intake tests
+        run: npm --prefix scripts test
+      - name: No metadata in published images
+        run: npm --prefix scripts run check
