@@ -99,7 +99,8 @@
         fetch('/captures/photos/photos.json')
             .then(function(response) { return response.json(); })
             .then(function(photos) {
-                photos = photos.filter(function(photo) { return photo.status !== 'draft'; });
+                // Same rule as MKE.publishedPhotos: drafts and approved-but-unpublished photos have no copies yet.
+                photos = photos.filter(function(photo) { return photo.status !== 'draft' && photo.status !== 'approved'; });
                 // Sort by date (oldest first for numbering)
                 photos.sort(function(a, b) {
                     return String(a.date).localeCompare(String(b.date));
@@ -137,11 +138,14 @@
             locations.sort();
 
             // Build filter buttons
-            var html = '<button class="filter-btn active" data-filter="all">All Locations</button>';
+            filtersContainer.innerHTML = '<button class="filter-btn active" data-filter="all">All Locations</button>';
             locations.forEach(function(loc) {
-                html += '<button class="filter-btn" data-filter="' + loc + '">' + loc + '</button>';
+                var btn = document.createElement('button');
+                btn.className = 'filter-btn';
+                btn.dataset.filter = loc;
+                btn.textContent = loc;
+                filtersContainer.appendChild(btn);
             });
-            filtersContainer.innerHTML = html;
 
             // Add click handlers
             filtersContainer.querySelectorAll('.filter-btn').forEach(function(btn) {
