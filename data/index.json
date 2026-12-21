@@ -5,7 +5,7 @@
     "slug": "world-by-the-slice",
     "title": "World by the Slice",
     "date": "2026-12",
-    "url": null,
+    "url": "/series/?id=world-by-the-slice",
     "tags": [
       "history"
     ],
@@ -269,7 +269,7 @@
     "slug": "thinking-historically",
     "title": "Thinking Historically",
     "date": "2025-09",
-    "url": "/output/thinking-historically-01/",
+    "url": "/series/?id=thinking-historically",
     "tags": [
       "history"
     ],

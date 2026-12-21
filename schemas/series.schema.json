@@ -9,6 +9,7 @@
     "required": ["slug", "type", "title", "date", "status", "parts"],
     "properties": {
       "type": { "const": "series" },
+      "method": { "type": "string", "description": "Short note on how the series is researched and written. Blank lines split paragraphs." },
       "parts": { "type": "array", "items": { "$ref": "#/$defs/part" } }
     }
   },

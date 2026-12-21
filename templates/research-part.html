@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- mke:template -->
+    <!-- mke:head -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <!-- /mke:head -->
+    <title>{{title}} – MKE</title>
+    <meta name="description" content="{{description}}">
+    <link rel="canonical" href="https://wafflesmart.github.io/output/{{slug}}/">
+    <meta property="og:title" content="{{title}} – MKE">
+    <meta property="og:description" content="{{description}}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MKE">
+    <meta property="og:url" content="https://wafflesmart.github.io/output/{{slug}}/">
+</head>
+<body data-page="entry">
+    <div class="container">
+        <!-- mke:sidebar -->
+        <aside class="sidebar">
+            <a href="/" class="sidebar-logo">MKE</a>
+            <ul class="sidebar-nav">
+                <li><a href="/output/" class="active">Output</a></li>
+                <li><a href="/captures/">Captures</a></li>
+                <li><a href="/intake/">Intake</a></li>
+                <li><a href="/tags/">Tags</a></li>
+                <li><a href="/about/">About</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <span class="last-updated">Updated Feb 2026</span>
+            </div>
+        </aside>
+        <!-- /mke:sidebar -->
+
+        <main class="main">
+            <article class="entry entry--research" data-slug="{{slug}}" data-series="{{series}}" data-part="{{part}}">
+                <nav class="series-nav series-nav--top" aria-label="Series">
+                    <p class="series-nav-where muted">Part {{part}} of {{seriesTitle}}</p>
+                </nav>
+
+                <h1>{{title}}</h1>
+                <div id="entry-meta">
+                    <p class="muted entry-meta"><time datetime="{{date}}">{{dateLabel}}</time></p>
+                </div>
+
+                <div class="post-content">
+                    <!-- Write this part here. Plain HTML: <p>, <h2>, <blockquote>, <figure>.
+                         Cite sources with a footnote-style number: <sup><a href="#source-1">1</a></sup> -->
+                    <p class="muted">Nothing written yet.</p>
+                </div>
+
+                <section class="sources" aria-labelledby="sources-title">
+                    <h2 id="sources-title" class="page-section-title">Sources</h2>
+                    <ol class="source-list">
+                        <!-- One <li id="source-1"> per source: Author, <a href="https://...">Title</a>, year. -->
+                    </ol>
+                </section>
+
+                <section class="method-note" aria-labelledby="method-title">
+                    <h2 id="method-title" class="page-section-title">Method</h2>
+                    <!-- Two or three sentences: what was read, what tools helped, what is still unchecked. -->
+                    <p class="muted">Not written yet.</p>
+                </section>
+
+                <nav class="series-nav series-nav--bottom" aria-label="Series" hidden></nav>
+            </article>
+        </main>
+    </div>
+
+    <script src="/js/site.js"></script>
+    <script src="/js/pages.js"></script>
+</body>
+</html>

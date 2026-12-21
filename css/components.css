@@ -60,3 +60,287 @@
     color: var(--text);
     text-decoration: underline;
 }
+
+/* ---------- Page types: series, syllabi, annotations, essay and research (js/pages.js) ---------- */
+
+.lede {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    max-width: 680px;
+    margin-bottom: 1.5rem;
+}
+
+.lede p:last-child { margin-bottom: 0; }
+
+.empty-state {
+    margin: 1rem 0 2rem;
+}
+
+.entry-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.entry-meta > :first-child { margin-left: 0; }
+
+.entry-meta-host,
+#entry-meta {
+    margin-bottom: 2rem;
+}
+
+.draft-note {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.page-section-title {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    margin: 2.5rem 0 1rem;
+}
+
+h3.page-section-title {
+    font-size: 0.75rem;
+    margin: 1.25rem 0 0.5rem;
+}
+
+.back-link {
+    margin-top: 3rem;
+    font-size: 0.9rem;
+}
+
+/* Lists of series, syllabi, annotations */
+.entry-list,
+.series-parts,
+.tracks,
+.quotes {
+    list-style: none;
+    padding: 0;
+    max-width: 680px;
+}
+
+.entry-row {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.entry-row:first-child { padding-top: 0; }
+
+.entry-row-title a,
+.series-part-body .entry-row-title a {
+    text-decoration: none;
+}
+
+.entry-row-title a:hover { text-decoration: underline; }
+
+.entry-row-summary {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 0.95rem;
+    margin: 0.2rem 0 0;
+}
+
+.entry-row-detail {
+    font-size: 0.8rem;
+    margin: 0.15rem 0 0;
+}
+
+/* Series parts */
+.series-part {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.series-part-number {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 0.8rem;
+    padding-top: 0.15rem;
+}
+
+.method-note {
+    max-width: 680px;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+.method-note p { color: var(--text-secondary); }
+
+/* Syllabus weeks */
+.week {
+    max-width: 680px;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--border);
+}
+
+.week-title {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+    align-items: baseline;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.week-number {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 400;
+}
+
+.readings,
+.questions {
+    padding-left: 1.25rem;
+}
+
+.readings li,
+.questions li {
+    margin-bottom: 0.4rem;
+}
+
+.intake-mark {
+    display: inline-block;
+    margin-left: 0.5rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.intake-mark:hover { color: var(--text); text-decoration: underline; }
+
+/* Annotations */
+.source-line {
+    font-size: 0.9rem;
+}
+
+.source-listen {
+    margin-left: 0.75rem;
+}
+
+.source-line > :first-child { margin-left: 0; }
+
+.track {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.track-head {
+    display: grid;
+    grid-template-columns: 1.75rem 1fr;
+    column-gap: 0.5rem;
+    align-items: baseline;
+}
+
+.track-number {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.track-title { font-weight: 600; }
+
+.track-artist {
+    grid-column: 2;
+    font-size: 0.85rem;
+}
+
+.track-note {
+    margin: 0.4rem 0 0 2.25rem;
+}
+
+.track-note p:last-child,
+.quote-note p:last-child { margin-bottom: 0; }
+
+.quote {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.quote blockquote {
+    border-left: 2px solid var(--border);
+    padding-left: 1rem;
+    font-style: italic;
+}
+
+.quote blockquote p { color: var(--text); }
+
+.quote-cite {
+    font-size: 0.85rem;
+    margin: 0 0 0.5rem 1rem;
+}
+
+.quote-note { margin-left: 1rem; }
+
+/* Research parts: series navigation and sources */
+.series-nav-where {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+}
+
+.series-nav--bottom {
+    max-width: 680px;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+.series-nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 0.9rem;
+}
+
+.series-nav-next { text-align: left; }
+
+@media (min-width: 600px) {
+    .series-nav-links {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 1.5rem;
+    }
+
+    .series-nav-next { text-align: right; margin-left: auto; }
+}
+
+.sources,
+.entry .method-note {
+    max-width: 680px;
+}
+
+.source-list {
+    padding-left: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.source-list li {
+    margin-bottom: 0.4rem;
+    overflow-wrap: anywhere;
+}
+
+.track-note,
+.quote-note,
+.quote blockquote {
+    font-family: 'Source Serif 4', Georgia, serif;
+}
+
+.series-part .unwritten { color: var(--text-secondary); }
