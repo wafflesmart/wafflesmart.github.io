@@ -6,16 +6,16 @@
 // Checks: every data file matches its schema in schemas/; every tag used is in
 // tags.json; every series referenced exists; slugs are unique; writing entries
 // have a page folder; covers and photos exist; internal href/src links in all
-// *.html files resolve.
+// *.html files resolve; every page's stamped head and sidebar match data/site.json.
 
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { validate, schemaLoader } from './lib/schema.mjs';
 import { MKE, SCHEMAS, SITE_FILE, fileForUrl, readJSON, sourcePaths } from './lib/data.mjs';
+import { chromeContext, htmlPages, isTemplate, stalePages } from './lib/chrome.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const SKIP_DIRS = new Set(['.git', 'node_modules', 'photo-intake', 'docs']);
 const WRITING_SOURCES = ['posts', 'syllabi', 'annotations'];
 
 /** Runs every check. Returns a list of plain-language problems. */
@@ -30,6 +30,7 @@ export function runChecks(root = ROOT) {
   checkPageFolders(root, data, errors);
   checkImages(root, data, errors);
   checkHtmlLinks(root, errors);
+  checkChrome(root, data, errors);
   return errors;
 }
 
@@ -162,24 +163,22 @@ function requireFile(root, path, where, errors) {
 // ---------- HTML links ----------
 
 function checkHtmlLinks(root, errors) {
-  for (const file of htmlFiles(root)) {
-    const page = '/' + relative(root, file).split('\\').join('/');
-    for (const link of internalLinks(readFileSync(file, 'utf8'))) {
-      const url = new URL(link, 'https://site.invalid' + page).pathname;
-      if (!fileForUrl(root, url)) errors.push(`${page.slice(1)}: link "${link}" does not resolve`);
+  for (const page of htmlPages(root)) {
+    const html = readFileSync(join(root, page), 'utf8');
+    for (const link of internalLinks(html)) {
+      if (isTemplate(html) && link.includes('{{')) continue; // placeholder in a scaffolding source
+      const url = new URL(link, 'https://site.invalid/' + page).pathname;
+      if (!fileForUrl(root, url)) errors.push(`${page}: link "${link}" does not resolve`);
     }
   }
 }
 
-function htmlFiles(dir) {
-  const files = [];
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (SKIP_DIRS.has(entry.name)) continue;
-    const full = join(dir, entry.name);
-    if (entry.isDirectory()) files.push(...htmlFiles(full));
-    else if (entry.name.endsWith('.html')) files.push(full);
+/** Every page's stamped head and sidebar must match what the build would write. */
+function checkChrome(root, data, errors) {
+  if (errors.length) return; // stamping needs valid data
+  for (const page of Object.keys(stalePages(root, chromeContext(data)))) {
+    errors.push(`${page}: shared head or sidebar is out of date (run node scripts/build.mjs)`);
   }
-  return files.sort();
 }
 
 /** href/src attribute values that point inside the site. Inline script bodies are skipped. */

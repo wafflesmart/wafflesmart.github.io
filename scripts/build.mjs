@@ -7,11 +7,14 @@
 //   data/index.json  every entry, normalized the same way as MKE.loadAll()
 //   feed.xml         Atom feed of writing entries (drafts marked in the title)
 //   sitemap.xml      nav pages and entry pages that exist on disk
+//   *.html           every page gets the shared head and sidebar stamped in between
+//                    <!-- mke:head --> and <!-- mke:sidebar --> markers (scripts/lib/chrome.mjs)
 
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { MKE, fileForUrl, loadSiteData } from './lib/data.mjs';
+import { chromeContext, htmlPages, stampPage } from './lib/chrome.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -19,17 +22,30 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export function buildOutputs(root = ROOT) {
   const data = loadSiteData(root);
   const entries = MKE.normalizeAll(data);
-  return {
+  const outputs = {
     'data/index.json': JSON.stringify(entries, null, 2) + '\n',
     'feed.xml': atomFeed(data.site, feedEntries(data.site, entries)),
     'sitemap.xml': sitemap(root, data.site, entries),
   };
+  const ctx = chromeContext(data);
+  for (const page of htmlPages(root)) {
+    outputs[page] = stampPage(readFileSync(join(root, page), 'utf8'), page, ctx);
+  }
+  return outputs;
 }
 
+/** Writes the files whose contents changed. Returns their paths. */
 export function writeOutputs(root = ROOT) {
-  const outputs = buildOutputs(root);
-  for (const [path, contents] of Object.entries(outputs)) writeFileSync(join(root, path), contents);
-  return Object.keys(outputs);
+  const written = [];
+  for (const [path, contents] of Object.entries(buildOutputs(root))) {
+    const full = join(root, path);
+    let current = null;
+    try { current = readFileSync(full, 'utf8'); } catch { /* new file */ }
+    if (current === contents) continue;
+    writeFileSync(full, contents);
+    written.push(path);
+  }
+  return written;
 }
 
 // ---------- Atom feed ----------
@@ -122,5 +138,7 @@ function xml(value) {
 // ---------- main ----------
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
-  for (const path of writeOutputs()) console.log(`build: wrote ${path}`);
+  const written = writeOutputs();
+  for (const path of written) console.log(`build: wrote ${path}`);
+  if (!written.length) console.log('build: everything up to date');
 }

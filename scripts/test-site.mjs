@@ -12,6 +12,7 @@ import { validate, schemaLoader } from './lib/schema.mjs';
 import { MKE } from './lib/data.mjs';
 import { runChecks, internalLinks } from './check-site.mjs';
 import { buildOutputs, atomDate, feedTitle } from './build.mjs';
+import { activeNavPath, pageUrl, stampPage, lastUpdated } from './lib/chrome.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const load = schemaLoader(join(ROOT, 'schemas'));
@@ -209,9 +210,68 @@ test('atomDate and feedTitle', () => {
   assert.equal(feedTitle({ title: 'T', status: 'in-progress' }), 'T (in progress)');
 });
 
+// ---------- shared page chrome ----------
+
+const SITE = {
+  title: 'MKE',
+  nav: [{ label: 'Output', path: '/output/' }, { label: 'Tags', path: '/tags/' }],
+};
+const CTX = { site: SITE, updated: '2026-02-14' };
+
+test('pageUrl and activeNavPath', () => {
+  assert.equal(pageUrl('index.html'), '/');
+  assert.equal(pageUrl('about/index.html'), '/about/');
+  assert.equal(pageUrl('output/post.html'), '/output/post.html');
+  assert.equal(activeNavPath(SITE, '/output/x/'), '/output/');
+  assert.equal(activeNavPath(SITE, '/'), null);
+});
+
+test('stampPage adds markers to a plain page, moves shared lines, and is idempotent', () => {
+  const page = [
+    '<!DOCTYPE html>', '<html>', '<head>', '    <meta charset="UTF-8">', '    <title>X</title>',
+    '    <meta name="color-scheme" content="light dark">', '    <meta property="og:url" content="u">',
+    '    <link rel="stylesheet" href="/css/style.css">', '    <style>p{}</style>', '</head>', '<body>',
+    '    <div class="container">', '        <main>hi</main>', '    </div>', '</body>', '</html>', '',
+  ].join('\n');
+  const once = stampPage(page, 'output/new/index.html', CTX);
+  assert.equal(stampPage(once, 'output/new/index.html', CTX), once);
+  assert.equal((once.match(/css\/style\.css/g) || []).length, 1);
+  assert.match(once, /<!-- mke:head -->[\s\S]*components\.css[\s\S]*<!-- \/mke:head -->[\s\S]*og:url[\s\S]*<style>/);
+  assert.match(once, /href="\/feed.xml"/);
+  assert.match(once, /<div class="container">\n        <!-- mke:sidebar -->/);
+  assert.match(once, /<a href="\/output\/" class="active">Output<\/a>/);
+  assert.match(once, /Updated <time datetime="2026-02-14">Feb 2026<\/time>/);
+  assert.match(once, /<title>X<\/title>/);
+});
+
+test('stampPage replaces an existing block and leaves templates alone', () => {
+  const page = '<head>\n  <!-- mke:head -->\n  old\n  <!-- /mke:head -->\n</head>\n<body>\n  <!-- mke:sidebar -->old<!-- /mke:sidebar -->\n</body>\n';
+  const out = stampPage(page, 'tags/index.html', CTX);
+  assert.doesNotMatch(out, /old/);
+  assert.match(out, /  <link rel="stylesheet" href="\/css\/components.css">/);
+  assert.match(out, /class="active" aria-current="page">Tags/);
+  const template = '<!-- mke:template -->\n<head>\n</head>\n';
+  assert.equal(stampPage(template, 'templates/essay.html', CTX), template);
+});
+
+test('lastUpdated is the newest data date', () => {
+  assert.equal(lastUpdated({ site: {}, posts: [{ slug: 'a', title: 'A', date: '2025-09', updated: '2026-03-02' }] }), '2026-03-02');
+});
+
+test('check-site flags a page whose sidebar was edited by hand', () => {
+  const dir = copyRepo();
+  try {
+    const path = join(dir, 'about/index.html');
+    writeFileSync(path, readFileSync(path, 'utf8').replace('>Captures<', '>Photos<'));
+    assert.match(runChecks(dir).join('\n'), /about\/index.html: shared head or sidebar is out of date/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 function copyRepo() {
   const dir = mkdtempSync(join(tmpdir(), 'mke-check-'));
-  for (const path of ['data', 'schemas', 'js', 'css', 'output', 'captures', 'intake', 'photos', 'tags', 'about', 'index.html', 'tags.json']) {
+  for (const path of ['data', 'schemas', 'js', 'css', 'output', 'captures', 'intake', 'photos', 'tags', 'about', 'index.html', '404.html', 'tags.json', 'feed.xml', 'favicon.svg', 'apple-touch-icon.png']) {
     cpSync(join(ROOT, path), join(dir, path), { recursive: true });
   }
   return dir;
