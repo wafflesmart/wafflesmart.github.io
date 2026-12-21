@@ -1,0 +1,31 @@
+[
+  {
+    "slug": "world-by-the-slice",
+    "type": "series",
+    "title": "World by the Slice",
+    "date": "2026-12",
+    "status": "idea",
+    "summary": "The world in six 50-year slices, from 1730 to 2030.",
+    "tags": ["history"],
+    "parts": [
+      { "part": 1, "title": "1730 to 1780", "years": [1730, 1780], "status": "idea" },
+      { "part": 2, "title": "1780 to 1830", "years": [1780, 1830], "status": "idea" },
+      { "part": 3, "title": "1830 to 1880", "years": [1830, 1880], "status": "idea" },
+      { "part": 4, "title": "1880 to 1930", "years": [1880, 1930], "status": "idea" },
+      { "part": 5, "title": "1930 to 1980", "years": [1930, 1980], "status": "idea" },
+      { "part": 6, "title": "1980 to 2030", "years": [1980, 2030], "status": "idea" }
+    ]
+  },
+  {
+    "slug": "thinking-historically",
+    "type": "series",
+    "title": "Thinking Historically",
+    "date": "2025-09",
+    "status": "in-progress",
+    "summary": "Notes on reading the present through the past.",
+    "tags": ["history"],
+    "parts": [
+      { "part": 1, "title": "Thinking Historically 01.", "slug": "thinking-historically-01", "status": "in-progress" }
+    ]
+  }
+]

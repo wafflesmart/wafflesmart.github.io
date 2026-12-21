@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wafflesmart.github.io/schemas/tags.schema.json",
+  "title": "Tags",
+  "description": "tags.json: tag key to label, color and description.",
+  "type": "object",
+  "propertyNames": { "$ref": "entry.schema.json#/$defs/slug" },
+  "additionalProperties": {
+    "type": "object",
+    "required": ["label", "color"],
+    "additionalProperties": false,
+    "properties": {
+      "label": { "type": "string", "minLength": 1 },
+      "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+      "description": { "type": "string" }
+    }
+  }
+}
