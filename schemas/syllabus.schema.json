@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wafflesmart.github.io/schemas/syllabus.schema.json",
+  "title": "Syllabus",
+  "description": "data/syllabi.json: imagined courses, week by week.",
+  "type": "array",
+  "items": {
+    "allOf": [{ "$ref": "entry.schema.json" }],
+    "required": ["slug", "type", "title", "date", "status", "weeks"],
+    "properties": {
+      "type": { "const": "syllabus" },
+      "premise": { "type": "string", "description": "What the course is for. Blank lines split paragraphs." },
+      "weeks": { "type": "array", "items": { "$ref": "#/$defs/week" } }
+    }
+  },
+  "$defs": {
+    "week": {
+      "type": "object",
+      "required": ["week", "title"],
+      "additionalProperties": false,
+      "properties": {
+        "week": { "type": "integer", "minimum": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string" },
+        "readings": { "type": "array", "items": { "$ref": "#/$defs/reading" } },
+        "questions": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "reading": {
+      "type": "object",
+      "required": ["title"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "creator": { "type": "string" },
+        "pages": { "type": "string" },
+        "link": { "$ref": "entry.schema.json#/$defs/link" },
+        "intake": { "type": "string", "description": "Title of a matching intake item." }
+      }
+    }
+  }
+}

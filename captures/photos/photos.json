@@ -5,7 +5,17 @@
     "date": "2025-11-25",
     "location": "Berlin",
     "caption": "",
-    "tags": ["berlin"]
+    "tags": [
+      "berlin"
+    ],
+    "thumb": "thumbs/file-00001.jpg",
+    "display": "display/file-00001.jpg",
+    "width": 1325,
+    "height": 2000,
+    "thumbWidth": 397,
+    "thumbHeight": 600,
+    "sourceSha256": "07f750d9cf9f541a679565ebe5757968f06e3c9486ee9c7213b01f85dee1dcde",
+    "status": "published"
   },
   {
     "file": "File 00002.jpeg",
@@ -13,7 +23,17 @@
     "date": "2025-11-25",
     "location": "Berlin",
     "caption": "",
-    "tags": ["berlin"]
+    "tags": [
+      "berlin"
+    ],
+    "thumb": "thumbs/file-00002.jpg",
+    "display": "display/file-00002.jpg",
+    "width": 2000,
+    "height": 1325,
+    "thumbWidth": 600,
+    "thumbHeight": 397,
+    "sourceSha256": "c295171922135c1a1e1df08223e825ba59a68057793bbae00039886c4d590054",
+    "status": "published"
   },
   {
     "file": "File 00003.jpeg",
@@ -21,7 +41,17 @@
     "date": "2025-11-25",
     "location": "Berlin",
     "caption": "",
-    "tags": ["berlin"]
+    "tags": [
+      "berlin"
+    ],
+    "thumb": "thumbs/file-00003.jpg",
+    "display": "display/file-00003.jpg",
+    "width": 1325,
+    "height": 2000,
+    "thumbWidth": 397,
+    "thumbHeight": 600,
+    "sourceSha256": "555aecab914319425a8d2314bc24feb9e56cad81551d349060db04dd0b3c24bc",
+    "status": "published"
   },
   {
     "file": "File 00004.jpeg",
@@ -29,7 +59,17 @@
     "date": "2025-11-25",
     "location": "Berlin",
     "caption": "",
-    "tags": ["berlin"]
+    "tags": [
+      "berlin"
+    ],
+    "thumb": "thumbs/file-00004.jpg",
+    "display": "display/file-00004.jpg",
+    "width": 1325,
+    "height": 2000,
+    "thumbWidth": 397,
+    "thumbHeight": 600,
+    "sourceSha256": "19f5bba20a09c0e4170815dd50f6fe57b89b341b2031967c9ab305ff8a624eb9",
+    "status": "published"
   },
   {
     "file": "File 00005.jpeg",
@@ -37,7 +77,17 @@
     "date": "2025-11-25",
     "location": "Berlin",
     "caption": "",
-    "tags": ["berlin"]
+    "tags": [
+      "berlin"
+    ],
+    "thumb": "thumbs/file-00005.jpg",
+    "display": "display/file-00005.jpg",
+    "width": 1325,
+    "height": 2000,
+    "thumbWidth": 397,
+    "thumbHeight": 600,
+    "sourceSha256": "b95814e900ec8391c90769d580e06cb2637662333cc35e9b265bfc43dc84ba7a",
+    "status": "published"
   },
   {
     "file": "File 00006.jpeg",
@@ -45,7 +95,17 @@
     "date": "2025-11-25",
     "location": "Paris",
     "caption": "",
-    "tags": ["paris"]
+    "tags": [
+      "paris"
+    ],
+    "thumb": "thumbs/file-00006.jpg",
+    "display": "display/file-00006.jpg",
+    "width": 2000,
+    "height": 1325,
+    "thumbWidth": 600,
+    "thumbHeight": 397,
+    "sourceSha256": "0d05f0ef5ca7df1dfc5134f021804594acc61a22dafd14096e8e26f6bcd954fb",
+    "status": "published"
   },
   {
     "file": "File 00007.jpeg",
@@ -53,7 +113,17 @@
     "date": "2025-11-25",
     "location": "Paris",
     "caption": "",
-    "tags": ["paris"]
+    "tags": [
+      "paris"
+    ],
+    "thumb": "thumbs/file-00007.jpg",
+    "display": "display/file-00007.jpg",
+    "width": 2000,
+    "height": 1325,
+    "thumbWidth": 600,
+    "thumbHeight": 397,
+    "sourceSha256": "a2b32081436b46068354e07c8ab0e0918cfec9ac6cb96c221fc6435453816e3e",
+    "status": "published"
   },
   {
     "file": "File 00008.jpeg",
@@ -61,7 +131,17 @@
     "date": "2025-11-25",
     "location": "Paris",
     "caption": "",
-    "tags": ["paris"]
+    "tags": [
+      "paris"
+    ],
+    "thumb": "thumbs/file-00008.jpg",
+    "display": "display/file-00008.jpg",
+    "width": 2000,
+    "height": 1325,
+    "thumbWidth": 600,
+    "thumbHeight": 397,
+    "sourceSha256": "196a7e7efd4c7465e5e014d897bd9d7e63cd9d728a548587e683e5904f362eea",
+    "status": "published"
   },
   {
     "file": "File 00009.jpeg",
@@ -69,7 +149,17 @@
     "date": "2025-11-25",
     "location": "Paris",
     "caption": "",
-    "tags": ["paris"]
+    "tags": [
+      "paris"
+    ],
+    "thumb": "thumbs/file-00009.jpg",
+    "display": "display/file-00009.jpg",
+    "width": 2000,
+    "height": 1325,
+    "thumbWidth": 600,
+    "thumbHeight": 397,
+    "sourceSha256": "e7786e4b1e858e3b891ac324b79124b30be51040ec9ca5a77779d4b40913048f",
+    "status": "published"
   },
   {
     "file": "File 00010.jpeg",
@@ -77,6 +167,16 @@
     "date": "2025-11-25",
     "location": "Paris",
     "caption": "",
-    "tags": ["paris"]
+    "tags": [
+      "paris"
+    ],
+    "thumb": "thumbs/file-00010.jpg",
+    "display": "display/file-00010.jpg",
+    "width": 1325,
+    "height": 2000,
+    "thumbWidth": 397,
+    "thumbHeight": 600,
+    "sourceSha256": "dd68968c826d40bf1b61bcd862c7bae1f38cc4a08b4f72f0c056574163cc22b4",
+    "status": "published"
   }
 ]

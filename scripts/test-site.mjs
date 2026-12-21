@@ -1,0 +1,278 @@
+#!/usr/bin/env node
+// Tests for js/site.js, the schema validator, check-site and build.
+//   node scripts/test-site.mjs     (or: node --test scripts/test-site.mjs)
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { cpSync, mkdtempSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { validate, schemaLoader } from './lib/schema.mjs';
+import { MKE } from './lib/data.mjs';
+import { runChecks, internalLinks } from './check-site.mjs';
+import { buildOutputs, atomDate, feedTitle } from './build.mjs';
+import { activeNavPath, pageUrl, stampPage, lastUpdated } from './lib/chrome.mjs';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const load = schemaLoader(join(ROOT, 'schemas'));
+
+// ---------- js/site.js ----------
+
+test('formatDate handles year, month and day precision', () => {
+  assert.equal(MKE.formatDate('2026'), '2026');
+  assert.equal(MKE.formatDate('2026-01'), 'Jan 2026');
+  assert.equal(MKE.formatDate('2026-01-05'), 'Jan 5, 2026');
+  assert.equal(MKE.formatDate('2025-12-31'), 'Dec 31, 2025');
+});
+
+test('formatDate passes old or odd values through', () => {
+  assert.equal(MKE.formatDate('Jan 2026'), 'Jan 2026');
+  assert.equal(MKE.formatDate(''), '');
+  assert.equal(MKE.formatDate(null), '');
+  assert.equal(MKE.formatDate('2026-13'), '2026-13');
+});
+
+test('toISODate and normalizeStatus accept old values', () => {
+  assert.equal(MKE.toISODate('Jan 2026'), '2026-01');
+  assert.equal(MKE.toISODate('Sep 2025'), '2025-09');
+  assert.equal(MKE.toISODate('2025-09'), '2025-09');
+  assert.equal(MKE.normalizeStatus('in progress'), 'in-progress');
+});
+
+test('escapeHTML escapes markup', () => {
+  assert.equal(MKE.escapeHTML('<a href="x">&\'</a>'), '&lt;a href=&quot;x&quot;&gt;&amp;&#39;&lt;/a&gt;');
+});
+
+test('normalizeAll tolerates old post fields and sorts newest first', () => {
+  const entries = MKE.normalizeAll({
+    site: {},
+    posts: [
+      { slug: 'old', title: 'Old', date: 'Sep 2025', status: 'in progress', description: 'From description' },
+      { slug: 'new', type: 'research', title: 'New', date: '2026-01', status: 'draft', summary: 'S' },
+    ],
+    photos: [
+      { file: 'A B.jpeg', date: '2025-11-25', tags: ['berlin'], thumb: 'thumbs/a b.jpg', display: 'display/a b.jpg', width: 2000, height: 1325 },
+      { file: 'C.jpeg', date: '2025-12-01', status: 'draft' },
+    ],
+    intake: [{ type: 'book', title: 'A Book', cover: 'a.jpg', status: 'finished' }],
+  });
+  assert.deepEqual(entries.map((e) => e.slug), ['new', 'a-b-jpeg', 'old', 'a-book']);
+  const old = entries.find((e) => e.slug === 'old');
+  assert.equal(old.type, 'essay');
+  assert.equal(old.date, '2025-09');
+  assert.equal(old.status, 'in-progress');
+  assert.equal(old.summary, 'From description');
+  assert.equal(old.url, '/output/old/');
+  assert.equal(entries[1].thumb, '/photos/thumbs/a%20b.jpg');
+  assert.equal(entries[1].display, '/photos/display/a%20b.jpg');
+  assert.equal(entries[1].width, 2000);
+  assert.equal(entries[1].summary, 'Nov 2025');
+  assert.equal(entries[3].thumb, '/intake/covers/a.jpg');
+  assert.deepEqual(Object.keys(MKE.byTag(entries)), ['berlin']);
+});
+
+test('normalizeAll includes published bookshelf photos', () => {
+  const entries = MKE.normalizeAll({
+    site: { types: { bookshelf: { path: '/photos/bookshelf/', label: 'Bookshelf' } } },
+    bookshelf: [
+      { id: 'shelf-1', file: 'IMG_1.HEIC', date: '2026-02-03', tags: ['bookshelf'], status: 'published',
+        thumb: 'thumbs/shelf-1.jpg', display: 'display/shelf-1.jpg' },
+      { id: 'shelf-2', file: 'IMG_2.HEIC', date: '2026-02-04', tags: ['bookshelf'], status: 'draft' },
+    ],
+  });
+  assert.equal(entries.length, 1);
+  const shelf = entries[0];
+  assert.equal(shelf.type, 'bookshelf');
+  assert.equal(shelf.slug, 'shelf-1');
+  assert.equal(shelf.title, 'Bookshelf, Feb 2026');
+  assert.equal(shelf.thumb, '/photos/bookshelf/thumbs/shelf-1.jpg');
+  assert.equal(shelf.url, '/photos/bookshelf/display/shelf-1.jpg');
+  assert.deepEqual(Object.keys(MKE.byTag(entries)), ['bookshelf']);
+});
+
+test('statusText and tagUrl', () => {
+  assert.equal(MKE.statusText('in progress'), 'In progress');
+  assert.equal(MKE.statusText('odd'), 'odd');
+  assert.equal(MKE.tagUrl('cold-war'), '/tags/?tag=cold-war');
+});
+
+// ---------- validator ----------
+
+test('validator accepts the real data files', () => {
+  const site = JSON.parse(readFileSync(join(ROOT, 'data/site.json'), 'utf8'));
+  assert.deepEqual(validate(load('site.schema.json'), site, load), []);
+  const posts = JSON.parse(readFileSync(join(ROOT, 'output/posts.json'), 'utf8'));
+  assert.deepEqual(validate(load('writing.schema.json'), posts, load), []);
+});
+
+test('validator reports bad values with paths', () => {
+  const bad = [{ slug: 'Bad Slug', type: 'essay', title: 'T', date: 'Jan 2026', status: 'done', tags: ['a', 'a'] }];
+  const errors = validate(load('writing.schema.json'), bad, load);
+  assert.ok(errors.some((e) => e.startsWith('$[0].slug:')), errors.join('\n'));
+  assert.ok(errors.some((e) => e.startsWith('$[0].date:')));
+  assert.ok(errors.some((e) => e.startsWith('$[0].status:')));
+  assert.ok(errors.some((e) => e.startsWith('$[0].tags[1]: duplicate')));
+});
+
+test('validator handles required, additionalProperties, const and anyOf', () => {
+  const schema = {
+    type: 'object',
+    required: ['a'],
+    additionalProperties: false,
+    properties: { a: { const: 1 }, b: { anyOf: [{ type: 'string' }, { type: 'integer' }] } },
+  };
+  assert.deepEqual(validate(schema, { a: 1, b: 'x' }), []);
+  assert.deepEqual(validate(schema, { b: true, c: 1 }), [
+    '$: missing required field "a"',
+    '$.b: does not match any allowed shape',
+    '$.c: is not an allowed field',
+  ]);
+});
+
+test('validator refuses unsupported keywords instead of ignoring them', () => {
+  assert.throws(() => validate({ if: {} }, 1), /unsupported schema keyword "if"/);
+});
+
+// ---------- check-site ----------
+
+test('check-site passes on the repo', () => {
+  assert.deepEqual(runChecks(ROOT), []);
+});
+
+test('check-site finds unknown tags, series, missing pages and broken links', () => {
+  const dir = copyRepo();
+  try {
+    const posts = JSON.parse(readFileSync(join(dir, 'output/posts.json'), 'utf8'));
+    posts.push({ slug: 'ghost', type: 'essay', title: 'Ghost', date: '2026', status: 'draft', tags: ['nope'], series: 'missing' });
+    writeFileSync(join(dir, 'output/posts.json'), JSON.stringify(posts));
+    writeFileSync(join(dir, 'broken.html'), '<a href="/nowhere/">x</a><img src="pic.png">');
+    const errors = runChecks(dir).join('\n');
+    assert.match(errors, /tag "nope" is not in tags.json/);
+    assert.match(errors, /series "missing" is not in data\/series.json/);
+    assert.match(errors, /page \/output\/ghost\/ does not exist/);
+    assert.match(errors, /broken.html: link "\/nowhere\/" does not resolve/);
+    assert.match(errors, /broken.html: link "pic.png" does not resolve/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('check-site wants thumb and display copies for published photos', () => {
+  const dir = copyRepo();
+  try {
+    const path = join(dir, 'captures/photos/photos.json');
+    const photos = JSON.parse(readFileSync(path, 'utf8'));
+    delete photos[0].display;
+    photos[1].thumb = 'thumbs/missing.jpg';
+    photos.push({ file: 'New.jpeg', date: '2026-01-01', status: 'draft' });
+    writeFileSync(path, JSON.stringify(photos));
+    const errors = runChecks(dir).join('\n');
+    assert.match(errors, /photos.json\[0\]: published photo has no display/);
+    assert.match(errors, /photos.json\[1\]: file photos\/thumbs\/missing.jpg does not exist/);
+    assert.doesNotMatch(errors, /New.jpeg/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('internalLinks skips external links and inline scripts', () => {
+  const html = '<a href="https://x.com">a</a><a href="#top">b</a><a href="/ok/">c</a>' +
+    '<script src="/js/site.js"></script><script>var s = \' src="/fake"\';</script>';
+  assert.deepEqual(internalLinks(html), ['/ok/', '/js/site.js']);
+});
+
+// ---------- build ----------
+
+test('build is deterministic and matches the committed files', () => {
+  const first = buildOutputs(ROOT);
+  assert.deepEqual(buildOutputs(ROOT), first);
+  for (const [path, contents] of Object.entries(first)) {
+    assert.equal(readFileSync(join(ROOT, path), 'utf8'), contents, `${path} is stale: run node scripts/build.mjs`);
+  }
+});
+
+test('build output has the expected shape', () => {
+  const out = buildOutputs(ROOT);
+  const entries = JSON.parse(out['data/index.json']);
+  for (const e of entries) {
+    for (const key of ['type', 'title', 'date', 'url', 'tags', 'status', 'summary', 'thumb']) assert.ok(key in e, key);
+  }
+  assert.match(out['feed.xml'], /<feed xmlns="http:\/\/www.w3.org\/2005\/Atom">/);
+  assert.match(out['feed.xml'], /\(draft\)<\/title>/);
+  assert.match(out['sitemap.xml'], /<loc>https:\/\/wafflesmart.github.io\/output\/<\/loc>/);
+});
+
+test('atomDate and feedTitle', () => {
+  assert.equal(atomDate('2026'), '2026-01-01T00:00:00Z');
+  assert.equal(atomDate('2026-03-04'), '2026-03-04T00:00:00Z');
+  assert.equal(feedTitle({ title: 'T', status: 'published' }), 'T');
+  assert.equal(feedTitle({ title: 'T', status: 'in-progress' }), 'T (in progress)');
+});
+
+// ---------- shared page chrome ----------
+
+const SITE = {
+  title: 'MKE',
+  nav: [{ label: 'Output', path: '/output/' }, { label: 'Tags', path: '/tags/' }],
+};
+const CTX = { site: SITE, updated: '2026-02-14' };
+
+test('pageUrl and activeNavPath', () => {
+  assert.equal(pageUrl('index.html'), '/');
+  assert.equal(pageUrl('about/index.html'), '/about/');
+  assert.equal(pageUrl('output/post.html'), '/output/post.html');
+  assert.equal(activeNavPath(SITE, '/output/x/'), '/output/');
+  assert.equal(activeNavPath(SITE, '/'), null);
+});
+
+test('stampPage adds markers to a plain page, moves shared lines, and is idempotent', () => {
+  const page = [
+    '<!DOCTYPE html>', '<html>', '<head>', '    <meta charset="UTF-8">', '    <title>X</title>',
+    '    <meta name="color-scheme" content="light dark">', '    <meta property="og:url" content="u">',
+    '    <link rel="stylesheet" href="/css/style.css">', '    <style>p{}</style>', '</head>', '<body>',
+    '    <div class="container">', '        <main>hi</main>', '    </div>', '</body>', '</html>', '',
+  ].join('\n');
+  const once = stampPage(page, 'output/new/index.html', CTX);
+  assert.equal(stampPage(once, 'output/new/index.html', CTX), once);
+  assert.equal((once.match(/css\/style\.css/g) || []).length, 1);
+  assert.match(once, /<!-- mke:head -->[\s\S]*components\.css[\s\S]*<!-- \/mke:head -->[\s\S]*og:url[\s\S]*<style>/);
+  assert.match(once, /href="\/feed.xml"/);
+  assert.match(once, /<div class="container">\n        <!-- mke:sidebar -->/);
+  assert.match(once, /<a href="\/output\/" class="active">Output<\/a>/);
+  assert.match(once, /Updated <time datetime="2026-02-14">Feb 2026<\/time>/);
+  assert.match(once, /<title>X<\/title>/);
+});
+
+test('stampPage replaces an existing block and leaves templates alone', () => {
+  const page = '<head>\n  <!-- mke:head -->\n  old\n  <!-- /mke:head -->\n</head>\n<body>\n  <!-- mke:sidebar -->old<!-- /mke:sidebar -->\n</body>\n';
+  const out = stampPage(page, 'tags/index.html', CTX);
+  assert.doesNotMatch(out, /old/);
+  assert.match(out, /  <link rel="stylesheet" href="\/css\/components.css">/);
+  assert.match(out, /class="active" aria-current="page">Tags/);
+  const template = '<!-- mke:template -->\n<head>\n</head>\n';
+  assert.equal(stampPage(template, 'templates/essay.html', CTX), template);
+});
+
+test('lastUpdated is the newest data date', () => {
+  assert.equal(lastUpdated({ site: {}, posts: [{ slug: 'a', title: 'A', date: '2025-09', updated: '2026-03-02' }] }), '2026-03-02');
+});
+
+test('check-site flags a page whose sidebar was edited by hand', () => {
+  const dir = copyRepo();
+  try {
+    const path = join(dir, 'about/index.html');
+    writeFileSync(path, readFileSync(path, 'utf8').replace('>Captures<', '>Photos<'));
+    assert.match(runChecks(dir).join('\n'), /about\/index.html: shared head or sidebar is out of date/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+function copyRepo() {
+  const dir = mkdtempSync(join(tmpdir(), 'mke-check-'));
+  for (const path of ['data', 'schemas', 'js', 'css', 'output', 'captures', 'intake', 'photos', 'tags', 'about', 'index.html', '404.html', 'tags.json', 'feed.xml', 'favicon.svg', 'apple-touch-icon.png']) {
+    cpSync(join(ROOT, path), join(dir, path), { recursive: true });
+  }
+  return dir;
+}

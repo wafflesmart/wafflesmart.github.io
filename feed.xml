@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>MKE</title>
+  <subtitle>Placeholder: a one-line description of the site goes here.</subtitle>
+  <id>https://wafflesmart.github.io/</id>
+  <link href="https://wafflesmart.github.io/"/>
+  <link rel="self" href="https://wafflesmart.github.io/feed.xml"/>
+  <updated>2026-01-01T00:00:00Z</updated>
+  <author><name>MKE</name></author>
+  <rights>CC BY-NC 4.0</rights>
+  <entry>
+    <title>Under Construction (draft)</title>
+    <id>https://wafflesmart.github.io/output/under-construction/</id>
+    <link href="https://wafflesmart.github.io/output/under-construction/"/>
+    <updated>2026-01-01T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>Under Construction 02 (draft)</title>
+    <id>https://wafflesmart.github.io/output/under-construction-02/</id>
+    <link href="https://wafflesmart.github.io/output/under-construction-02/"/>
+    <updated>2026-01-01T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>Thinking Historically 01. (in progress)</title>
+    <id>https://wafflesmart.github.io/output/thinking-historically-01/</id>
+    <link href="https://wafflesmart.github.io/output/thinking-historically-01/"/>
+    <updated>2025-09-01T00:00:00Z</updated>
+    <summary>Notes on American domestic unrest, geopolitical tensions, and cultural soul-searching from the Cold War era through the 1980s.</summary>
+    <category term="history"/>
+    <category term="cold-war"/>
+    <category term="culture"/>
+  </entry>
+</feed>

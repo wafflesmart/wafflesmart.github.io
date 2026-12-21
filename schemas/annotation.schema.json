@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wafflesmart.github.io/schemas/annotation.schema.json",
+  "title": "Annotation",
+  "description": "data/annotations.json: a source (playlist, album, book) with a note per item (song, track, quote).",
+  "type": "array",
+  "items": {
+    "allOf": [{ "$ref": "entry.schema.json" }],
+    "required": ["slug", "type", "title", "date", "status", "kind", "source", "notes"],
+    "properties": {
+      "type": { "const": "annotation" },
+      "kind": { "enum": ["playlist", "album", "book", "film", "speech", "quotes"] },
+      "intro": { "type": "string", "description": "Why this exists. Blank lines split paragraphs." },
+      "source": {
+        "type": "object",
+        "required": ["title"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "creator": { "type": "string" },
+          "link": { "$ref": "entry.schema.json#/$defs/link" },
+          "spotify": { "type": "string", "pattern": "^https://open\\.spotify\\.com/" },
+          "cover": { "type": "string" },
+          "intake": { "type": "string", "description": "Title of a matching intake item." }
+        }
+      },
+      "notes": { "type": "array", "items": { "$ref": "#/$defs/note" } }
+    }
+  },
+  "$defs": {
+    "note": {
+      "type": "object",
+      "required": ["item", "note"],
+      "additionalProperties": false,
+      "properties": {
+        "item": { "type": "string", "minLength": 1, "description": "Song title, track, or the quote itself." },
+        "creator": { "type": "string" },
+        "where": { "type": "string", "description": "Page, timestamp or track number." },
+        "link": { "$ref": "entry.schema.json#/$defs/link" },
+        "intake": { "type": "string", "description": "Title of a matching intake item (for a quote from a book)." },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wafflesmart.github.io/schemas/intake.schema.json",
+  "title": "Intake",
+  "description": "intake/intake.json: books, music, films, videos and speeches. cover is a file name in intake/covers/.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["type", "title", "status"],
+    "properties": {
+      "slug": { "$ref": "entry.schema.json#/$defs/slug" },
+      "type": { "enum": ["book", "music", "movie", "video", "speech", "playlist", "article", "podcast"] },
+      "title": { "type": "string", "minLength": 1 },
+      "creator": { "type": "string" },
+      "cover": { "type": "string" },
+      "link": { "$ref": "entry.schema.json#/$defs/link" },
+      "comment": { "type": "string" },
+      "status": { "enum": ["finished", "reading", "reference", "queued", "want"] },
+      "date": { "$ref": "entry.schema.json#/$defs/isoDate" },
+      "tags": { "$ref": "entry.schema.json#/$defs/tagList" }
+    }
+  }
+}

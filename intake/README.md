@@ -40,6 +40,8 @@ To add items to your Intake feed:
 
 ## Cover Images
 
-Upload cover images to `/intake/covers/` folder:
+If you photographed the cover yourself, use the intake script instead (`npm --prefix scripts run intake:covers`). It strips metadata, resizes, and adds the entry here after you approve it. See `photo-intake/README.md`.
+
+Otherwise upload cover images to `/intake/covers/` folder:
 - Book covers and movie posters: portrait orientation
 - Album covers: square format
