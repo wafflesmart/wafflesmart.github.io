@@ -43,3 +43,28 @@ tags page, feeds, and search.
    `scripts/new.mjs` to scaffold one; status labels and a quiet draft notice.
 5. Tags across all content types on the tags page.
 6. CI: a free GitHub Actions check that runs the validator and photo check on PRs.
+
+## What exists now (Dec 21 2026)
+
+- **Photos.** Captures are served only as `photos/thumbs/` and `photos/display/` copies.
+  The catalog's `file` is the original's name and is never served. Bookshelf photos use the
+  same format in `photos/bookshelf/bookshelf.json` (empty until the first approved photo) and
+  become `bookshelf` entries that link to their display copy. Drafts are never shown.
+- **Content model.** `js/site.js` (`window.MKE`) turns every data file into one entry list:
+  `type, kind, slug, title, date, url, tags, status, summary, thumb, display, width, height,
+  series, part`. `data/index.json` is the same list, written by the build.
+- **Shared page parts.** `scripts/build.mjs` writes the head block and sidebar into every
+  page between `mke:head` and `mke:sidebar` markers (code in `scripts/lib/chrome.mjs`). The
+  menu comes from `data/site.json` `nav`; the "Updated" date is the newest data date, so the
+  build gives the same output every time. Pages marked `<!-- mke:template -->` are skipped.
+- **Checks.** `check-site` validates data against `schemas/`, tags, series, page folders,
+  photo copies, internal links, and that every page's shared parts are current.
+  `test-site` has tests for all of it. `.github/workflows/check.yml` runs everything on
+  pull requests and pushes, Node 22, no deploy.
+- **Tags.** `/tags/` lists every tag with writing, research, series, photos, bookshelf and
+  intake grouped by type (labels from `data/site.json` `types`). `/tags/?tag=<key>` shows one.
+- **Pages.** Output list, home page and `output/post.html` use the shared status labels;
+  `post.html` sets its title, description and share tags from the post's data.
+
+Still to do: page templates and `scripts/new.mjs` (piece 4, in progress elsewhere), a page
+that shows bookshelf photos, and the site description in `data/site.json` (placeholder).

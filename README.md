@@ -10,12 +10,13 @@ site itself. GitHub Pages serves the files exactly as they are in this repo.
 - `output/` - writing (list in `output/posts.json`, one folder per piece)
 - `captures/` - photographs, grouped by place (`captures/photos/photos.json`)
 - `intake/` - books, videos and other things taken in (`intake/intake.json`)
-- `tags/` and `tags.json` - the tags page and the tag names and colors
+- `tags/` and `tags.json` - the tags page (everything with a tag, any type; `/tags/?tag=berlin` for one tag) and the tag names and colors
 - `about/` - the about page
-- `photos/` - published photo copies (thumbnails and display size, metadata removed)
+- `photos/` - published photo copies (thumbnails and display size, metadata removed); bookshelf photos in `photos/bookshelf/`
 - `data/`, `schemas/` - shared site settings, series list, and the rules each data file must follow
 - `js/site.js`, `css/components.css` - shared page helpers and small shared styles
 - `scripts/` - local helper scripts (photo intake, site check, build)
+- `.github/workflows/check.yml` - runs the checks on GitHub
 - `photo-intake/` - where new photos wait for approval (originals never get committed)
 - `css/style.css` - the main styling, including dark mode
 - `404.html` - the "Nothing here." page
@@ -36,10 +37,33 @@ pages load their data files from the site root.
 ## Checks before a commit
 
 ```bash
-node scripts/check-site.mjs   # data files, tags, links, images
-node scripts/build.mjs        # rebuild data/index.json, feed.xml, sitemap.xml
-node scripts/test-site.mjs
+node scripts/build.mjs          # rebuild data/index.json, feed.xml, sitemap.xml and the shared page parts
+node scripts/check-site.mjs     # data files, tags, links, images, shared page parts up to date
+node scripts/test-site.mjs      # tests for the scripts and js/site.js
+npm --prefix scripts test       # photo intake tests (needs npm --prefix scripts install once)
+npm --prefix scripts run check  # no GPS or camera metadata in published images
 ```
+
+GitHub runs the same checks on every pull request and push
+(`.github/workflows/check.yml`). It only checks; it does not publish anything.
+
+### Shared page parts
+
+The sidebar and the shared part of each page's `<head>` (icon, color scheme, style
+sheets, feed link, site name) are written into every page by `node scripts/build.mjs`.
+They sit between marker comments:
+
+```html
+<!-- mke:head --> ... <!-- /mke:head -->
+<!-- mke:sidebar --> ... <!-- /mke:sidebar -->
+```
+
+Do not edit inside the markers. To change the menu, edit `nav` in `data/site.json`
+and run the build. The "Updated" date in the sidebar is the newest date in the data.
+A page's own title, description and share tags stay outside the markers and are
+edited by hand. A new page anywhere in the site gets the markers on the next build.
+A file containing `<!-- mke:template -->` is left alone. If a page's shared parts are
+out of date, `check-site` says so.
 
 ## Adding photos
 
