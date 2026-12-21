@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>MKE</title>
-  <subtitle>Placeholder: a one-line description of the site goes here.</subtitle>
+  <subtitle>Photos, essays, reading notes and research by MKE.</subtitle>
   <id>https://wafflesmart.github.io/</id>
   <link href="https://wafflesmart.github.io/"/>
   <link rel="self" href="https://wafflesmart.github.io/feed.xml"/>
