@@ -118,6 +118,11 @@
             return tag || null;
         }
 
+        // ?tag=constructor must not find Object.prototype members.
+        function own(map, key) {
+            return Object.prototype.hasOwnProperty.call(map, key) ? map[key] : undefined;
+        }
+
         function typeOrder(site, groups) {
             var known = Object.keys((site && site.types) || {});
             var extra = Object.keys(groups).filter(function(t) { return known.indexOf(t) < 0; }).sort();
@@ -165,7 +170,7 @@
         }
 
         function renderSection(tag, entries, tagsMap, site, single) {
-            var info = tagsMap[tag] || {};
+            var info = own(tagsMap, tag) || {};
             var section = MKE.el('section', { class: 'tag-section', id: 'tag-' + tag });
             var heading = MKE.el('h2', {
                 class: 'tag-heading',
@@ -196,13 +201,15 @@
                 renderIndex(byTag, tagsMap, current);
 
                 if (current) {
-                    var label = (tagsMap[current] && tagsMap[current].label) || current;
+                    var info = own(tagsMap, current);
+                    var found = own(byTag, current);
+                    var label = (info && info.label) || current;
                     document.title = label + ' – Tags – ' + (site.title || 'MKE');
                     container.appendChild(MKE.el('p', { class: 'tag-back' }, [MKE.el('a', { href: '/tags/', text: '← All tags' })]));
-                    if (byTag[current]) {
-                        container.appendChild(renderSection(current, byTag[current], tagsMap, site, true));
+                    if (found) {
+                        container.appendChild(renderSection(current, found, tagsMap, site, true));
                     } else {
-                        container.appendChild(MKE.el('p', { class: 'muted', text: tagsMap[current] ? 'Nothing is tagged ' + label + ' yet.' : 'There is no tag called "' + current + '".' }));
+                        container.appendChild(MKE.el('p', { class: 'muted', text: info ? 'Nothing is tagged ' + label + ' yet.' : 'There is no tag called "' + current + '".' }));
                     }
                     return;
                 }
