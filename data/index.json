@@ -1,0 +1,372 @@
+[
+  {
+    "type": "series",
+    "kind": "series",
+    "slug": "world-by-the-slice",
+    "title": "World by the Slice",
+    "date": "2026-12",
+    "url": null,
+    "tags": [
+      "history"
+    ],
+    "status": "idea",
+    "summary": "The world in six 50-year slices, from 1730 to 2030.",
+    "thumb": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "essay",
+    "kind": "essay",
+    "slug": "under-construction",
+    "title": "Under Construction",
+    "date": "2026-01",
+    "url": "/output/under-construction/",
+    "tags": [],
+    "status": "draft",
+    "summary": "",
+    "thumb": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "essay",
+    "kind": "essay",
+    "slug": "under-construction-02",
+    "title": "Under Construction 02",
+    "date": "2026-01",
+    "url": "/output/under-construction-02/",
+    "tags": [],
+    "status": "draft",
+    "summary": "",
+    "thumb": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "file-00001-jpeg",
+    "title": "Capture #001",
+    "date": "2025-11-25",
+    "url": "/captures/",
+    "tags": [
+      "berlin"
+    ],
+    "status": "published",
+    "summary": "Berlin, 11.25 | BER-PAR",
+    "thumb": "/photos/File%2000001.jpeg",
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "file-00002-jpeg",
+    "title": "Capture #002",
+    "date": "2025-11-25",
+    "url": "/captures/",
+    "tags": [
+      "berlin"
+    ],
+    "status": "published",
+    "summary": "Berlin, 11.25 | BER-PAR",
+    "thumb": "/photos/File%2000002.jpeg",
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "file-00003-jpeg",
+    "title": "Capture #003",
+    "date": "2025-11-25",
+    "url": "/captures/",
+    "tags": [
+      "berlin"
+    ],
+    "status": "published",
+    "summary": "Berlin, 11.25 | BER-PAR",
+    "thumb": "/photos/File%2000003.jpeg",
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "file-00004-jpeg",
+    "title": "Capture #004",
+    "date": "2025-11-25",
+    "url": "/captures/",
+    "tags": [
+      "berlin"
+    ],
+    "status": "published",
+    "summary": "Berlin, 11.25 | BER-PAR",
+    "thumb": "/photos/File%2000004.jpeg",
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "file-00005-jpeg",
+    "title": "Capture #005",
+    "date": "2025-11-25",
+    "url": "/captures/",
+    "tags": [
+      "berlin"
+    ],
+    "status": "published",
+    "summary": "Berlin, 11.25 | BER-PAR",
+    "thumb": "/photos/File%2000005.jpeg",
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "file-00006-jpeg",
+    "title": "Capture #006",
+    "date": "2025-11-25",
+    "url": "/captures/",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, 11.25 | BER-PAR",
+    "thumb": "/photos/File%2000006.jpeg",
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "file-00007-jpeg",
+    "title": "Capture #007",
+    "date": "2025-11-25",
+    "url": "/captures/",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, 11.25 | BER-PAR",
+    "thumb": "/photos/File%2000007.jpeg",
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "file-00008-jpeg",
+    "title": "Capture #008",
+    "date": "2025-11-25",
+    "url": "/captures/",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, 11.25 | BER-PAR",
+    "thumb": "/photos/File%2000008.jpeg",
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "file-00009-jpeg",
+    "title": "Capture #009",
+    "date": "2025-11-25",
+    "url": "/captures/",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, 11.25 | BER-PAR",
+    "thumb": "/photos/File%2000009.jpeg",
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "file-00010-jpeg",
+    "title": "Capture #010",
+    "date": "2025-11-25",
+    "url": "/captures/",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, 11.25 | BER-PAR",
+    "thumb": "/photos/File%2000010.jpeg",
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "research",
+    "kind": "research",
+    "slug": "thinking-historically-01",
+    "title": "Thinking Historically 01.",
+    "date": "2025-09",
+    "url": "/output/thinking-historically-01/",
+    "tags": [
+      "history",
+      "cold-war",
+      "culture"
+    ],
+    "status": "in-progress",
+    "summary": "Notes on American domestic unrest, geopolitical tensions, and cultural soul-searching from the Cold War era through the 1980s.",
+    "thumb": null,
+    "series": "thinking-historically",
+    "part": 1
+  },
+  {
+    "type": "series",
+    "kind": "series",
+    "slug": "thinking-historically",
+    "title": "Thinking Historically",
+    "date": "2025-09",
+    "url": "/output/thinking-historically-01/",
+    "tags": [
+      "history"
+    ],
+    "status": "in-progress",
+    "summary": "Notes on reading the present through the past.",
+    "thumb": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "movie",
+    "slug": "2001-a-space-odyssey",
+    "title": "2001: A Space Odyssey",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "culture"
+    ],
+    "status": "finished",
+    "summary": "movie",
+    "thumb": "/intake/covers/2001-space-odyssey.jpg",
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "a-sailor-s-guide-to-earth",
+    "title": "A Sailor's Guide to Earth",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "music"
+    ],
+    "status": "finished",
+    "summary": "music by Sturgill Simpson",
+    "thumb": "/intake/covers/sailors-guide-to-earth.jpg",
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "speech",
+    "slug": "abraham-lincoln-s-lyceum-address",
+    "title": "Abraham Lincoln's Lyceum Address",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history",
+      "politics"
+    ],
+    "status": "finished",
+    "summary": "speech by Abraham Lincoln",
+    "thumb": "/intake/covers/lincoln-lyceum-address.jpg",
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "age-of-revolutions-progress-and-backlash-from-1600-to-the-present",
+    "title": "Age of Revolutions: Progress and Backlash from 1600 to the Present",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history",
+      "politics"
+    ],
+    "status": "finished",
+    "summary": "book by Fareed Zakaria",
+    "thumb": "/intake/covers/age-of-revolutions.jpg",
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "mere-christianity",
+    "title": "Mere Christianity",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "religion"
+    ],
+    "status": "finished",
+    "summary": "book by C.S. Lewis",
+    "thumb": "/intake/covers/mere-christianity.jpg",
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "southernplayalisticadillacmuzik",
+    "title": "Southernplayalisticadillacmuzik",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "music",
+      "culture"
+    ],
+    "status": "finished",
+    "summary": "music by OutKast",
+    "thumb": "/intake/covers/outkast-southernplayalisticadillacmuzik.jpg",
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-lost-peace-leadership-in-a-time-of-horror-and-hope-1945-1953",
+    "title": "The Lost Peace: Leadership in a Time of Horror and Hope, 1945-1953",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history",
+      "cold-war"
+    ],
+    "status": "finished",
+    "summary": "book by Robert Dallek",
+    "thumb": "/intake/covers/lost-peace.jpg",
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "thinking-historically-a-guide-to-statecraft-and-strategy",
+    "title": "Thinking Historically: A Guide to Statecraft and Strategy",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history"
+    ],
+    "status": "finished",
+    "summary": "book by Francis J. Gavin",
+    "thumb": "/intake/covers/thinking-historically.jpg",
+    "series": null,
+    "part": null
+  }
+]

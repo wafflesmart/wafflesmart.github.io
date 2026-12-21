@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wafflesmart.github.io/schemas/entry.schema.json",
+  "title": "Entry",
+  "description": "Fields shared by every item on the site. Other schemas extend this with allOf.",
+  "type": "object",
+  "required": ["type", "title", "date", "status"],
+  "properties": {
+    "slug": { "$ref": "#/$defs/slug" },
+    "type": { "enum": ["essay", "research", "comment", "annotation", "syllabus", "series", "capture", "intake"] },
+    "title": { "type": "string", "minLength": 1 },
+    "date": { "$ref": "#/$defs/isoDate" },
+    "updated": { "$ref": "#/$defs/isoDate" },
+    "status": { "$ref": "#/$defs/status" },
+    "summary": { "type": "string" },
+    "description": { "type": "string", "description": "Old name for summary. Read as a fallback." },
+    "tags": { "$ref": "#/$defs/tagList" },
+    "series": { "$ref": "#/$defs/slug" },
+    "part": { "type": "integer", "minimum": 1 }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "isoDate": { "type": "string", "pattern": "^\\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01]))?)?$" },
+    "status": { "enum": ["idea", "draft", "in-progress", "published"] },
+    "tagList": { "type": "array", "items": { "$ref": "#/$defs/slug" }, "uniqueItems": true },
+    "link": { "type": "string", "pattern": "^(https?://|/)" }
+  }
+}
