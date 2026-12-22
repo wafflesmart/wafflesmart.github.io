@@ -62,6 +62,13 @@
     return el('p', { class: 'muted empty-state', text: text || 'Nothing here yet.' });
   }
 
+  /** An empty section: label its heading and say so. */
+  function underConstruction() {
+    var h1 = document.querySelector('.main h1');
+    if (h1) h1.appendChild(el('span', { class: 'status', text: 'Under construction' }));
+    return empty();
+  }
+
   function notFound(backHref, backText) {
     return [
       el('h1', { text: 'Not found' }),
@@ -220,7 +227,7 @@
       var weeks = (course.weeks || []).length;
       return listRow('course.html?id=' + encodeURIComponent(course.slug), course, weeks ? plural(weeks, 'week') : '');
     });
-    render(rows.length ? el('ul', { class: 'entry-list' }, rows) : empty());
+    render(rows.length ? el('ul', { class: 'entry-list' }, rows) : underConstruction());
   }
 
   function reading(r) {
@@ -279,7 +286,7 @@
       var detail = [KIND_LABELS[a.kind] || a.kind, count ? plural(count, noun) : ''].filter(Boolean).join(', ');
       return listRow('playlist.html?id=' + encodeURIComponent(a.slug), a, detail);
     });
-    render(rows.length ? el('ul', { class: 'entry-list' }, rows) : empty());
+    render(rows.length ? el('ul', { class: 'entry-list' }, rows) : underConstruction());
   }
 
   function sourceLine(a) {

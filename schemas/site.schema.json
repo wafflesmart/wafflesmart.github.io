@@ -46,6 +46,19 @@
         }
       }
     },
+    "underConstruction": {
+      "type": "array",
+      "description": "Things still to come, listed at the foot of the home page. Remove one when it is ready.",
+      "items": {
+        "type": "object",
+        "required": ["label"],
+        "additionalProperties": false,
+        "properties": {
+          "label": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "pattern": "^/" }
+        }
+      }
+    },
     "research": {
       "type": "object",
       "required": ["label", "path"],

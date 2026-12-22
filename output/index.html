@@ -41,7 +41,7 @@
             <h1>Output</h1>
             <p class="page-links">
                 <a href="/series/" id="research-link">Series</a>
-                <a href="/syllabi/" id="syllabi-link" hidden>Syllabi</a>
+                <span><a href="/syllabi/">Syllabi</a><span class="status" id="syllabi-status" hidden>Under construction</span></span>
                 <a href="/tags/">Tags</a>
             </p>
             <ul class="post-list" id="post-list">
@@ -54,8 +54,8 @@
     <script>
         MKE.loadData()
             .then(function(data) {
-                // Syllabi appear once there is one; research can point to another site
-                document.getElementById('syllabi-link').hidden = !(data.syllabi || []).length;
+                // Research can point to another site
+                document.getElementById('syllabi-status').hidden = (data.syllabi || []).length > 0;
                 var research = data.site.research || {};
                 if (research.link) {
                     var researchLink = document.getElementById('research-link');

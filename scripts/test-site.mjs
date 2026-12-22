@@ -12,7 +12,7 @@ import { validate, schemaLoader } from './lib/schema.mjs';
 import { MKE } from './lib/data.mjs';
 import { runChecks, internalLinks } from './check-site.mjs';
 import { buildOutputs, atomDate, feedTitle } from './build.mjs';
-import { homeIntake, homeLines, homePhoto, linkedDescription } from './lib/home.mjs';
+import { homeIntake, homeLines, homePhoto, linkedDescription, underConstructionLines } from './lib/home.mjs';
 import { activeNavPath, pageUrl, stampPage, lastUpdated } from './lib/chrome.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -320,6 +320,12 @@ test('linkedDescription links words to their sections', () => {
   assert.equal(linkedDescription({ description: 'A <b>' }), 'A &lt;b&gt;');
 });
 
+test('underConstructionLines lists what is to come', () => {
+  assert.deepEqual(underConstructionLines({}), []);
+  const [line] = underConstructionLines({ underConstruction: [{ label: 'A', path: '/a/' }, { label: 'b' }, { label: 'c' }] });
+  assert.match(line, /Under construction: <a href="\/a\/">A<\/a>, b and c\./);
+});
+
 test('homePhoto prefers the chosen photo, then the newest landscape', () => {
   const entries = MKE.normalizeAll(HOME);
   assert.equal(homePhoto({}, entries).slug, 'wide-jpg');
@@ -336,7 +342,7 @@ test('homeIntake falls back from reading to newest dated to first', () => {
 
 function copyRepo() {
   const dir = mkdtempSync(join(tmpdir(), 'mke-check-'));
-  for (const path of ['data', 'schemas', 'js', 'css', 'output', 'captures', 'intake', 'photos', 'tags', 'series', 'syllabi', 'about', 'index.html', '404.html', 'tags.json', 'feed.xml', 'favicon.svg', 'apple-touch-icon.png']) {
+  for (const path of ['data', 'schemas', 'js', 'css', 'output', 'captures', 'intake', 'photos', 'tags', 'series', 'syllabi', 'annotations', 'about', 'index.html', '404.html', 'tags.json', 'feed.xml', 'favicon.svg', 'apple-touch-icon.png']) {
     cpSync(join(ROOT, path), join(dir, path), { recursive: true });
   }
   return dir;

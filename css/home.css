@@ -81,13 +81,16 @@
 .home-item h2 a { text-decoration: none; }
 .home-item h2 a:hover { text-decoration: underline; }
 
-.home-item p { margin: 0.35rem 0 0; }
+.home-recent p { margin: 0; }
+.home-item p { margin-top: 0.35rem; }
 
-.home-item .home-detail {
+.home-recent .home-detail {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     font-size: 0.85rem;
     color: var(--text-secondary);
 }
+
+.home-detail a { color: inherit; }
 
 /* ---------- About ---------- */
 

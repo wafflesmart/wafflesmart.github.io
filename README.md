@@ -74,6 +74,8 @@ linked to the sections, then the newest item from Output, Research and Intake. R
 - `home.photo` is the photo's `slug` in `data/index.json`; `home.photoAlt` describes it.
   Remove both to use the newest landscape photo.
 - `home.links` lists words in the site description and the section each one opens.
+- `underConstruction` lists what is still to come, at the foot of the home page. Remove an
+  entry when it is ready.
 - `research` says where research lives. To send readers to another site, add
   `"link": "https://..."` and `"linkText": "..."`. The home page and the Output page follow.
 

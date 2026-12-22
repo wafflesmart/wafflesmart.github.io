@@ -45,6 +45,7 @@ export function homeLines(data) {
     `    <h1 class="statement">${linkedDescription(site)}</h1>`,
     '    <div class="home-recent">',
     ...items.flat().map((line) => '        ' + line),
+    ...underConstructionLines(site).map((line) => '        ' + line),
     '    </div>',
     '</div>',
     '<!-- /mke:home -->',
@@ -61,6 +62,15 @@ export function linkedDescription(site) {
   return description.split(pattern)
     .map((part) => (words.includes(part) ? `<a href="${attr(sectionUrl(site, links[part]))}">${text(part)}</a>` : text(part)))
     .join('');
+}
+
+/** "Under construction: A, b and c." Links the ones that already have a page. */
+export function underConstructionLines(site) {
+  const names = (site.underConstruction || []).map(({ label, path }) =>
+    (path ? `<a href="${attr(path)}">${text(label)}</a>` : text(label)));
+  if (!names.length) return [];
+  const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
+  return [`<p class="home-detail">Under construction: ${list}.</p>`];
 }
 
 /** Research can live on another site; every other section is a page here. */

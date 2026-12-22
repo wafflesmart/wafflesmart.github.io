@@ -23,6 +23,12 @@
       "research": "/series/"
     }
   },
+  "underConstruction": [
+    { "label": "World by the Slice", "path": "/series/?id=world-by-the-slice" },
+    { "label": "syllabi", "path": "/syllabi/" },
+    { "label": "playlist notes", "path": "/annotations/" },
+    { "label": "a bookshelf" }
+  ],
   "research": { "label": "Research", "path": "/series/" },
   "sources": {
     "posts": "/output/posts.json",
