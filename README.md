@@ -60,10 +60,28 @@ They sit between marker comments:
 
 Do not edit inside the markers. To change the menu, edit `nav` in `data/site.json`
 and run the build. The "Updated" date in the sidebar is the newest date in the data.
-A page's own title, description and share tags stay outside the markers and are
+A menu item's `includes` lists other folders that belong to it (series, syllabi and tags sit
+under Output). A page's own title, description and share tags stay outside the markers and are
 edited by hand. A new page anywhere in the site gets the markers on the next build.
 A file containing `<!-- mke:template -->` is left alone. If a page's shared parts are
 out of date, `check-site` says so.
+
+### Home page and About
+
+The build also writes the home page: one photo, the site description with its words
+linked to the sections, then the newest item from Output, Research and Intake. Run it after any data change. In `data/site.json`:
+
+- `home.photo` is the photo's `slug` in `data/index.json`; `home.photoAlt` describes it.
+  Remove both to use the newest landscape photo.
+- `home.links` lists words in the site description and the section each one opens.
+- `underConstruction` lists what is still to come, at the foot of the home page. Remove an
+  entry when it is ready.
+- `research` says where research lives. To send readers to another site, add
+  `"link": "https://..."` and `"linkText": "..."`. The home page and the Output page follow.
+
+Intake shows something marked `reading` first, then the newest dated item, then the first
+in the file. On the About page, spots waiting for Matthew's words are hidden from readers;
+open `/about/?gaps` to see them.
 
 ## Adding photos
 
