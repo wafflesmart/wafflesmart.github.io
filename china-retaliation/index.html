@@ -119,7 +119,9 @@ a{color:var(--econ);overflow-wrap:anywhere}
 <section class="band" id="findings">
 <div class="wrap">
 <h2>What the record shows</h2>
+<div id="key-findings" data-share data-title="How China retaliates: what the record shows" data-image="graphics/key-findings.png" data-data="measures.csv">
 <div class="cards" id="figs"></div>
+</div>
 </div>
 </section>
 
@@ -127,9 +129,11 @@ a{color:var(--econ);overflow-wrap:anywhere}
 <div class="wrap">
 <h2>China's steps, quarter by quarter</h2>
 <p class="note">Each column is one quarter. Colors show the reason each Chinese notice gives. The peak came in 2025, the year of the US-China tariff war.</p>
+<figure id="steps-by-quarter" data-share data-title="China's retaliation steps, quarter by quarter" data-image="graphics/steps-by-quarter.png" data-data="measures.csv" style="margin:0">
 <div class="chart" id="chart" role="img" aria-label="Chinese retaliation steps per quarter, by the reason each notice gives"></div>
 <div class="axis" id="axis"></div>
 <ul class="key" id="gkey"></ul>
+</figure>
 </div>
 </section>
 
@@ -137,8 +141,10 @@ a{color:var(--econ);overflow-wrap:anywhere}
 <div class="wrap">
 <h2>How China responded to each kind of action</h2>
 <p class="note">Each bar is one kind of US or allied action against China. Colors show the strongest Chinese response found.</p>
+<figure id="responses-by-action" data-share data-title="How China responded to each kind of US and allied action" data-image="graphics/responses-by-action.png" data-data="triggers.csv" style="margin:0">
 <div class="ladder" id="ladder"></div>
 <ul class="key" id="lkey"></ul>
+</figure>
 <p class="small">The last two bars repeat actions counted in the bars above them. Nine other actions, such as US Section 301 investigations and a Canadian divestment order, appear in no bar. Political acts, such as arms sales to Taiwan, are left out because they enter the data only when a Chinese notice names them.</p>
 </div>
 </section>
@@ -325,5 +331,6 @@ addEventListener("claude:export",e=>e.detail.setRows("#list",filtered().map(r=>v
 })();
 }
 </script>
+<script src="share.js"></script>
 </body>
 </html>
