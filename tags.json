@@ -2,6 +2,7 @@
   "history": {"label": "History", "color": "#8B7355", "description": "Writing, reading and research about the past."},
   "cold-war": {"label": "Cold War", "color": "#5a7a8a", "description": "The Cold War era, roughly 1945 to 1991."},
   "culture": {"label": "Culture", "color": "#7a5a8a", "description": "Art, music, film and how people live."},
+  "fiction": {"label": "Fiction", "color": "#6a6a6a", "description": "Novels, stories and plays."},
   "berlin": {"label": "Berlin", "color": "#5a8a6a", "description": "Photos and notes from Berlin."},
   "paris": {"label": "Paris", "color": "#8a5a6a", "description": "Photos and notes from Paris."},
   "religion": {"label": "Religion", "color": "#6a7a5a", "description": "Faith, belief and the books about them."},
