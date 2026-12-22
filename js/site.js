@@ -312,11 +312,10 @@
 
   /**
    * Bookshelf photos (photos/bookshelf/bookshelf.json). Paths are relative to
-   * /photos/bookshelf/. There is no bookshelf page yet, so an entry links to its
-   * display copy.
+   * /photos/bookshelf/. They are not shown on a page yet, so an entry links to Intake.
    */
   function bookshelfEntries(photos, site) {
-    var base = typePath(site, 'bookshelf', '/photos/bookshelf/');
+    var base = '/photos/bookshelf/';
     return publishedPhotos(photos).map(function (photo) {
       var date = toISODate(photo.date);
       var display = photoUrl(base, photo.display);
@@ -326,7 +325,7 @@
         slug: photo.id || slugify(photo.file),
         title: photo.caption || ('Bookshelf' + (date ? ', ' + formatDate(date.slice(0, 7)) : '')),
         date: date,
-        url: display,
+        url: typePath(site, 'bookshelf', '/intake/'),
         tags: photo.tags,
         status: photo.status || 'published',
         summary: photo.caption || '',

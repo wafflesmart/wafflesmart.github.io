@@ -1,0 +1,471 @@
+/* The Intake page: shelves and list (js/reading.js, js/shelf-room.mjs). Loads after style.css and components.css. */
+
+.reading-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.reading-head h1 { margin: 0; }
+
+.reading-views {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.reading-toggle {
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.reading-toggle button {
+    padding: 0.4rem 0.8rem;
+    border: 0;
+    background: var(--bg);
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.reading-toggle button[aria-pressed="true"] {
+    background: var(--text);
+    color: var(--bg);
+}
+
+.reading-toggle button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* ---------- the shelves ---------- */
+
+.room-open .main {
+    display: flex;
+    flex-direction: column;
+    max-width: none;
+    height: 100vh;
+    height: 100svh;
+    padding: 1.25rem 0 0;
+}
+
+.room-open .reading-head {
+    margin: 0;
+    padding: 0 1.25rem 1rem 2rem;
+}
+
+.room-open #shelves-view {
+    flex: 1;
+    min-height: 0;
+}
+
+.stage {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    background: #cfccc5;
+}
+
+.room-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    outline: none;
+    cursor: grab;
+    opacity: 0;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    transition: opacity 0.6s;
+}
+
+.is-ready .room-canvas { opacity: 1; }
+.room-canvas:active { cursor: grabbing; }
+.room-canvas:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+
+.stage-status {
+    position: absolute;
+    inset: 45% 0 auto;
+    text-align: center;
+    color: #45423d;
+}
+
+.room-tip {
+    position: absolute;
+    max-width: min(22rem, calc(100% - 1rem));
+    padding: 0.3rem 0.6rem;
+    border-radius: 3px;
+    background: #1a1a1a;
+    color: #f4f1ea;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    transform: translate(-50%, -100%);
+    pointer-events: none;
+}
+
+.stage-places {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.9rem 1.25rem max(0.9rem, env(safe-area-inset-bottom));
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.stage-places::-webkit-scrollbar { display: none; }
+
+.stage-place {
+    flex: none;
+    min-height: 2.5rem;
+    padding: 0 0.95rem;
+    border: 0;
+    border-radius: 3px;
+    background: rgba(20, 19, 18, 0.82);
+    color: #f4f1ea;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.stage-place:hover { background: #000; }
+
+.stage-place:focus-visible,
+.reading-toggle button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+.stage-back { display: none; }
+.is-near .stage-back { display: block; background: #f4f1ea; color: #1a1a1a; }
+.is-near .stage-back:hover { background: #fff; }
+.is-holding .stage-places { visibility: hidden; }
+
+.stage-card {
+    position: absolute;
+    top: 50%;
+    right: 2rem;
+    width: 340px;
+    max-height: calc(100% - 4rem);
+    padding: 1.75rem;
+    overflow-y: auto;
+    border-radius: 4px;
+    /* Not fully opaque: Chromium drops part of the canvas behind an opaque full-width card. */
+    background: color-mix(in srgb, var(--bg) 97%, transparent);
+    transform: translateY(-50%);
+}
+
+/* ---------- controls ---------- */
+
+.reading-controls .intake-filters {
+    margin-bottom: 0.6rem;
+}
+
+.reading-select {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.25rem 1rem 0 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.reading-select select {
+    font: inherit;
+    font-size: 1rem; /* smaller text makes iPhones zoom in on tap */
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 0.3rem 0.4rem;
+}
+
+/* ---------- sections ---------- */
+
+#intake-list > .muted {
+    margin-top: 2rem;
+}
+
+.book-section .page-section-title {
+    margin-top: 2rem;
+}
+
+.book-count {
+    margin-left: 0.5rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+.book-covers,
+.book-rows {
+    list-style: none;
+    padding: 0;
+}
+
+.book-covers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 1.75rem 1.25rem;
+}
+
+.book-covers + .book-rows {
+    margin-top: 2rem;
+}
+
+.book-tile,
+.book-row {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.book-tile:focus-visible,
+.book-row:focus-visible,
+.book-close:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.book-cover {
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 2 / 3;
+    margin-bottom: 0.5rem;
+}
+
+.book-cover img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.book-title,
+.book-creator,
+.book-has-note {
+    display: block;
+    line-height: 1.35;
+}
+
+.book-title {
+    font-size: 0.85rem;
+}
+
+.book-tile .book-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    overflow: hidden;
+}
+
+.book-creator,
+.book-has-note {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+.book-has-note {
+    font-style: italic;
+}
+
+.book-tile:hover .book-title,
+.book-row:hover .book-title {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 2px;
+}
+
+.book-rows {
+    columns: 2;
+    column-gap: 2.5rem;
+}
+
+.book-rows li {
+    break-inside: avoid;
+    border-bottom: 1px solid var(--border);
+}
+
+.book-row {
+    padding: 0.6rem 0;
+}
+
+.book-row .book-title {
+    font-size: 0.95rem;
+}
+
+/* ---------- one book ---------- */
+
+.book-dialog {
+    width: min(40rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 4rem);
+    margin: auto;
+    padding: 2rem;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.book-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.book-close {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    background: none;
+    color: var(--text-secondary);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.book-detail {
+    display: flex;
+    gap: 1.75rem;
+}
+
+.book-detail-cover {
+    flex: 0 0 170px;
+}
+
+.book-detail-cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.book-detail-text {
+    min-width: 0;
+}
+
+.book-detail-text h2 {
+    margin: 0 1.5rem 0.25rem 0;
+    font-size: 1.15rem;
+    line-height: 1.35;
+}
+
+.book-detail-creator {
+    margin-bottom: 0.25rem;
+}
+
+.book-detail-where {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.book-detail-note,
+.book-quotes blockquote {
+    font-family: 'Source Serif 4', Georgia, serif;
+}
+
+.book-guess { font-style: italic; }
+
+.book-detail-note {
+    white-space: pre-line;
+}
+
+.book-quotes figure {
+    margin-bottom: 1rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--border);
+}
+
+.book-quotes figcaption {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.book-detail-text .tag-chips {
+    margin-left: 0;
+    gap: 0.25rem 0.75rem;
+}
+
+/* ---------- phone ---------- */
+
+@media (max-width: 600px) {
+    .book-covers {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem 0.9rem;
+    }
+
+    .book-tile .book-title { font-size: 0.78rem; }
+    .book-tile .book-creator { font-size: 0.72rem; }
+
+    .book-rows { columns: 1; }
+
+    .book-dialog { padding: 2.5rem 1.25rem 1.5rem; }
+
+    .book-detail {
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .book-detail-cover {
+        flex: none;
+        width: 140px;
+    }
+}
+
+/* The sidebar becomes a row on top at this width (css/style.css). */
+@media (max-width: 768px) {
+    .room-open .container {
+        height: 100vh;
+        height: 100svh;
+        min-height: 0;
+    }
+
+    .room-open .main {
+        height: auto;
+        min-height: 0;
+        padding: 0;
+    }
+
+    .room-open .reading-head { padding: 0 1.5rem 0.75rem; }
+}
+
+/* js/shelf-room.mjs holds the item above the card up to this width. */
+@media (max-width: 960px) {
+    .stage-card {
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: auto;
+        max-height: 46%;
+        padding: 1.25rem 1.5rem max(1.5rem, env(safe-area-inset-bottom));
+        border-radius: 0;
+        transform: none;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .stage { background: #1a1a1a; }
+    .stage-status { color: #aaa; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .room-canvas { transition: none; }
+}

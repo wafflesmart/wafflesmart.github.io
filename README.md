@@ -10,6 +10,8 @@ site itself. GitHub Pages serves the files exactly as they are in this repo.
 - `output/` - writing (list in `output/posts.json`, one folder per piece)
 - `captures/` - photographs, grouped by place (`captures/photos/photos.json`)
 - `intake/` - books, videos and other things taken in (`intake/intake.json`)
+- `js/reading.js`, `js/shelf-room.mjs`, `js/shelf-plan.mjs`, `css/reading.css` - the Intake page: its list, its 3D shelves, and what stands where on them
+- `vendor/three/` - three.js 0.184.0 (free, MIT license), the 3D library behind the shelves; loaded only on the Intake page
 - `tags/` and `tags.json` - the tags page (everything with a tag, any type; `/tags/?tag=berlin` for one tag) and the tag names and colors
 - `about/` - the about page
 - `photos/` - published photo copies (thumbnails and display size, metadata removed); bookshelf photos in `photos/bookshelf/`
