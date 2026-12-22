@@ -6,6 +6,7 @@
 //   <!-- mke:head --> ... <!-- /mke:head -->         favicon, color scheme, CSS, feed, og:site_name
 //   <!-- mke:sidebar --> ... <!-- /mke:sidebar -->   the sidebar, built from data/site.json "nav"
 //   <!-- mke:home --> ... <!-- /mke:home -->         home page only: photo and newest items (home.mjs)
+//   <!-- mke:captures --> ... <!-- /mke:captures --> Captures page only: photos by trip (captures.mjs)
 //
 // Everything outside the markers belongs to the page: <title>, meta description,
 // canonical, og:title, og:description, og:type, og:url, page styles and scripts.
@@ -18,6 +19,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { MKE } from './data.mjs';
+import { capturesLines } from './captures.mjs';
 import { homeLines } from './home.mjs';
 import { attr, text } from './html.mjs';
 
@@ -79,7 +81,7 @@ export function lastUpdated(data) {
 
 /** Inputs for stamping, computed once per build. */
 export function chromeContext(data) {
-  return { site: data.site, updated: lastUpdated(data), home: homeLines(data) };
+  return { site: data.site, updated: lastUpdated(data), home: homeLines(data), captures: capturesLines(data) };
 }
 
 // ---------- blocks ----------
@@ -149,7 +151,8 @@ export function stampPage(html, relPath, ctx) {
   const url = pageUrl(relPath);
   let out = stampHead(html, ctx.site);
   out = stampSidebar(out, sidebarLines(ctx.site, url, ctx.updated));
-  if (url === '/' && ctx.home) out = stampHome(out, ctx.home);
+  if (url === '/' && ctx.home) out = stampBlock(out, 'home', ctx.home);
+  if (url === '/captures/' && ctx.captures) out = stampBlock(out, 'captures', ctx.captures);
   return out;
 }
 
@@ -203,8 +206,8 @@ function stampSidebar(html, lines) {
   return html; // a page with no layout container gets no sidebar
 }
 
-function stampHome(html, lines) {
-  const marked = /^([ \t]*)<!-- mke:home -->[\s\S]*?<!-- \/mke:home -->[ \t]*$/m;
+function stampBlock(html, name, lines) {
+  const marked = new RegExp(`^([ \\t]*)<!-- mke:${name} -->[\\s\\S]*?<!-- /mke:${name} -->[ \\t]*$`, 'm');
   return html.replace(marked, (_, indent) => indentBlock(lines, indent));
 }
 

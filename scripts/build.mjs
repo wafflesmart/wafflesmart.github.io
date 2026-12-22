@@ -9,7 +9,8 @@
 //   sitemap.xml      nav pages and entry pages that exist on disk
 //   *.html           every page gets the shared head and sidebar stamped in between
 //                    <!-- mke:head --> and <!-- mke:sidebar --> markers (scripts/lib/chrome.mjs);
-//                    index.html also gets its photo and newest items (scripts/lib/home.mjs)
+//                    index.html also gets its photo and newest items (scripts/lib/home.mjs),
+//                    and captures/index.html its photos by trip (scripts/lib/captures.mjs)
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';

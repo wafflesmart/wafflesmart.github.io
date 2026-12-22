@@ -15,6 +15,7 @@ import { MKE } from './lib/data.mjs';
 import { runChecks, internalLinks } from './check-site.mjs';
 import { buildOutputs, atomDate, feedTitle } from './build.mjs';
 import { homeIntake, homeLines, homePhoto, linkedDescription, underConstructionLines } from './lib/home.mjs';
+import { capturesLines, groupTrips, monthSpan, rowsFor } from './lib/captures.mjs';
 import { activeNavPath, pageUrl, stampPage, lastUpdated } from './lib/chrome.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -402,6 +403,55 @@ test('homeIntake falls back from reading to newest dated to first', () => {
   assert.equal(homeIntake({ intake: items }).title, 'c');
   assert.equal(homeIntake({ intake: [items[0]] }).title, 'a');
   assert.equal(homeIntake({}), null);
+});
+
+// ---------- captures page ----------
+
+const shot = (file, section, date, location, more) =>
+  ({ file, section, date, location, thumb: `thumbs/${file}`, display: `display/${file}`, width: 3, height: 2, ...more });
+const TRIPS = [
+  shot('a.jpg', '11.25 | BER-PAR', '2025-11-25', 'Paris', { caption: 'By <the> river' }),
+  shot('b.jpg', '11.25 | BER-PAR', '2025-11-20', 'Berlin'),
+  shot('c.jpg', '03.26 | ATL', '2026-03-30', 'Atlanta'),
+  shot('d.jpg', '03.26 | ATL', '2026-04-02', 'Atlanta'),
+  shot('e.jpg', '', '2026-05-01', 'Rome'),
+  shot('f.jpg', '03.26 | ATL', '2026-04-02', 'Atlanta', { status: 'draft' }),
+];
+
+test('groupTrips puts the newest trip first and photos with no trip last', () => {
+  const trips = groupTrips(TRIPS);
+  assert.deepEqual(trips.map((t) => t.title), ['Atlanta', 'Berlin and Paris', 'Other photos']);
+  assert.deepEqual(trips.map((t) => t.dates), ['March to April 2026', 'November 2025', '']);
+  assert.equal(trips[0].places[0].photos.length, 2);
+});
+
+test('site settings can name a trip and order its places', () => {
+  const settings = { '11.25 | BER-PAR': { title: 'Paris first', places: ['Paris', 'Berlin'] } };
+  const trip = groupTrips(TRIPS, settings)[1];
+  assert.equal(trip.title, 'Paris first');
+  assert.deepEqual(trip.places.map((p) => p.name), ['Paris', 'Berlin']);
+});
+
+test('monthSpan names one month, two months, or two years', () => {
+  assert.equal(monthSpan('2025-11-25', '2025-11-28'), 'November 2025');
+  assert.equal(monthSpan('2025-11-25', '2025-12-01'), 'November to December 2025');
+  assert.equal(monthSpan('2025-12-30', '2026-01-02'), 'December 2025 to January 2026');
+  assert.equal(monthSpan('2025', '2025'), '2025');
+});
+
+test('rowsFor keeps every photo in order', () => {
+  assert.deepEqual(rowsFor([1.5, 1.5, 1.5], 2.4), [[0], [1, 2]]);
+  assert.deepEqual(rowsFor([0.66, 1.5, 0.66, 0.66, 0.66, 1.5, 0.66], 2.4), [[0, 1], [2, 3, 4], [5, 6]]);
+  assert.deepEqual(rowsFor([], 2.4), []);
+});
+
+test('captures page links trips and places, escapes captions and leaves out drafts', () => {
+  const html = capturesLines({ site: {}, photos: TRIPS }).join('\n');
+  assert.match(html, /class="trip-index"/);
+  assert.match(html, /<a href="#trip-11-25-ber-par-berlin">Berlin<\/a> and <a/);
+  assert.match(html, /data-caption="Paris, Nov 2025. By &lt;the&gt; river"/);
+  assert.doesNotMatch(html, /f\.jpg/);
+  assert.match(capturesLines({ site: {}, photos: [] }).join('\n'), /No photos yet/);
 });
 
 function copyRepo() {
