@@ -2,15 +2,16 @@
 
 Matthew Eitel. Version of December 20, 2026.
 
-The dataset records how the Chinese government has retaliated against foreign economic and political
-pressure, most of it from the United States and its allies, since October 7, 2022, the day Washington issued its first broad controls on advanced
-chips and chipmaking tools for China. It has three tables, saved as UTF-8 CSV files:
+The dataset records moves the Chinese government has made against foreign countries, companies and
+people since October 7, 2022, the day Washington issued its first broad controls on advanced chips
+and chipmaking tools for China. It also records the foreign actions those moves may answer. It has
+three tables, saved as UTF-8 CSV files:
 
-- `measures.csv`: each official step China took, such as an export ban, a sanction on a foreign
-  company or an extra tariff. The tables call each step a "measure".
-- `triggers.csv`: each US, allied or other foreign action that a Chinese step might answer, such as
+- `measures.csv`: each official move China made, such as an export ban, a sanction on a foreign
+  company or an extra tariff. The tables call each move a "measure".
+- `triggers.csv`: each US, allied or other foreign action that a Chinese move might answer, such as
   a US export rule or an EU sanctions package. The tables call each action a "trigger".
-- `links.csv`: each tie between a Chinese step and a foreign action, with the evidence for it.
+- `links.csv`: each link between a Chinese move and a foreign action, with the evidence for it.
 
 This version runs to December 20, 2026.
 
@@ -35,7 +36,7 @@ duties older than the window, and domestic legal groundwork with no foreign targ
 
 | Field | Meaning |
 | --- | --- |
-| measure_id | Stable id, M-0001 onward, in date order. |
+| measure_id | Stable id, M-0001 onward. Mostly in date order; M-0135 to M-0141 were added later. |
 | measure_date | Date on the issuing page. |
 | effective_date | Date the measure takes effect, from its own text. |
 | issuing_body | MOFCOM (Commerce), MFA (Foreign Affairs), MOJ (Justice), Tariff Commission, CAC (Cyberspace Administration), SAMR (market regulator), MOT (Transport), MOF (Finance), other. |
@@ -66,11 +67,12 @@ ignoring a political act and never enter the rates.
 | --- | --- |
 | trigger_id | Stable id. |
 | trigger_class | economic-security or political-security. |
-| census_group | A: US Entity List and chip export-control rules (in the rates). A2: other US chip rules. B: Japanese and Dutch chip-tool and end-user controls (in the rates). C: tariffs, sanctions and other named acts. D: allied Russia-sanctions packages listing Chinese firms. P: political. |
+| census_group | A: US Entity List and chip export-control rules (in the rates). A2: other US chip rules. B: Japanese and Dutch chip-tool and end-user controls (in the rates, except B11, whose date is unverified). C: tariffs, sanctions and other named acts. D: allied Russia-sanctions packages listing Chinese firms. P: political. |
 | trigger_date, trigger_country, trigger_type, trigger, trigger_source | The act, its date, its author and its primary source. |
 | statement_date, statement_source, statement_quote, statement_quote_en | China's first official statement on it. |
 | response_level | Strongest response: measure, statement or none found. |
 | links_n, links_best_type, links_first_measure, links_first_lag_days | Summary of its rows in links.csv. |
+| (coverage) | Groups A, A2, B and D aim to be complete. Group C (tariffs, other sanctions and other acts) is not: it leaves out the US Section 301 tariff increases of 2024 and the EU duties on Chinese electric vehicles. Do not compute response rates from group C. |
 | other fields | Per-trigger summary fields from the first collection pass, kept for audit. |
 
 ## links.csv, one row per trigger and measure pair
@@ -80,16 +82,16 @@ ignoring a political act and never enter the rates.
 | named | The measure's own text names the foreign act. |
 | class named | The measure's text names a class of acts that includes it (for example US chip rules listed by month). |
 | mentioned | A separate official text, such as a same-day spokesperson answer, ties the measure to the act. |
-| timing only | The measure followed within the window and no text states a link. Measures that cite a firm's own conduct take no timing link. |
+| timing only | The measure came between 7 days before and 30 days after the act, and no text states a link. Measures that cite a firm's own conduct take no timing link. |
 
 lag_days is the measure date minus the trigger date. A measure with no trigger keeps its row on
 measures.csv and has no link row.
 
 ## How it was checked
 
-An independent checker reopened 20 rows chosen at random from each table and every source behind
-them: 18 of 20 were right in each table. The census was also tested against Global Trade Alert, an
-independent monitor of trade policy: it holds 109 of the 115 Chinese steps (94.8 percent) that
+In the final round, independent checkers reopened 20 rows chosen at random from measures.csv and 20
+from triggers.csv, with their links and sources: 18 of 20 were right in each. The census was also tested against Global Trade Alert, an
+independent monitor of trade policy: it holds 109 of the 115 Chinese moves (94.8 percent) that
 Global Trade Alert records for the same period with a published government text behind them. No check found a source or quotation that does not exist. The
 English translations are machine translations, checked by a second model; a human reader has not
 yet checked them. Quote the Chinese for anything that turns on wording.

@@ -38,31 +38,43 @@ setTheme(saved=="dark"?"dark":"light");
 tb.addEventListener("click",()=>setTheme(root.dataset.theme=="dark"?"light":"dark"));
 }
 </script>
-<h1>How China retaliates against economic pressure: the data</h1>
-<p class="sub">By Matthew Eitel. Data through December 20, 2026. The companion to "Signed and Unsigned: How Beijing Answers Economic Pressure."</p>
+<h1>The data behind "How China retaliates"</h1>
+<p class="sub">By Matthew Eitel. Data through December 20, 2026. It also supports the essay "Signed and Unsigned: How Beijing Answers Economic Pressure."</p>
 
-<p>Since October 2022, the United States and its allies have restricted China's access to advanced chips and chipmaking tools, raised tariffs on Chinese goods and sanctioned Chinese companies. China has answered with export bans, extra tariffs, sanctions on foreign companies and investigations of foreign firms. This dataset lists 138 of those official Chinese steps and 105 foreign actions they might answer, and records, for each pair, what evidence ties them together.</p>
+<p>When China hits back with tariffs or sanctions, its announcement almost always says which foreign action it is answering. When it hits back with export controls, the announcement never does. China has also never named a US chip rule as the thing it was answering.</p>
 
-<p>The main finding: when China answers a tariff, its official notice names the tariff. When it answers arms sales to Taiwan, its notice cites them, often a specific sale. When the United States restricts chips or blacklists Chinese firms, no Chinese notice names a single one of those rules as the act it answers.</p>
+<p>This dataset is the evidence. It lists 138 moves by the Chinese government since October 2022, such as export bans, tariffs, sanctions, blacklistings and investigations. It also lists 105 foreign actions, mostly by the United States and its allies, and records which Chinese moves may answer them and how good the evidence is.</p>
 
-<p><a href="./">Open the interactive tracker</a> to browse every step, filter by country or type, and read each Chinese notice with an English translation.</p>
+<p><a href="./">Open the interactive tracker</a> to see the charts, search every move and read the key sentence of each Chinese announcement in English.</p>
 
 <h2>Download the data</h2>
 <table>
 <tr><th>File</th><th>What it holds</th></tr>
-<tr><td><a href="measures.csv" download>measures.csv</a></td><td>138 official Chinese steps, one per row: the date, the issuing body, the document number, what the step does, whom it targets, the reason the notice gives, the key sentence in Chinese and English, and its status on December 20, 2026</td></tr>
-<tr><td><a href="triggers.csv" download>triggers.csv</a></td><td>105 US, allied and other foreign actions, one per row, with China's first official statement where one was found (84 of 105)</td></tr>
-<tr><td><a href="links.csv" download>links.csv</a></td><td>126 ties between a Chinese step and a foreign action, each with the kind of evidence and the page that shows it</td></tr>
-<tr><td><a href="china-retaliation-dataset.xlsx" download>china-retaliation-dataset.xlsx</a></td><td>The three tables and the codebook in one Excel workbook</td></tr>
-<tr><td><a href="codebook.md">codebook.md</a></td><td>What every column and value means, and how the data was checked</td></tr>
+<tr><td><a href="china-retaliation-dataset.xlsx" download>Everything in one Excel file</a></td><td>All three tables and the codebook. Start here.</td></tr>
+<tr><td><a href="measures.csv" download>China's moves</a><br><span class="note">measures.csv</span></td><td>138 rows. Each gives the date, the agency, what China did, whom it targeted, the reason China gave, the key sentence in Chinese and English, and whether the move still stood on December 20, 2026.</td></tr>
+<tr><td><a href="triggers.csv" download>Foreign actions</a><br><span class="note">triggers.csv</span></td><td>105 rows. Each gives the date, the country and what it did. For 84 of them, the row also gives China's first official statement in reply.</td></tr>
+<tr><td><a href="links.csv" download>Links between the two</a><br><span class="note">links.csv</span></td><td>126 rows. Each pairs one Chinese move with one foreign action and says what evidence connects them.</td></tr>
+<tr><td><a href="codebook.md">Codebook</a><br><span class="note">codebook.md</span></td><td>What every column and value means.</td></tr>
 </table>
 
 <h2>How it was built</h2>
-<p>Every Chinese step comes from the Chinese government's own web page: the Ministry of Commerce, the Ministry of Foreign Affairs, the Customs Tariff Commission, the Cyberspace Administration and other bodies. News reports and other trackers served only as leads. For each step, the dataset records the reason the notice itself gives and how strongly it is tied to a foreign action. The strongest tie is a notice that names the action. Weaker ties are a notice that refers to a group of such actions, a spokesperson's statement that makes the link, or timing alone, when a step came within 30 days after the action, or up to a week before it, and no text links them.</p>
-<p>Political acts, such as arms sales to Taiwan, enter the data only when a Chinese notice names them. The data therefore cannot show China ignoring a political act, so those acts are left out of every count of how often China responds.</p>
+<p>Every Chinese move rests on a Chinese government web page. News reports and other trackers served only as leads.</p>
+<p>Each link carries one of four kinds of evidence, from strongest to weakest:</p>
+<ol>
+<li>China's announcement names the foreign action.</li>
+<li>The announcement mentions a group of such actions.</li>
+<li>A Commerce Ministry spokesperson links the two in a separate statement.</li>
+<li>China moved within 30 days after the foreign action, or up to a week before it, and no Chinese text connects them. This could be coincidence.</li>
+</ol>
+<p>The dataset records arms sales to Taiwan and other political acts only when a Chinese announcement cites them. It cannot show how often China ignored one, so no count of how often China responds includes them.</p>
+
+<p>The list of foreign tariffs is incomplete. It leaves out the US tariff increases of 2024 and the European Union's duties on Chinese electric cars. Use the data to ask what China's announcements say. It cannot yet tell you how often China answers a foreign tariff.</p>
 
 <h2>How far to trust it</h2>
-<p>Independent checks on December 21 and 22, 2026 reopened 20 rows chosen at random from each table, with every source behind them, and found 18 of 20 right in each. The dataset holds 109 of the 115 Chinese steps (94.8 percent) that Global Trade Alert, an independent monitor of trade policy, records for the same period with a published government text behind them. No check found a source or quotation that does not exist. The English translations are machine translations; a human reader has not yet checked them. Treat any count under five as a lead.</p>
+<p>Expect about one row in ten to contain an error. On December 21, 2026, the final independent checks reopened 20 random rows in each main table and found 18 of 20 right. Treat any count under five as a clue to follow up.</p>
+<p>The dataset includes 109 of the 115 Chinese moves that Global Trade Alert, an independent monitor, lists for the same period with a published government text. No check found an invented source or quotation.</p>
+<p>AI models translated the Chinese and checked the translations. A human reader has not yet checked them.</p>
+
 <p class="note">Free to use with credit: Matthew Eitel, China retaliation dataset, December 2026. Corrections are welcome.</p>
 
 </body>
