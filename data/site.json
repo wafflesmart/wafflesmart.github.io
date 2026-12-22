@@ -15,7 +15,13 @@
   ],
   "home": {
     "photo": "file-00006-jpeg",
-    "photoAlt": "A red Metro sign under a globe street lamp, with rooftops low against a grey evening sky."
+    "photoAlt": "A red Metro sign under a globe street lamp, with rooftops low against a grey evening sky.",
+    "links": {
+      "Photos": "/captures/",
+      "essays": "/output/",
+      "reading notes": "/intake/",
+      "research": "/series/"
+    }
   },
   "research": { "label": "Research", "path": "/series/" },
   "sources": {

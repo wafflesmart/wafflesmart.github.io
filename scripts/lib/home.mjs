@@ -1,8 +1,9 @@
-// The home page body: one photo, the site's one-line description, then the newest
-// item from Output, Research and Intake. Stamped into index.html by scripts/build.mjs.
+// The home page body: one photo, the site's one-line description with its words linked
+// to the sections, and the newest item from Output, Research and Intake. Stamped into
+// index.html by scripts/build.mjs.
 //
-// Choices live in data/site.json: "home" picks the photo, "research" says where
-// research lives (a page here, or a link to another site).
+// Choices live in data/site.json: "home" picks the photo and the linked words,
+// "research" says where research lives (a page here, or a link to another site).
 
 import { MKE } from './data.mjs';
 import { attr, text } from './html.mjs';
@@ -32,84 +33,100 @@ export function homeLines(data) {
   const place = new Map((data.posts || []).map((post, i) => [post.slug, i]));
   const readable = entries.filter((e) => e.url && e.date && e.status !== 'idea').sort((a, b) =>
     b.date.localeCompare(a.date) || (place.get(a.slug) ?? -1) - (place.get(b.slug) ?? -1));
+  const items = [
+    entryItem(site, readable.find((e) => WRITING.has(e.type))),
+    researchItem(site, readable.find((e) => e.type === 'research')),
+    intakeItem(homeIntake(data)),
+  ];
   return [
     '<!-- mke:home -->',
     ...photoLines(site, homePhoto(site, entries)),
-    `<h1 class="home-line">${text(site.description || site.title)}</h1>`,
-    '<div class="home-list">',
-    ...indent(entryRow(navLabel(site, '/output/', 'Output'), '/output/', readable.find((e) => WRITING.has(e.type)))),
-    ...indent(researchRow(site, readable.find((e) => e.type === 'research'))),
-    ...indent(intakeRow(navLabel(site, '/intake/', 'Intake'), homeIntake(data))),
+    '<div class="home-text">',
+    `    <h1 class="statement">${linkedDescription(site)}</h1>`,
+    '    <div class="home-recent">',
+    ...items.flat().map((line) => '        ' + line),
+    '    </div>',
     '</div>',
     '<!-- /mke:home -->',
   ];
+}
+
+/** The description, with each word in site.home.links turned into a link to its section. */
+export function linkedDescription(site) {
+  const description = site.description || site.title;
+  const links = site.home?.links || {};
+  const words = Object.keys(links).filter((word) => description.includes(word));
+  if (!words.length) return text(description);
+  const pattern = new RegExp(`(${words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`);
+  return description.split(pattern)
+    .map((part) => (words.includes(part) ? `<a href="${attr(sectionUrl(site, links[part]))}">${text(part)}</a>` : text(part)))
+    .join('');
+}
+
+/** Research can live on another site; every other section is a page here. */
+function sectionUrl(site, path) {
+  return site.research?.link && path === site.research.path ? site.research.link : path;
 }
 
 function photoLines(site, photo) {
   if (!photo) return [];
   const chosen = photo.slug === site.home?.photo;
   const alt = (chosen && site.home.photoAlt) || photo.summary;
-  const label = navLabel(site, '/captures/', 'Captures');
+  const ratio = photo.width && photo.height ? ` style="--ratio: ${(photo.width / photo.height).toFixed(4)}"` : '';
   return [
-    '<figure class="home-photo">',
+    `<figure class="home-photo"${ratio}>`,
     `    <a href="${attr(photo.url)}"><img src="${attr(photo.display)}" alt="${attr(alt)}" width="${photo.width}" height="${photo.height}" fetchpriority="high"></a>`,
-    `    <figcaption><span>${text(photo.summary)}</span> <a href="${attr(photo.url)}">${text(label)} <span aria-hidden="true">→</span></a></figcaption>`,
+    `    <figcaption>${text(photo.summary)}</figcaption>`,
     '</figure>',
   ];
 }
 
-function entryRow(label, path, entry) {
+/** "Essay, draft, Jan 2026" */
+function entryItem(site, entry) {
   if (!entry) return [];
-  const status = entry.status && entry.status !== 'published' ? MKE.statusText(entry.status) : '';
-  return row(label, path, {
+  const status = entry.status !== 'published' ? MKE.statusText(entry.status).toLowerCase() : '';
+  return item({
     title: entry.title,
     href: entry.url,
     summary: entry.summary,
-    detail: [MKE.formatDate(entry.date), status].filter(Boolean).join(' · '),
+    detail: [site.types?.[entry.type]?.label || capitalize(entry.type), status, MKE.formatDate(entry.date)].filter(Boolean).join(', '),
   });
 }
 
-function researchRow(site, entry) {
-  const research = site.research || { label: 'Research', path: '/series/' };
-  if (!research.link) return entryRow(research.label, research.path, entry);
-  return row(research.label, research.link, {
-    title: research.linkText || new URL(research.link).hostname,
-    href: research.link,
-  });
+function researchItem(site, entry) {
+  const { research } = site;
+  if (!research?.link) return entryItem(site, entry);
+  const host = new URL(research.link).hostname;
+  return item({ title: research.linkText || research.label, href: research.link, detail: `${research.label}, on ${host}` });
 }
 
-function intakeRow(label, item) {
-  if (!item) return [];
-  const reading = MKE.normalizeStatus(item.status) === 'reading';
-  return row(label, '/intake/', {
-    title: item.title,
+/** "Book by Robert Dallek", with "reading now" when it is. */
+function intakeItem(found) {
+  if (!found) return [];
+  const kind = capitalize(found.type || 'intake') + (found.creator ? ` by ${found.creator}` : '');
+  const reading = MKE.normalizeStatus(found.status) === 'reading';
+  return item({
+    title: found.title,
     href: '/intake/',
-    summary: item.comment,
-    detail: [item.creator, reading ? 'Reading now' : ''].filter(Boolean).join(' · '),
-    cover: MKE.photoUrl('/intake/covers/', item.cover),
+    summary: found.comment,
+    detail: reading ? `${kind}, reading now` : kind,
+    cover: MKE.photoUrl('/intake/covers/', found.cover),
   });
 }
 
-function row(label, path, { title, href, summary, detail, cover }) {
+function item({ title, href, summary, detail, cover }) {
   return [
-    '<section class="home-row">',
-    `    <h2><a href="${attr(path)}">${text(label)}</a></h2>`,
-    '    <div class="home-item">',
-    cover ? `        <img src="${attr(cover)}" alt="" loading="lazy">` : null,
-    '        <div>',
-    `            <p class="home-title"><a href="${attr(href)}">${text(title)}</a></p>`,
-    summary ? `            <p class="home-summary">${text(summary)}</p>` : null,
-    detail ? `            <p class="home-detail">${text(detail)}</p>` : null,
-    '        </div>',
+    `<article class="home-item${cover ? ' home-item--cover' : ''}">`,
+    '    <div>',
+    `        <h2><a href="${attr(href)}">${text(title)}</a></h2>`,
+    summary ? `        <p class="home-summary">${text(summary)}</p>` : null,
+    `        <p class="home-detail">${text(detail)}</p>`,
     '    </div>',
-    '</section>',
+    cover ? `    <img src="${attr(cover)}" alt="" loading="lazy">` : null,
+    '</article>',
   ].filter((line) => line !== null);
 }
 
-function navLabel(site, path, fallback) {
-  return (site.nav || []).find((item) => item.path === path)?.label || fallback;
-}
-
-function indent(lines) {
-  return lines.map((line) => '    ' + line);
+function capitalize(word) {
+  return word.charAt(0).toUpperCase() + word.slice(1);
 }

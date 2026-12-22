@@ -12,7 +12,7 @@ import { validate, schemaLoader } from './lib/schema.mjs';
 import { MKE } from './lib/data.mjs';
 import { runChecks, internalLinks } from './check-site.mjs';
 import { buildOutputs, atomDate, feedTitle } from './build.mjs';
-import { homeIntake, homeLines, homePhoto } from './lib/home.mjs';
+import { homeIntake, homeLines, homePhoto, linkedDescription } from './lib/home.mjs';
 import { activeNavPath, pageUrl, stampPage, lastUpdated } from './lib/chrome.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -297,11 +297,10 @@ const HOME = {
 
 test('home page shows the newest readable item from each section', () => {
   const html = homeLines(HOME).join('\n');
-  assert.match(html, />Writing<\/a>/);
   assert.match(html, /New &lt;essay&gt;/);
-  assert.match(html, /Feb 2026 · Draft/);
+  assert.match(html, /Essay, draft, Feb 2026/);
   assert.match(html, /href="\/output\/part-1\/">Part one/);
-  assert.match(html, /Second/);
+  assert.match(html, /Second[\s\S]*Book, reading now/);
   assert.doesNotMatch(html, /Only an idea|Old essay|same-month|First/);
 });
 
@@ -309,7 +308,16 @@ test('home page research row can link to another site', () => {
   const research = { label: 'Research', path: '/series/', link: 'https://example.com/', linkText: 'Read it there' };
   const html = homeLines({ ...HOME, site: { ...HOME.site, research } }).join('\n');
   assert.match(html, /href="https:\/\/example.com\/">Read it there/);
+  assert.match(html, /Research, on example.com/);
   assert.doesNotMatch(html, /Part one/);
+});
+
+test('linkedDescription links words to their sections', () => {
+  const site = { description: 'Photos & research.', home: { links: { Photos: '/captures/', research: '/series/', missing: '/x/' } } };
+  assert.equal(linkedDescription(site), '<a href="/captures/">Photos</a> &amp; <a href="/series/">research</a>.');
+  site.research = { label: 'Research', path: '/series/', link: 'https://example.com/' };
+  assert.match(linkedDescription(site), /<a href="https:\/\/example.com\/">research<\/a>/);
+  assert.equal(linkedDescription({ description: 'A <b>' }), 'A &lt;b&gt;');
 });
 
 test('homePhoto prefers the chosen photo, then the newest landscape', () => {

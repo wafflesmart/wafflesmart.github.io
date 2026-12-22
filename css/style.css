@@ -170,6 +170,11 @@ a:hover {
     text-decoration-color: var(--text);
 }
 
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
 /* Quiet links under a page title */
 .page-links {
     display: flex;

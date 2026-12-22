@@ -68,13 +68,14 @@ out of date, `check-site` says so.
 
 ### Home page and About
 
-The build also writes the home page: one photo, the site description, then the newest
-item from Output, Research and Intake. Run it after any data change. In `data/site.json`:
+The build also writes the home page: one photo, the site description with its words
+linked to the sections, then the newest item from Output, Research and Intake. Run it after any data change. In `data/site.json`:
 
 - `home.photo` is the photo's `slug` in `data/index.json`; `home.photoAlt` describes it.
   Remove both to use the newest landscape photo.
+- `home.links` lists words in the site description and the section each one opens.
 - `research` says where research lives. To send readers to another site, add
-  `"link": "https://..."` and `"linkText": "..."`. The home page and Output follow.
+  `"link": "https://..."` and `"linkText": "..."`. The home page and the Output page follow.
 
 Intake shows something marked `reading` first, then the newest dated item, then the first
 in the file. On the About page, spots waiting for Matthew's words are hidden from readers;

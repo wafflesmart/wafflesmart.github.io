@@ -35,10 +35,15 @@
     "home": {
       "type": "object",
       "additionalProperties": false,
-      "description": "The large home page photo. Without it the newest landscape capture is used.",
+      "description": "The large home page photo, and links inside the one-line description. Without a photo the newest landscape capture is used.",
       "properties": {
         "photo": { "type": "string", "minLength": 1, "description": "Slug of a capture in data/index.json." },
-        "photoAlt": { "type": "string", "description": "What the photo shows, for screen readers." }
+        "photoAlt": { "type": "string", "description": "What the photo shows, for screen readers." },
+        "links": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "pattern": "^/" },
+          "description": "Words in the site description and the section each one opens."
+        }
       }
     },
     "research": {
