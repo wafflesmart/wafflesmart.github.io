@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>China retaliation tracker</title>
+<meta name="claude:search" content="A tracker of the measures China has taken against US and allied economic-security moves since October 2022, each linked to the foreign act it answers. Readers filter by country, tool, stated ground and link type, and open a row to see the Chinese government source, the quote and a translation. Charts show measures by quarter and how China answers each kind of foreign move. A newspaper-style data page with a searchable table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16181b);--ink:light-dark(#1a1817,#ecebe8);--soft:light-dark(#5c5853,#a8a49e);--line:light-dark(#e3dfda,#30333a);--panel:light-dark(#f6f4f1,#1f2226);
+--econ:light-dark(#0d7680,#3fb5bf);--trade:light-dark(#7a9a3a,#a7c46a);--pol:light-dark(#990f3d,#e0567f);--none:light-dark(#b9b2aa,#5d5954);
+--named:light-dark(#990f3d,#e0567f);--cls:light-dark(#d4688a,#b0405f);--ment:light-dark(#0d7680,#3fb5bf);--tim:light-dark(#9fd0d4,#24555a);--stmt:light-dark(#d9d3cc,#454950);--nil:light-dark(#f1eeea,#26292e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 14px;max-width:22ch}
+h2{font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:0 0 6px}
+p{max-width:70ch}
+.lede{font-size:18px;margin:0 0 10px}
+.note{color:var(--soft);font-size:14px;margin:0}
+.draft{display:inline-block;background:var(--pol);color:var(--bg);font-weight:600;font-size:14px;padding:3px 10px;border-radius:3px;margin-bottom:16px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px;margin:26px 0 0;border-top:2px solid var(--ink);padding-top:16px}
+.fig b{display:block;font-size:clamp(34px,4.5vw,48px);font-weight:800;line-height:1}
+.fig b.acc{color:var(--pol)}
+.fig span{display:block;font-size:15px;margin-top:6px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+.chart{display:flex;align-items:flex-end;gap:3px;height:230px;border-bottom:1px solid var(--ink);margin-top:14px}
+.col{flex:1;display:flex;flex-direction:column-reverse;height:100%;justify-content:flex-start;position:relative}
+.col i{display:block;width:100%}
+.col:hover{outline:1px solid var(--ink)}
+.axis{display:flex;gap:3px;font-size:13px;color:var(--soft)}
+.axis span{flex:1;text-align:left;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:10px 0 0;padding:0;list-style:none}
+.key li::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.ladder{margin-top:14px;display:grid;gap:12px}
+.lrow{display:grid;grid-template-columns:11em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.lrow .bar{display:flex;height:28px;border:1px solid var(--line)}
+.lrow .bar i{display:block;height:100%;font-style:normal;font-size:13px;line-height:28px;text-align:center;overflow:hidden;color:#fff}
+.lrow .bar i.l{color:var(--ink)}
+.lrow small{display:block;color:var(--soft);font-size:13px}
+.browse{background:var(--panel)}
+.tabs{display:flex;gap:8px;margin:16px 0}
+button,select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:8px 12px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--econ);outline-offset:2px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.filters label{font-size:13px;color:var(--soft);display:grid;gap:3px}
+.count{margin:14px 0 8px;font-size:15px}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list>li{border-bottom:1px solid var(--line);background:var(--bg)}
+.list summary{cursor:pointer;display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:12px;padding:12px;align-items:baseline;list-style:none}
+.list summary::-webkit-details-marker{display:none}
+.d{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.t{font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.tag{font-size:13px;padding:1px 8px;border-radius:3px;background:var(--panel);white-space:nowrap}
+.tag.g-economic-security{background:var(--econ);color:var(--bg)}.tag.g-trade{background:var(--trade);color:var(--bg)}.tag.g-political-security{background:var(--pol);color:var(--bg)}
+@media(max-width:600px){.list summary{grid-template-columns:minmax(0,1fr)}.tags{justify-content:flex-start}}
+.body{padding:0 12px 16px;display:grid;gap:10px;font-size:15px}
+.body dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 12px;margin:0}
+.body dt{color:var(--soft)}.body dd{margin:0}
+@media(max-width:600px){.body dl{grid-template-columns:minmax(0,1fr)}.body dd{margin-bottom:6px}}
+blockquote{margin:0;padding:8px 12px;border-left:3px solid var(--line);background:var(--panel)}
+blockquote[lang=zh]{font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+a{color:var(--econ);overflow-wrap:anywhere}
+.more{margin-top:12px}
+.method{columns:2 340px;column-gap:48px}
+.method p,.method ul{margin-top:0;break-inside:avoid}
+.method li{margin-bottom:6px}
+#status{color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<span class="draft">Draft, unverified</span>
+<h1>China names the tariff and the Taiwan sale. It answers chip controls with words.</h1>
+<p class="lede">The measures China took against US and allied economic-security moves since October 7, 2022, from the Chinese government's own pages, each linked to the foreign act it answers where a page says so.</p>
+<p class="note" id="status">Loading the tables…</p>
+<div class="figs" id="figs"></div>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap top">
+<div>
+<h2>China's measures by quarter, by the ground they give</h2>
+<p class="note">Each column is a quarter. The colour is the reason the measure's own text gives.</p>
+<div class="chart" id="chart" role="img" aria-label="Chinese measures per quarter, stacked by stated ground"></div>
+<div class="axis" id="axis"></div>
+<ul class="key" id="gkey"></ul>
+</div>
+<div>
+<h2>How China answers each kind of move</h2>
+<p class="note">Economic-security triggers only. The strongest answer found for each foreign act.</p>
+<div class="ladder" id="ladder"></div>
+<ul class="key" id="lkey"></ul>
+</div>
+</div>
+</section>
+
+<section class="band browse" id="browse">
+<div class="wrap">
+<h2>Browse the tables</h2>
+<div class="tabs" role="group" aria-label="Table">
+<button id="tab-m" aria-pressed="true">Chinese measures</button>
+<button id="tab-t" aria-pressed="false">Foreign triggers</button>
+</div>
+<div class="filters">
+<label>Search<input id="q" type="search" placeholder="Firm, product, instrument"></label>
+<label>Country<select id="f-country"></select></label>
+<label id="l-tool">Tool<select id="f-tool"></select></label>
+<label>Stated ground or class<select id="f-ground"></select></label>
+<label>Strongest link<select id="f-link"></select></label>
+<label>Year<select id="f-year"></select></label>
+</div>
+<p class="count" id="count"></p>
+<ul class="list" id="list"></ul>
+<button class="more" id="more" hidden>Show more</button>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>How the tracker was built, and how far to trust it</h2>
+<div class="method">
+<p><b>Three tables.</b> One row per Chinese measure, one row per foreign act (trigger), and a link table joining them. A measure is a Chinese government act with legal effect that burdens a foreign state, firm, person or trade in a good: export controls and lists, Unreliable Entity List notices, Anti-Foreign Sanctions Law countermeasures, tariffs, trade-remedy and regulatory cases, port fees and procurement bars. Statements are recorded on the trigger they answer, not as measures.</p>
+<p><b>Link types.</b> <i>Named</i>: the measure's text names the foreign act. <i>Class named</i>: it names a class of acts that includes it. <i>Mentioned</i>: a same-day MOFCOM or Foreign Ministry answer mentions it. <i>Timing only</i>: a worldwide or unexplained measure from 7 days before to 30 days after the act, with no page stating a link. Timing links are the weakest evidence and are shown as such.</p>
+<p><b>Political and security triggers</b> (Taiwan arms sales, visits, remarks, human-rights sanctions) appear only where a Chinese text names them, so the tracker cannot show China ignoring one. They are shown here and kept out of every rate.</p>
+<p><b>Sources.</b> Every measure rests on a Chinese government page. Trackers and press were leads only. Chinese quotes were copied from the pages by script. <b>English translations are machine translations</b>, checked by a second model, not by a human translator.</p>
+<ul>
+<li><b>Accuracy:</b> an independent checker re-opened 20 random rows of each table. Measures: 18 of 20 right (the pass mark). Triggers: 18 of 20. With 20 rows, that fits anywhere from about 70 to 97 percent of rows right, so small counts are leads.</li>
+<li><b>Coverage:</b> 94.8 percent of Global Trade Alert's in-scope entries found.</li>
+<li><b>Invention:</b> no check found an invented link or quote.</li>
+<li><b>Own conduct:</b> measures whose text cites the target's own conduct (the Micron and Palo Alto Networks cybersecurity reviews, for example) take no timing link.</li>
+</ul>
+<p class="note" id="foot"></p>
+</div>
+</div>
+</section>
+
+<script>
+{
+const G=[["economic-security","Economic security","--econ"],["trade","Trade","--trade"],["political-security","Political and security","--pol"],["none stated","None stated","--none"]];
+const R=[["named","Measure names the act","--named"],["class named","Names the class of acts","--cls"],["mentioned","Same-day answer mentions it","--ment"],["timing only","Measure by timing only","--tim"],["statement","Statement only","--stmt"],["none","Nothing found","--nil"]];
+const RANK={"named":0,"class named":1,"mentioned":2,"timing only":3};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const fmt=s=>{if(!s)return"undated";const[y,m,d]=s.split("-").map(Number);return new Date(Date.UTC(y,m-1,d)).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"})};
+
+function parseCSV(text){const rows=[];let row=[],f="",q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c=='"'){if(text[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==","){row.push(f);f=""}else if(c=="\n"){row.push(f);rows.push(row);row=[];f=""}else if(c!="\r")f+=c}if(f||row.length){row.push(f);rows.push(row)}const h=rows.shift();return rows.filter(r=>r.length>1).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??""])))}
+async function load(name){let got=0;for(const p of[name,"../"+name]){try{const r=await fetch(p);if(!r.ok)continue;const rd=r.body.getReader();const parts=[];for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$("status").textContent=`Loading the tables… ${Math.round(got/1024)} KB of ${name}`}return parseCSV(new TextDecoder().decode(await new Blob(parts).arrayBuffer()))}catch(e){}}throw new Error(name)}
+
+let M=[],T=[],L=[],byM={},byT={},Mi={},Ti={},view="m",shown=60;
+
+function best(ls){let b=null;for(const l of ls)if(b===null||RANK[l.link_type]<RANK[b])b=l.link_type;return b}
+function rung(t){const ls=byT[t.trigger_id]||[];if(ls.length)return best(ls);return t.statement_date?"statement":"none"}
+
+function figs(){
+ const econ=T.filter(t=>t.trigger_class=="economic-security");
+ const chip=econ.filter(t=>t.trigger_type=="entity listing"||t.trigger_type=="export control");
+ const chipNamed=chip.filter(t=>rung(t)=="named").length;
+ const tar=econ.filter(t=>t.trigger_type=="tariff");
+ const tarNamed=tar.filter(t=>rung(t)=="named").length;
+ const pol=M.filter(m=>m.stated_ground_class=="political-security");
+ const lifted=M.filter(m=>["traded","suspended","reversed"].includes(m.outcome));
+ const polLifted=lifted.filter(m=>m.stated_ground_class=="political-security").length;
+ const F=[[M.length,"Chinese measures, October 2022 to the cut-off",""],[`${chipNamed} of ${chip.length}`,"US and allied listings and export controls answered by a measure that names them","acc"],[`${tarNamed} of ${tar.length}`,"tariff moves answered by a measure that names them",""],[`${polLifted} of ${pol.length}`,`measures with a political ground lifted or traded, against ${lifted.length-polLifted} of the rest`,"acc"]];
+ $("figs").innerHTML=F.map(([b,s,c])=>`<div class="fig"><b class="${c}">${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+}
+
+function chart(){
+ const q=d=>d.slice(0,4)+"Q"+(Math.floor((+d.slice(5,7)-1)/3)+1);
+ const qs=[];for(let y=2022;y<=2026;y++)for(let k=1;k<=4;k++){const s=y+"Q"+k;if(s>="2022Q4")qs.push(s)}
+ const c={};for(const m of M){const k=q(m.measure_date);(c[k]??={})[m.stated_ground_class]=(c[k][m.stated_ground_class]||0)+1}
+ const max=Math.max(...qs.map(k=>Object.values(c[k]||{}).reduce((a,b)=>a+b,0)));
+ $("chart").innerHTML=qs.map(k=>{const v=c[k]||{};const tot=Object.values(v).reduce((a,b)=>a+b,0);return`<div class="col" title="${k}: ${tot} measures">${G.map(([g,,col])=>v[g]?`<i style="height:${v[g]/max*100}%;background:var(${col})"></i>`:"").join("")}</div>`}).join("");
+ $("axis").innerHTML=qs.map(k=>`<span>${k.endsWith("Q1")?k.slice(0,4):""}</span>`).join("");
+ $("gkey").innerHTML=G.map(([g,l,col])=>`<li style="--c:var(${col})">${l}</li>`).join("");
+}
+
+function ladder(){
+ const econ=T.filter(t=>t.trigger_class=="economic-security");
+ const rows=[["Tariffs",t=>t.trigger_type=="tariff"],["Entity List rules",t=>t.trigger_type=="entity listing"],["Export controls",t=>t.trigger_type=="export control"],["Sanctions",t=>t.trigger_type=="sanctions"],["Japan and Netherlands tool controls",t=>t.census_group=="B"],["Allied Russia packages",t=>t.census_group=="D"]];
+ $("ladder").innerHTML=rows.map(([name,f])=>{const s=econ.filter(f);const n=s.length;const c={};for(const t of s){const r=rung(t);c[r]=(c[r]||0)+1}
+  return`<div class="lrow"><div>${esc(name)}<small>${n} moves</small></div><div class="bar">${R.map(([r,l,col])=>c[r]?`<i class="${["statement","none","timing only"].includes(r)?"l":""}" style="width:${c[r]/n*100}%;background:var(${col})" title="${l}: ${c[r]}">${c[r]}</i>`:"").join("")}</div></div>`}).join("");
+ $("lkey").innerHTML=R.map(([r,l,col])=>`<li style="--c:var(${col})">${l}</li>`).join("");
+}
+
+function opts(id,vals,all){const cur=$(id).value;$(id).innerHTML=`<option value="">${all}</option>`+vals.map(v=>`<option value="${esc(v[0])}">${esc(v[1])}</option>`).join("");if(vals.some(v=>v[0]==cur))$(id).value=cur}
+const uniq=a=>[...new Set(a)].filter(Boolean).sort();
+const countries=r=>view=="m"?r.target_country.split(";").map(s=>s.trim()):[r.trigger_country];
+
+function setFilters(){
+ const rows=view=="m"?M:T;
+ opts("f-country",uniq(rows.flatMap(countries)).map(v=>[v,v]),"All countries");
+ opts("f-tool",uniq(rows.map(r=>view=="m"?r.measure_type:r.trigger_type)).map(v=>[v,v]),view=="m"?"All tools":"All trigger types");
+ $("l-tool").firstChild.textContent=view=="m"?"Tool":"Trigger type";
+ opts("f-ground",view=="m"?G.map(([g,l])=>[g,l]):[["economic-security","Economic security"],["political-security","Political and security"]],"All");
+ opts("f-link",view=="m"?[...R.slice(0,4).map(([r,l])=>[r,l]),["nolink","No link"]]:R.map(([r,l])=>[r,l]),"Any");
+ opts("f-year",uniq(rows.map(r=>(view=="m"?r.measure_date:r.trigger_date).slice(0,4))).map(v=>[v,v]),"All years");
+}
+
+function filtered(){
+ const q=$("q").value.trim().toLowerCase(),c=$("f-country").value,to=$("f-tool").value,g=$("f-ground").value,lk=$("f-link").value,y=$("f-year").value;
+ const rows=view=="m"?M:T;
+ return rows.filter(r=>{
+  if(c&&!countries(r).includes(c))return false;
+  if(view=="m"){if(to&&r.measure_type!=to)return false;if(g&&r.stated_ground_class!=g)return false;const b=best(byM[r.measure_id]||[]);if(lk&&(lk=="nolink"?b!==null:b!=lk))return false;if(y&&!r.measure_date.startsWith(y))return false}
+  else{if(to&&r.trigger_type!=to)return false;if(g&&r.trigger_class!=g)return false;if(lk&&rung(r)!=lk)return false;if(y&&!r.trigger_date.startsWith(y))return false}
+  if(q&&!Object.values(r).join(" ").toLowerCase().includes(q))return false;return true});
+}
+
+const linkLine=(l,other)=>`<li><b>${esc(l.link_type)}</b>, ${l.lag_days!==""?esc(l.lag_days)+" days after the act":"undated act"}: ${other}${l.link_source?` · <a href="${esc(l.link_source)}" rel="noopener">page stating the link</a>`:""}</li>`;
+
+function mItem(m){
+ const ls=byM[m.measure_id]||[];const b=best(ls);
+ return`<li><details><summary><span class="d">${fmt(m.measure_date)}</span><span class="t">${esc(m.measure_en)}</span><span class="tags"><span class="tag">${esc(m.target_country.split(";")[0])}</span><span class="tag g-${esc(m.stated_ground_class.replace(" ","-"))}">${esc(m.stated_ground_class)}</span><span class="tag">${esc(b||"no link")}</span></span></summary>
+ <div class="body"><dl><dt>Issued by</dt><dd>${esc(m.issuing_body)}, ${esc(m.instrument)}</dd><dt>Tool</dt><dd>${esc(m.measure_type)}</dd><dt>Targets</dt><dd>${esc(m.target_country)}${m.targets_named?": "+esc(m.targets_named):""}</dd><dt>Who is hit</dt><dd>${esc(m.who_hit)}</dd><dt>Stated ground</dt><dd>${esc(m.stated_ground)}</dd><dt>Status</dt><dd>${esc(m.outcome)}${m.outcome_date?", "+fmt(m.outcome_date):""}${m.outcome_source?` · <a href="${esc(m.outcome_source)}" rel="noopener">source</a>`:""}</dd><dt>Source</dt><dd><a href="${esc(m.source_url)}" rel="noopener">Chinese government page</a> (${esc(m.measure_id)})</dd></dl>
+ <blockquote lang="zh">${esc(m.quote_zh)}</blockquote><blockquote>${esc(m.quote_en)} <span class="note">(machine translation)</span></blockquote>
+ ${ls.length?`<div><b>Answers</b><ul>${ls.map(l=>{const t=Ti[l.trigger_id];return linkLine(l,t?`${esc(t.trigger_country)}, ${fmt(t.trigger_date)}: ${esc(t.trigger)}`:esc(l.trigger_id))}).join("")}</ul></div>`:`<p class="note">No foreign act linked.</p>`}</div></details></li>`;
+}
+function tItem(t){
+ const ls=byT[t.trigger_id]||[];const r=rung(t);const rl=R.find(x=>x[0]==r)[1];
+ return`<li><details><summary><span class="d">${fmt(t.trigger_date)}</span><span class="t">${esc(t.trigger)}</span><span class="tags"><span class="tag">${esc(t.trigger_country)}</span><span class="tag g-${esc(t.trigger_class)}">${esc(t.trigger_class)}</span><span class="tag">${esc(rl)}</span></span></summary>
+ <div class="body"><dl><dt>Type</dt><dd>${esc(t.trigger_type)}${t.in_rates=="yes"?" (in the rates)":""}</dd>${t.trigger_source?`<dt>Source</dt><dd><a href="${esc(t.trigger_source)}" rel="noopener">official page</a> (${esc(t.trigger_id)})</dd>`:`<dt>Id</dt><dd>${esc(t.trigger_id)}</dd>`}<dt>First Chinese statement</dt><dd>${t.statement_date?fmt(t.statement_date)+(t.statement_source?` · <a href="${esc(t.statement_source)}" rel="noopener">page</a>`:""):"none found"}</dd></dl>
+ ${t.statement_quote?`<blockquote lang="zh">${esc(t.statement_quote)}</blockquote>${t.statement_quote_en?`<blockquote>${esc(t.statement_quote_en)} <span class="note">(machine translation)</span></blockquote>`:""}`:""}
+ ${ls.length?`<div><b>Chinese measures linked</b><ul>${ls.map(l=>{const m=Mi[l.measure_id];return linkLine(l,m?`${fmt(m.measure_date)}: ${esc(m.measure_en)}`:esc(l.measure_id))}).join("")}</ul></div>`:""}</div></details></li>`;
+}
+
+function render(){
+ const rows=filtered().sort((a,b)=>(view=="m"?b.measure_date.localeCompare(a.measure_date):(b.trigger_date||"0").localeCompare(a.trigger_date||"0")));
+ $("count").textContent=`${rows.length} ${view=="m"?"measures":"triggers"} shown, newest first`;
+ $("list").innerHTML=rows.slice(0,shown).map(view=="m"?mItem:tItem).join("");
+ $("more").hidden=rows.length<=shown;
+}
+
+function setView(v){view=v;shown=60;$("tab-m").setAttribute("aria-pressed",v=="m");$("tab-t").setAttribute("aria-pressed",v=="t");setFilters();render()}
+$("tab-m").addEventListener("click",()=>setView("m"));
+$("tab-t").addEventListener("click",()=>setView("t"));
+for(const id of["q","f-country","f-tool","f-ground","f-link","f-year"])$(id).addEventListener("input",()=>{shown=60;render()});
+$("more").addEventListener("click",()=>{shown+=60;render()});
+addEventListener("claude:export",e=>e.detail.setRows("#list",filtered().map(r=>view=="m"?{Date:r.measure_date,Measure:r.measure_en,Country:r.target_country,Tool:r.measure_type,Ground:r.stated_ground_class,Link:best(byM[r.measure_id]||[])||"no link",Status:r.outcome,Source:r.source_url}:{Date:r.trigger_date,Trigger:r.trigger,Country:r.trigger_country,Class:r.trigger_class,Answer:rung(r),Source:r.trigger_source})));
+
+(async()=>{
+ try{[M,T,L]=await Promise.all(["measures.csv","triggers.csv","links.csv"].map(load))}catch(e){$("status").textContent="The tables did not load. Keep measures.csv, triggers.csv and links.csv beside this page.";return}
+ for(const l of L){(byM[l.measure_id]??=[]).push(l);(byT[l.trigger_id]??=[]).push(l)}
+ for(const m of M)Mi[m.measure_id]=m;for(const t of T)Ti[t.trigger_id]=t;
+ const last=M.map(m=>m.measure_date).sort().at(-1);
+ $("status").textContent=`${M.length} measures, ${T.length} foreign acts, ${L.length} links. Data cut-off December 20, 2026; latest measure ${fmt(last)}.`;
+ $("foot").textContent=`Tables: measures.csv, triggers.csv and links.csv, read by this page as they stand. Built December 22, 2026.`;
+ figs();chart();ladder();setFilters();render();
+})();
+}
+</script>
+</body>
+</html>

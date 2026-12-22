@@ -1,0 +1,83 @@
+# China retaliation dataset: codebook
+
+Matthew Eitel. Version of December 20, 2026. Three linked tables in UTF-8 CSV. The window opens
+October 7, 2022, the day of the first US advanced-computing chip rules, and this version closes
+December 20, 2026.
+
+## What counts as a measure
+
+A measure is a Chinese government act with legal effect that restricts, penalizes or burdens a
+foreign state, a foreign firm or person, or trade in a good or technology. Statements are not
+measures; they are recorded on the trigger table.
+
+In: export-control list and watch-list notices; Unreliable Entity List notices; commodity and
+technology export controls; countermeasures under the Anti-Foreign Sanctions Law;
+anti-extraterritoriality orders; retaliatory or additional tariffs; new trade-remedy and
+anti-discrimination investigations against goods of a named country; antitrust, cybersecurity and
+market cases against named foreign firms; port fees aimed at a country's ships; procurement bars;
+import bans aimed at a named country.
+
+Out: routine license catalogues, annual quotas, tariff schedules for all countries, measures that
+ease trade (recorded only as the outcome of an earlier measure), expiry and interim reviews of
+duties older than the window, and domestic legal groundwork with no foreign target.
+
+## measures.csv, one row per Chinese measure
+
+| Field | Meaning |
+| --- | --- |
+| measure_id | Stable id, M-0001 onward, in date order. |
+| measure_date | Date on the issuing page. |
+| effective_date | Date the measure takes effect, from its own text. |
+| issuing_body | MOFCOM (Commerce), MFA (Foreign Affairs), MOJ (Justice), Tariff Commission, CAC (Cyberspace Administration), SAMR (market regulator), MOT (Transport), MOF (Finance), other. |
+| instrument | The document's own number, in Chinese. |
+| measure_type | export control list, watch list, unreliable entity list, commodity export control, countermeasure, anti-extraterritoriality, tariff, trade remedy, anti-discrimination investigation, regulatory case, port fee, procurement, import ban, other. |
+| measure_en | One-line English description. |
+| target_country | The country whose state, firms or goods are named or meant, or "global". |
+| targets_named | Named firms or persons, short form. |
+| target, scope | Who is aimed at (rule-writer, aligned ally, named firm, third country, global) and how wide (firm, sector, commodity, economy-wide). |
+| who_hit | government; firm for obeying (a firm that carried out or helped a foreign government's act, such as an arms sale to Taiwan); firm as proxy (a firm hit to answer its government); firm for own conduct (the text cites the firm's own products or behavior); global. |
+| stated_ground_class | What the measure's own text gives as its reason. Political-security: Taiwan arms sales, visits or remarks, a leader's remarks, military or human-rights acts. Economic-security: export controls, listings, sanctions, investment screening, chips. Trade: tariffs, dumping, subsidies. None stated. |
+| stated_ground | The reason in the measure's own words, translated. |
+| source_url | The Chinese government page itself. |
+| quote_zh, quote_en | The sentence that states the measure or its ground, copied by script from the page, and an English translation. |
+| outcome | Status on the cut-off: in force, pending, suspended, reversed, traded, expired, open (an investigation not yet concluded). A measure stays "in force" when only one clause was suspended. "Traded" needs an official text tying the lift to a move by the other side. |
+| outcome_date, outcome_source | Date and page of the act that set the outcome. |
+| collector_model, flags, working_id | How the row was made, and judgment calls. |
+
+## triggers.csv, one row per foreign act
+
+Economic-security acts are a census: every US Entity List rule adding Chinese entities, other US
+chip rules, Japanese and Dutch chip-tool controls, tariffs, sanctions and other named acts against
+China, and allied Russia-sanctions packages that listed Chinese firms. Political-security acts
+(class P) appear only where a Chinese measure's text names them, so they cannot show China
+ignoring a political act and never enter the rates.
+
+| Field | Meaning |
+| --- | --- |
+| trigger_id | Stable id. |
+| trigger_class | economic-security or political-security. |
+| census_group | A: US Entity List and chip export-control rules (in the rates). A2: other US chip rules. B: Japanese and Dutch chip-tool and end-user controls (in the rates). C: tariffs, sanctions and other named acts. D: allied Russia-sanctions packages listing Chinese firms. P: political. |
+| trigger_date, trigger_country, trigger_type, trigger, trigger_source | The act, its date, its author and its primary source. |
+| statement_date, statement_source, statement_quote, statement_quote_en | China's first official statement on it. |
+| response_level | Strongest response: measure, statement or none found. |
+| links_n, links_best_type, links_first_measure, links_first_lag_days | Summary of its rows in links.csv. |
+| other fields | Per-trigger summary fields from the first collection pass, kept for audit. |
+
+## links.csv, one row per trigger and measure pair
+
+| link_type | Meaning |
+| --- | --- |
+| named | The measure's own text names the foreign act. |
+| class named | The measure's text names a class of acts that includes it (for example US chip rules listed by month). |
+| mentioned | A separate official text, such as a same-day spokesperson answer, ties the measure to the act. |
+| timing only | The measure followed within the window and no text states a link. Measures that cite a firm's own conduct take no timing link. |
+
+lag_days is the measure date minus the trigger date. A measure with no trigger keeps its row on
+measures.csv and has no link row.
+
+## How it was checked
+
+Independent checkers drew random samples of 20 rows and opened every source: 18 of 20 right on
+each table. Coverage was tested against Global Trade Alert's in-scope entries: 94.8 percent found.
+No check found an invented link or quote. English translations are machine translations checked
+against the Chinese; quote the Chinese for anything that turns on wording.

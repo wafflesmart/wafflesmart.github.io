@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>China retaliation dataset: data and method</title>
+<style>
+  body { font-family: "PT Serif", Georgia, serif; color: #12161A; max-width: 720px; margin: 48px auto; padding: 0 20px; line-height: 1.55; }
+  h1 { font-size: 28px; line-height: 1.2; margin-bottom: 4px; }
+  .sub { color: #555; margin-top: 0; }
+  h2 { font-family: "PT Sans", Arial, sans-serif; font-size: 18px; margin-top: 36px; }
+  table { border-collapse: collapse; width: 100%; font-family: "PT Sans", Arial, sans-serif; font-size: 15px; }
+  td, th { border-bottom: 1px solid #ddd; padding: 8px 6px; text-align: left; vertical-align: top; }
+  a { color: #B8321C; }
+  .note { font-size: 14px; color: #555; }
+</style>
+</head>
+<body>
+<h1>How China answers economic pressure: the data</h1>
+<p class="sub">Matthew Eitel. Data through December 20, 2026. Companion to "Signed and Unsigned: How Beijing Answers Economic Pressure."</p>
+
+<p>Three linked tables cover the measures China took from October 7, 2022 to December 20, 2026 that could answer foreign economic or political pressure, the foreign acts that might have provoked them, and the links between the two. Every measure is coded from the Chinese government's own page, with the source sentence in Chinese and in English.</p>
+
+<p><a href="./">Open the interactive tracker</a></p>
+
+<h2>Download</h2>
+<table>
+<tr><th>File</th><th>What it holds</th></tr>
+<tr><td><a href="measures.csv" download>measures.csv</a></td><td>138 Chinese measures, one row each</td></tr>
+<tr><td><a href="triggers.csv" download>triggers.csv</a></td><td>105 US, allied and other foreign acts, one row each</td></tr>
+<tr><td><a href="links.csv" download>links.csv</a></td><td>126 links between a foreign act and a Chinese measure</td></tr>
+<tr><td><a href="china-retaliation-dataset.xlsx" download>china-retaliation-dataset.xlsx</a></td><td>All three tables and the codebook in one workbook</td></tr>
+<tr><td><a href="codebook.md">codebook.md</a></td><td>What every field and value means, and how the data was checked</td></tr>
+</table>
+
+<h2>How it was built</h2>
+<p>Measures come from the pages of the Commerce Ministry, Foreign Ministry, Tariff Commission, Cyberspace Administration and other Chinese bodies. Each is coded for the ground its own text gives and for its link to any foreign act: named in the text, named as a class, mentioned in a separate official text such as a same-day spokesperson answer, close in time only, or none. A political act counts only where a Chinese text names it, so political measures sit outside every rate. Measures that cite a firm's own conduct take no timing link.</p>
+<p>Independent checkers drew random samples of 20 rows and opened every source: 18 of 20 right on each table. The census finds 94.8 percent of Global Trade Alert's entries in scope. No check found an invented link or quote. Small groups carry an error of a few rows.</p>
+<p class="note">Free to use with credit: Matthew Eitel, China retaliation dataset, December 2026. Corrections welcome.</p>
+</body>
+</html>
