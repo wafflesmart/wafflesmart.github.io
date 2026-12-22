@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/components.css">
     <!-- /mke:head -->
+    <link rel="stylesheet" href="/css/home.css">
     <link rel="canonical" href="https://wafflesmart.github.io/about/">
     <meta property="og:title" content="About – MKE">
     <meta property="og:description" content="About Matthew and this site.">
@@ -29,7 +30,6 @@
                 <li><a href="/output/">Output</a></li>
                 <li><a href="/captures/">Captures</a></li>
                 <li><a href="/intake/">Intake</a></li>
-                <li><a href="/tags/">Tags</a></li>
                 <li><a href="/about/" class="active" aria-current="page">About</a></li>
             </ul>
             <div class="sidebar-footer">
@@ -38,15 +38,53 @@
         </aside>
         <!-- /mke:sidebar -->
 
-        <main class="main">
+        <main class="main about">
             <h1>About</h1>
 
-            <img src="/photos/thumbs/whatsapp-image-2026-01-25-at-21-17-51.jpg" alt="Profile photo" class="about-photo" width="450" height="600" decoding="async">
+            <div class="about-top">
+                <img src="/photos/display/whatsapp-image-2026-01-25-at-21-17-51.jpg" alt="Seen from behind, a person in a brown coat photographs the river from a stone bridge at sunset." class="about-photo" width="1500" height="2000">
 
-            <div class="about-content">
-                <p>Just messing around here (for now.) Let's see where this goes.</p>
+                <div class="about-content">
+                    <p>Just messing around here (for now.) Let's see where this goes.</p>
+                    <!-- Paragraphs with data-gap are waiting for Matthew's words. Readers never see
+                         them; open /about/?gaps to see where they go. Replace the text and remove
+                         "hidden data-gap" to publish one. -->
+                    <p hidden data-gap>Who you are, in two or three rough sentences. First name or MKE?</p>
+                    <p hidden data-gap>Your places: Atlanta, Indiana, DC. A line on what each one means to you.</p>
+                    <p hidden data-gap>What you keep coming back to: the topics you read, write and argue about.</p>
+                    <p hidden data-gap>Why this site exists, and who it is for.</p>
+                </div>
             </div>
+
+            <section class="about-section">
+                <h2>What is here</h2>
+                <dl class="about-list">
+                    <dt><a href="/output/">Output</a></dt>
+                    <dd>Essays, notes and research.</dd>
+                    <dt><a href="/captures/">Captures</a></dt>
+                    <dd>Photographs.</dd>
+                    <dt><a href="/intake/">Intake</a></dt>
+                    <dd>Books, music, films and speeches.</dd>
+                </dl>
+                <p>Some of it is unfinished. Those pieces are marked idea, draft or in progress.</p>
+            </section>
+
+            <section class="about-section">
+                <h2>Using the photos</h2>
+                <p>The photos in Captures are by MKE and shared under <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a>: use them with credit, but not commercially.</p>
+            </section>
+
+            <section class="about-section" hidden data-gap>
+                <h2>Get in touch</h2>
+                <p>An email address, a Substack link, or nothing at all.</p>
+            </section>
         </main>
     </div>
+
+    <script>
+        if (new URLSearchParams(location.search).has('gaps')) {
+            document.querySelectorAll('[data-gap]').forEach(function (node) { node.hidden = false; });
+        }
+    </script>
 </body>
 </html>

@@ -1,0 +1,171 @@
+/* Home and About pages. Loads after style.css and components.css. */
+
+/* ---------- Home ---------- */
+
+.home-photo { margin-bottom: 2.5rem; }
+
+.home-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.home-photo figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.home-photo figcaption a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.home-line {
+    max-width: 24ch;
+    margin-bottom: 3rem;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.25;
+    text-wrap: balance;
+}
+
+.home-row {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--border);
+}
+
+.home-row h2 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.75rem;
+}
+
+.home-row h2 a {
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.home-item {
+    display: flex;
+    gap: 1.25rem;
+    max-width: 680px;
+}
+
+.home-item img {
+    flex: none;
+    align-self: flex-start;
+    width: 64px;
+    height: auto;
+}
+
+.home-item p { margin: 0; }
+
+.home-title,
+.home-summary {
+    font-family: 'Source Serif 4', Georgia, serif;
+}
+
+.home-title {
+    font-size: 1.2rem;
+    line-height: 1.75rem;
+    text-wrap: balance;
+}
+
+.home-title a { text-decoration: none; }
+
+.home-item .home-summary { margin-top: 0.25rem; }
+
+.home-item .home-detail {
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.home-photo figcaption a:hover,
+.home-row h2 a:hover {
+    color: var(--text);
+    text-decoration: underline;
+}
+
+.home-title a:hover { text-decoration: underline; }
+
+/* ---------- About ---------- */
+
+.about-top {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+}
+
+.about-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+}
+
+.about-content {
+    max-width: 34rem;
+    font-size: 1.15rem;
+    line-height: 1.7;
+}
+
+.about-section {
+    max-width: 680px;
+    margin-top: 3rem;
+}
+
+.about-list {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: 0.5rem 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.about-list dd { color: var(--text-body); }
+
+/* Places waiting for Matthew's words; only shown at /about/?gaps */
+[data-gap]:not([hidden]) {
+    padding: 0.75rem 1rem;
+    border: 1px dashed var(--text-secondary);
+    color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+    /* The photo runs to the edges of the screen */
+    .home-photo {
+        margin: -1rem -1.5rem 2rem;
+    }
+
+    .home-photo figcaption { padding: 0.5rem 1.5rem 0; }
+
+    .home-line {
+        font-size: 1.6rem;
+        margin-bottom: 2rem;
+    }
+
+    .home-row {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+        padding: 1.25rem 0;
+    }
+
+    .about-top {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .about-photo { max-width: 300px; }
+
+    .about-list { grid-template-columns: 6rem minmax(0, 1fr); }
+}

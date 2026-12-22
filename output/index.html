@@ -29,7 +29,6 @@
                 <li><a href="/output/" class="active" aria-current="page">Output</a></li>
                 <li><a href="/captures/">Captures</a></li>
                 <li><a href="/intake/">Intake</a></li>
-                <li><a href="/tags/">Tags</a></li>
                 <li><a href="/about/">About</a></li>
             </ul>
             <div class="sidebar-footer">
@@ -40,6 +39,11 @@
 
         <main class="main">
             <h1>Output</h1>
+            <p class="page-links">
+                <a href="/series/" id="research-link">Series</a>
+                <a href="/syllabi/" id="syllabi-link" hidden>Syllabi</a>
+                <a href="/tags/">Tags</a>
+            </p>
             <ul class="post-list" id="post-list">
                 <li><p class="muted">Loading...</p></li>
             </ul>
@@ -50,6 +54,15 @@
     <script>
         MKE.loadData()
             .then(function(data) {
+                // Syllabi appear once there is one; research can point to another site
+                document.getElementById('syllabi-link').hidden = !(data.syllabi || []).length;
+                var research = data.site.research || {};
+                if (research.link) {
+                    var researchLink = document.getElementById('research-link');
+                    researchLink.href = research.link;
+                    researchLink.textContent = research.label;
+                }
+
                 var tagsData = data.tags || {};
                 var posts = data.posts || [];
                 var list = document.getElementById('post-list');

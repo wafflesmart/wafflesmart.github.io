@@ -12,6 +12,7 @@ import { validate, schemaLoader } from './lib/schema.mjs';
 import { MKE } from './lib/data.mjs';
 import { runChecks, internalLinks } from './check-site.mjs';
 import { buildOutputs, atomDate, feedTitle } from './build.mjs';
+import { homeIntake, homeLines, homePhoto } from './lib/home.mjs';
 import { activeNavPath, pageUrl, stampPage, lastUpdated } from './lib/chrome.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -226,6 +227,13 @@ test('pageUrl and activeNavPath', () => {
   assert.equal(activeNavPath(SITE, '/'), null);
 });
 
+test('activeNavPath counts folders listed in includes', () => {
+  const site = { nav: [{ label: 'Output', path: '/output/', includes: ['/series/'] }, { label: 'Intake', path: '/intake/' }] };
+  assert.equal(activeNavPath(site, '/series/'), '/output/');
+  assert.equal(activeNavPath(site, '/intake/'), '/intake/');
+  assert.equal(activeNavPath(site, '/captures/'), null);
+});
+
 test('stampPage adds markers to a plain page, moves shared lines, and is idempotent', () => {
   const page = [
     '<!DOCTYPE html>', '<html>', '<head>', '    <meta charset="UTF-8">', '    <title>X</title>',
@@ -269,9 +277,58 @@ test('check-site flags a page whose sidebar was edited by hand', () => {
   }
 });
 
+// ---------- home page ----------
+
+const HOME = {
+  site: { title: 'MKE', description: 'One line.', nav: [{ label: 'Writing', path: '/output/' }] },
+  posts: [
+    { slug: 'plan', type: 'essay', title: 'Only an idea', date: '2026-05', status: 'idea' },
+    { slug: 'old', type: 'essay', title: 'Old essay', date: '2026-01', status: 'published' },
+    { slug: 'new', type: 'essay', title: 'New <essay>', date: '2026-02', status: 'draft' },
+    { slug: 'also-new', type: 'essay', title: 'A same-month essay', date: '2026-02', status: 'draft' },
+    { slug: 'part-1', type: 'research', title: 'Part one', date: '2026-03', status: 'published' },
+  ],
+  photos: [
+    { file: 'wide.jpg', date: '2025-11', location: 'Paris', display: 'display/wide.jpg', width: 3, height: 2 },
+    { file: 'tall.jpg', date: '2025-12', location: 'Berlin', display: 'display/tall.jpg', width: 2, height: 3 },
+  ],
+  intake: [{ type: 'book', title: 'First', status: 'finished' }, { type: 'book', title: 'Second', status: 'reading' }],
+};
+
+test('home page shows the newest readable item from each section', () => {
+  const html = homeLines(HOME).join('\n');
+  assert.match(html, />Writing<\/a>/);
+  assert.match(html, /New &lt;essay&gt;/);
+  assert.match(html, /Feb 2026 · Draft/);
+  assert.match(html, /href="\/output\/part-1\/">Part one/);
+  assert.match(html, /Second/);
+  assert.doesNotMatch(html, /Only an idea|Old essay|same-month|First/);
+});
+
+test('home page research row can link to another site', () => {
+  const research = { label: 'Research', path: '/series/', link: 'https://example.com/', linkText: 'Read it there' };
+  const html = homeLines({ ...HOME, site: { ...HOME.site, research } }).join('\n');
+  assert.match(html, /href="https:\/\/example.com\/">Read it there/);
+  assert.doesNotMatch(html, /Part one/);
+});
+
+test('homePhoto prefers the chosen photo, then the newest landscape', () => {
+  const entries = MKE.normalizeAll(HOME);
+  assert.equal(homePhoto({}, entries).slug, 'wide-jpg');
+  assert.equal(homePhoto({ home: { photo: 'tall-jpg' } }, entries).slug, 'tall-jpg');
+  assert.equal(homePhoto({}, []), null);
+});
+
+test('homeIntake falls back from reading to newest dated to first', () => {
+  const items = [{ title: 'a' }, { title: 'b', date: '2026-01' }, { title: 'c', date: '2026-02' }];
+  assert.equal(homeIntake({ intake: items }).title, 'c');
+  assert.equal(homeIntake({ intake: [items[0]] }).title, 'a');
+  assert.equal(homeIntake({}), null);
+});
+
 function copyRepo() {
   const dir = mkdtempSync(join(tmpdir(), 'mke-check-'));
-  for (const path of ['data', 'schemas', 'js', 'css', 'output', 'captures', 'intake', 'photos', 'tags', 'about', 'index.html', '404.html', 'tags.json', 'feed.xml', 'favicon.svg', 'apple-touch-icon.png']) {
+  for (const path of ['data', 'schemas', 'js', 'css', 'output', 'captures', 'intake', 'photos', 'tags', 'series', 'syllabi', 'about', 'index.html', '404.html', 'tags.json', 'feed.xml', 'favicon.svg', 'apple-touch-icon.png']) {
     cpSync(join(ROOT, path), join(dir, path), { recursive: true });
   }
   return dir;
