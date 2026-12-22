@@ -16,6 +16,7 @@
     "cover": "outkast-southernplayalisticadillacmuzik.jpg",
     "comment": "",
     "status": "finished",
+    "onShelf": true,
     "spine": "#380808",
     "tags": ["music", "culture"]
   },
@@ -59,6 +60,7 @@
     "cover": "sailors-guide-to-earth.jpg",
     "comment": "",
     "status": "finished",
+    "onShelf": true,
     "spine": "#080808",
     "tags": ["music"]
   },
@@ -908,15 +910,6 @@
   },
   {
     "type": "book",
-    "title": "Gaza's Gravediggers",
-    "creator": "Norman Finkelstein",
-    "cover": "gaza-s-gravediggers.jpg",
-    "onShelf": true,
-    "spine": "#26262a",
-    "tags": ["history", "politics"]
-  },
-  {
-    "type": "book",
     "title": "European Intellectual History Since 1789",
     "creator": "Roland Stromberg",
     "onShelf": true,
@@ -1173,21 +1166,20 @@
   },
   {
     "type": "book",
-    "title": "The Passage of Power",
+    "title": "The Path to Power",
     "creator": "Robert Caro",
-    "cover": "the-passage-of-power.jpg",
+    "cover": "the-path-to-power.jpg",
     "onShelf": true,
-    "guess": true,
     "spine": "#c9ccd0",
     "tags": ["history", "politics"]
   },
   {
     "type": "book",
     "title": "Geopolitics of AI",
-    "creator": "Hal Brands",
+    "creator": "Hal Brands (editor)",
     "cover": "geopolitics-of-ai.jpg",
+    "creatorSort": "Brands",
     "onShelf": true,
-    "guess": true,
     "spine": "#2b2c5c",
     "tags": ["politics"]
   },
@@ -1197,17 +1189,16 @@
     "creator": "Ben Buchanan and Tantum Collins",
     "cover": "the-bitter-struggle.jpg",
     "onShelf": true,
-    "guess": true,
     "spine": "#3c4044",
     "tags": ["politics"]
   },
   {
     "type": "book",
     "title": "War in Ukraine",
-    "creator": "Hal Brands",
+    "creator": "Hal Brands (editor)",
     "cover": "war-in-ukraine.jpg",
+    "creatorSort": "Brands",
     "onShelf": true,
-    "guess": true,
     "spine": "#e3cf1c",
     "tags": ["history", "politics"]
   },
@@ -1217,27 +1208,35 @@
     "creator": "Rush Doshi",
     "cover": "the-long-game.jpg",
     "onShelf": true,
-    "guess": true,
     "spine": "#b8202e",
     "tags": ["history", "politics"]
   },
   {
     "type": "book",
     "title": "Disruption",
-    "creator": "Michael De Groot",
+    "creator": "Michael de Groot",
     "cover": "disruption.jpg",
+    "creatorSort": "de Groot",
     "onShelf": true,
-    "guess": true,
     "spine": "#26304e",
     "tags": ["history"]
   },
   {
     "type": "book",
-    "title": "Philosophy",
-    "creator": "David Papineau",
+    "title": "The Philosophy Book",
+    "creator": "DK",
+    "cover": "the-philosophy-book.jpg",
     "onShelf": true,
-    "guess": true,
-    "spine": "#e3b97c",
+    "spine": "#f0d030",
+    "tags": ["culture"]
+  },
+  {
+    "type": "book",
+    "title": "Philosophy 101",
+    "creator": "Paul Kleinman",
+    "cover": "philosophy-101.jpg",
+    "onShelf": true,
+    "spine": "#f2f0ea",
     "tags": ["culture"]
   },
   {
@@ -1246,18 +1245,8 @@
     "creator": "Jonathan Gould",
     "cover": "otis-redding.jpg",
     "onShelf": true,
-    "guess": true,
     "spine": "#2f2f31",
     "tags": ["music"]
-  },
-  {
-    "type": "book",
-    "title": "Better Presentations",
-    "cover": "better-presentations.jpg",
-    "onShelf": true,
-    "guess": true,
-    "spine": "#d59a35",
-    "tags": ["culture"]
   },
   {
     "type": "book",
@@ -1411,11 +1400,10 @@
   },
   {
     "type": "music",
-    "title": "Bando Stone & The New World",
+    "title": "\"Awaken, My Love!\"",
     "creator": "Childish Gambino",
-    "cover": "bando-stone-the-new-world.jpg",
+    "cover": "awaken-my-love.jpg",
     "onShelf": true,
-    "guess": true,
     "spine": "#c23a4a",
     "tags": ["music"]
   },
@@ -1427,16 +1415,6 @@
     "onShelf": true,
     "guess": true,
     "spine": "#8a8570",
-    "tags": ["music"]
-  },
-  {
-    "type": "music",
-    "title": "channel ORANGE",
-    "creator": "Frank Ocean",
-    "cover": "channel-orange.jpg",
-    "onShelf": true,
-    "guess": true,
-    "spine": "#f28a1c",
     "tags": ["music"]
   }
 ]

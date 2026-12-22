@@ -284,6 +284,25 @@
   },
   {
     "type": "intake",
+    "kind": "music",
+    "slug": "awaken-my-love",
+    "title": "\"Awaken, My Love!\"",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Childish Gambino",
+    "thumb": "/intake/covers/awaken-my-love.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
     "kind": "book",
     "slug": "salem-s-lot",
     "title": "'Salem's Lot",
@@ -706,25 +725,6 @@
   },
   {
     "type": "intake",
-    "kind": "music",
-    "slug": "bando-stone-the-new-world",
-    "title": "Bando Stone & The New World",
-    "date": null,
-    "url": "/intake/",
-    "tags": [
-      "music"
-    ],
-    "status": "",
-    "summary": "music by Childish Gambino",
-    "thumb": "/intake/covers/bando-stone-the-new-world.jpg",
-    "display": null,
-    "width": null,
-    "height": null,
-    "series": null,
-    "part": null
-  },
-  {
-    "type": "intake",
     "kind": "book",
     "slug": "battle-cry-of-freedom",
     "title": "Battle Cry of Freedom",
@@ -755,25 +755,6 @@
     "status": "",
     "summary": "book by Bethany Allen",
     "thumb": "/intake/covers/beijing-rules.jpg",
-    "display": null,
-    "width": null,
-    "height": null,
-    "series": null,
-    "part": null
-  },
-  {
-    "type": "intake",
-    "kind": "book",
-    "slug": "better-presentations",
-    "title": "Better Presentations",
-    "date": null,
-    "url": "/intake/",
-    "tags": [
-      "culture"
-    ],
-    "status": "",
-    "summary": "book",
-    "thumb": "/intake/covers/better-presentations.jpg",
     "display": null,
     "width": null,
     "height": null,
@@ -965,7 +946,7 @@
       "history"
     ],
     "status": "",
-    "summary": "book by Michael De Groot",
+    "summary": "book by Michael de Groot",
     "thumb": "/intake/covers/disruption.jpg",
     "display": null,
     "width": null,
@@ -1167,26 +1148,6 @@
   {
     "type": "intake",
     "kind": "book",
-    "slug": "gaza-s-gravediggers",
-    "title": "Gaza's Gravediggers",
-    "date": null,
-    "url": "/intake/",
-    "tags": [
-      "history",
-      "politics"
-    ],
-    "status": "",
-    "summary": "book by Norman Finkelstein",
-    "thumb": "/intake/covers/gaza-s-gravediggers.jpg",
-    "display": null,
-    "width": null,
-    "height": null,
-    "series": null,
-    "part": null
-  },
-  {
-    "type": "intake",
-    "kind": "book",
     "slug": "generation-kill",
     "title": "Generation Kill",
     "date": null,
@@ -1214,7 +1175,7 @@
       "politics"
     ],
     "status": "",
-    "summary": "book by Hal Brands",
+    "summary": "book by Hal Brands (editor)",
     "thumb": "/intake/covers/geopolitics-of-ai.jpg",
     "display": null,
     "width": null,
@@ -1781,16 +1742,16 @@
   {
     "type": "intake",
     "kind": "book",
-    "slug": "philosophy",
-    "title": "Philosophy",
+    "slug": "philosophy-101",
+    "title": "Philosophy 101",
     "date": null,
     "url": "/intake/",
     "tags": [
       "culture"
     ],
     "status": "",
-    "summary": "book by David Papineau",
-    "thumb": null,
+    "summary": "book by Paul Kleinman",
+    "thumb": "/intake/covers/philosophy-101.jpg",
     "display": null,
     "width": null,
     "height": null,
@@ -2608,8 +2569,8 @@
   {
     "type": "intake",
     "kind": "book",
-    "slug": "the-passage-of-power",
-    "title": "The Passage of Power",
+    "slug": "the-path-to-power",
+    "title": "The Path to Power",
     "date": null,
     "url": "/intake/",
     "tags": [
@@ -2618,7 +2579,26 @@
     ],
     "status": "",
     "summary": "book by Robert Caro",
-    "thumb": "/intake/covers/the-passage-of-power.jpg",
+    "thumb": "/intake/covers/the-path-to-power.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-philosophy-book",
+    "title": "The Philosophy Book",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "culture"
+    ],
+    "status": "",
+    "summary": "book by DK",
+    "thumb": "/intake/covers/the-philosophy-book.jpg",
     "display": null,
     "width": null,
     "height": null,
@@ -2926,7 +2906,7 @@
       "politics"
     ],
     "status": "",
-    "summary": "book by Hal Brands",
+    "summary": "book by Hal Brands (editor)",
     "thumb": "/intake/covers/war-in-ukraine.jpg",
     "display": null,
     "width": null,
@@ -3045,25 +3025,6 @@
     "status": "finished",
     "summary": "book by Max Brooks",
     "thumb": "/intake/covers/world-war-z.jpg",
-    "display": null,
-    "width": null,
-    "height": null,
-    "series": null,
-    "part": null
-  },
-  {
-    "type": "intake",
-    "kind": "music",
-    "slug": "channel-orange",
-    "title": "channel ORANGE",
-    "date": null,
-    "url": "/intake/",
-    "tags": [
-      "music"
-    ],
-    "status": "",
-    "summary": "music by Frank Ocean",
-    "thumb": "/intake/covers/channel-orange.jpg",
     "display": null,
     "width": null,
     "height": null,
