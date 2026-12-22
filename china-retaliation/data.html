@@ -20,26 +20,32 @@
 </style>
 </head>
 <body>
-<h1>How China answers economic pressure: the data</h1>
-<p class="sub">Matthew Eitel. Data through December 20, 2026. Companion to "Signed and Unsigned: How Beijing Answers Economic Pressure."</p>
+<h1>How China retaliates against economic pressure: the data</h1>
+<p class="sub">By Matthew Eitel. Data through December 20, 2026. The companion to "Signed and Unsigned: How Beijing Answers Economic Pressure."</p>
 
-<p>Three linked tables cover the measures China took from October 7, 2022 to December 20, 2026 that could answer foreign economic or political pressure, the foreign acts that might have provoked them, and the links between the two. Every measure is coded from the Chinese government's own page, with the source sentence in Chinese and in English.</p>
+<p>Since October 2022, the United States and its allies have restricted China's access to advanced chips and chipmaking tools, raised tariffs on Chinese goods and sanctioned Chinese companies. China has answered with export bans, extra tariffs, sanctions on foreign companies and investigations of foreign firms. This dataset lists 138 of those official Chinese steps and 105 foreign actions they might answer, and records, for each pair, what evidence ties them together.</p>
 
-<p><a href="./">Open the interactive tracker</a></p>
+<p>The main finding: when China answers a tariff, its official notice names the tariff. When it answers arms sales to Taiwan, its notice cites them, often a specific sale. When the United States restricts chips or blacklists Chinese firms, no Chinese notice names a single one of those rules as the act it answers.</p>
 
-<h2>Download</h2>
+<p><a href="./">Open the interactive tracker</a> to browse every step, filter by country or type, and read each Chinese notice with an English translation.</p>
+
+<h2>Download the data</h2>
 <table>
 <tr><th>File</th><th>What it holds</th></tr>
-<tr><td><a href="measures.csv" download>measures.csv</a></td><td>138 Chinese measures, one row each</td></tr>
-<tr><td><a href="triggers.csv" download>triggers.csv</a></td><td>105 US, allied and other foreign acts, one row each</td></tr>
-<tr><td><a href="links.csv" download>links.csv</a></td><td>126 links between a foreign act and a Chinese measure</td></tr>
-<tr><td><a href="china-retaliation-dataset.xlsx" download>china-retaliation-dataset.xlsx</a></td><td>All three tables and the codebook in one workbook</td></tr>
-<tr><td><a href="codebook.md">codebook.md</a></td><td>What every field and value means, and how the data was checked</td></tr>
+<tr><td><a href="measures.csv" download>measures.csv</a></td><td>138 official Chinese steps, one per row: the date, the issuing body, the document number, what the step does, whom it targets, the reason the notice gives, the key sentence in Chinese and English, and its status on December 20, 2026</td></tr>
+<tr><td><a href="triggers.csv" download>triggers.csv</a></td><td>105 US, allied and other foreign actions, one per row, with China's first official statement where one was found (84 of 105)</td></tr>
+<tr><td><a href="links.csv" download>links.csv</a></td><td>126 ties between a Chinese step and a foreign action, each with the kind of evidence and the page that shows it</td></tr>
+<tr><td><a href="china-retaliation-dataset.xlsx" download>china-retaliation-dataset.xlsx</a></td><td>The three tables and the codebook in one Excel workbook</td></tr>
+<tr><td><a href="codebook.md">codebook.md</a></td><td>What every column and value means, and how the data was checked</td></tr>
 </table>
 
 <h2>How it was built</h2>
-<p>Measures come from the pages of the Commerce Ministry, Foreign Ministry, Tariff Commission, Cyberspace Administration and other Chinese bodies. Each is coded for the ground its own text gives and for its link to any foreign act: named in the text, named as a class, mentioned in a separate official text such as a same-day spokesperson answer, close in time only, or none. A political act counts only where a Chinese text names it, so political measures sit outside every rate. Measures that cite a firm's own conduct take no timing link.</p>
-<p>Independent checkers drew random samples of 20 rows and opened every source: 18 of 20 right on each table. The census finds 94.8 percent of Global Trade Alert's entries in scope. No check found an invented link or quote. Small groups carry an error of a few rows.</p>
-<p class="note">Free to use with credit: Matthew Eitel, China retaliation dataset, December 2026. Corrections welcome.</p>
+<p>Every Chinese step comes from the Chinese government's own web page: the Ministry of Commerce, the Ministry of Foreign Affairs, the Customs Tariff Commission, the Cyberspace Administration and other bodies. News reports and other trackers served only as leads. For each step, the dataset records the reason the notice itself gives and how strongly it is tied to a foreign action. The strongest tie is a notice that names the action. Weaker ties are a notice that refers to a group of such actions, a spokesperson's statement that makes the link, or timing alone, when a step came within 30 days after the action, or up to a week before it, and no text links them.</p>
+<p>Political acts, such as arms sales to Taiwan, enter the data only when a Chinese notice names them. The data therefore cannot show China ignoring a political act, so those acts are left out of every count of how often China responds.</p>
+
+<h2>How far to trust it</h2>
+<p>Independent checks on December 21 and 22, 2026 reopened 20 rows chosen at random from each table, with every source behind them, and found 18 of 20 right in each. The dataset holds 109 of the 115 Chinese steps (94.8 percent) that Global Trade Alert, an independent monitor of trade policy, records for the same period with a published government text behind them. No check found a source or quotation that does not exist. The English translations are machine translations; a human reader has not yet checked them. Treat any count under five as a lead.</p>
+<p class="note">Free to use with credit: Matthew Eitel, China retaliation dataset, December 2026. Corrections are welcome.</p>
+
 </body>
 </html>

@@ -1,8 +1,18 @@
 # China retaliation dataset: codebook
 
-Matthew Eitel. Version of December 20, 2026. Three linked tables in UTF-8 CSV. The window opens
-October 7, 2022, the day of the first US advanced-computing chip rules, and this version closes
-December 20, 2026.
+Matthew Eitel. Version of December 20, 2026.
+
+The dataset records how the Chinese government has retaliated against foreign economic and political
+pressure, most of it from the United States and its allies, since October 7, 2022, the day Washington issued its first broad controls on advanced
+chips and chipmaking tools for China. It has three tables, saved as UTF-8 CSV files:
+
+- `measures.csv`: each official step China took, such as an export ban, a sanction on a foreign
+  company or an extra tariff. The tables call each step a "measure".
+- `triggers.csv`: each US, allied or other foreign action that a Chinese step might answer, such as
+  a US export rule or an EU sanctions package. The tables call each action a "trigger".
+- `links.csv`: each tie between a Chinese step and a foreign action, with the evidence for it.
+
+This version runs to December 20, 2026.
 
 ## What counts as a measure
 
@@ -17,7 +27,7 @@ anti-discrimination investigations against goods of a named country; antitrust, 
 market cases against named foreign firms; port fees aimed at a country's ships; procurement bars;
 import bans aimed at a named country.
 
-Out: routine license catalogues, annual quotas, tariff schedules for all countries, measures that
+Out: routine license catalogs, annual quotas, tariff schedules for all countries, measures that
 ease trade (recorded only as the outcome of an earlier measure), expiry and interim reviews of
 duties older than the window, and domestic legal groundwork with no foreign target.
 
@@ -77,7 +87,9 @@ measures.csv and has no link row.
 
 ## How it was checked
 
-Independent checkers drew random samples of 20 rows and opened every source: 18 of 20 right on
-each table. Coverage was tested against Global Trade Alert's in-scope entries: 94.8 percent found.
-No check found an invented link or quote. English translations are machine translations checked
-against the Chinese; quote the Chinese for anything that turns on wording.
+An independent checker reopened 20 rows chosen at random from each table and every source behind
+them: 18 of 20 were right in each table. The census was also tested against Global Trade Alert, an
+independent monitor of trade policy: it holds 109 of the 115 Chinese steps (94.8 percent) that
+Global Trade Alert records for the same period with a published government text behind them. No check found a source or quotation that does not exist. The
+English translations are machine translations, checked by a second model; a human reader has not
+yet checked them. Quote the Chinese for anything that turns on wording.
