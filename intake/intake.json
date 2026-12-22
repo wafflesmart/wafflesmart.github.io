@@ -6,10 +6,7 @@
     "cover": "lost-peace.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "history",
-      "cold-war"
-    ]
+    "tags": ["history", "cold-war"]
   },
   {
     "type": "music",
@@ -18,10 +15,7 @@
     "cover": "outkast-southernplayalisticadillacmuzik.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "music",
-      "culture"
-    ]
+    "tags": ["music", "culture"]
   },
   {
     "type": "book",
@@ -30,9 +24,8 @@
     "cover": "mere-christianity.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "religion"
-    ]
+    "onShelf": true,
+    "tags": ["religion"]
   },
   {
     "type": "book",
@@ -41,10 +34,8 @@
     "cover": "age-of-revolutions.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "history",
-      "politics"
-    ]
+    "onShelf": true,
+    "tags": ["history", "politics"]
   },
   {
     "type": "book",
@@ -53,9 +44,8 @@
     "cover": "thinking-historically.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "history"
-    ]
+    "onShelf": true,
+    "tags": ["history"]
   },
   {
     "type": "music",
@@ -64,9 +54,7 @@
     "cover": "sailors-guide-to-earth.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "music"
-    ]
+    "tags": ["music"]
   },
   {
     "type": "movie",
@@ -75,9 +63,7 @@
     "cover": "2001-space-odyssey.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "culture"
-    ]
+    "tags": ["culture"]
   },
   {
     "type": "speech",
@@ -87,10 +73,7 @@
     "link": "https://www.abrahamlincolnonline.org/lincoln/speeches/lyceum.htm",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "history",
-      "politics"
-    ]
+    "tags": ["history", "politics"]
   },
   {
     "type": "book",
@@ -99,9 +82,7 @@
     "cover": "on-the-road-original-scroll.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -110,9 +91,7 @@
     "cover": "cats-cradle.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -121,9 +100,7 @@
     "cover": "generation-kill.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "history"
-    ]
+    "tags": ["history"]
   },
   {
     "type": "book",
@@ -132,9 +109,7 @@
     "cover": "nine-stories.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -143,21 +118,17 @@
     "cover": "blood-meridian.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
+    "slug": "2001-a-space-odyssey-novel",
     "type": "book",
     "title": "2001: A Space Odyssey",
     "creator": "Arthur C. Clarke",
     "cover": "2001-space-odyssey-novel.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ],
-    "slug": "2001-a-space-odyssey-novel"
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -166,9 +137,7 @@
     "cover": "fear-and-loathing.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -177,9 +146,7 @@
     "cover": "slaughterhouse-five.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -188,9 +155,7 @@
     "cover": "grant-memoirs.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "history"
-    ]
+    "tags": ["history"]
   },
   {
     "type": "book",
@@ -199,10 +164,7 @@
     "cover": "team-of-rivals.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "history",
-      "politics"
-    ]
+    "tags": ["history", "politics"]
   },
   {
     "type": "book",
@@ -211,9 +173,8 @@
     "cover": "battle-cry-of-freedom.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "history"
-    ]
+    "onShelf": true,
+    "tags": ["history"]
   },
   {
     "type": "book",
@@ -222,9 +183,8 @@
     "cover": "demon-of-unrest.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "history"
-    ]
+    "onShelf": true,
+    "tags": ["history"]
   },
   {
     "type": "book",
@@ -233,10 +193,7 @@
     "cover": "in-the-garden-of-beasts.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "history",
-      "berlin"
-    ]
+    "tags": ["history", "berlin"]
   },
   {
     "type": "book",
@@ -245,10 +202,7 @@
     "cover": "world-order.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "history",
-      "politics"
-    ]
+    "tags": ["history", "politics"]
   },
   {
     "type": "book",
@@ -257,10 +211,8 @@
     "cover": "diplomacy.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "history",
-      "politics"
-    ]
+    "onShelf": true,
+    "tags": ["history", "politics"]
   },
   {
     "type": "book",
@@ -269,9 +221,7 @@
     "cover": "the-fountainhead.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -280,10 +230,7 @@
     "cover": "rise-and-fall-of-peace-on-earth.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "history",
-      "politics"
-    ]
+    "tags": ["history", "politics"]
   },
   {
     "type": "book",
@@ -292,10 +239,7 @@
     "cover": "power-of-myth.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "religion",
-      "culture"
-    ]
+    "tags": ["religion", "culture"]
   },
   {
     "type": "book",
@@ -304,9 +248,7 @@
     "cover": "peoples-history.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "history"
-    ]
+    "tags": ["history"]
   },
   {
     "type": "book",
@@ -315,9 +257,7 @@
     "cover": "mouse-that-roared.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -326,9 +266,8 @@
     "cover": "project-hail-mary.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "onShelf": true,
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -337,9 +276,7 @@
     "cover": "unholy-night.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -348,9 +285,7 @@
     "cover": "huckleberry-finn.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -359,9 +294,7 @@
     "cover": "midnight-garden.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -370,9 +303,7 @@
     "cover": "devil-in-the-white-city.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "history"
-    ]
+    "tags": ["history"]
   },
   {
     "type": "book",
@@ -381,9 +312,7 @@
     "cover": "sea-of-tranquility.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -392,9 +321,7 @@
     "cover": "farewell-to-arms.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -403,9 +330,7 @@
     "cover": "to-kill-a-mockingbird.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -414,9 +339,8 @@
     "cover": "macbeth.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "onShelf": true,
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -425,9 +349,7 @@
     "cover": "midsummer-nights-dream.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -436,9 +358,7 @@
     "cover": "frankenstein.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -447,10 +367,7 @@
     "cover": "bully-pulpit.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "history",
-      "politics"
-    ]
+    "tags": ["history", "politics"]
   },
   {
     "type": "book",
@@ -459,10 +376,7 @@
     "cover": "revolution-and-papacy.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "history",
-      "religion"
-    ]
+    "tags": ["history", "religion"]
   },
   {
     "type": "book",
@@ -471,10 +385,8 @@
     "cover": "autobiography-of-malcolm-x.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "history",
-      "politics"
-    ]
+    "onShelf": true,
+    "tags": ["history", "politics"]
   },
   {
     "type": "book",
@@ -483,9 +395,7 @@
     "cover": "inferno.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -494,9 +404,7 @@
     "cover": "lost-symbol.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -505,9 +413,8 @@
     "cover": "screwtape-letters.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "religion"
-    ]
+    "onShelf": true,
+    "tags": ["religion"]
   },
   {
     "type": "book",
@@ -516,9 +423,7 @@
     "cover": "a-promised-land.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "politics"
-    ]
+    "tags": ["politics"]
   },
   {
     "type": "book",
@@ -527,20 +432,17 @@
     "cover": "player-piano.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
     "title": "Love in the Time of Cholera",
     "creator": "Gabriel García Márquez",
+    "creatorSort": "García Márquez",
     "cover": "love-in-the-time-of-cholera.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -549,9 +451,7 @@
     "cover": "the-shining.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -560,10 +460,8 @@
     "cover": "siddhartha.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "religion",
-      "fiction"
-    ]
+    "onShelf": true,
+    "tags": ["religion", "fiction"]
   },
   {
     "type": "book",
@@ -572,9 +470,7 @@
     "cover": "alexander-hamilton.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "history"
-    ]
+    "tags": ["history"]
   },
   {
     "type": "book",
@@ -583,9 +479,8 @@
     "cover": "global-capitalism.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "history"
-    ]
+    "onShelf": true,
+    "tags": ["history"]
   },
   {
     "type": "book",
@@ -594,10 +489,8 @@
     "cover": "chip-war.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "history",
-      "politics"
-    ]
+    "onShelf": true,
+    "tags": ["history", "politics"]
   },
   {
     "type": "book",
@@ -606,9 +499,8 @@
     "cover": "technology-and-great-powers.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "politics"
-    ]
+    "onShelf": true,
+    "tags": ["politics"]
   },
   {
     "type": "book",
@@ -617,9 +509,8 @@
     "cover": "age-of-ai.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "politics"
-    ]
+    "onShelf": true,
+    "tags": ["politics"]
   },
   {
     "type": "book",
@@ -628,10 +519,8 @@
     "cover": "paris-1919.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "history",
-      "paris"
-    ]
+    "onShelf": true,
+    "tags": ["history", "paris"]
   },
   {
     "type": "book",
@@ -640,9 +529,8 @@
     "cover": "west-asia.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "politics"
-    ]
+    "onShelf": true,
+    "tags": ["politics"]
   },
   {
     "type": "book",
@@ -651,9 +539,7 @@
     "cover": "characters-of-theophrastus.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -662,9 +548,8 @@
     "cover": "sun-yat-sen.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "history"
-    ]
+    "onShelf": true,
+    "tags": ["history"]
   },
   {
     "type": "book",
@@ -673,9 +558,7 @@
     "cover": "of-paradise-and-power.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "politics"
-    ]
+    "tags": ["politics"]
   },
   {
     "type": "book",
@@ -684,9 +567,8 @@
     "cover": "salems-lot.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "onShelf": true,
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -695,20 +577,17 @@
     "cover": "the-goldfinch.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
     "title": "One Hundred Years of Solitude",
     "creator": "Gabriel García Márquez",
+    "creatorSort": "García Márquez",
     "cover": "one-hundred-years-of-solitude.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -717,9 +596,7 @@
     "cover": "brave-new-world.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -728,10 +605,7 @@
     "cover": "animal-farm.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction",
-      "politics"
-    ]
+    "tags": ["fiction", "politics"]
   },
   {
     "type": "book",
@@ -740,9 +614,7 @@
     "cover": "the-alchemist.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -751,10 +623,7 @@
     "cover": "1984.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction",
-      "politics"
-    ]
+    "tags": ["fiction", "politics"]
   },
   {
     "type": "book",
@@ -763,9 +632,7 @@
     "cover": "the-martian.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -774,9 +641,7 @@
     "cover": "ready-player-one.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -785,9 +650,7 @@
     "cover": "enders-game.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -796,9 +659,7 @@
     "cover": "dune-messiah.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -807,9 +668,7 @@
     "cover": "dune.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -818,9 +677,7 @@
     "cover": "dance-with-dragons.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -829,9 +686,7 @@
     "cover": "feast-for-crows.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -840,9 +695,7 @@
     "cover": "storm-of-swords.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -851,9 +704,7 @@
     "cover": "clash-of-kings.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -862,9 +713,7 @@
     "cover": "game-of-thrones.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -873,9 +722,8 @@
     "cover": "two-towers.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "onShelf": true,
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -884,9 +732,8 @@
     "cover": "fellowship-of-the-ring.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "onShelf": true,
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -895,9 +742,7 @@
     "cover": "the-hobbit.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -906,9 +751,7 @@
     "cover": "patient-zero.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -917,9 +760,7 @@
     "cover": "world-war-z.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -928,9 +769,7 @@
     "cover": "halo-first-strike.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -939,9 +778,7 @@
     "cover": "halo-the-flood.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -950,9 +787,8 @@
     "cover": "halo-fall-of-reach.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "onShelf": true,
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -961,9 +797,8 @@
     "cover": "dracula.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "onShelf": true,
+    "tags": ["fiction"]
   },
   {
     "type": "book",
@@ -972,9 +807,7 @@
     "cover": "patton.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "history"
-    ]
+    "tags": ["history"]
   },
   {
     "type": "book",
@@ -983,8 +816,213 @@
     "cover": "the-book-thief.jpg",
     "comment": "",
     "status": "finished",
-    "tags": [
-      "fiction"
-    ]
+    "tags": ["fiction"]
+  },
+  {
+    "type": "book",
+    "title": "Gaza's Gravediggers",
+    "creator": "Norman Finkelstein",
+    "onShelf": true,
+    "tags": ["history", "politics"]
+  },
+  {
+    "type": "book",
+    "title": "European Intellectual History Since 1789",
+    "creator": "Roland Stromberg",
+    "onShelf": true,
+    "tags": ["history"]
+  },
+  {
+    "type": "book",
+    "title": "The Roots of Romanticism",
+    "creator": "Isaiah Berlin",
+    "onShelf": true,
+    "tags": ["history", "culture"]
+  },
+  {
+    "type": "book",
+    "title": "William Pitt the Younger",
+    "creator": "William Hague",
+    "onShelf": true,
+    "tags": ["history", "politics"]
+  },
+  {
+    "type": "book",
+    "title": "Our Enemies Will Vanish",
+    "creator": "Yaroslav Trofimov",
+    "onShelf": true,
+    "tags": ["history", "politics"]
+  },
+  {
+    "type": "book",
+    "title": "The Reconstruction of Nations",
+    "creator": "Timothy Snyder",
+    "onShelf": true,
+    "tags": ["history"]
+  },
+  {
+    "type": "book",
+    "title": "International Politics",
+    "creator": "Robert Art and Robert Jervis",
+    "onShelf": true,
+    "tags": ["politics"]
+  },
+  {
+    "type": "book",
+    "title": "Four Battlegrounds",
+    "creator": "Paul Scharre",
+    "onShelf": true,
+    "tags": ["politics"]
+  },
+  {
+    "type": "book",
+    "title": "Digital Empires",
+    "creator": "Anu Bradford",
+    "onShelf": true,
+    "tags": ["politics"]
+  },
+  {
+    "type": "book",
+    "title": "What Good Is Grand Strategy?",
+    "creator": "Hal Brands",
+    "onShelf": true,
+    "tags": ["history", "politics"]
+  },
+  {
+    "type": "book",
+    "title": "By More Than Providence",
+    "creator": "Michael Green",
+    "onShelf": true,
+    "tags": ["history", "politics"]
+  },
+  {
+    "type": "book",
+    "title": "Lighting the Night",
+    "creator": "William Echikson",
+    "onShelf": true,
+    "tags": ["history", "cold-war"]
+  },
+  {
+    "type": "book",
+    "title": "Napoleon",
+    "creator": "Andrew Roberts",
+    "onShelf": true,
+    "tags": ["history"]
+  },
+  {
+    "type": "book",
+    "title": "American National Security",
+    "creator": "Meese, Nielsen and Sondheimer",
+    "onShelf": true,
+    "tags": ["politics"]
+  },
+  {
+    "type": "book",
+    "title": "Master of the Senate",
+    "creator": "Robert Caro",
+    "onShelf": true,
+    "tags": ["history", "politics"]
+  },
+  {
+    "type": "book",
+    "title": "The Last Emperor of Mexico",
+    "creator": "Edward Shawcross",
+    "onShelf": true,
+    "tags": ["history"]
+  },
+  {
+    "type": "book",
+    "title": "Smithsonian History of the World Map by Map",
+    "onShelf": true,
+    "tags": ["history"]
+  },
+  {
+    "type": "book",
+    "title": "The Consolations of Philosophy",
+    "creator": "Alain de Botton",
+    "onShelf": true,
+    "tags": ["culture"]
+  },
+  {
+    "type": "book",
+    "title": "Strength to Love",
+    "creator": "Martin Luther King Jr.",
+    "onShelf": true,
+    "tags": ["religion"]
+  },
+  {
+    "type": "book",
+    "title": "The Art of War",
+    "creator": "Sun Tzu",
+    "onShelf": true,
+    "tags": ["history", "politics"]
+  },
+  {
+    "type": "book",
+    "title": "The Politics and The Constitution of Athens",
+    "creator": "Aristotle",
+    "onShelf": true,
+    "tags": ["politics"]
+  },
+  {
+    "type": "book",
+    "title": "Catechism of the Catholic Church",
+    "onShelf": true,
+    "tags": ["religion"]
+  },
+  {
+    "type": "book",
+    "title": "Holy Bible",
+    "onShelf": true,
+    "tags": ["religion"]
+  },
+  {
+    "type": "book",
+    "title": "No Country for Old Men",
+    "creator": "Cormac McCarthy",
+    "onShelf": true,
+    "tags": ["fiction"]
+  },
+  {
+    "type": "book",
+    "title": "The Road",
+    "creator": "Cormac McCarthy",
+    "onShelf": true,
+    "tags": ["fiction"]
+  },
+  {
+    "type": "book",
+    "title": "The Stand",
+    "creator": "Stephen King",
+    "onShelf": true,
+    "tags": ["fiction"]
+  },
+  {
+    "type": "book",
+    "title": "The Return of the King",
+    "creator": "J.R.R. Tolkien",
+    "onShelf": true,
+    "tags": ["fiction"]
+  },
+  {
+    "type": "book",
+    "title": "The Complete Short Stories",
+    "creator": "Ernest Hemingway",
+    "onShelf": true,
+    "tags": ["fiction"]
+  },
+  {
+    "type": "book",
+    "title": "Naked Economics",
+    "creator": "Charles Wheelan",
+    "onShelf": true,
+    "tags": ["politics"]
+  },
+  {
+    "type": "book",
+    "title": "Thank You for Arguing",
+    "creator": "Jay Heinrichs",
+    "onShelf": true,
+    "tags": ["culture"]
   }
 ]

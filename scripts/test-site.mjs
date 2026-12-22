@@ -9,12 +9,14 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validate, schemaLoader } from './lib/schema.mjs';
+import { createRequire } from 'node:module';
 import { MKE } from './lib/data.mjs';
 import { runChecks, internalLinks } from './check-site.mjs';
 import { buildOutputs, atomDate, feedTitle } from './build.mjs';
 import { activeNavPath, pageUrl, stampPage, lastUpdated } from './lib/chrome.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const Reading = createRequire(import.meta.url)('../js/reading.js');
 const load = schemaLoader(join(ROOT, 'schemas'));
 
 // ---------- js/site.js ----------
@@ -74,7 +76,7 @@ test('normalizeAll tolerates old post fields and sorts newest first', () => {
 
 test('normalizeAll includes published bookshelf photos', () => {
   const entries = MKE.normalizeAll({
-    site: { types: { bookshelf: { path: '/photos/bookshelf/', label: 'Bookshelf' } } },
+    site: { types: { bookshelf: { path: '/intake/bookshelf/', label: 'Bookshelf' } } },
     bookshelf: [
       { id: 'shelf-1', file: 'IMG_1.HEIC', date: '2026-02-03', tags: ['bookshelf'], status: 'published',
         thumb: 'thumbs/shelf-1.jpg', display: 'display/shelf-1.jpg' },
@@ -87,8 +89,37 @@ test('normalizeAll includes published bookshelf photos', () => {
   assert.equal(shelf.slug, 'shelf-1');
   assert.equal(shelf.title, 'Bookshelf, Feb 2026');
   assert.equal(shelf.thumb, '/photos/bookshelf/thumbs/shelf-1.jpg');
-  assert.equal(shelf.url, '/photos/bookshelf/display/shelf-1.jpg');
+  assert.equal(shelf.url, '/intake/bookshelf/');
+  assert.equal(shelf.display, '/photos/bookshelf/display/shelf-1.jpg');
   assert.deepEqual(Object.keys(MKE.byTag(entries)), ['bookshelf']);
+});
+
+test('intake groups: no status means shelf only, queued counts as want', () => {
+  const items = [
+    { type: 'book', title: 'Owned', onShelf: true },
+    { type: 'book', title: 'Read', status: 'finished', onShelf: true },
+    { type: 'music', title: 'Album', status: 'finished' },
+    { type: 'book', title: 'Later', status: 'queued' },
+  ];
+  const view = (over) => Reading.sections(items, { status: 'all', type: 'all', order: 'added', ...over })
+    .map((s) => [s.key, s.items.map((i) => i.title)]);
+  assert.deepEqual(view(), [['finished', ['Read', 'Album']], ['want', ['Later']], ['shelf', ['Owned']]]);
+  assert.deepEqual(view({ status: 'on-shelf' }), [['on-shelf', ['Owned', 'Read']]]);
+  assert.deepEqual(view({ status: 'finished', type: 'book' }), [['finished', ['Read']]]);
+  assert.deepEqual(view({ status: 'reading' }), []);
+});
+
+test('intake sorting ignores articles and uses surnames, blanks last', () => {
+  const items = [
+    { title: 'Holy Bible' },
+    { title: 'The Road', creator: 'Cormac McCarthy' },
+    { title: "'Salem's Lot", creator: 'Stephen King' },
+    { title: 'Strength to Love', creator: 'Martin Luther King Jr.' },
+    { title: 'Love in the Time of Cholera', creator: 'Gabriel García Márquez', creatorSort: 'García Márquez' },
+  ];
+  const titles = (order) => Reading.sortItems(items, order).map((i) => i.title);
+  assert.deepEqual(titles('title'), ['Holy Bible', 'Love in the Time of Cholera', 'The Road', "'Salem's Lot", 'Strength to Love']);
+  assert.deepEqual(titles('creator'), ['Love in the Time of Cholera', "'Salem's Lot", 'Strength to Love', 'The Road', 'Holy Bible']);
 });
 
 test('statusText and tagUrl', () => {

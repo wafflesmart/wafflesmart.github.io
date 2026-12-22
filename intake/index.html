@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/components.css">
     <!-- /mke:head -->
+    <link rel="stylesheet" href="/css/reading.css">
     <link rel="canonical" href="https://wafflesmart.github.io/intake/">
     <meta property="og:title" content="Intake – MKE">
     <meta property="og:description" content="Books, videos, and other things taken in, with short comments.">
@@ -40,174 +41,32 @@
 
         <main class="main">
             <h1>Intake</h1>
+            <p class="reading-links"><a href="/intake/bookshelf/">Bookshelf</a></p>
 
-            <div class="intake-filters" id="type-filters">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="book">Books</button>
-                <button class="filter-btn" data-filter="music">Music</button>
-                <button class="filter-btn" data-filter="movie">Movies</button>
-                <button class="filter-btn" data-filter="video">Videos</button>
-                <button class="filter-btn" data-filter="speech">Speeches</button>
+            <div class="reading-controls" id="intake-controls" hidden>
+                <div class="intake-filters" id="status-filters" role="group" aria-label="Status"></div>
+                <label class="reading-select">Show
+                    <select id="book-type"></select>
+                </label>
+                <label class="reading-select">Sort by
+                    <select id="book-order">
+                        <option value="added">Added</option>
+                        <option value="title">Title</option>
+                        <option value="creator">Author</option>
+                    </select>
+                </label>
             </div>
 
-            <div class="intake-filters" id="status-filters">
-                <button class="filter-btn active" data-filter="all">All Statuses</button>
-                <button class="filter-btn" data-filter="reading">Reading</button>
-                <button class="filter-btn" data-filter="finished">Finished</button>
-                <button class="filter-btn" data-filter="reference">Reference</button>
-                <button class="filter-btn" data-filter="queued">Queued</button>
-            </div>
-
-            <div class="intake-grid" id="intake-grid">
+            <div id="intake-list">
                 <p class="muted">Loading...</p>
             </div>
         </main>
     </div>
 
-    <script>
-        var currentTypeFilter = 'all';
-        var currentStatusFilter = 'all';
-        var tagsData = {};
+    <dialog class="book-dialog" id="book-dialog" aria-labelledby="book-dialog-title"></dialog>
 
-        // intake.json is hand-edited: escape it before it goes into markup.
-        function esc(value) {
-            return String(value == null ? '' : value)
-                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-        }
-
-        function safeLink(value) {
-            return typeof value === 'string' && /^(https?:\/\/|\/)/.test(value) ? value : null;
-        }
-
-        // Fetch tags first, then items
-        fetch('/tags.json')
-            .then(function(response) { return response.json(); })
-            .then(function(tags) {
-                tagsData = tags;
-                return fetch('/intake/intake.json');
-            })
-            .then(function(response) { return response.json(); })
-            .then(function(items) {
-                renderItems(items);
-
-                // Type filter buttons
-                document.querySelectorAll('#type-filters .filter-btn').forEach(function(btn) {
-                    btn.addEventListener('click', function() {
-                        document.querySelectorAll('#type-filters .filter-btn').forEach(function(b) {
-                            b.classList.remove('active');
-                        });
-                        btn.classList.add('active');
-                        currentTypeFilter = btn.dataset.filter;
-                        renderItems(items);
-                    });
-                });
-
-                // Status filter buttons
-                document.querySelectorAll('#status-filters .filter-btn').forEach(function(btn) {
-                    btn.addEventListener('click', function() {
-                        document.querySelectorAll('#status-filters .filter-btn').forEach(function(b) {
-                            b.classList.remove('active');
-                        });
-                        btn.classList.add('active');
-                        currentStatusFilter = btn.dataset.filter;
-                        renderItems(items);
-                    });
-                });
-            })
-            .catch(function() {
-                document.getElementById('intake-grid').innerHTML =
-                    '<p class="muted">No items yet.</p>';
-            });
-
-        function renderTags(tags) {
-            if (!tags || tags.length === 0) return '';
-            var html = '<div class="tags-container">';
-            tags.forEach(function(tag) {
-                var tagInfo = tagsData[tag] || { label: tag, color: '#666' };
-                html += '<a href="/tags/?tag=' + encodeURIComponent(tag) + '" class="tag-pill" style="background:' + esc(tagInfo.color) + '">' + esc(tagInfo.label) + '</a>';
-            });
-            html += '</div>';
-            return html;
-        }
-
-        function renderItems(items) {
-            var grid = document.getElementById('intake-grid');
-            grid.innerHTML = '';
-
-            var filtered = items.filter(function(item) {
-                var typeMatch = currentTypeFilter === 'all' || item.type === currentTypeFilter;
-                var statusMatch = currentStatusFilter === 'all' || item.status === currentStatusFilter;
-                return typeMatch && statusMatch;
-            });
-
-            if (filtered.length === 0) {
-                grid.innerHTML = '<p class="muted">No items in this category.</p>';
-                return;
-            }
-
-            filtered.forEach(function(item) {
-                var card = document.createElement('div');
-                card.className = 'intake-card';
-                card.dataset.type = item.type;
-
-                var hasCover = item.cover && item.cover.length > 0;
-                var isTextOnly = !hasCover && ['video', 'speech'].indexOf(item.type) > -1;
-
-                // Build title (with optional link)
-                var link = safeLink(item.link);
-                var titleHtml = link
-                    ? '<a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(item.title) + '</a>'
-                    : esc(item.title);
-
-                // Build status badge
-                var statusBadge = item.status
-                    ? '<span class="status-badge">' + esc(item.status) + '</span>'
-                    : '';
-
-                // Build tags
-                var tagsHtml = renderTags(item.tags);
-
-                if (hasCover) {
-                    // Flip card with cover
-                    card.classList.add('flip-card');
-                    if (item.type === 'music') card.classList.add('square');
-
-                    var inner = document.createElement('div');
-                    inner.className = 'flip-card-inner';
-
-                    var front = document.createElement('div');
-                    front.className = 'flip-card-front';
-                    var img = document.createElement('img');
-                    img.src = '/intake/covers/' + item.cover;
-                    img.alt = item.title;
-                    front.appendChild(img);
-
-                    var back = document.createElement('div');
-                    back.className = 'flip-card-back';
-                    back.innerHTML =
-                        statusBadge +
-                        '<div class="card-title">' + titleHtml + '</div>' +
-                        (item.creator ? '<div class="card-creator">' + esc(item.creator) + '</div>' : '') +
-                        (item.comment ? '<div class="card-comment">' + esc(item.comment) + '</div>' : '') +
-                        tagsHtml;
-
-                    inner.appendChild(front);
-                    inner.appendChild(back);
-                    card.appendChild(inner);
-                } else {
-                    // Text-only card
-                    card.classList.add('text-card');
-                    card.innerHTML =
-                        '<div class="card-title">' + titleHtml + '</div>' +
-                        (item.creator ? '<div class="card-creator">' + esc(item.creator) + '</div>' : '') +
-                        (item.comment ? '<div class="card-comment">' + esc(item.comment) + '</div>' : '') +
-                        tagsHtml;
-                }
-
-                grid.appendChild(card);
-            });
-        }
-    </script>
+    <script src="/js/site.js"></script>
+    <script src="/js/reading.js"></script>
+    <script>MKEReading.intake();</script>
 </body>
 </html>

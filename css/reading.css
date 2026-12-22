@@ -1,0 +1,292 @@
+/* Intake and the bookshelf page (js/reading.js). Loads after style.css and components.css. */
+
+.reading-links {
+    margin: -0.75rem 0 1.5rem;
+    font-size: 0.9rem;
+}
+
+/* ---------- controls ---------- */
+
+.reading-controls .intake-filters {
+    margin-bottom: 0.6rem;
+}
+
+.reading-select {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.25rem 1rem 0 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.reading-select select {
+    font: inherit;
+    font-size: 1rem; /* smaller text makes iPhones zoom in on tap */
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 0.3rem 0.4rem;
+}
+
+/* ---------- sections ---------- */
+
+#intake-list > .muted {
+    margin-top: 2rem;
+}
+
+.book-section .page-section-title {
+    margin-top: 2rem;
+}
+
+.book-count {
+    margin-left: 0.5rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+.book-covers,
+.book-rows {
+    list-style: none;
+    padding: 0;
+}
+
+.book-covers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 1.75rem 1.25rem;
+}
+
+.book-covers + .book-rows {
+    margin-top: 2rem;
+}
+
+.book-tile,
+.book-row {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.book-tile:focus-visible,
+.book-row:focus-visible,
+.book-dialog-close:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.book-cover {
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 2 / 3;
+    margin-bottom: 0.5rem;
+}
+
+.book-cover img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.book-title,
+.book-creator,
+.book-has-note {
+    display: block;
+    line-height: 1.35;
+}
+
+.book-title {
+    font-size: 0.85rem;
+}
+
+.book-tile .book-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    overflow: hidden;
+}
+
+.book-creator,
+.book-has-note {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+.book-has-note {
+    font-style: italic;
+}
+
+.book-tile:hover .book-title,
+.book-row:hover .book-title {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 2px;
+}
+
+.book-rows {
+    columns: 2;
+    column-gap: 2.5rem;
+}
+
+.book-rows li {
+    break-inside: avoid;
+    border-bottom: 1px solid var(--border);
+}
+
+.book-row {
+    padding: 0.6rem 0;
+}
+
+.book-row .book-title {
+    font-size: 0.95rem;
+}
+
+/* ---------- one book ---------- */
+
+.book-dialog {
+    width: min(40rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 4rem);
+    margin: auto;
+    padding: 2rem;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.book-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.book-dialog-close {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    background: none;
+    color: var(--text-secondary);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.book-detail {
+    display: flex;
+    gap: 1.75rem;
+}
+
+.book-detail-cover {
+    flex: 0 0 170px;
+}
+
+.book-detail-cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.book-detail-text {
+    min-width: 0;
+}
+
+.book-detail-text h2 {
+    margin: 0 1.5rem 0.25rem 0;
+    font-size: 1.15rem;
+    line-height: 1.35;
+}
+
+.book-detail-creator {
+    margin-bottom: 0.25rem;
+}
+
+.book-detail-where {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.book-detail-note,
+.book-quotes blockquote,
+.shelf-photo figcaption {
+    font-family: 'Source Serif 4', Georgia, serif;
+}
+
+.book-detail-note {
+    white-space: pre-line;
+}
+
+.book-quotes figure {
+    margin-bottom: 1rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--border);
+}
+
+.book-quotes figcaption {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.book-detail-text .tag-chips {
+    margin-left: 0;
+    gap: 0.25rem 0.75rem;
+}
+
+/* ---------- bookshelf page ---------- */
+
+.shelf-photo {
+    margin-bottom: 2.5rem;
+}
+
+.shelf-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.shelf-photo figcaption {
+    margin-top: 0.6rem;
+    max-width: 680px;
+    color: var(--text-body);
+}
+
+/* ---------- phone ---------- */
+
+@media (max-width: 600px) {
+    .book-covers {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem 0.9rem;
+    }
+
+    .book-tile .book-title { font-size: 0.78rem; }
+    .book-tile .book-creator { font-size: 0.72rem; }
+
+    .book-rows { columns: 1; }
+
+    .book-dialog { padding: 2.5rem 1.25rem 1.5rem; }
+
+    .book-detail {
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .book-detail-cover {
+        flex: none;
+        width: 140px;
+    }
+
+    .shelf-photo { margin: 0 -1.5rem 2rem; }
+    .shelf-photo figcaption { padding: 0 1.5rem; }
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookshelf – MKE</title>
+    <meta name="description" content="The bookshelf, and the books on it.">
+    <!-- mke:head -->
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="alternate" type="application/atom+xml" title="MKE" href="/feed.xml">
+    <meta property="og:site_name" content="MKE">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <!-- /mke:head -->
+    <link rel="stylesheet" href="/css/reading.css">
+    <link rel="canonical" href="https://wafflesmart.github.io/intake/bookshelf/">
+    <meta property="og:title" content="Bookshelf – MKE">
+    <meta property="og:description" content="The bookshelf, and the books on it.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://wafflesmart.github.io/intake/bookshelf/">
+</head>
+<body>
+    <div class="container">
+        <!-- mke:sidebar -->
+        <aside class="sidebar">
+            <a href="/" class="sidebar-logo">MKE</a>
+            <ul class="sidebar-nav">
+                <li><a href="/output/">Output</a></li>
+                <li><a href="/captures/">Captures</a></li>
+                <li><a href="/intake/" class="active">Intake</a></li>
+                <li><a href="/tags/">Tags</a></li>
+                <li><a href="/about/">About</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <span class="last-updated">Updated <time datetime="2026-12">Dec 2026</time></span>
+            </div>
+        </aside>
+        <!-- /mke:sidebar -->
+
+        <main class="main">
+            <h1>Bookshelf</h1>
+            <p class="reading-links"><a href="/intake/">← Intake</a></p>
+            <p class="captures-rights" id="shelf-rights" hidden>All photos by MKE. <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a>.</p>
+
+            <div id="shelf-photos">
+                <p class="muted">Loading...</p>
+            </div>
+
+            <h2 class="page-section-title">On the shelf<span class="book-count" id="shelf-count"></span></h2>
+            <div id="shelf-books">
+                <p class="muted">Loading...</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/site.js"></script>
+    <script src="/js/reading.js"></script>
+    <script>MKEReading.bookshelf();</script>
+</body>
+</html>

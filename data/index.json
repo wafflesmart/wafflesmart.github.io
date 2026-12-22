@@ -630,6 +630,25 @@
   {
     "type": "intake",
     "kind": "book",
+    "slug": "american-national-security",
+    "title": "American National Security",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "politics"
+    ],
+    "status": "",
+    "summary": "book by Meese, Nielsen and Sondheimer",
+    "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
     "slug": "animal-farm",
     "title": "Animal Farm",
     "date": null,
@@ -707,6 +726,26 @@
   {
     "type": "intake",
     "kind": "book",
+    "slug": "by-more-than-providence",
+    "title": "By More Than Providence",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history",
+      "politics"
+    ],
+    "status": "",
+    "summary": "book by Michael Green",
+    "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
     "slug": "cat-s-cradle",
     "title": "Cat's Cradle",
     "date": null,
@@ -717,6 +756,25 @@
     "status": "finished",
     "summary": "book by Kurt Vonnegut",
     "thumb": "/intake/covers/cats-cradle.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "catechism-of-the-catholic-church",
+    "title": "Catechism of the Catholic Church",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "religion"
+    ],
+    "status": "",
+    "summary": "book",
+    "thumb": null,
     "display": null,
     "width": null,
     "height": null,
@@ -737,6 +795,25 @@
     "status": "finished",
     "summary": "book by Chris Miller",
     "thumb": "/intake/covers/chip-war.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "digital-empires",
+    "title": "Digital Empires",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "politics"
+    ],
+    "status": "",
+    "summary": "book by Anu Bradford",
+    "thumb": null,
     "display": null,
     "width": null,
     "height": null,
@@ -842,6 +919,25 @@
   {
     "type": "intake",
     "kind": "book",
+    "slug": "european-intellectual-history-since-1789",
+    "title": "European Intellectual History Since 1789",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history"
+    ],
+    "status": "",
+    "summary": "book by Roland Stromberg",
+    "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
     "slug": "fear-and-loathing-in-las-vegas",
     "title": "Fear and Loathing in Las Vegas",
     "date": null,
@@ -861,6 +957,25 @@
   {
     "type": "intake",
     "kind": "book",
+    "slug": "four-battlegrounds",
+    "title": "Four Battlegrounds",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "politics"
+    ],
+    "status": "",
+    "summary": "book by Paul Scharre",
+    "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
     "slug": "frankenstein",
     "title": "Frankenstein",
     "date": null,
@@ -871,6 +986,26 @@
     "status": "finished",
     "summary": "book by Mary Shelley",
     "thumb": "/intake/covers/frankenstein.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "gaza-s-gravediggers",
+    "title": "Gaza's Gravediggers",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history",
+      "politics"
+    ],
+    "status": "",
+    "summary": "book by Norman Finkelstein",
+    "thumb": null,
     "display": null,
     "width": null,
     "height": null,
@@ -975,6 +1110,25 @@
   {
     "type": "intake",
     "kind": "book",
+    "slug": "holy-bible",
+    "title": "Holy Bible",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "religion"
+    ],
+    "status": "",
+    "summary": "book",
+    "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
     "slug": "in-the-garden-of-beasts",
     "title": "In the Garden of Beasts",
     "date": null,
@@ -1005,6 +1159,45 @@
     "status": "finished",
     "summary": "book by Dan Brown",
     "thumb": "/intake/covers/inferno.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "international-politics",
+    "title": "International Politics",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "politics"
+    ],
+    "status": "",
+    "summary": "book by Robert Art and Robert Jervis",
+    "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "lighting-the-night",
+    "title": "Lighting the Night",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history",
+      "cold-war"
+    ],
+    "status": "",
+    "summary": "book by William Echikson",
+    "thumb": null,
     "display": null,
     "width": null,
     "height": null,
@@ -1052,6 +1245,26 @@
   {
     "type": "intake",
     "kind": "book",
+    "slug": "master-of-the-senate",
+    "title": "Master of the Senate",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history",
+      "politics"
+    ],
+    "status": "",
+    "summary": "book by Robert Caro",
+    "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
     "slug": "mere-christianity",
     "title": "Mere Christianity",
     "date": null,
@@ -1090,6 +1303,44 @@
   {
     "type": "intake",
     "kind": "book",
+    "slug": "naked-economics",
+    "title": "Naked Economics",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "politics"
+    ],
+    "status": "",
+    "summary": "book by Charles Wheelan",
+    "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "napoleon",
+    "title": "Napoleon",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history"
+    ],
+    "status": "",
+    "summary": "book by Andrew Roberts",
+    "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
     "slug": "nine-stories",
     "title": "Nine Stories",
     "date": null,
@@ -1100,6 +1351,25 @@
     "status": "finished",
     "summary": "book by J.D. Salinger",
     "thumb": "/intake/covers/nine-stories.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "no-country-for-old-men",
+    "title": "No Country for Old Men",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "",
+    "summary": "book by Cormac McCarthy",
+    "thumb": null,
     "display": null,
     "width": null,
     "height": null,
@@ -1157,6 +1427,26 @@
     "status": "finished",
     "summary": "book by Gabriel García Márquez",
     "thumb": "/intake/covers/one-hundred-years-of-solitude.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "our-enemies-will-vanish",
+    "title": "Our Enemies Will Vanish",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history",
+      "politics"
+    ],
+    "status": "",
+    "summary": "book by Yaroslav Trofimov",
+    "thumb": null,
     "display": null,
     "width": null,
     "height": null,
@@ -1377,6 +1667,25 @@
   },
   {
     "type": "intake",
+    "kind": "book",
+    "slug": "smithsonian-history-of-the-world-map-by-map",
+    "title": "Smithsonian History of the World Map by Map",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history"
+    ],
+    "status": "",
+    "summary": "book",
+    "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
     "kind": "music",
     "slug": "southernplayalisticadillacmuzik",
     "title": "Southernplayalisticadillacmuzik",
@@ -1389,6 +1698,25 @@
     "status": "finished",
     "summary": "music by OutKast",
     "thumb": "/intake/covers/outkast-southernplayalisticadillacmuzik.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "strength-to-love",
+    "title": "Strength to Love",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "religion"
+    ],
+    "status": "",
+    "summary": "book by Martin Luther King Jr.",
+    "thumb": null,
     "display": null,
     "width": null,
     "height": null,
@@ -1456,6 +1784,25 @@
   {
     "type": "intake",
     "kind": "book",
+    "slug": "thank-you-for-arguing",
+    "title": "Thank You for Arguing",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "culture"
+    ],
+    "status": "",
+    "summary": "book by Jay Heinrichs",
+    "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
     "slug": "the-age-of-ai",
     "title": "The Age of AI",
     "date": null,
@@ -1485,6 +1832,26 @@
     "status": "finished",
     "summary": "book by Paulo Coelho",
     "thumb": "/intake/covers/the-alchemist.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-art-of-war",
+    "title": "The Art of War",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history",
+      "politics"
+    ],
+    "status": "",
+    "summary": "book by Sun Tzu",
+    "thumb": null,
     "display": null,
     "width": null,
     "height": null,
@@ -1563,6 +1930,44 @@
     "status": "finished",
     "summary": "book by Theophrastus",
     "thumb": "/intake/covers/characters-of-theophrastus.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-complete-short-stories",
+    "title": "The Complete Short Stories",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "",
+    "summary": "book by Ernest Hemingway",
+    "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-consolations-of-philosophy",
+    "title": "The Consolations of Philosophy",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "culture"
+    ],
+    "status": "",
+    "summary": "book by Alain de Botton",
+    "thumb": null,
     "display": null,
     "width": null,
     "height": null,
@@ -1686,6 +2091,25 @@
   {
     "type": "intake",
     "kind": "book",
+    "slug": "the-last-emperor-of-mexico",
+    "title": "The Last Emperor of Mexico",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history"
+    ],
+    "status": "",
+    "summary": "book by Edward Shawcross",
+    "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
     "slug": "the-lost-peace-leadership-in-a-time-of-horror-and-hope-1945-1953",
     "title": "The Lost Peace: Leadership in a Time of Horror and Hope, 1945-1953",
     "date": null,
@@ -1763,6 +2187,25 @@
   {
     "type": "intake",
     "kind": "book",
+    "slug": "the-politics-and-the-constitution-of-athens",
+    "title": "The Politics and The Constitution of Athens",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "politics"
+    ],
+    "status": "",
+    "summary": "book by Aristotle",
+    "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
     "slug": "the-power-of-myth",
     "title": "The Power of Myth",
     "date": null,
@@ -1783,6 +2226,44 @@
   {
     "type": "intake",
     "kind": "book",
+    "slug": "the-reconstruction-of-nations",
+    "title": "The Reconstruction of Nations",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history"
+    ],
+    "status": "",
+    "summary": "book by Timothy Snyder",
+    "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-return-of-the-king",
+    "title": "The Return of the King",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "",
+    "summary": "book by J.R.R. Tolkien",
+    "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
     "slug": "the-rise-and-fall-of-peace-on-earth",
     "title": "The Rise and Fall of Peace on Earth",
     "date": null,
@@ -1794,6 +2275,45 @@
     "status": "finished",
     "summary": "book by Michael Mandelbaum",
     "thumb": "/intake/covers/rise-and-fall-of-peace-on-earth.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-road",
+    "title": "The Road",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "",
+    "summary": "book by Cormac McCarthy",
+    "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-roots-of-romanticism",
+    "title": "The Roots of Romanticism",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history",
+      "culture"
+    ],
+    "status": "",
+    "summary": "book by Isaiah Berlin",
+    "thumb": null,
     "display": null,
     "width": null,
     "height": null,
@@ -1832,6 +2352,25 @@
     "status": "finished",
     "summary": "book by Stephen King",
     "thumb": "/intake/covers/the-shining.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-stand",
+    "title": "The Stand",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "fiction"
+    ],
+    "status": "",
+    "summary": "book by Stephen King",
+    "thumb": null,
     "display": null,
     "width": null,
     "height": null,
@@ -1927,6 +2466,46 @@
     "status": "finished",
     "summary": "book by Mohammed Soliman",
     "thumb": "/intake/covers/west-asia.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "what-good-is-grand-strategy",
+    "title": "What Good Is Grand Strategy?",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history",
+      "politics"
+    ],
+    "status": "",
+    "summary": "book by Hal Brands",
+    "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "william-pitt-the-younger",
+    "title": "William Pitt the Younger",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "history",
+      "politics"
+    ],
+    "status": "",
+    "summary": "book by William Hague",
+    "thumb": null,
     "display": null,
     "width": null,
     "height": null,

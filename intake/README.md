@@ -38,6 +38,22 @@ To add items to your Intake feed:
 - `creator`: Source or speaker name
 - `comment`: Your notes (optional)
 
+## Status, shelf and quotes
+
+- `status`: `reading`, `finished`, `reference` or `want`. Leave it out for a book that is on the shelf but not known to be read. It then shows under "Also on the shelf".
+- `onShelf`: `true` for books in the bookshelf photos. They are listed on `/intake/bookshelf/`.
+- `quotes` (optional): lines from the book, shown when its entry is opened.
+- `creatorSort` (optional): the name to sort by, when it is not the last word of the first author's name ("García Márquez").
+
+```json
+"quotes": [
+  { "text": "The line itself.", "where": "p. 42" }
+]
+```
+
+An item without a cover is listed as plain text under the covers.
+`/intake/#chip-war` opens one item directly.
+
 ## Cover Images
 
 If you photographed the cover yourself, use the intake script instead (`npm --prefix scripts run intake:covers`). It strips metadata, resizes, and adds the entry here after you approve it. See `photo-intake/README.md`.

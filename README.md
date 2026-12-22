@@ -10,6 +10,7 @@ site itself. GitHub Pages serves the files exactly as they are in this repo.
 - `output/` - writing (list in `output/posts.json`, one folder per piece)
 - `captures/` - photographs, grouped by place (`captures/photos/photos.json`)
 - `intake/` - books, videos and other things taken in (`intake/intake.json`)
+- `intake/bookshelf/` - the bookshelf page: shelf photos and the books on them (`js/reading.js` and `css/reading.css` serve both pages)
 - `tags/` and `tags.json` - the tags page (everything with a tag, any type; `/tags/?tag=berlin` for one tag) and the tag names and colors
 - `about/` - the about page
 - `photos/` - published photo copies (thumbnails and display size, metadata removed); bookshelf photos in `photos/bookshelf/`
