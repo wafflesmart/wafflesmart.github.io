@@ -27,7 +27,7 @@
     { "label": "World by the Slice", "path": "/series/?id=world-by-the-slice" },
     { "label": "syllabi", "path": "/syllabi/" },
     { "label": "playlist notes", "path": "/annotations/" },
-    { "label": "a bookshelf" }
+    { "label": "a bookshelf", "path": "/intake/bookshelf/" }
   ],
   "research": { "label": "Research", "path": "/series/" },
   "sources": {
