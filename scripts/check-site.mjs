@@ -29,6 +29,7 @@ export function runChecks(root = ROOT) {
   checkSlugs(data, errors);
   checkPageFolders(root, data, errors);
   checkImages(root, data, errors);
+  checkHomePhoto(data, errors);
   checkHtmlLinks(root, errors);
   checkChrome(root, data, errors);
   return errors;
@@ -156,6 +157,13 @@ function checkPhotoCatalog(root, data, name, folder, errors) {
   });
 }
 
+function checkHomePhoto(data, errors) {
+  const slug = data.site.home?.photo;
+  if (slug && !MKE.normalizeAll(data).some((e) => e.type === 'capture' && e.slug === slug)) {
+    errors.push(`${SITE_FILE}: home photo "${slug}" is not a published capture`);
+  }
+}
+
 function requireFile(root, path, where, errors) {
   if (!existsSync(join(root, path))) errors.push(`${where}: file ${path} does not exist`);
 }
@@ -165,6 +173,7 @@ function requireFile(root, path, where, errors) {
 function checkHtmlLinks(root, errors) {
   for (const page of htmlPages(root)) {
     const html = readFileSync(join(root, page), 'utf8');
+    if (!html.includes('<meta name="viewport"')) errors.push(`${page}: no viewport tag, so phones show it tiny`);
     for (const link of internalLinks(html)) {
       if (isTemplate(html) && link.includes('{{')) continue; // placeholder in a scaffolding source
       const url = new URL(link, 'https://site.invalid/' + page).pathname;

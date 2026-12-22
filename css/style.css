@@ -105,6 +105,9 @@ body {
 
 .sidebar-nav a.active {
     color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 4px;
 }
 
 /* Sidebar footer */
@@ -167,58 +170,18 @@ a:hover {
     text-decoration-color: var(--text);
 }
 
-/* Section headers with arrow */
-.section-header {
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Quiet links under a page title */
+.page-links {
     display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-    margin-top: 2.5rem;
-}
-
-.section-header:first-child {
-    margin-top: 0;
-}
-
-.section-header h2 {
-    margin: 0;
-    font-size: 0.85rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--text-secondary);
-}
-
-.section-header a {
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: 0.85rem;
-}
-
-.section-header a:hover {
-    color: var(--text);
-}
-
-.section-header a:hover h2 {
-    color: var(--text);
-}
-
-/* Intake thumbnails (homepage) */
-.intake-row {
-    display: flex;
-    gap: 0.75rem;
-    overflow: hidden;
-}
-
-.intake-row a {
-    flex-shrink: 0;
-    text-decoration: none;
-}
-
-.intake-row img {
-    height: 160px;
-    width: auto;
-    display: block;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    margin: -1rem 0 1.5rem;
+    font-size: 0.9rem;
 }
 
 /* Post list (Output) */
@@ -247,34 +210,6 @@ a:hover {
     color: var(--text-muted);
     font-size: 0.9rem;
     white-space: nowrap;
-}
-
-/* Captures thumbnails (homepage) */
-.captures-row {
-    display: flex;
-    gap: 0.75rem;
-    overflow: hidden;
-}
-
-.captures-row a {
-    flex-shrink: 0;
-    text-decoration: none;
-}
-
-.capture-preview-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.captures-row img {
-    height: 160px;
-    width: auto;
-    display: block;
-}
-
-.capture-preview-item .capture-number {
-    margin-top: 0.25rem;
 }
 
 /* Captures grid (full page) */
@@ -417,32 +352,6 @@ a:hover {
 .intake-list .source {
     color: var(--text-muted);
     font-size: 0.9rem;
-}
-
-/* About page */
-.about-photo {
-    width: 150px;
-    height: auto;
-    margin-bottom: 1.5rem;
-}
-
-.about-content p {
-    margin-bottom: 1.25rem;
-}
-
-.contact-section {
-    margin-top: 2.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--border);
-}
-
-.contact-section h2 {
-    font-size: 0.85rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--text-secondary);
-    margin-bottom: 0.75rem;
 }
 
 /* Article content */
@@ -794,11 +703,11 @@ article ul ul {
         position: relative;
         width: 100%;
         height: auto;
-        padding: 1.5rem;
         display: flex;
         align-items: center;
         flex-wrap: wrap;
-        gap: 0.75rem 2rem;
+        gap: 0 1.5rem;
+        padding: 0.75rem 1.5rem;
     }
 
     .sidebar-logo {
@@ -808,11 +717,18 @@ article ul ul {
     .sidebar-nav {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.25rem 1.25rem;
+        gap: 0 1.25rem;
     }
 
     .sidebar-nav li {
         margin-bottom: 0;
+    }
+
+    /* Room for a thumb */
+    .sidebar-logo,
+    .sidebar-nav a {
+        display: block;
+        padding: 0.6rem 0;
     }
 
     .sidebar-footer {
@@ -828,14 +744,6 @@ article ul ul {
         -webkit-column-count: 2;
         -moz-column-count: 2;
         column-count: 2;
-    }
-
-    .captures-row img {
-        height: 100px;
-    }
-
-    .intake-row img {
-        height: 100px;
     }
 
     .intake-grid {

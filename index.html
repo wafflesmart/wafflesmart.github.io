@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/components.css">
     <!-- /mke:head -->
+    <link rel="stylesheet" href="/css/home.css">
     <link rel="canonical" href="https://wafflesmart.github.io/">
     <meta property="og:title" content="MKE">
     <meta property="og:description" content="Photos, essays, reading notes and research by MKE.">
@@ -29,7 +30,6 @@
                 <li><a href="/output/">Output</a></li>
                 <li><a href="/captures/">Captures</a></li>
                 <li><a href="/intake/">Intake</a></li>
-                <li><a href="/tags/">Tags</a></li>
                 <li><a href="/about/">About</a></li>
             </ul>
             <div class="sidebar-footer">
@@ -38,161 +38,40 @@
         </aside>
         <!-- /mke:sidebar -->
 
-        <main class="main">
-            <!-- Output Section -->
-            <div class="section-header">
-                <a href="/output/"><h2>Output</h2></a>
-                <a href="/output/">→</a>
+        <main class="main home">
+            <!-- mke:home -->
+            <figure class="home-photo" style="--ratio: 1.5094">
+                <a href="/captures/"><img src="/photos/display/file-00006.jpg" alt="A red Metro sign under a globe street lamp, with rooftops low against a grey evening sky." width="2000" height="1325" fetchpriority="high"></a>
+                <figcaption>Paris, Nov 2025</figcaption>
+            </figure>
+            <div class="home-text">
+                <h1 class="statement"><a href="/captures/">Photos</a>, <a href="/output/">essays</a>, <a href="/intake/">reading notes</a> and <a href="/series/">research</a> by MKE.</h1>
+                <div class="home-recent">
+                    <article class="home-item">
+                        <div>
+                            <h2><a href="/output/under-construction-02/">Under Construction 02</a></h2>
+                            <p class="home-detail">Essay, draft, Jan 2026</p>
+                        </div>
+                    </article>
+                    <article class="home-item">
+                        <div>
+                            <h2><a href="/output/thinking-historically-01/">Thinking Historically 01.</a></h2>
+                            <p class="home-summary">Notes on American domestic unrest, geopolitical tensions, and cultural soul-searching from the Cold War era through the 1980s.</p>
+                            <p class="home-detail">Research, in progress, Sep 2025</p>
+                        </div>
+                    </article>
+                    <article class="home-item home-item--cover">
+                        <div>
+                            <h2><a href="/intake/">The Lost Peace: Leadership in a Time of Horror and Hope, 1945-1953</a></h2>
+                            <p class="home-detail">Book by Robert Dallek</p>
+                        </div>
+                        <img src="/intake/covers/lost-peace.jpg" alt="" loading="lazy">
+                    </article>
+                    <p class="home-detail">Under construction: <a href="/series/?id=world-by-the-slice">World by the Slice</a>, <a href="/syllabi/">syllabi</a>, <a href="/annotations/">playlist notes</a> and a bookshelf.</p>
+                </div>
             </div>
-            <ul class="post-list" id="output-preview">
-                <li><p class="muted">Loading...</p></li>
-            </ul>
-
-            <!-- Captures Section -->
-            <div class="section-header">
-                <a href="/captures/"><h2>Captures</h2></a>
-                <a href="/captures/">→</a>
-            </div>
-            <div class="captures-row" id="captures-preview">
-                <!-- JS will populate this -->
-            </div>
-
-            <!-- Intake Section -->
-            <div class="section-header">
-                <a href="/intake/"><h2>Intake</h2></a>
-                <a href="/intake/">→</a>
-            </div>
-            <div class="intake-row" id="intake-preview">
-                <!-- JS will populate this with thumbnails -->
-            </div>
+            <!-- /mke:home -->
         </main>
     </div>
-
-    <script src="/js/site.js"></script>
-    <script>
-        function placeDateCaption(photo) {
-            var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-            var parts = [];
-            if (photo.location) parts.push(photo.location);
-            if (photo.date && photo.date.length >= 7) {
-                var month = parseInt(photo.date.slice(5, 7), 10);
-                if (month >= 1 && month <= 12) parts.push(months[month - 1] + ' ' + photo.date.slice(0, 4));
-            }
-            return parts.join(', ');
-        }
-
-        // Load Output
-        fetch('/output/posts.json')
-            .then(function(response) { return response.json(); })
-            .then(function(posts) {
-                var list = document.getElementById('output-preview');
-                list.innerHTML = '';
-
-                if (posts.length === 0) {
-                    list.innerHTML = '<li><p class="muted">No posts yet.</p></li>';
-                    return;
-                }
-
-                posts.forEach(function(post) {
-                    var li = document.createElement('li');
-
-                    var title = document.createElement('span');
-                    var link = document.createElement('a');
-                    link.href = '/output/' + post.slug + '/';
-                    link.textContent = post.title;
-                    title.appendChild(link);
-                    var status = MKE.normalizeStatus(post.status);
-                    if (status && status !== 'published') title.appendChild(MKE.statusLabel(status));
-
-                    var date = document.createElement('span');
-                    date.className = 'date';
-                    date.textContent = MKE.formatDate(post.date);
-
-                    li.appendChild(title);
-                    li.appendChild(date);
-                    list.appendChild(li);
-                });
-            })
-            .catch(function() {
-                document.getElementById('output-preview').innerHTML =
-                    '<li><p class="muted">No posts yet.</p></li>';
-            });
-
-        // Load Captures
-        fetch('/captures/photos/photos.json')
-            .then(function(response) { return response.json(); })
-            .then(function(photos) {
-                photos = MKE.publishedPhotos(photos);
-                photos.sort(function(a, b) {
-                    return String(a.date).localeCompare(String(b.date));
-                });
-
-                photos.forEach(function(photo, index) {
-                    photo.number = String(index + 1).padStart(3, '0');
-                });
-
-                var preview = document.getElementById('captures-preview');
-                preview.innerHTML = '';
-
-                var newest = photos.slice().reverse().slice(0, 5);
-                newest.forEach(function(photo) {
-                    var link = document.createElement('a');
-                    link.href = '/captures/';
-
-                    var container = document.createElement('div');
-                    container.className = 'capture-preview-item';
-
-                    if (!photo.thumb) return;
-                    var img = document.createElement('img');
-                    img.src = MKE.photoUrl('/photos/', photo.thumb);
-                    img.alt = placeDateCaption(photo) || ('Capture #' + photo.number);
-                    if (photo.thumbWidth) img.width = photo.thumbWidth;
-                    if (photo.thumbHeight) img.height = photo.thumbHeight;
-                    img.loading = 'lazy';
-                    img.decoding = 'async';
-
-                    var num = document.createElement('span');
-                    num.className = 'capture-number';
-                    num.textContent = photo.number;
-
-                    container.appendChild(img);
-                    container.appendChild(num);
-                    link.appendChild(container);
-                    preview.appendChild(link);
-                });
-            })
-            .catch(function() {
-                document.getElementById('captures-preview').innerHTML =
-                    '<p class="muted">No captures yet.</p>';
-            });
-
-        // Load Intake (with thumbnails)
-        fetch('/intake/intake.json')
-            .then(function(response) { return response.json(); })
-            .then(function(items) {
-                var preview = document.getElementById('intake-preview');
-                preview.innerHTML = '';
-
-                var count = Math.min(items.length, 5);
-                for (var i = 0; i < count; i++) {
-                    var item = items[i];
-                    if (item.cover) {
-                        var link = document.createElement('a');
-                        link.href = '/intake/';
-
-                        var img = document.createElement('img');
-                        img.src = '/intake/covers/' + item.cover;
-                        img.alt = item.title;
-
-                        link.appendChild(img);
-                        preview.appendChild(link);
-                    }
-                }
-            })
-            .catch(function() {
-                document.getElementById('intake-preview').innerHTML =
-                    '<p class="muted">No items yet.</p>';
-            });
-    </script>
 </body>
 </html>

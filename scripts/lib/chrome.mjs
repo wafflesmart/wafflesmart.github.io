@@ -5,6 +5,7 @@
 //
 //   <!-- mke:head --> ... <!-- /mke:head -->         favicon, color scheme, CSS, feed, og:site_name
 //   <!-- mke:sidebar --> ... <!-- /mke:sidebar -->   the sidebar, built from data/site.json "nav"
+//   <!-- mke:home --> ... <!-- /mke:home -->         home page only: photo and newest items (home.mjs)
 //
 // Everything outside the markers belongs to the page: <title>, meta description,
 // canonical, og:title, og:description, og:type, og:url, page styles and scripts.
@@ -17,6 +18,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { MKE } from './data.mjs';
+import { homeLines } from './home.mjs';
+import { attr, text } from './html.mjs';
 
 /** Folders that never hold site pages. */
 export const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'photo-intake', 'docs', 'scripts']);
@@ -48,12 +51,16 @@ export function pageUrl(relPath) {
   return '/' + relPath.replace(/(^|\/)index\.html$/, '$1');
 }
 
-/** The nav path a page belongs to (longest matching prefix), or null. The home link never counts. */
+/** The nav path a page belongs to (longest match on path or includes), or null. The home link never counts. */
 export function activeNavPath(site, url) {
   let best = null;
+  let bestLength = 0;
   for (const item of site.nav || []) {
-    if (item.path === '/' || !url.startsWith(item.path)) continue;
-    if (!best || item.path.length > best.length) best = item.path;
+    for (const path of [item.path, ...(item.includes || [])]) {
+      if (path === '/' || !url.startsWith(path) || path.length <= bestLength) continue;
+      best = item.path;
+      bestLength = path.length;
+    }
   }
   return best;
 }
@@ -72,7 +79,7 @@ export function lastUpdated(data) {
 
 /** Inputs for stamping, computed once per build. */
 export function chromeContext(data) {
-  return { site: data.site, updated: lastUpdated(data) };
+  return { site: data.site, updated: lastUpdated(data), home: homeLines(data) };
 }
 
 // ---------- blocks ----------
@@ -142,6 +149,7 @@ export function stampPage(html, relPath, ctx) {
   const url = pageUrl(relPath);
   let out = stampHead(html, ctx.site);
   out = stampSidebar(out, sidebarLines(ctx.site, url, ctx.updated));
+  if (url === '/' && ctx.home) out = stampHome(out, ctx.home);
   return out;
 }
 
@@ -195,6 +203,11 @@ function stampSidebar(html, lines) {
   return html; // a page with no layout container gets no sidebar
 }
 
+function stampHome(html, lines) {
+  const marked = /^([ \t]*)<!-- mke:home -->[\s\S]*?<!-- \/mke:home -->[ \t]*$/m;
+  return html.replace(marked, (_, indent) => indentBlock(lines, indent));
+}
+
 /** { relPath: stampedHtml } for every page whose stamped text differs from what is on disk. */
 export function stalePages(root, ctx) {
   const stale = {};
@@ -204,14 +217,4 @@ export function stalePages(root, ctx) {
     if (stamped !== html) stale[relPath] = stamped;
   }
   return stale;
-}
-
-// ---------- escaping ----------
-
-function text(value) {
-  return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-
-function attr(value) {
-  return text(value).replace(/"/g, '&quot;');
 }

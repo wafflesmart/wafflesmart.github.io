@@ -8,7 +8,8 @@
 //   feed.xml         Atom feed of writing entries (drafts marked in the title)
 //   sitemap.xml      nav pages and entry pages that exist on disk
 //   *.html           every page gets the shared head and sidebar stamped in between
-//                    <!-- mke:head --> and <!-- mke:sidebar --> markers (scripts/lib/chrome.mjs)
+//                    <!-- mke:head --> and <!-- mke:sidebar --> markers (scripts/lib/chrome.mjs);
+//                    index.html also gets its photo and newest items (scripts/lib/home.mjs)
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -106,7 +107,9 @@ function atomEntry(base, entry) {
 
 function sitemap(root, site, entries) {
   const pages = new Map([['/', null]]);
-  for (const item of site.nav || []) pages.set(item.path, null);
+  for (const item of site.nav || []) {
+    for (const path of [item.path, ...(item.includes || [])]) pages.set(path, null);
+  }
   for (const e of entries) {
     if (!e.url) continue;
     const latest = pages.get(e.url);
