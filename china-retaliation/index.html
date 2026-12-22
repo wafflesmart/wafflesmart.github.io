@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
@@ -14,7 +14,7 @@
 --named:light-dark(#990f3d,#e0567f);--cls:light-dark(#d4688a,#b0405f);--ment:light-dark(#0d7680,#3fb5bf);--tim:light-dark(#9fd0d4,#24555a);--stmt:light-dark(#d9d3cc,#454950);--nil:light-dark(#f1eeea,#26292e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
@@ -23,23 +23,38 @@ h2{font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:0 0 
 p{max-width:70ch}
 .lede{font-size:18px;margin:0 0 10px}
 .note{color:var(--soft);font-size:14px;margin:0}
-.draft{display:inline-block;background:var(--pol);color:var(--bg);font-weight:600;font-size:14px;padding:3px 10px;border-radius:3px;margin-bottom:16px}
+.draft{display:inline-block;border:1px solid var(--line);color:var(--soft);font-size:13px;padding:2px 10px;border-radius:999px;margin-bottom:14px}
+.topbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.topbar .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:800;color:var(--ink);text-decoration:none;margin-right:auto}
+.toc{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-size:14px}
+.toc a{color:var(--soft);text-decoration:none}.toc a:hover{color:var(--ink);text-decoration:underline}
+#theme{min-height:36px;padding:4px 12px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px;margin-top:20px}
+.card{border-top:3px solid var(--ink);padding-top:12px}
+.card b{display:block;font-size:clamp(34px,4.5vw,46px);font-weight:800;line-height:1}
+.card b.acc{color:var(--pol)}
+.card h3{font-size:18px;margin:10px 0 4px;line-height:1.25}
+.card p{margin:0;font-size:15px;color:var(--soft)}
+@media(max-width:700px){.topbar{position:static}}
+.small{font-size:13px;color:var(--soft);margin-top:10px;max-width:80ch}
+.sub{font-size:19px;margin:0 0 10px;max-width:60ch}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px;margin:26px 0 0;border-top:2px solid var(--ink);padding-top:16px}
 .fig b{display:block;font-size:clamp(34px,4.5vw,48px);font-weight:800;line-height:1}
 .fig b.acc{color:var(--pol)}
 .fig span{display:block;font-size:15px;margin-top:6px}
 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
-.chart{display:flex;align-items:flex-end;gap:3px;height:230px;border-bottom:1px solid var(--ink);margin-top:14px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:280px;border-bottom:1px solid var(--ink);margin-top:14px}
 .col{flex:1;display:flex;flex-direction:column-reverse;height:100%;justify-content:flex-start;position:relative}
 .col i{display:block;width:100%}
-.col:hover{outline:1px solid var(--ink)}
+.chart:hover .col{opacity:.45}.chart .col:hover{opacity:1}.col{transition:opacity .15s}
 .axis{display:flex;gap:3px;font-size:13px;color:var(--soft)}
 .axis span{flex:1;text-align:left;white-space:nowrap}
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:10px 0 0;padding:0;list-style:none}
 .key li::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--c)}
 .ladder{margin-top:14px;display:grid;gap:12px}
-.lrow{display:grid;grid-template-columns:11em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.lrow{display:grid;grid-template-columns:16em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
 .lrow .bar{display:flex;height:28px;border:1px solid var(--line)}
 .lrow .bar i{display:block;height:100%;font-style:normal;font-size:13px;line-height:28px;text-align:center;overflow:hidden;color:#fff}
 .lrow .bar i.l{color:var(--ink)}
@@ -78,32 +93,53 @@ a{color:var(--econ);overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<header class="band">
+<nav class="topbar" aria-label="Page sections">
+<div class="wrap">
+<a class="brand" href="#top">China retaliation tracker</a>
+<ul class="toc">
+<li><a href="#findings">Findings</a></li>
+<li><a href="#over-time">Over time</a></li>
+<li><a href="#responses">Responses</a></li>
+<li><a href="#browse">Look up a step</a></li>
+<li><a href="#method">Method</a></li>
+<li><a href="data.html">Data</a></li>
+</ul>
+<button id="theme" type="button" aria-label="Switch to dark mode">Dark mode</button>
+</div>
+</nav>
+<header class="band" id="top">
 <div class="wrap">
 <span class="draft">English translations not yet checked by a human reader</span>
-<h1>When China retaliates, it names the tariffs it is answering and cites the Taiwan arms sales. Its answers to US chip controls never name a single rule.</h1>
-<p class="lede">Since October 2022, the United States and its allies have restricted China's access to advanced chips and chipmaking tools, raised tariffs on Chinese goods and sanctioned Chinese companies. China has hit back with export bans, extra tariffs, sanctions on foreign companies and investigations of foreign firms. This tracker lists every one of those official Chinese steps we could find, reads each Chinese government notice, and records whether China says what it is retaliating against.</p>
-<p class="lede">The answer depends on what China is answering. When Washington raises tariffs, Beijing's notice names the US tariff and its date. When Washington sells arms to Taiwan, Beijing's notice says so: nine of 17 such notices name a specific sale, and the other eight cite US arms sales to Taiwan in general. When Washington adds Chinese firms to its Entity List, the US export blacklist, or tightens chip rules, Beijing protests, about half the time within a day. Its official notices never answer one of those rules by name. The closest is a September 2025 investigation that lists four US chip rules by month.</p>
+<h1>How China retaliates</h1>
+<p class="sub">Since October 2022 the United States and its allies have restricted China's access to advanced chips, raised tariffs on Chinese goods and sanctioned Chinese firms. This tracker records the official steps Beijing took in response, and whether each Chinese notice says what it is answering.</p>
 <p class="note" id="status">Loading the tables…</p>
-<div class="figs" id="figs"></div>
 </div>
 </header>
 
-<section class="band">
-<div class="wrap top">
-<div>
-<h2>China's retaliation steps, every three months</h2>
-<p class="note">Each column counts the official steps China took in one quarter. The color shows the reason the Chinese notice itself gives: national security and technology (export controls, blacklists, sanctions), trade (tariffs and dumping cases), politics (Taiwan, Hong Kong, Tibet, and foreign officials' visits and remarks), or no reason at all. 2025, the year of the US-China tariff war, is the peak.</p>
+<section class="band" id="findings">
+<div class="wrap">
+<h2>What the record shows</h2>
+<div class="cards" id="figs"></div>
+</div>
+</section>
+
+<section class="band" id="over-time">
+<div class="wrap">
+<h2>China's steps, quarter by quarter</h2>
+<p class="note">Each column is one quarter. Colors show the reason each Chinese notice gives. The peak came in 2025, the year of the US-China tariff war.</p>
 <div class="chart" id="chart" role="img" aria-label="Chinese retaliation steps per quarter, by the reason each notice gives"></div>
 <div class="axis" id="axis"></div>
 <ul class="key" id="gkey"></ul>
 </div>
-<div>
-<h2>How China responded to each kind of US and allied action</h2>
-<p class="note">Each bar counts one kind of action taken against China since October 2022. Each action is colored by the strongest Chinese response we found, from a notice that names it down to no response at all. Political acts, such as arms sales to Taiwan, are left out of these bars because they enter the data only when a Chinese notice names them. The last two bars repeat actions counted in the bars above them. Nine other actions, such as US Section 301 investigations and a Canadian divestment order, appear in no bar.</p>
+</section>
+
+<section class="band" id="responses">
+<div class="wrap">
+<h2>How China responded to each kind of action</h2>
+<p class="note">Each bar is one kind of US or allied action against China. Colors show the strongest Chinese response found.</p>
 <div class="ladder" id="ladder"></div>
 <ul class="key" id="lkey"></ul>
-</div>
+<p class="small">The last two bars repeat actions counted in the bars above them. Nine other actions, such as US Section 301 investigations and a Canadian divestment order, appear in no bar. Political acts, such as arms sales to Taiwan, are left out because they enter the data only when a Chinese notice names them.</p>
 </div>
 </section>
 
@@ -129,7 +165,7 @@ a{color:var(--econ);overflow-wrap:anywhere}
 </div>
 </section>
 
-<section class="band">
+<section class="band" id="method">
 <div class="wrap">
 <h2>How this tracker was built, and how far to trust it</h2>
 <div class="method">
@@ -149,6 +185,13 @@ a{color:var(--econ);overflow-wrap:anywhere}
 </section>
 
 <script>
+{
+const root=document.documentElement,tb=document.getElementById("theme");
+const setTheme=t=>{root.dataset.theme=t;tb.textContent=t=="dark"?"Light mode":"Dark mode";tb.setAttribute("aria-label",t=="dark"?"Switch to light mode":"Switch to dark mode");try{localStorage.setItem("cr-theme",t)}catch(e){}};
+let saved=null;try{saved=localStorage.getItem("cr-theme")}catch(e){}
+setTheme(saved=="dark"?"dark":"light");
+tb.addEventListener("click",()=>setTheme(root.dataset.theme=="dark"?"light":"dark"));
+}
 {
 const G=[["economic-security","National security and technology","--econ"],["trade","Trade","--trade"],["political-security","Politics (Taiwan, Hong Kong, Tibet, officials' acts)","--pol"],["none stated","No reason given","--none"]];
 const R=[["named","A Chinese notice names it","--named"],["class named","A notice refers to a group of such actions","--cls"],["mentioned","An official statement ties a step to it","--ment"],["timing only","A step came within 30 days, with no stated link","--tim"],["statement","Protest statement only","--stmt"],["none","No response found","--nil"]];
@@ -186,8 +229,12 @@ function figs(){
  const pol=M.filter(m=>m.stated_ground_class=="political-security");
  const lifted=M.filter(m=>["traded","suspended","reversed"].includes(m.outcome));
  const polLifted=lifted.filter(m=>m.stated_ground_class=="political-security").length;
- const F=[[M.length,"official Chinese steps against foreign countries, firms or goods since October 2022",""],[`${chipNamed} of ${chip.length}`,"US and allied blacklistings and export rules that a Chinese notice answers by name","acc"],[`${tarNamed} of ${tar.length}`,"US and allied tariff actions that a Chinese notice answers by name",""],[`${polLifted} of ${pol.length}`,`Chinese steps whose own notice gives a political reason, such as a Taiwan arms sale, that China has since lifted or suspended. It has lifted, suspended or traded away ${lifted.length-polLifted} of its other steps, among them three blacklistings of US defense firms that a spokesperson tied to Taiwan arms sales.`,"acc"]];
- $("figs").innerHTML=F.map(([b,s,c])=>`<div class="fig"><b class="${c}">${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+ const F=[
+  [`${tarNamed} of ${tar.length}`,"Tariffs are answered by name","When Washington or Ottawa raises tariffs on Chinese goods, Beijing's notice names the tariff it is answering.",""],
+  ["17","Taiwan arms sales are cited","Seventeen Chinese notices cite US arms sales to Taiwan. Nine name a specific sale; eight cite the sales in general.",""],
+  [`${chipNamed} of ${chip.length}`,"Chip controls are never named","Beijing protests US blacklistings and chip rules, but no notice answers a single one by name. The closest is a September 2025 investigation that lists four US rules by month.","acc"],
+  [`${polLifted} of ${pol.length}`,"Political steps stay in place",`No step whose notice gives a political reason has been lifted. China has lifted, suspended or traded away ${lifted.length-polLifted} other steps, most in its 2025 trade talks with Washington, among them three blacklistings a spokesperson tied to Taiwan arms sales.`,"acc"]];
+ $("figs").innerHTML=F.map(([b,h,t,c])=>`<div class="card"><b class="${c}">${esc(b)}</b><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join("");
 }
 
 function chart(){

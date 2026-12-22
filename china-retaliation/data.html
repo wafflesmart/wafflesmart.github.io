@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,9 +17,27 @@
   td, th { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; vertical-align: top; }
   a { color: var(--econ); }
   .note { font-size: 14px; color: var(--soft); }
+  :root[data-theme=light] { color-scheme: light; } :root[data-theme=dark] { color-scheme: dark; }
+  .topbar { display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--line); padding: 0 0 12px; margin-bottom: 28px; }
+  .brand { font-weight: 800; color: var(--ink); text-decoration: none; margin-right: auto; }
+  #theme { font: inherit; font-size: 14px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; min-height: 36px; padding: 4px 12px; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--econ); outline-offset: 2px; }
 </style>
 </head>
 <body>
+<nav class="topbar" aria-label="Site">
+<a class="brand" href="./">China retaliation tracker</a>
+<button id="theme" type="button" aria-label="Switch to dark mode">Dark mode</button>
+</nav>
+<script>
+{
+const root=document.documentElement,tb=document.getElementById("theme");
+const setTheme=t=>{root.dataset.theme=t;tb.textContent=t=="dark"?"Light mode":"Dark mode";tb.setAttribute("aria-label",t=="dark"?"Switch to light mode":"Switch to dark mode");try{localStorage.setItem("cr-theme",t)}catch(e){}};
+let saved=null;try{saved=localStorage.getItem("cr-theme")}catch(e){}
+setTheme(saved=="dark"?"dark":"light");
+tb.addEventListener("click",()=>setTheme(root.dataset.theme=="dark"?"light":"dark"));
+}
+</script>
 <h1>How China retaliates against economic pressure: the data</h1>
 <p class="sub">By Matthew Eitel. Data through December 20, 2026. The companion to "Signed and Unsigned: How Beijing Answers Economic Pressure."</p>
 
