@@ -1,8 +1,166 @@
-/* Intake and the bookshelf page (js/reading.js). Loads after style.css and components.css. */
+/* The Intake page: shelves and list (js/reading.js, js/shelf-room.mjs). Loads after style.css and components.css. */
 
-.reading-links {
-    margin: -0.75rem 0 1.5rem;
-    font-size: 0.9rem;
+.reading-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.reading-head h1 { margin: 0; }
+
+.reading-views {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.reading-toggle {
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.reading-toggle button {
+    padding: 0.4rem 0.8rem;
+    border: 0;
+    background: var(--bg);
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.reading-toggle button[aria-pressed="true"] {
+    background: var(--text);
+    color: var(--bg);
+}
+
+.reading-toggle button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* ---------- the shelves ---------- */
+
+.room-open .main {
+    display: flex;
+    flex-direction: column;
+    max-width: none;
+    height: 100vh;
+    height: 100svh;
+    padding: 1.25rem 0 0;
+}
+
+.room-open .reading-head {
+    margin: 0;
+    padding: 0 1.25rem 1rem 2rem;
+}
+
+.room-open #shelves-view {
+    flex: 1;
+    min-height: 0;
+}
+
+.stage {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    background: #cfccc5;
+}
+
+.room-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    outline: none;
+    cursor: grab;
+    opacity: 0;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    transition: opacity 0.6s;
+}
+
+.is-ready .room-canvas { opacity: 1; }
+.room-canvas:active { cursor: grabbing; }
+.room-canvas:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+
+.stage-status {
+    position: absolute;
+    inset: 45% 0 auto;
+    text-align: center;
+    color: #45423d;
+}
+
+.room-tip {
+    position: absolute;
+    max-width: min(22rem, calc(100% - 1rem));
+    padding: 0.3rem 0.6rem;
+    border-radius: 3px;
+    background: #1a1a1a;
+    color: #f4f1ea;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    transform: translate(-50%, -100%);
+    pointer-events: none;
+}
+
+.stage-places {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.9rem 1.25rem max(0.9rem, env(safe-area-inset-bottom));
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.stage-places::-webkit-scrollbar { display: none; }
+
+.stage-place {
+    flex: none;
+    min-height: 2.5rem;
+    padding: 0 0.95rem;
+    border: 0;
+    border-radius: 3px;
+    background: rgba(20, 19, 18, 0.82);
+    color: #f4f1ea;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.stage-place:hover { background: #000; }
+
+.stage-place:focus-visible,
+.reading-toggle button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+.stage-back { display: none; }
+.is-near .stage-back { display: block; background: #f4f1ea; color: #1a1a1a; }
+.is-near .stage-back:hover { background: #fff; }
+.is-holding .stage-places { visibility: hidden; }
+
+.stage-card {
+    position: absolute;
+    top: 50%;
+    right: 2rem;
+    width: 340px;
+    max-height: calc(100% - 4rem);
+    padding: 1.75rem;
+    overflow-y: auto;
+    border-radius: 4px;
+    /* Not fully opaque: Chromium drops part of the canvas behind an opaque full-width card. */
+    background: color-mix(in srgb, var(--bg) 97%, transparent);
+    transform: translateY(-50%);
 }
 
 /* ---------- controls ---------- */
@@ -78,7 +236,7 @@
 
 .book-tile:focus-visible,
 .book-row:focus-visible,
-.book-dialog-close:focus-visible {
+.book-close:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
@@ -170,7 +328,7 @@
     background: rgba(0, 0, 0, 0.5);
 }
 
-.book-dialog-close {
+.book-close {
     position: absolute;
     top: 0.25rem;
     right: 0.25rem;
@@ -219,10 +377,11 @@
 }
 
 .book-detail-note,
-.book-quotes blockquote,
-.shelf-photo figcaption {
+.book-quotes blockquote {
     font-family: 'Source Serif 4', Georgia, serif;
 }
+
+.book-guess { font-style: italic; }
 
 .book-detail-note {
     white-space: pre-line;
@@ -242,24 +401,6 @@
 .book-detail-text .tag-chips {
     margin-left: 0;
     gap: 0.25rem 0.75rem;
-}
-
-/* ---------- bookshelf page ---------- */
-
-.shelf-photo {
-    margin-bottom: 2.5rem;
-}
-
-.shelf-photo img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.shelf-photo figcaption {
-    margin-top: 0.6rem;
-    max-width: 680px;
-    color: var(--text-body);
 }
 
 /* ---------- phone ---------- */
@@ -286,7 +427,45 @@
         flex: none;
         width: 140px;
     }
+}
 
-    .shelf-photo { margin: 0 -1.5rem 2rem; }
-    .shelf-photo figcaption { padding: 0 1.5rem; }
+/* The sidebar becomes a row on top at this width (css/style.css). */
+@media (max-width: 768px) {
+    .room-open .container {
+        height: 100vh;
+        height: 100svh;
+        min-height: 0;
+    }
+
+    .room-open .main {
+        height: auto;
+        min-height: 0;
+        padding: 0;
+    }
+
+    .room-open .reading-head { padding: 0 1.5rem 0.75rem; }
+}
+
+/* js/shelf-room.mjs holds the item above the card up to this width. */
+@media (max-width: 960px) {
+    .stage-card {
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: auto;
+        max-height: 46%;
+        padding: 1.25rem 1.5rem max(1.5rem, env(safe-area-inset-bottom));
+        border-radius: 0;
+        transform: none;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .stage { background: #1a1a1a; }
+    .stage-status { color: #aaa; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .room-canvas { transition: none; }
 }

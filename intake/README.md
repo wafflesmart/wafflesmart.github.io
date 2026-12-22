@@ -40,8 +40,10 @@ To add items to your Intake feed:
 
 ## Status, shelf and quotes
 
-- `status`: `reading`, `finished`, `reference` or `want`. Leave it out for a book that is on the shelf but not known to be read. It then shows under "Also on the shelf".
-- `onShelf`: `true` for books in the bookshelf photos. They are listed on `/intake/bookshelf/`.
+- `status`: `reading`, `finished`, `reference` or `want`. Leave it out for a book that is on the shelf but not known to be read. In the list it shows under "Also on the shelf".
+- `onShelf`: `true` for books in the bookshelf photos. Shown as "On the shelf".
+- `guess`: `true` for a title read off a blurry spine. The page says so. Remove the line once Matthew confirms it.
+- `spine` (optional): the colour of the spine on the 3D shelves, such as `"#1f3f74"`.
 - `quotes` (optional): lines from the book, shown when its entry is opened.
 - `creatorSort` (optional): the name to sort by, when it is not the last word of the first author's name ("García Márquez").
 

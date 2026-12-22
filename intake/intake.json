@@ -6,6 +6,7 @@
     "cover": "lost-peace.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#f8f8e8",
     "tags": ["history", "cold-war"]
   },
   {
@@ -15,6 +16,7 @@
     "cover": "outkast-southernplayalisticadillacmuzik.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#380808",
     "tags": ["music", "culture"]
   },
   {
@@ -25,6 +27,7 @@
     "comment": "",
     "status": "finished",
     "onShelf": true,
+    "spine": "#f8f8f8",
     "tags": ["religion"]
   },
   {
@@ -35,6 +38,7 @@
     "comment": "",
     "status": "finished",
     "onShelf": true,
+    "spine": "#080808",
     "tags": ["history", "politics"]
   },
   {
@@ -45,6 +49,7 @@
     "comment": "",
     "status": "finished",
     "onShelf": true,
+    "spine": "#c88878",
     "tags": ["history"]
   },
   {
@@ -54,6 +59,7 @@
     "cover": "sailors-guide-to-earth.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#080808",
     "tags": ["music"]
   },
   {
@@ -63,6 +69,7 @@
     "cover": "2001-space-odyssey.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#e8d8e8",
     "tags": ["culture"]
   },
   {
@@ -73,6 +80,7 @@
     "link": "https://www.abrahamlincolnonline.org/lincoln/speeches/lyceum.htm",
     "comment": "",
     "status": "finished",
+    "spine": "#e8e8d8",
     "tags": ["history", "politics"]
   },
   {
@@ -82,6 +90,7 @@
     "cover": "on-the-road-original-scroll.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#d88838",
     "tags": ["fiction"]
   },
   {
@@ -91,6 +100,7 @@
     "cover": "cats-cradle.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#58b8d8",
     "tags": ["fiction"]
   },
   {
@@ -100,6 +110,7 @@
     "cover": "generation-kill.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#b8b8a8",
     "tags": ["history"]
   },
   {
@@ -109,6 +120,7 @@
     "cover": "nine-stories.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#e86848",
     "tags": ["fiction"]
   },
   {
@@ -118,6 +130,7 @@
     "cover": "blood-meridian.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#f8e868",
     "tags": ["fiction"]
   },
   {
@@ -128,6 +141,7 @@
     "cover": "2001-space-odyssey-novel.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#282818",
     "tags": ["fiction"]
   },
   {
@@ -137,6 +151,7 @@
     "cover": "fear-and-loathing.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#f8f8f8",
     "tags": ["fiction"]
   },
   {
@@ -146,6 +161,7 @@
     "cover": "slaughterhouse-five.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#381818",
     "tags": ["fiction"]
   },
   {
@@ -155,6 +171,7 @@
     "cover": "grant-memoirs.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#383838",
     "tags": ["history"]
   },
   {
@@ -164,6 +181,7 @@
     "cover": "team-of-rivals.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#080808",
     "tags": ["history", "politics"]
   },
   {
@@ -174,6 +192,7 @@
     "comment": "",
     "status": "finished",
     "onShelf": true,
+    "spine": "#080808",
     "tags": ["history"]
   },
   {
@@ -184,6 +203,7 @@
     "comment": "",
     "status": "finished",
     "onShelf": true,
+    "spine": "#181818",
     "tags": ["history"]
   },
   {
@@ -193,6 +213,7 @@
     "cover": "in-the-garden-of-beasts.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#080808",
     "tags": ["history", "berlin"]
   },
   {
@@ -202,6 +223,7 @@
     "cover": "world-order.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#f8f8f8",
     "tags": ["history", "politics"]
   },
   {
@@ -212,6 +234,7 @@
     "comment": "",
     "status": "finished",
     "onShelf": true,
+    "spine": "#f8f8f8",
     "tags": ["history", "politics"]
   },
   {
@@ -221,6 +244,7 @@
     "cover": "the-fountainhead.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#383878",
     "tags": ["fiction"]
   },
   {
@@ -230,6 +254,7 @@
     "cover": "rise-and-fall-of-peace-on-earth.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#f8f8f8",
     "tags": ["history", "politics"]
   },
   {
@@ -239,6 +264,7 @@
     "cover": "power-of-myth.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#080808",
     "tags": ["religion", "culture"]
   },
   {
@@ -248,6 +274,7 @@
     "cover": "peoples-history.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#f8f8f8",
     "tags": ["history"]
   },
   {
@@ -257,6 +284,7 @@
     "cover": "mouse-that-roared.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#781808",
     "tags": ["fiction"]
   },
   {
@@ -267,6 +295,7 @@
     "comment": "",
     "status": "finished",
     "onShelf": true,
+    "spine": "#080808",
     "tags": ["fiction"]
   },
   {
@@ -276,6 +305,7 @@
     "cover": "unholy-night.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#282838",
     "tags": ["fiction"]
   },
   {
@@ -285,6 +315,7 @@
     "cover": "huckleberry-finn.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#282828",
     "tags": ["fiction"]
   },
   {
@@ -294,6 +325,7 @@
     "cover": "midnight-garden.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#282818",
     "tags": ["fiction"]
   },
   {
@@ -303,6 +335,7 @@
     "cover": "devil-in-the-white-city.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#080808",
     "tags": ["history"]
   },
   {
@@ -312,6 +345,7 @@
     "cover": "sea-of-tranquility.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#483838",
     "tags": ["fiction"]
   },
   {
@@ -321,6 +355,7 @@
     "cover": "farewell-to-arms.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#382818",
     "tags": ["fiction"]
   },
   {
@@ -330,6 +365,7 @@
     "cover": "to-kill-a-mockingbird.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#080808",
     "tags": ["fiction"]
   },
   {
@@ -340,6 +376,7 @@
     "comment": "",
     "status": "finished",
     "onShelf": true,
+    "spine": "#281818",
     "tags": ["fiction"]
   },
   {
@@ -349,6 +386,7 @@
     "cover": "midsummer-nights-dream.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#c8c888",
     "tags": ["fiction"]
   },
   {
@@ -358,6 +396,7 @@
     "cover": "frankenstein.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#080808",
     "tags": ["fiction"]
   },
   {
@@ -367,6 +406,7 @@
     "cover": "bully-pulpit.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#d8b878",
     "tags": ["history", "politics"]
   },
   {
@@ -376,6 +416,7 @@
     "cover": "revolution-and-papacy.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#381818",
     "tags": ["history", "religion"]
   },
   {
@@ -386,6 +427,7 @@
     "comment": "",
     "status": "finished",
     "onShelf": true,
+    "spine": "#181818",
     "tags": ["history", "politics"]
   },
   {
@@ -395,6 +437,7 @@
     "cover": "inferno.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#584838",
     "tags": ["fiction"]
   },
   {
@@ -404,6 +447,7 @@
     "cover": "lost-symbol.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#080808",
     "tags": ["fiction"]
   },
   {
@@ -414,6 +458,7 @@
     "comment": "",
     "status": "finished",
     "onShelf": true,
+    "spine": "#d85838",
     "tags": ["religion"]
   },
   {
@@ -423,6 +468,7 @@
     "cover": "a-promised-land.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#a8a8a8",
     "tags": ["politics"]
   },
   {
@@ -432,6 +478,7 @@
     "cover": "player-piano.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#a89878",
     "tags": ["fiction"]
   },
   {
@@ -442,6 +489,7 @@
     "cover": "love-in-the-time-of-cholera.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#e8e8d8",
     "tags": ["fiction"]
   },
   {
@@ -451,6 +499,7 @@
     "cover": "the-shining.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#282828",
     "tags": ["fiction"]
   },
   {
@@ -461,6 +510,7 @@
     "comment": "",
     "status": "finished",
     "onShelf": true,
+    "spine": "#382878",
     "tags": ["religion", "fiction"]
   },
   {
@@ -470,6 +520,7 @@
     "cover": "alexander-hamilton.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#e8d8b8",
     "tags": ["history"]
   },
   {
@@ -480,6 +531,7 @@
     "comment": "",
     "status": "finished",
     "onShelf": true,
+    "spine": "#080808",
     "tags": ["history"]
   },
   {
@@ -490,6 +542,7 @@
     "comment": "",
     "status": "finished",
     "onShelf": true,
+    "spine": "#f8f8f8",
     "tags": ["history", "politics"]
   },
   {
@@ -500,6 +553,7 @@
     "comment": "",
     "status": "finished",
     "onShelf": true,
+    "spine": "#d8e8e8",
     "tags": ["politics"]
   },
   {
@@ -510,6 +564,7 @@
     "comment": "",
     "status": "finished",
     "onShelf": true,
+    "spine": "#080808",
     "tags": ["politics"]
   },
   {
@@ -520,6 +575,7 @@
     "comment": "",
     "status": "finished",
     "onShelf": true,
+    "spine": "#383838",
     "tags": ["history", "paris"]
   },
   {
@@ -530,6 +586,7 @@
     "comment": "",
     "status": "finished",
     "onShelf": true,
+    "spine": "#f8f8f8",
     "tags": ["politics"]
   },
   {
@@ -539,6 +596,7 @@
     "cover": "characters-of-theophrastus.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#180818",
     "tags": ["fiction"]
   },
   {
@@ -549,6 +607,7 @@
     "comment": "",
     "status": "finished",
     "onShelf": true,
+    "spine": "#383838",
     "tags": ["history"]
   },
   {
@@ -558,6 +617,7 @@
     "cover": "of-paradise-and-power.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#f8f8e8",
     "tags": ["politics"]
   },
   {
@@ -568,6 +628,7 @@
     "comment": "",
     "status": "finished",
     "onShelf": true,
+    "spine": "#585848",
     "tags": ["fiction"]
   },
   {
@@ -577,6 +638,7 @@
     "cover": "the-goldfinch.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#e8e8d8",
     "tags": ["fiction"]
   },
   {
@@ -587,6 +649,7 @@
     "cover": "one-hundred-years-of-solitude.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#e8e848",
     "tags": ["fiction"]
   },
   {
@@ -596,6 +659,7 @@
     "cover": "brave-new-world.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#f8f8f8",
     "tags": ["fiction"]
   },
   {
@@ -605,6 +669,7 @@
     "cover": "animal-farm.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#f8f8f8",
     "tags": ["fiction", "politics"]
   },
   {
@@ -614,6 +679,7 @@
     "cover": "the-alchemist.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#e86838",
     "tags": ["fiction"]
   },
   {
@@ -623,6 +689,7 @@
     "cover": "1984.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#48a8e8",
     "tags": ["fiction", "politics"]
   },
   {
@@ -632,6 +699,7 @@
     "cover": "the-martian.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#d89858",
     "tags": ["fiction"]
   },
   {
@@ -641,6 +709,7 @@
     "cover": "ready-player-one.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#f8c868",
     "tags": ["fiction"]
   },
   {
@@ -650,6 +719,7 @@
     "cover": "enders-game.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#080808",
     "tags": ["fiction"]
   },
   {
@@ -659,6 +729,7 @@
     "cover": "dune-messiah.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#080808",
     "tags": ["fiction"]
   },
   {
@@ -668,6 +739,7 @@
     "cover": "dune.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#e8a848",
     "tags": ["fiction"]
   },
   {
@@ -677,6 +749,7 @@
     "cover": "dance-with-dragons.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#180808",
     "tags": ["fiction"]
   },
   {
@@ -686,6 +759,7 @@
     "cover": "feast-for-crows.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#c84838",
     "tags": ["fiction"]
   },
   {
@@ -695,6 +769,7 @@
     "cover": "storm-of-swords.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#f8f8f8",
     "tags": ["fiction"]
   },
   {
@@ -704,6 +779,7 @@
     "cover": "clash-of-kings.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#886838",
     "tags": ["fiction"]
   },
   {
@@ -713,6 +789,7 @@
     "cover": "game-of-thrones.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#c8a868",
     "tags": ["fiction"]
   },
   {
@@ -723,6 +800,7 @@
     "comment": "",
     "status": "finished",
     "onShelf": true,
+    "spine": "#985878",
     "tags": ["fiction"]
   },
   {
@@ -733,6 +811,7 @@
     "comment": "",
     "status": "finished",
     "onShelf": true,
+    "spine": "#384868",
     "tags": ["fiction"]
   },
   {
@@ -742,6 +821,7 @@
     "cover": "the-hobbit.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#283828",
     "tags": ["fiction"]
   },
   {
@@ -751,6 +831,7 @@
     "cover": "patient-zero.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#988878",
     "tags": ["fiction"]
   },
   {
@@ -760,6 +841,7 @@
     "cover": "world-war-z.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#280808",
     "tags": ["fiction"]
   },
   {
@@ -769,6 +851,7 @@
     "cover": "halo-first-strike.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#080808",
     "tags": ["fiction"]
   },
   {
@@ -778,6 +861,7 @@
     "cover": "halo-the-flood.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#080808",
     "tags": ["fiction"]
   },
   {
@@ -788,6 +872,7 @@
     "comment": "",
     "status": "finished",
     "onShelf": true,
+    "spine": "#282818",
     "tags": ["fiction"]
   },
   {
@@ -798,6 +883,7 @@
     "comment": "",
     "status": "finished",
     "onShelf": true,
+    "spine": "#080808",
     "tags": ["fiction"]
   },
   {
@@ -807,6 +893,7 @@
     "cover": "patton.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#080808",
     "tags": ["history"]
   },
   {
@@ -816,6 +903,7 @@
     "cover": "the-book-thief.jpg",
     "comment": "",
     "status": "finished",
+    "spine": "#181828",
     "tags": ["fiction"]
   },
   {
@@ -823,6 +911,7 @@
     "title": "Gaza's Gravediggers",
     "creator": "Norman Finkelstein",
     "onShelf": true,
+    "spine": "#26262a",
     "tags": ["history", "politics"]
   },
   {
@@ -830,6 +919,7 @@
     "title": "European Intellectual History Since 1789",
     "creator": "Roland Stromberg",
     "onShelf": true,
+    "spine": "#1f3f74",
     "tags": ["history"]
   },
   {
@@ -837,6 +927,7 @@
     "title": "The Roots of Romanticism",
     "creator": "Isaiah Berlin",
     "onShelf": true,
+    "spine": "#1f4a3c",
     "tags": ["history", "culture"]
   },
   {
@@ -844,6 +935,7 @@
     "title": "William Pitt the Younger",
     "creator": "William Hague",
     "onShelf": true,
+    "spine": "#d9d0cc",
     "tags": ["history", "politics"]
   },
   {
@@ -851,6 +943,7 @@
     "title": "Our Enemies Will Vanish",
     "creator": "Yaroslav Trofimov",
     "onShelf": true,
+    "spine": "#e6e4d6",
     "tags": ["history", "politics"]
   },
   {
@@ -858,6 +951,7 @@
     "title": "The Reconstruction of Nations",
     "creator": "Timothy Snyder",
     "onShelf": true,
+    "spine": "#efefef",
     "tags": ["history"]
   },
   {
@@ -865,6 +959,7 @@
     "title": "International Politics",
     "creator": "Robert Art and Robert Jervis",
     "onShelf": true,
+    "spine": "#d5d8d8",
     "tags": ["politics"]
   },
   {
@@ -872,6 +967,7 @@
     "title": "Four Battlegrounds",
     "creator": "Paul Scharre",
     "onShelf": true,
+    "spine": "#4a4038",
     "tags": ["politics"]
   },
   {
@@ -879,6 +975,7 @@
     "title": "Digital Empires",
     "creator": "Anu Bradford",
     "onShelf": true,
+    "spine": "#8b807b",
     "tags": ["politics"]
   },
   {
@@ -886,6 +983,7 @@
     "title": "What Good Is Grand Strategy?",
     "creator": "Hal Brands",
     "onShelf": true,
+    "spine": "#4d3c36",
     "tags": ["history", "politics"]
   },
   {
@@ -893,6 +991,7 @@
     "title": "By More Than Providence",
     "creator": "Michael Green",
     "onShelf": true,
+    "spine": "#262d42",
     "tags": ["history", "politics"]
   },
   {
@@ -900,6 +999,7 @@
     "title": "Lighting the Night",
     "creator": "William Echikson",
     "onShelf": true,
+    "spine": "#17150f",
     "tags": ["history", "cold-war"]
   },
   {
@@ -907,6 +1007,7 @@
     "title": "Napoleon",
     "creator": "Andrew Roberts",
     "onShelf": true,
+    "spine": "#c4282a",
     "tags": ["history"]
   },
   {
@@ -914,6 +1015,7 @@
     "title": "American National Security",
     "creator": "Meese, Nielsen and Sondheimer",
     "onShelf": true,
+    "spine": "#6d1a2b",
     "tags": ["politics"]
   },
   {
@@ -921,6 +1023,7 @@
     "title": "Master of the Senate",
     "creator": "Robert Caro",
     "onShelf": true,
+    "spine": "#c01f2e",
     "tags": ["history", "politics"]
   },
   {
@@ -928,12 +1031,14 @@
     "title": "The Last Emperor of Mexico",
     "creator": "Edward Shawcross",
     "onShelf": true,
+    "spine": "#3f4a4c",
     "tags": ["history"]
   },
   {
     "type": "book",
     "title": "Smithsonian History of the World Map by Map",
     "onShelf": true,
+    "spine": "#3a4668",
     "tags": ["history"]
   },
   {
@@ -941,6 +1046,7 @@
     "title": "The Consolations of Philosophy",
     "creator": "Alain de Botton",
     "onShelf": true,
+    "spine": "#8e9294",
     "tags": ["culture"]
   },
   {
@@ -948,13 +1054,16 @@
     "title": "Strength to Love",
     "creator": "Martin Luther King Jr.",
     "onShelf": true,
+    "spine": "#2c2c2e",
     "tags": ["religion"]
   },
   {
     "type": "book",
     "title": "The Art of War",
     "creator": "Sun Tzu",
+    "creatorSort": "Sun Tzu",
     "onShelf": true,
+    "spine": "#1f1f21",
     "tags": ["history", "politics"]
   },
   {
@@ -962,18 +1071,21 @@
     "title": "The Politics and The Constitution of Athens",
     "creator": "Aristotle",
     "onShelf": true,
+    "spine": "#2450b8",
     "tags": ["politics"]
   },
   {
     "type": "book",
     "title": "Catechism of the Catholic Church",
     "onShelf": true,
+    "spine": "#e9e8e2",
     "tags": ["religion"]
   },
   {
     "type": "book",
     "title": "Holy Bible",
     "onShelf": true,
+    "spine": "#17161a",
     "tags": ["religion"]
   },
   {
@@ -981,6 +1093,7 @@
     "title": "No Country for Old Men",
     "creator": "Cormac McCarthy",
     "onShelf": true,
+    "spine": "#b3202c",
     "tags": ["fiction"]
   },
   {
@@ -988,6 +1101,7 @@
     "title": "The Road",
     "creator": "Cormac McCarthy",
     "onShelf": true,
+    "spine": "#a9a9ab",
     "tags": ["fiction"]
   },
   {
@@ -995,6 +1109,7 @@
     "title": "The Stand",
     "creator": "Stephen King",
     "onShelf": true,
+    "spine": "#c2331f",
     "tags": ["fiction"]
   },
   {
@@ -1002,6 +1117,7 @@
     "title": "The Return of the King",
     "creator": "J.R.R. Tolkien",
     "onShelf": true,
+    "spine": "#1c1d1f",
     "tags": ["fiction"]
   },
   {
@@ -1009,6 +1125,7 @@
     "title": "The Complete Short Stories",
     "creator": "Ernest Hemingway",
     "onShelf": true,
+    "spine": "#ebe9e4",
     "tags": ["fiction"]
   },
   {
@@ -1016,6 +1133,7 @@
     "title": "Naked Economics",
     "creator": "Charles Wheelan",
     "onShelf": true,
+    "spine": "#1f8f57",
     "tags": ["politics"]
   },
   {
@@ -1023,6 +1141,250 @@
     "title": "Thank You for Arguing",
     "creator": "Jay Heinrichs",
     "onShelf": true,
+    "spine": "#cf1f2a",
     "tags": ["culture"]
+  },
+  {
+    "type": "book",
+    "title": "The Passage of Power",
+    "creator": "Robert Caro",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#c9ccd0",
+    "tags": ["history", "politics"]
+  },
+  {
+    "type": "book",
+    "title": "Geopolitics of AI",
+    "creator": "Hal Brands",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#2b2c5c",
+    "tags": ["politics"]
+  },
+  {
+    "type": "book",
+    "title": "The Bitter Struggle",
+    "creator": "Ben Buchanan and Tantum Collins",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#3c4044",
+    "tags": ["politics"]
+  },
+  {
+    "type": "book",
+    "title": "War in Ukraine",
+    "creator": "Hal Brands",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#e3cf1c",
+    "tags": ["history", "politics"]
+  },
+  {
+    "type": "book",
+    "title": "The Long Game",
+    "creator": "Rush Doshi",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#b8202e",
+    "tags": ["history", "politics"]
+  },
+  {
+    "type": "book",
+    "title": "Disruption",
+    "creator": "Michael De Groot",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#26304e",
+    "tags": ["history"]
+  },
+  {
+    "type": "book",
+    "title": "Philosophy",
+    "creator": "David Papineau",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#e3b97c",
+    "tags": ["culture"]
+  },
+  {
+    "type": "book",
+    "title": "Otis Redding",
+    "creator": "Jonathan Gould",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#2f2f31",
+    "tags": ["music"]
+  },
+  {
+    "type": "book",
+    "title": "Better Presentations",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#d59a35",
+    "tags": ["culture"]
+  },
+  {
+    "type": "book",
+    "title": "Exercise of Power",
+    "creator": "Robert M. Gates",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#c0263a",
+    "tags": ["history", "politics"]
+  },
+  {
+    "type": "book",
+    "title": "Beijing Rules",
+    "creator": "Bethany Allen",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#bd2230",
+    "tags": ["politics"]
+  },
+  {
+    "type": "book",
+    "title": "The Meaning of History",
+    "creator": "Henry Kissinger",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#6f7a70",
+    "tags": ["history"]
+  },
+  {
+    "type": "book",
+    "title": "Wonder and Worry",
+    "creator": "Francis J. Gavin",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#a7a5ac",
+    "tags": ["history"]
+  },
+  {
+    "type": "book",
+    "title": "Mobilize",
+    "creator": "Shyam Sankar",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#8d9683",
+    "tags": ["politics"]
+  },
+  {
+    "type": "book",
+    "title": "The Gatekeepers",
+    "creator": "Chris Whipple",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#dcdce6",
+    "tags": ["history", "politics"]
+  },
+  {
+    "type": "book",
+    "title": "The World As It Is",
+    "creator": "Ben Rhodes",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#ecebe3",
+    "tags": ["history", "politics"]
+  },
+  {
+    "type": "book",
+    "title": "The Great Shark Hunt",
+    "creator": "Hunter S. Thompson",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#e8e6e6",
+    "tags": ["culture"]
+  },
+  {
+    "type": "book",
+    "title": "Piranesi",
+    "creator": "Susanna Clarke",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#343a78",
+    "tags": ["fiction"]
+  },
+  {
+    "type": "music",
+    "title": "Flower Boy",
+    "creator": "Tyler, the Creator",
+    "creatorSort": "Tyler",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#f1e58a",
+    "tags": ["music"]
+  },
+  {
+    "type": "music",
+    "title": "The Black Album",
+    "creator": "Jay-Z",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#1b1b1b",
+    "tags": ["music"]
+  },
+  {
+    "type": "music",
+    "title": "DAMN.",
+    "creator": "Kendrick Lamar",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#e8e2e0",
+    "tags": ["music"]
+  },
+  {
+    "type": "music",
+    "title": "2014 Forest Hills Drive",
+    "creator": "J. Cole",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#23262b",
+    "tags": ["music"]
+  },
+  {
+    "type": "music",
+    "title": "4 Your Eyez Only",
+    "creator": "J. Cole",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#4a4e57",
+    "tags": ["music"]
+  },
+  {
+    "type": "music",
+    "title": "Malibu",
+    "creator": "Anderson .Paak",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#d8402f",
+    "tags": ["music"]
+  },
+  {
+    "type": "music",
+    "title": "Bando Stone & The New World",
+    "creator": "Childish Gambino",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#c23a4a",
+    "tags": ["music"]
+  },
+  {
+    "type": "music",
+    "title": "The Marshall Mathers LP",
+    "creator": "Eminem",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#8a8570",
+    "tags": ["music"]
+  },
+  {
+    "type": "music",
+    "title": "channel ORANGE",
+    "creator": "Frank Ocean",
+    "onShelf": true,
+    "guess": true,
+    "spine": "#f28a1c",
+    "tags": ["music"]
   }
 ]

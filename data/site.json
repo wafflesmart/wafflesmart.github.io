@@ -26,8 +26,7 @@
   "underConstruction": [
     { "label": "World by the Slice", "path": "/series/?id=world-by-the-slice" },
     { "label": "syllabi", "path": "/syllabi/" },
-    { "label": "playlist notes", "path": "/annotations/" },
-    { "label": "a bookshelf", "path": "/intake/bookshelf/" }
+    { "label": "playlist notes", "path": "/annotations/" }
   ],
   "research": { "label": "Research", "path": "/series/" },
   "sources": {
@@ -48,7 +47,7 @@
     "syllabus": { "path": "/syllabi/", "page": "/syllabi/course.html?id=", "label": "Syllabus", "feed": true },
     "series": { "path": "/series/", "page": "/series/?id=", "label": "Series", "feed": false },
     "capture": { "path": "/captures/", "label": "Photo", "feed": false },
-    "bookshelf": { "path": "/intake/bookshelf/", "label": "Bookshelf", "feed": false },
+    "bookshelf": { "path": "/intake/", "label": "Bookshelf", "feed": false },
     "intake": { "path": "/intake/", "label": "Intake", "feed": false }
   }
 }

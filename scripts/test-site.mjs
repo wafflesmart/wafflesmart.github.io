@@ -10,6 +10,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validate, schemaLoader } from './lib/schema.mjs';
 import { createRequire } from 'node:module';
+import { CUBE, planShelves, sizeOf } from '../js/shelf-plan.mjs';
 import { MKE } from './lib/data.mjs';
 import { runChecks, internalLinks } from './check-site.mjs';
 import { buildOutputs, atomDate, feedTitle } from './build.mjs';
@@ -77,7 +78,7 @@ test('normalizeAll tolerates old post fields and sorts newest first', () => {
 
 test('normalizeAll includes published bookshelf photos', () => {
   const entries = MKE.normalizeAll({
-    site: { types: { bookshelf: { path: '/intake/bookshelf/', label: 'Bookshelf' } } },
+    site: { types: { bookshelf: { path: '/intake/', label: 'Bookshelf' } } },
     bookshelf: [
       { id: 'shelf-1', file: 'IMG_1.HEIC', date: '2026-02-03', tags: ['bookshelf'], status: 'published',
         thumb: 'thumbs/shelf-1.jpg', display: 'display/shelf-1.jpg' },
@@ -90,7 +91,7 @@ test('normalizeAll includes published bookshelf photos', () => {
   assert.equal(shelf.slug, 'shelf-1');
   assert.equal(shelf.title, 'Bookshelf, Feb 2026');
   assert.equal(shelf.thumb, '/photos/bookshelf/thumbs/shelf-1.jpg');
-  assert.equal(shelf.url, '/intake/bookshelf/');
+  assert.equal(shelf.url, '/intake/');
   assert.equal(shelf.display, '/photos/bookshelf/display/shelf-1.jpg');
   assert.deepEqual(Object.keys(MKE.byTag(entries)), ['bookshelf']);
 });
@@ -121,6 +122,38 @@ test('intake sorting ignores articles and uses surnames, blanks last', () => {
   const titles = (order) => Reading.sortItems(items, order).map((i) => i.title);
   assert.deepEqual(titles('title'), ['Holy Bible', 'Love in the Time of Cholera', 'The Road', "'Salem's Lot", 'Strength to Love']);
   assert.deepEqual(titles('creator'), ['Love in the Time of Cholera', "'Salem's Lot", 'Strength to Love', 'The Road', 'Holy Bible']);
+});
+
+test('shelf plan: every item of the real list gets a place, and nothing overlaps', () => {
+  const items = JSON.parse(readFileSync(join(ROOT, 'intake/intake.json'), 'utf8'));
+  const { placed, groups, overflow } = planShelves(items);
+  assert.deepEqual(overflow, []);
+  assert.equal(new Set(placed.map((p) => p.item)).size, items.length);
+  assert.equal(groups.reduce((sum, g) => sum + g.count, 0), items.length);
+  const cubes = Map.groupBy(placed, (p) => [p.unit, p.col, p.row].join());
+  for (const [cube, spots] of cubes) {
+    let edge = 0;
+    for (const s of spots) {
+      const wide = s.faceOut ? s.size.depth : s.size.thickness;
+      if (!s.lean) {
+        assert.ok(s.x - wide / 2 >= edge - 1e-9, `${cube}: ${s.item.title} overlaps its neighbour`);
+        edge = s.x + wide / 2;
+      }
+      assert.ok(s.x + wide / 2 <= CUBE, `${cube}: ${s.item.title} sticks out`);
+      assert.ok(s.size.height < CUBE, `${s.item.title} is too tall`);
+    }
+  }
+});
+
+test('shelf plan: reading and want get their own cubes, and an overfull group is reported', () => {
+  const book = (n, extra) => ({ type: 'book', title: 'Book ' + n, tags: ['fiction'], ...extra });
+  const { groups } = planShelves([book(1, { status: 'reading' }), book(2, { status: 'want' }), book(3)]);
+  assert.deepEqual(groups.map((g) => g.key), ['reading', 'want', 'fiction']);
+  const many = Array.from({ length: 200 }, (_, i) => book(i));
+  const crowded = planShelves(many);
+  assert.ok(crowded.overflow.length > 0);
+  assert.equal(crowded.placed.length + crowded.overflow.length, 200);
+  assert.deepEqual(sizeOf(many[0]), sizeOf(many[0]));
 });
 
 test('statusText and tagUrl', () => {

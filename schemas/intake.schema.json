@@ -18,6 +18,8 @@
       "comment": { "type": "string" },
       "status": { "enum": ["finished", "reading", "reference", "queued", "want"] },
       "onShelf": { "type": "boolean" },
+      "guess": { "type": "boolean", "description": "Read off a blurry spine and not confirmed yet." },
+      "spine": { "type": "string", "pattern": "^#[0-9a-f]{6}$", "description": "Spine colour in the 3D room." },
       "quotes": {
         "type": "array",
         "items": {

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Intake – MKE</title>
-    <meta name="description" content="Books, videos, and other things taken in, with short comments.">
+    <meta name="description" content="Shelves of books, records and films to look through, with short comments.">
     <!-- mke:head -->
     <meta name="color-scheme" content="light dark">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="/css/reading.css">
     <link rel="canonical" href="https://wafflesmart.github.io/intake/">
     <meta property="og:title" content="Intake – MKE">
-    <meta property="og:description" content="Books, videos, and other things taken in, with short comments.">
+    <meta property="og:description" content="Shelves of books, records and films to look through, with short comments.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://wafflesmart.github.io/intake/">
 </head>
@@ -39,30 +39,48 @@
         <!-- /mke:sidebar -->
 
         <main class="main">
-            <h1>Intake</h1>
-            <p class="reading-links"><a href="/intake/bookshelf/">Bookshelf</a></p>
-
-            <div class="reading-controls" id="intake-controls" hidden>
-                <div class="intake-filters" id="status-filters" role="group" aria-label="Status"></div>
-                <label class="reading-select">Show
-                    <select id="book-type"></select>
-                </label>
-                <label class="reading-select">Sort by
-                    <select id="book-order">
-                        <option value="added">Added</option>
-                        <option value="title">Title</option>
-                        <option value="creator">Author</option>
-                    </select>
-                </label>
+            <div class="reading-head">
+                <h1>Intake</h1>
+                <div class="reading-views">
+                    <button type="button" class="filter-btn" id="random-item">Surprise me</button>
+                    <span class="reading-toggle" role="group" aria-label="View">
+                        <button type="button" data-view="shelves" aria-pressed="true">Shelves</button>
+                        <button type="button" data-view="list" aria-pressed="false">List</button>
+                    </span>
+                </div>
             </div>
 
-            <div id="intake-list">
-                <p class="muted">Loading...</p>
+            <div id="shelves-view" hidden>
+                <div class="stage" id="stage">
+                    <p class="stage-status" id="stage-status" role="status">Opening the shelves...</p>
+                    <div class="stage-places" id="stage-places" role="group" aria-label="Go to"></div>
+                    <section class="stage-card" id="stage-card" aria-labelledby="book-title" hidden></section>
+                </div>
+            </div>
+
+            <div id="list-view">
+                <p class="muted" id="shelves-note" hidden>The shelves could not open here, so this is the list.</p>
+                <div class="reading-controls" id="intake-controls" hidden>
+                    <div class="intake-filters" id="status-filters" role="group" aria-label="Status"></div>
+                    <label class="reading-select">Show
+                        <select id="book-type"></select>
+                    </label>
+                    <label class="reading-select">Sort by
+                        <select id="book-order">
+                            <option value="added">Added</option>
+                            <option value="title">Title</option>
+                            <option value="creator">Author</option>
+                        </select>
+                    </label>
+                </div>
+                <div id="intake-list">
+                    <p class="muted">Loading...</p>
+                </div>
             </div>
         </main>
     </div>
 
-    <dialog class="book-dialog" id="book-dialog" aria-labelledby="book-dialog-title"></dialog>
+    <dialog class="book-dialog" id="book-dialog" aria-labelledby="book-title"></dialog>
 
     <script src="/js/site.js"></script>
     <script src="/js/reading.js"></script>

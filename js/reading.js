@@ -1,7 +1,8 @@
 /*
- * Intake and its bookshelf page. Needs js/site.js first.
+ * The Intake page: a room of shelves (js/shelf-room.mjs) and the same things as a list.
+ * Needs js/site.js first.
  *
- * In a page:  MKEReading.intake()  or  MKEReading.bookshelf()
+ * In a page:  MKEReading.intake()
  * In node:    require('../js/reading.js') gives the pure helpers (groupOf, sortItems, sections).
  */
 (function (root, factory) {
@@ -131,12 +132,39 @@
     var view = { status: 'all', type: 'all', order: 'added' };
     var items = [];
     var tags = {};
+    var mode = 'list';
+
+    var shelves = shelvesView({
+      onOpen: function (item) { setHash(item); },
+      onClose: function () { setHash(null); },
+      onFail: function () { show('list', true); openFromHash(); },
+      detail: function (item) { return detail(item, tags); }
+    });
+
+    function setHash(item) {
+      history.replaceState(null, '', item ? '#' + encodeURIComponent(slugOf(item)) : location.pathname + location.search);
+    }
 
     function openItem(item) {
+      if (mode === 'shelves') return shelves.open(item);
       renderDialog(dialog, item, tags);
       if (!dialog.open) dialog.showModal();
       dialog.scrollTop = 0;
-      history.replaceState(null, '', '#' + encodeURIComponent(slugOf(item)));
+      setHash(item);
+    }
+
+    /** Switches between the shelves and the list. "failed" says why the list came up by itself. */
+    function show(next, failed) {
+      mode = next;
+      document.body.classList.toggle('room-open', mode === 'shelves');
+      document.getElementById('shelves-view').hidden = mode !== 'shelves';
+      document.getElementById('list-view').hidden = mode !== 'list';
+      document.getElementById('shelves-note').hidden = !failed;
+      document.querySelectorAll('[data-view]').forEach(function (node) {
+        node.setAttribute('aria-pressed', String(node.dataset.view === mode));
+      });
+      if (mode === 'shelves') shelves.show(items);
+      else shelves.close();
     }
 
     /** /intake/#chip-war opens that book. Other pages link here this way. */
@@ -228,8 +256,17 @@
     dialog.addEventListener('click', function (event) {
       if (event.target === dialog) dialog.close(); // the backdrop
     });
-    dialog.addEventListener('close', function () {
-      history.replaceState(null, '', location.pathname + location.search);
+    dialog.addEventListener('close', function () { setHash(null); });
+
+    document.querySelectorAll('[data-view]').forEach(function (node) {
+      node.addEventListener('click', function () {
+        if (node.dataset.view === mode) return;
+        try { sessionStorage.setItem('intake-view', node.dataset.view); } catch (err) { /* private mode */ }
+        show(node.dataset.view);
+      });
+    });
+    document.getElementById('random-item').addEventListener('click', function () {
+      openItem(items[Math.floor(Math.random() * items.length)]);
     });
 
     return Promise.all([MKE.fetchJSON('/intake/intake.json'), MKE.fetchJSON('/tags.json')])
@@ -238,91 +275,150 @@
         tags = results[1];
         buildControls();
         render();
+        var last = null;
+        try { last = sessionStorage.getItem('intake-view'); } catch (err) { /* private mode */ }
+        show(last === 'list' ? 'list' : 'shelves');
         openFromHash();
         window.addEventListener('hashchange', openFromHash);
       })
       .catch(function (err) {
         console.error(err);
+        show('list');
         message(host, 'The list could not be loaded.');
       });
   }
 
+  function closeButton() {
+    return el('button', { type: 'button', class: 'book-close', 'aria-label': 'Close', text: '×' });
+  }
+
   function renderDialog(dialog, item, tags) {
+    var close = closeButton();
+    close.addEventListener('click', function () { dialog.close(); });
+    dialog.replaceChildren(close, el('div', { class: 'book-detail' }, [
+      item.cover ? el('div', { class: 'book-detail-cover' }, [coverImage(item)]) : null,
+      detail(item, tags)
+    ]));
+  }
+
+  /** Title, note, quotes and tags of one item. */
+  function detail(item, tags) {
     var link = safeLink(item.link);
     var where = [
       item.status ? MKE.statusText(item.status) : null,
       item.onShelf ? 'On the shelf' : null
     ].filter(Boolean).join(' · ');
-    var close = el('button', { type: 'button', class: 'book-dialog-close', 'aria-label': 'Close', text: '×' });
-    close.addEventListener('click', function () { dialog.close(); });
-
-    dialog.replaceChildren(close, el('div', { class: 'book-detail' }, [
-      item.cover ? el('div', { class: 'book-detail-cover' }, [coverImage(item)]) : null,
-      el('div', { class: 'book-detail-text' }, [
-        el('h2', { id: 'book-dialog-title', text: item.title }),
-        item.creator ? el('p', { class: 'book-detail-creator', text: item.creator }) : null,
-        where ? el('p', { class: 'book-detail-where', text: where }) : null,
-        item.comment ? el('p', { class: 'book-detail-note', text: item.comment }) : null,
-        (item.quotes || []).length ? el('div', { class: 'book-quotes' }, item.quotes.map(function (quote) {
-          return el('figure', null, [
-            el('blockquote', { text: quote.text }),
-            quote.where ? el('figcaption', { text: quote.where }) : null
-          ]);
-        })) : null,
-        link ? el('p', null, [el('a', { href: link, target: '_blank', rel: 'noopener', text: 'Read it here' })]) : null,
-        (item.tags || []).length ? MKE.tagChips(item.tags, tags) : null
-      ])
-    ]));
+    return el('div', { class: 'book-detail-text' }, [
+      el('h2', { id: 'book-title', text: item.title }),
+      item.creator ? el('p', { class: 'book-detail-creator', text: item.creator }) : null,
+      where ? el('p', { class: 'book-detail-where', text: where }) : null,
+      item.guess ? el('p', { class: 'book-detail-where book-guess', text: 'A guess from a blurry spine, not confirmed yet.' }) : null,
+      item.comment ? el('p', { class: 'book-detail-note', text: item.comment }) : null,
+      (item.quotes || []).length ? el('div', { class: 'book-quotes' }, item.quotes.map(function (quote) {
+        return el('figure', null, [
+          el('blockquote', { text: quote.text }),
+          quote.where ? el('figcaption', { text: quote.where }) : null
+        ]);
+      })) : null,
+      link ? el('p', null, [el('a', { href: link, target: '_blank', rel: 'noopener', text: 'Read it here' })]) : null,
+      (item.tags || []).length ? MKE.tagChips(item.tags, tags) : null
+    ]);
   }
 
-  // ---------- bookshelf page ----------
+  // ---------- the shelves ----------
 
-  function bookshelf() {
-    var photosHost = document.getElementById('shelf-photos');
-    var booksHost = document.getElementById('shelf-books');
+  var ROOM_TIMEOUT = 20000;
 
-    var photos = MKE.fetchJSON('/photos/bookshelf/bookshelf.json').then(function (all) {
-      var shown = MKE.publishedPhotos(all).filter(function (photo) { return photo.display; });
-      document.getElementById('shelf-rights').hidden = !shown.length;
-      if (!shown.length) return message(photosHost, 'Photos of the shelves will go here.');
-      photosHost.replaceChildren.apply(photosHost, shown.map(function (photo, index) {
-        return el('figure', { class: 'shelf-photo' }, [
-          el('img', {
-            src: MKE.photoUrl('/photos/bookshelf/', photo.display),
-            alt: photo.alt || 'Bookshelf, photo ' + (index + 1),
-            width: photo.width,
-            height: photo.height,
-            loading: index ? 'lazy' : null,
-            decoding: 'async'
-          }),
-          photo.caption ? el('figcaption', { text: photo.caption }) : null
-        ]);
-      }));
-    }).catch(function (err) {
+  /** Loads the 3D room the first time it is shown. hooks: onOpen, onClose, onFail, detail. */
+  function shelvesView(hooks) {
+    var stage = document.getElementById('stage');
+    var card = document.getElementById('stage-card');
+    var places = document.getElementById('stage-places');
+    var status = document.getElementById('stage-status');
+    var loading = null;
+    var dead = false;
+
+    function fail(err) {
+      if (dead) return;
+      dead = true;
       console.error(err);
-      message(photosHost, 'The photos could not be loaded.');
-    });
+      document.querySelector('[data-view="shelves"]').disabled = true;
+      hooks.onFail();
+    }
 
-    var books = MKE.fetchJSON('/intake/intake.json').then(function (items) {
-      var shelf = sortItems(items.filter(function (item) { return item.onShelf; }), 'creator');
-      document.getElementById('shelf-count').textContent = shelf.length || '';
-      if (!shelf.length) return message(booksHost, 'No books listed yet.');
-      booksHost.replaceChildren(el('ul', { class: 'book-rows' }, shelf.map(function (item) {
-        return el('li', null, [
-          el('a', { class: 'book-row', href: '/intake/#' + encodeURIComponent(slugOf(item)) }, titleLines(item))
-        ]);
+    function load(items) {
+      var timer;
+      var late = new Promise(function (resolve, reject) {
+        timer = setTimeout(function () { reject(new Error('The shelves took too long to load')); }, ROOM_TIMEOUT);
+      });
+      var ready = import('/js/shelf-room.mjs').then(function (module) {
+        return module.openRoom(stage, items, {
+          onOpen: showCard,
+          onClose: hideCard,
+          onMove: function (where) { places.classList.toggle('is-near', !where.far); },
+          onFail: function () { fail(new Error('The 3D view stopped')); }
+        });
+      });
+      ready.then(function (room) { if (dead) room.destroy(); }, function () { /* reported below */ });
+      return Promise.race([ready, late]).then(function (room) {
+        buildPlaces(room);
+        status.hidden = true;
+        stage.classList.add('is-ready');
+        return room;
+      }).finally(function () { clearTimeout(timer); });
+    }
+
+    function buildPlaces(room) {
+      function place(label, className, go) {
+        var node = el('button', { type: 'button', class: 'stage-place ' + className, text: label });
+        node.addEventListener('click', function () { room.close(); go(); });
+        return node;
+      }
+      places.replaceChildren.apply(places, [
+        place('Step back', 'stage-back', room.overview)
+      ].concat(room.groups.map(function (group) {
+        return place(group.label, '', function () { room.goTo(group.key); });
       })));
-    }).catch(function (err) {
-      console.error(err);
-      message(booksHost, 'The list could not be loaded.');
+    }
+
+    function showCard(item) {
+      var close = closeButton();
+      close.addEventListener('click', function () { withRoom(function (room) { room.close(); room.focus(); }); });
+      card.replaceChildren(close, hooks.detail(item));
+      card.scrollTop = 0;
+      card.hidden = false;
+      stage.classList.add('is-holding');
+      close.focus({ preventScroll: true });
+      hooks.onOpen(item);
+    }
+
+    function hideCard() {
+      card.hidden = true;
+      stage.classList.remove('is-holding');
+      hooks.onClose();
+    }
+
+    function withRoom(run) {
+      if (loading) loading.then(run, function () { /* already on the list */ });
+    }
+
+    card.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') withRoom(function (room) { room.close(); room.focus(); });
     });
 
-    return Promise.all([photos, books]);
+    return {
+      show: function (items) {
+        if (loading) return;
+        loading = load(items);
+        loading.catch(fail);
+      },
+      open: function (item) { withRoom(function (room) { room.open(item); }); },
+      close: function () { withRoom(function (room) { room.close(); }); }
+    };
   }
 
   return {
     intake: intake,
-    bookshelf: bookshelf,
     slugOf: slugOf,
     groupOf: groupOf,
     sortItems: sortItems,
