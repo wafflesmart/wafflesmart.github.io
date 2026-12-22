@@ -61,5 +61,5 @@ An item without a cover is listed as plain text under the covers.
 If you photographed the cover yourself, use the intake script instead (`npm --prefix scripts run intake:covers`). It strips metadata, resizes, and adds the entry here after you approve it. See `photo-intake/README.md`.
 
 Otherwise upload cover images to `/intake/covers/` folder:
-- Book covers and movie posters: portrait orientation
-- Album covers: square format
+- Book covers and movie posters: portrait orientation, about 1000 pixels tall
+- Album covers: square, about 900 pixels
