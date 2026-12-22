@@ -725,6 +725,25 @@
   },
   {
     "type": "intake",
+    "kind": "music",
+    "slug": "aquemini",
+    "title": "Aquemini",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by OutKast",
+    "thumb": "/intake/covers/aquemini.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
     "kind": "book",
     "slug": "battle-cry-of-freedom",
     "title": "Battle Cry of Freedom",
@@ -1261,6 +1280,25 @@
   },
   {
     "type": "intake",
+    "kind": "music",
+    "slug": "high-top-mountain",
+    "title": "High Top Mountain",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Sturgill Simpson",
+    "thumb": "/intake/covers/high-top-mountain.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
     "kind": "book",
     "slug": "holy-bible",
     "title": "Holy Bible",
@@ -1446,6 +1484,25 @@
     "status": "finished",
     "summary": "book by C.S. Lewis",
     "thumb": "/intake/covers/mere-christianity.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "metamodern-sounds-in-country-music",
+    "title": "Metamodern Sounds in Country Music",
+    "date": null,
+    "url": "/intake/",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Sturgill Simpson",
+    "thumb": "/intake/covers/metamodern-sounds-in-country-music.jpg",
     "display": null,
     "width": null,
     "height": null,

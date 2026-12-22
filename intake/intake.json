@@ -1254,7 +1254,6 @@
     "creator": "Robert M. Gates",
     "cover": "exercise-of-power.jpg",
     "onShelf": true,
-    "guess": true,
     "spine": "#c0263a",
     "tags": ["history", "politics"]
   },
@@ -1264,7 +1263,6 @@
     "creator": "Bethany Allen",
     "cover": "beijing-rules.jpg",
     "onShelf": true,
-    "guess": true,
     "spine": "#bd2230",
     "tags": ["politics"]
   },
@@ -1273,7 +1271,6 @@
     "title": "The Meaning of History",
     "creator": "Henry Kissinger",
     "onShelf": true,
-    "guess": true,
     "spine": "#6f7a70",
     "tags": ["history"]
   },
@@ -1283,7 +1280,6 @@
     "creator": "Francis J. Gavin",
     "cover": "wonder-and-worry.jpg",
     "onShelf": true,
-    "guess": true,
     "spine": "#a7a5ac",
     "tags": ["history"]
   },
@@ -1293,7 +1289,6 @@
     "creator": "Shyam Sankar",
     "cover": "mobilize.jpg",
     "onShelf": true,
-    "guess": true,
     "spine": "#8d9683",
     "tags": ["politics"]
   },
@@ -1303,7 +1298,6 @@
     "creator": "Chris Whipple",
     "cover": "the-gatekeepers.jpg",
     "onShelf": true,
-    "guess": true,
     "spine": "#dcdce6",
     "tags": ["history", "politics"]
   },
@@ -1313,7 +1307,6 @@
     "creator": "Ben Rhodes",
     "cover": "the-world-as-it-is.jpg",
     "onShelf": true,
-    "guess": true,
     "spine": "#ecebe3",
     "tags": ["history", "politics"]
   },
@@ -1323,7 +1316,6 @@
     "creator": "Hunter S. Thompson",
     "cover": "the-great-shark-hunt.jpg",
     "onShelf": true,
-    "guess": true,
     "spine": "#e8e6e6",
     "tags": ["culture"]
   },
@@ -1333,7 +1325,6 @@
     "creator": "Susanna Clarke",
     "cover": "piranesi.jpg",
     "onShelf": true,
-    "guess": true,
     "spine": "#343a78",
     "tags": ["fiction"]
   },
@@ -1344,7 +1335,6 @@
     "cover": "flower-boy.jpg",
     "creatorSort": "Tyler",
     "onShelf": true,
-    "guess": true,
     "spine": "#f1e58a",
     "tags": ["music"]
   },
@@ -1354,7 +1344,6 @@
     "creator": "Jay-Z",
     "cover": "the-black-album.jpg",
     "onShelf": true,
-    "guess": true,
     "spine": "#1b1b1b",
     "tags": ["music"]
   },
@@ -1364,7 +1353,6 @@
     "creator": "Kendrick Lamar",
     "cover": "damn.jpg",
     "onShelf": true,
-    "guess": true,
     "spine": "#e8e2e0",
     "tags": ["music"]
   },
@@ -1374,7 +1362,6 @@
     "creator": "J. Cole",
     "cover": "2014-forest-hills-drive.jpg",
     "onShelf": true,
-    "guess": true,
     "spine": "#23262b",
     "tags": ["music"]
   },
@@ -1384,7 +1371,6 @@
     "creator": "J. Cole",
     "cover": "4-your-eyez-only.jpg",
     "onShelf": true,
-    "guess": true,
     "spine": "#4a4e57",
     "tags": ["music"]
   },
@@ -1394,7 +1380,6 @@
     "creator": "Anderson .Paak",
     "cover": "malibu.jpg",
     "onShelf": true,
-    "guess": true,
     "spine": "#d8402f",
     "tags": ["music"]
   },
@@ -1413,8 +1398,34 @@
     "creator": "Eminem",
     "cover": "the-marshall-mathers-lp.jpg",
     "onShelf": true,
-    "guess": true,
     "spine": "#8a8570",
+    "tags": ["music"]
+  },
+  {
+    "type": "music",
+    "title": "Aquemini",
+    "creator": "OutKast",
+    "cover": "aquemini.jpg",
+    "onShelf": true,
+    "spine": "#0a0c08",
+    "tags": ["music"]
+  },
+  {
+    "type": "music",
+    "title": "High Top Mountain",
+    "creator": "Sturgill Simpson",
+    "cover": "high-top-mountain.jpg",
+    "onShelf": true,
+    "spine": "#6b706e",
+    "tags": ["music"]
+  },
+  {
+    "type": "music",
+    "title": "Metamodern Sounds in Country Music",
+    "creator": "Sturgill Simpson",
+    "cover": "metamodern-sounds-in-country-music.jpg",
+    "onShelf": true,
+    "spine": "#171717",
     "tags": ["music"]
   }
 ]
