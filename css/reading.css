@@ -159,6 +159,7 @@
     overflow-y: auto;
     border-radius: 4px;
     /* Not fully opaque: Chromium drops part of the canvas behind an opaque full-width card. */
+    background: var(--bg); /* for iPhones before iOS 16.2 */
     background: color-mix(in srgb, var(--bg) 97%, transparent);
     transform: translateY(-50%);
 }
@@ -458,6 +459,20 @@
         padding: 1.25rem 1.5rem max(1.5rem, env(safe-area-inset-bottom));
         border-radius: 0;
         transform: none;
+    }
+}
+
+/* A phone held sideways: the card moves to the side, as on a wide screen. */
+@media (max-width: 960px) and (orientation: landscape) and (max-height: 500px) {
+    .room-open .main { padding-top: 0.6rem; }
+    .room-open .reading-head { padding-bottom: 0.6rem; }
+
+    .stage-card {
+        top: 0;
+        left: auto;
+        width: 270px;
+        max-height: none;
+        padding: 1.25rem max(1.25rem, env(safe-area-inset-right)) 1.25rem 1.25rem;
     }
 }
 
