@@ -32,6 +32,15 @@
           }
         }
       },
+      "years": {
+        "type": "array",
+        "items": { "type": "integer" },
+        "minItems": 2,
+        "maxItems": 2,
+        "description": "First and last year, the same twice for a single year. Negative is BC. Decides which slice page (data/slices.json) shows the item."
+      },
+      "yearsAre": { "enum": ["covered", "released"], "description": "covered: the years a history book is about. released: when a novel, record or film came out." },
+      "yearsNote": { "type": "string", "minLength": 1, "description": "Why the years are unsure or a judgement call." },
       "date": { "$ref": "entry.schema.json#/$defs/isoDate" },
       "tags": { "$ref": "entry.schema.json#/$defs/tagList" }
     }

@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "1930-1980",
+    "title": "1930 to 1980",
+    "years": [1930, 1980],
+    "summary": "Books, films, songs and notes from 1930 to 1980.",
+    "notes": {
+      "post": "thinking-historically-01",
+      "lists": [
+        "All responses to US domestic unrest and soul-searching",
+        "Domestic",
+        "Geopolitical tensions",
+        "Cold War / Nuclear"
+      ]
+    },
+    "gaps": {
+      "opening": "Your words: what mattered most in these years? A few sentences, spoken or typed.",
+      "notes": "Your words: why these songs, and why Dr. Strangelove? One line on any of them.",
+      "shelf": "Your words: which one of these would you hand to someone first, and why?",
+      "records": "Your pick: a record from these years that belongs here."
+    }
+  }
+]

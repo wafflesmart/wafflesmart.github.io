@@ -7,7 +7,7 @@
     "intake:bookshelf": "node intake-photos.mjs --collection bookshelf",
     "intake:covers": "node intake-photos.mjs --collection covers",
     "check": "node intake-photos.mjs --check-public",
-    "test": "node test-intake.mjs"
+    "test": "node test-intake.mjs && node test-slices.mjs"
   },
   "devDependencies": {
     "exifr": "^7.1.3",
