@@ -447,6 +447,20 @@
     .room-open .reading-head { padding: 0 1.5rem 0.75rem; }
 }
 
+/* The smallest iPhones */
+@media (max-width: 360px) {
+    .reading-head { gap: 0.4rem; }
+    .reading-head h1 { font-size: 1.25rem; }
+    .reading-views { gap: 0.35rem; }
+
+    .reading-views .filter-btn,
+    .reading-toggle button {
+        padding: 0.4rem 0.42rem;
+        font-size: 0.8rem;
+        white-space: nowrap;
+    }
+}
+
 /* js/shelf-room.mjs holds the item above the card up to this width. */
 @media (max-width: 960px) {
     .stage-card {
