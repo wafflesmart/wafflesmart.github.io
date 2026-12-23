@@ -107,7 +107,11 @@
     viewer.close();
     link.focus({ preventScroll: true });
     link.scrollIntoView({ block: 'nearest' });
-    history.scrollRestoration = 'auto';
+    // Safari is still finishing the step back here. Switching this on too early makes it
+    // return to the photo that was first opened, instead of the last one on screen.
+    setTimeout(function () {
+      if (!viewer.open) history.scrollRestoration = 'auto';
+    }, 300);
   }
 
   function leave() {
