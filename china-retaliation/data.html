@@ -43,7 +43,7 @@ tb.addEventListener("click",()=>setTheme(root.dataset.theme=="dark"?"light":"dar
 
 <p>When China hits back with tariffs or sanctions, its announcement almost always says which foreign action it is answering. When it hits back with export controls, the announcement never does. China has also never named a US chip rule as the thing it was answering.</p>
 
-<p>This dataset is the evidence. It lists 138 moves by the Chinese government since October 2022, such as export bans, tariffs, sanctions, blacklistings and investigations. It also lists 105 foreign actions, mostly by the United States and its allies, and records which Chinese moves may answer them and how good the evidence is.</p>
+<p>This dataset is the evidence. It lists 138 moves by the Chinese government since October 2022, such as export bans, tariffs, sanctions, blacklistings and investigations. It also lists 126 foreign actions, mostly by the United States and its allies, and records which Chinese moves may answer them and how good the evidence is.</p>
 
 <p><a href="./">Open the interactive tracker</a> to see the charts, search every move and read the key sentence of each Chinese announcement in English.</p>
 
@@ -52,8 +52,8 @@ tb.addEventListener("click",()=>setTheme(root.dataset.theme=="dark"?"light":"dar
 <tr><th>File</th><th>What it holds</th></tr>
 <tr><td><a href="china-retaliation-dataset.xlsx" download>Everything in one Excel file</a></td><td>All three tables and the codebook. Start here.</td></tr>
 <tr><td><a href="measures.csv" download>China's moves</a><br><span class="note">measures.csv</span></td><td>138 rows. Each gives the date, the agency, what China did, whom it targeted, the reason China gave, the key sentence in Chinese and English, and whether the move still stood on December 20, 2026.</td></tr>
-<tr><td><a href="triggers.csv" download>Foreign actions</a><br><span class="note">triggers.csv</span></td><td>105 rows. Each gives the date, the country and what it did. For 84 of them, the row also gives China's first official statement in reply.</td></tr>
-<tr><td><a href="links.csv" download>Links between the two</a><br><span class="note">links.csv</span></td><td>126 rows. Each pairs one Chinese move with one foreign action and says what evidence connects them.</td></tr>
+<tr><td><a href="triggers.csv" download>Foreign actions</a><br><span class="note">triggers.csv</span></td><td>126 rows. Each gives the date, the country and what it did. For 103 of them, the row also gives China's first official statement in reply.</td></tr>
+<tr><td><a href="links.csv" download>Links between the two</a><br><span class="note">links.csv</span></td><td>147 rows. Each pairs one Chinese move with one foreign action and says what evidence connects them.</td></tr>
 <tr><td><a href="codebook.md">Codebook</a><br><span class="note">codebook.md</span></td><td>What every column and value means.</td></tr>
 </table>
 
@@ -63,15 +63,15 @@ tb.addEventListener("click",()=>setTheme(root.dataset.theme=="dark"?"light":"dar
 <ol>
 <li>China's announcement names the foreign action.</li>
 <li>The announcement mentions a group of such actions.</li>
-<li>A Commerce Ministry spokesperson links the two in a separate statement.</li>
+<li>The Commerce Ministry links the two in a separate text, usually a spokesperson's answer.</li>
 <li>China moved within 30 days after the foreign action, or up to a week before it, and no Chinese text connects them. This could be coincidence.</li>
 </ol>
 <p>The dataset records arms sales to Taiwan and other political acts only when a Chinese announcement cites them. It cannot show how often China ignored one, so no count of how often China responds includes them.</p>
 
-<p>The list of foreign tariffs is incomplete. It leaves out the US tariff increases of 2024 and the European Union's duties on Chinese electric cars. Use the data to ask what China's announcements say. It cannot yet tell you how often China answers a foreign tariff.</p>
+<p>The list of foreign tariffs holds 25 decisions aimed at Chinese goods. It leaves out anti-dumping cases that companies asked for, tariffs on a product from every country, and threats that no order carried out. The search was short outside the United States and the European Union, so a few may be missing.</p>
 
 <h2>How far to trust it</h2>
-<p>Expect about one row in ten to contain an error. On December 21, 2026, the final independent checks reopened 20 random rows in each main table and found 18 of 20 right. Treat any count under five as a clue to follow up.</p>
+<p>On December 21, 2026, the final independent checks reopened 20 random rows in each main table and found 18 of 20 right. A sample that small cannot rule out an error rate as high as three in ten. Treat any count under five as a clue to follow up.</p>
 <p>The dataset includes 109 of the 115 Chinese moves that Global Trade Alert, an independent monitor, lists for the same period with a published government text. No check found an invented source or quotation.</p>
 <p>AI models translated the Chinese and checked the translations. A human reader has not yet checked them.</p>
 

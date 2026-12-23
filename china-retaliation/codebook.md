@@ -48,7 +48,7 @@ duties older than the window, and domestic legal groundwork with no foreign targ
 | target, scope | Who is aimed at (rule-writer, aligned ally, named firm, third country, global) and how wide (firm, sector, commodity, economy-wide). |
 | who_hit | government; firm for obeying (a firm that carried out or helped a foreign government's act, such as an arms sale to Taiwan); firm as proxy (a firm hit to answer its government); firm for own conduct (the text cites the firm's own products or behavior); global. |
 | stated_ground_class | What the measure's own text gives as its reason. Political-security: Taiwan arms sales, visits or remarks, a leader's remarks, military or human-rights acts. Economic-security: export controls, listings, sanctions, investment screening, chips. Trade: tariffs, dumping, subsidies. None stated. |
-| stated_ground | The reason in the measure's own words, translated. |
+| stated_ground | A short English summary of the reason the measure gives. Some entries add a note. |
 | source_url | The Chinese government page itself. |
 | quote_zh, quote_en | The sentence that states the measure or its ground, copied by script from the page, and an English translation. |
 | outcome | Status on the cut-off: in force, pending, suspended, reversed, traded, expired, open (an investigation not yet concluded). A measure stays "in force" when only one clause was suspended. "Traded" needs an official text tying the lift to a move by the other side. |
@@ -57,9 +57,10 @@ duties older than the window, and domestic legal groundwork with no foreign targ
 
 ## triggers.csv, one row per foreign act
 
-Economic-security acts are a census: every US Entity List rule adding Chinese entities, other US
-chip rules, Japanese and Dutch chip-tool controls, tariffs, sanctions and other named acts against
-China, and allied Russia-sanctions packages that listed Chinese firms. Political-security acts
+For economic-security acts, groups A, A2, B and D and the tariff rows of group C aim to be complete:
+every US Entity List rule adding Chinese entities, other US chip rules, Japanese and Dutch chip-tool
+controls, allied Russia-sanctions packages that listed Chinese firms, and tariff decisions aimed at
+Chinese goods. The rest of group C, other sanctions and other acts, is partial. Political-security acts
 (class P) appear only where a Chinese measure's text names them, so they cannot show China
 ignoring a political act and never enter the rates.
 
@@ -67,12 +68,12 @@ ignoring a political act and never enter the rates.
 | --- | --- |
 | trigger_id | Stable id. |
 | trigger_class | economic-security or political-security. |
-| census_group | A: US Entity List and chip export-control rules (in the rates). A2: other US chip rules. B: Japanese and Dutch chip-tool and end-user controls (in the rates, except B11, whose date is unverified). C: tariffs, sanctions and other named acts. D: allied Russia-sanctions packages listing Chinese firms. P: political. |
+| census_group | A: US Entity List and chip export-control rules (in the rates). A2: other US chip rules. B: Japanese and Dutch chip-tool and end-user controls (in the rates, except B11, a reported Japanese rule that rests on one social media post and is unverified). C: tariffs, sanctions and other named acts. D: allied Russia-sanctions packages listing Chinese firms. P: political. |
 | trigger_date, trigger_country, trigger_type, trigger, trigger_source | The act, its date, its author and its primary source. |
 | statement_date, statement_source, statement_quote, statement_quote_en | China's first official statement on it. |
 | response_level | Strongest response: measure, statement or none found. |
 | links_n, links_best_type, links_first_measure, links_first_lag_days | Summary of its rows in links.csv. |
-| (coverage) | Groups A, A2, B and D aim to be complete. Group C (tariffs, other sanctions and other acts) is not: it leaves out the US Section 301 tariff increases of 2024 and the EU duties on Chinese electric vehicles. Do not compute response rates from group C. |
+| (tariff rows) | Group C, type tariff: decisions by the United States, the EU, the UK, Canada, Japan, Australia, South Korea, Mexico, Turkey, New Zealand, Norway or Switzerland that raise or formally propose to raise tariffs on Chinese goods. Out: cases opened on an industry petition, tariffs on a product from all countries, cuts and extensions, and threats that no order carried out. |
 | other fields | Per-trigger summary fields from the first collection pass, kept for audit. |
 
 ## links.csv, one row per trigger and measure pair
