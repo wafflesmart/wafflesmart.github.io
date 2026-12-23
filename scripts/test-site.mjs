@@ -73,6 +73,7 @@ test('normalizeAll tolerates old post fields and sorts newest first', () => {
   assert.equal(entries[1].width, 2000);
   assert.equal(entries[1].summary, 'Nov 2025');
   assert.equal(entries[3].thumb, '/intake/covers/a.jpg');
+  assert.equal(entries[3].url, '/intake/#a-book');
   assert.deepEqual(Object.keys(MKE.byTag(entries)), ['berlin']);
 });
 
@@ -266,6 +267,8 @@ test('build output has the expected shape', () => {
   assert.match(out['feed.xml'], /<feed xmlns="http:\/\/www.w3.org\/2005\/Atom">/);
   assert.match(out['feed.xml'], /\(draft\)<\/title>/);
   assert.match(out['sitemap.xml'], /<loc>https:\/\/wafflesmart.github.io\/output\/<\/loc>/);
+  assert.doesNotMatch(out['sitemap.xml'], /#/);
+  assert.match(out['index.html'], /<meta property="og:image" content="https:\/\/[^"]+\.jpg">/);
 });
 
 test('atomDate and feedTitle', () => {
