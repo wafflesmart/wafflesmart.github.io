@@ -11,6 +11,11 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="alternate" type="application/atom+xml" title="MKE" href="/feed.xml">
     <meta property="og:site_name" content="MKE">
+    <meta property="og:image" content="https://wafflesmart.github.io/photos/display/file-00006.jpg">
+    <meta property="og:image:width" content="2000">
+    <meta property="og:image:height" content="1325">
+    <meta property="og:image:alt" content="A red Metro sign under a globe street lamp, with rooftops low against a grey evening sky.">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/components.css">
     <!-- /mke:head -->
@@ -23,10 +28,10 @@
         .tag-index {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.35rem 0.9rem;
-            margin-bottom: 2.5rem;
+            gap: 0 0.9rem;
+            margin-bottom: 2rem;
         }
-        .tag-index .tag-chip { font-size: 0.8rem; }
+        .tag-index .tag-chip { font-size: 0.8rem; margin: 0; }
         .tag-index .tag-chip[aria-current] { color: var(--text); font-weight: 600; }
         .tag-count { color: var(--text-muted); font-size: 0.7rem; margin-left: 0.15rem; }
         .tag-section { margin-bottom: 3rem; }
@@ -64,9 +69,11 @@
             gap: 1rem;
             padding: 0.3rem 0;
         }
-        .tag-list a { color: var(--text); text-decoration: none; }
+        /* Long one-word titles wrap instead of pushing the page sideways */
+        .tag-list li > :first-child { min-width: 0; overflow-wrap: anywhere; }
+        .tag-list a { color: var(--text); text-decoration: none; padding: 0.4rem 0; }
         .tag-list a:hover { text-decoration: underline; }
-        .tag-list .tag-kind { color: var(--text-muted); font-size: 0.8rem; margin-left: 0.4rem; }
+        .tag-list .tag-kind { display: inline-block; color: var(--text-muted); font-size: 0.8rem; margin-left: 0.4rem; }
         .tag-list .date { color: var(--text-muted); font-size: 0.85rem; white-space: nowrap; }
         .tag-photos { display: flex; flex-wrap: wrap; gap: 0.35rem; }
         .tag-photos img {
@@ -75,8 +82,8 @@
             width: auto;
             background: var(--surface);
         }
-        .tag-back { font-size: 0.85rem; margin-bottom: 1.5rem; }
-        .tag-back a { color: var(--text-secondary); }
+        .tag-back { font-size: 0.85rem; margin: -0.65rem 0 0.85rem; }
+        .tag-back a { display: inline-block; padding: 0.65rem 0; color: var(--text-secondary); }
     </style>
 </head>
 <body>
@@ -84,12 +91,14 @@
         <!-- mke:sidebar -->
         <aside class="sidebar">
             <a href="/" class="sidebar-logo">MKE</a>
-            <ul class="sidebar-nav">
-                <li><a href="/output/" class="active">Output</a></li>
-                <li><a href="/captures/">Captures</a></li>
-                <li><a href="/intake/">Intake</a></li>
-                <li><a href="/about/">About</a></li>
-            </ul>
+            <nav aria-label="Main">
+                <ul class="sidebar-nav">
+                    <li><a href="/output/" class="active">Output</a></li>
+                    <li><a href="/captures/">Captures</a></li>
+                    <li><a href="/intake/">Intake</a></li>
+                    <li><a href="/about/">About</a></li>
+                </ul>
+            </nav>
             <div class="sidebar-footer">
                 <span class="last-updated">Updated <time datetime="2026-12">Dec 2026</time></span>
             </div>
@@ -153,7 +162,7 @@
                 left.appendChild(MKE.el('span', { class: 'tag-kind', text: entry.kind }));
             }
             if (entry.status && entry.status !== 'published') left.appendChild(MKE.statusLabel(entry.status));
-            return MKE.el('li', null, [left, MKE.el('span', { class: 'date', text: MKE.formatDate(entry.date) })]);
+            return MKE.el('li', null, [left, entry.date ? MKE.el('span', { class: 'date', text: MKE.formatDate(entry.date) }) : null]);
         }
 
         function renderPhotos(entries) {

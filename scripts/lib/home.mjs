@@ -117,7 +117,7 @@ function intakeItem(found) {
   const reading = MKE.normalizeStatus(found.status) === 'reading';
   return item({
     title: found.title,
-    href: '/intake/',
+    href: '/intake/#' + encodeURIComponent(found.slug || MKE.slugify(found.title)),
     summary: found.comment,
     detail: reading ? `${kind}, reading now` : kind,
     cover: MKE.photoUrl('/intake/covers/', found.cover),

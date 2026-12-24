@@ -134,6 +134,8 @@ function writingTypes(site) {
 }
 
 function checkImages(root, data, errors) {
+  const shared = data.site.shareImage?.path;
+  if (shared) requireFile(root, shared.slice(1), `${SITE_FILE} shareImage`, errors);
   (data.intake || []).forEach((item, i) => {
     if (item.cover) requireFile(root, `intake/covers/${item.cover}`, `${data.paths.intake}[${i}]`, errors);
   });

@@ -7,8 +7,14 @@
     "url": "https://creativecommons.org/licenses/by-nc/4.0/"
   },
   "baseUrl": "https://wafflesmart.github.io",
+  "shareImage": {
+    "path": "/photos/display/file-00006.jpg",
+    "width": 2000,
+    "height": 1325,
+    "alt": "A red Metro sign under a globe street lamp, with rooftops low against a grey evening sky."
+  },
   "nav": [
-    { "label": "Output", "path": "/output/", "includes": ["/series/", "/syllabi/", "/tags/"] },
+    { "label": "Output", "path": "/output/", "includes": ["/series/", "/syllabi/", "/annotations/", "/tags/"] },
     { "label": "Captures", "path": "/captures/" },
     { "label": "Intake", "path": "/intake/" },
     { "label": "About", "path": "/about/" }

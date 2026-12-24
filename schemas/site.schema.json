@@ -15,6 +15,18 @@
       "properties": { "name": { "type": "string" }, "url": { "type": "string" } }
     },
     "baseUrl": { "type": "string", "pattern": "^https://[^/]+$" },
+    "shareImage": {
+      "type": "object",
+      "required": ["path", "width", "height", "alt"],
+      "additionalProperties": false,
+      "description": "The picture shown when someone sends a link to the site. Must already be a published file.",
+      "properties": {
+        "path": { "type": "string", "pattern": "^/" },
+        "width": { "type": "integer" },
+        "height": { "type": "integer" },
+        "alt": { "type": "string", "minLength": 1 }
+      }
+    },
     "nav": {
       "type": "array",
       "items": {

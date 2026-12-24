@@ -3,7 +3,7 @@
 //
 // In a page the stamped parts sit between marker comments:
 //
-//   <!-- mke:head --> ... <!-- /mke:head -->         favicon, color scheme, CSS, feed, og:site_name
+//   <!-- mke:head --> ... <!-- /mke:head -->         favicon, color scheme, CSS, feed, og:site_name, link preview picture
 //   <!-- mke:sidebar --> ... <!-- /mke:sidebar -->   the sidebar, built from data/site.json "nav"
 //   <!-- mke:home --> ... <!-- /mke:home -->         home page only: photo and newest items (home.mjs)
 //
@@ -93,9 +93,23 @@ export function headLines(site) {
     '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
     `<link rel="alternate" type="application/atom+xml" title="${title}" href="/feed.xml">`,
     `<meta property="og:site_name" content="${title}">`,
+    ...shareImageLines(site),
     '<link rel="stylesheet" href="/css/style.css">',
     '<link rel="stylesheet" href="/css/components.css">',
     '<!-- /mke:head -->',
+  ];
+}
+
+/** The picture that Messages and other apps show under a link to any page. */
+function shareImageLines(site) {
+  const image = site.shareImage;
+  if (!image) return [];
+  return [
+    `<meta property="og:image" content="${attr((site.baseUrl || '') + image.path)}">`,
+    `<meta property="og:image:width" content="${image.width}">`,
+    `<meta property="og:image:height" content="${image.height}">`,
+    `<meta property="og:image:alt" content="${attr(image.alt)}">`,
+    '<meta name="twitter:card" content="summary_large_image">',
   ];
 }
 
@@ -105,15 +119,16 @@ export function sidebarLines(site, url, updated) {
     '<!-- mke:sidebar -->',
     '<aside class="sidebar">',
     `    <a href="/" class="sidebar-logo">${text(site.title)}</a>`,
-    '    <ul class="sidebar-nav">',
+    '    <nav aria-label="Main">',
+    '        <ul class="sidebar-nav">',
   ];
   for (const item of site.nav || []) {
     let attrs = '';
     if (item.path === active) attrs += ' class="active"';
     if (item.path === url) attrs += ' aria-current="page"';
-    lines.push(`        <li><a href="${attr(item.path)}"${attrs}>${text(item.label)}</a></li>`);
+    lines.push(`            <li><a href="${attr(item.path)}"${attrs}>${text(item.label)}</a></li>`);
   }
-  lines.push('    </ul>');
+  lines.push('        </ul>', '    </nav>');
   if (updated) {
     lines.push(
       '    <div class="sidebar-footer">',
