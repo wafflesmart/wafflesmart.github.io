@@ -58,6 +58,10 @@
         }
       }
     },
+    "closingPhotos": {
+      "type": "boolean",
+      "description": "Pages under Output end with one photo from Captures. Set to false to turn that off."
+    },
     "trips": {
       "type": "object",
       "description": "Optional settings for trips on the Captures page. Each key is a section used in captures/photos/photos.json.",

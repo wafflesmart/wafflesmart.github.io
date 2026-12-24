@@ -44,84 +44,52 @@
         </aside>
         <!-- /mke:sidebar -->
 
-        <main class="main">
-            <h1>Output</h1>
-            <p class="page-links">
-                <a href="/series/" id="research-link">Series</a>
-                <span><a href="/syllabi/">Syllabi</a><span class="status" id="syllabi-status" hidden>Under construction</span></span>
-                <a href="/tags/">Tags</a>
-            </p>
-            <ul class="post-list" id="post-list">
-                <li><p class="muted">Loading...</p></li>
-            </ul>
+        <main class="main main--wide">
+            <!-- mke:output -->
+            <div class="output-page">
+                <div class="output-pieces">
+                    <h1>Output</h1>
+                    <ol class="pieces">
+                        <li class="piece">
+                            <h2><a href="/output/under-construction-02/">Under Construction 02</a></h2>
+                            <p class="piece-detail">Essay, draft, Jan 2026</p>
+                        </li>
+                        <li class="piece">
+                            <h2><a href="/output/under-construction/">Under Construction</a></h2>
+                            <p class="piece-detail">Essay, draft, Jan 2026</p>
+                        </li>
+                        <li class="piece">
+                            <h2><a href="/output/thinking-historically-01/">Thinking Historically 01.</a></h2>
+                            <p class="piece-summary">Notes on American domestic unrest, geopolitical tensions, and cultural soul-searching from the Cold War era through the 1980s.</p>
+                            <p class="piece-detail">Research, in progress, Sep 2025<span class="tag-chips"><a class="tag-chip" href="/tags/?tag=history" style="--tag-color: #8B7355">History</a><a class="tag-chip" href="/tags/?tag=cold-war" style="--tag-color: #5a7a8a">Cold War</a><a class="tag-chip" href="/tags/?tag=culture" style="--tag-color: #7a5a8a">Culture</a></span></p>
+                        </li>
+                    </ol>
+                </div>
+                <div class="output-more">
+                    <h2 class="page-section-title">Series</h2>
+                    <ul class="pieces">
+                        <li class="piece piece--small">
+                            <h3><a href="/series/?id=world-by-the-slice">World by the Slice</a></h3>
+                            <p class="piece-summary">The world in six 50-year slices, from 1730 to 2030.</p>
+                            <p class="piece-detail">Series, idea, 6 parts</p>
+                        </li>
+                        <li class="piece piece--small">
+                            <h3><a href="/series/?id=thinking-historically">Thinking Historically</a></h3>
+                            <p class="piece-summary">Notes on reading the present through the past.</p>
+                            <p class="piece-detail">Series, in progress, 1 part, 1 written</p>
+                        </li>
+                    </ul>
+                    <p class="piece-detail output-also">Also here: <a href="/syllabi/">Syllabi</a> (under construction), <a href="/annotations/">playlist notes</a> (under construction) and <a href="/tags/">everything by tag</a>.</p>
+                </div>
+            </div>
+            <!-- /mke:output -->
+            <!-- mke:foot -->
+            <figure class="closing-photo">
+                <a href="/captures/"><img src="/photos/display/file-00009.jpg" alt="A wide path between autumn trees, with fallen leaves and people walking." width="2000" height="1325" loading="lazy" decoding="async"></a>
+                <figcaption>Berlin, Nov 2025</figcaption>
+            </figure>
+            <!-- /mke:foot -->
         </main>
     </div>
-
-    <script src="/js/site.js"></script>
-    <script>
-        MKE.loadData()
-            .then(function(data) {
-                // Research can point to another site
-                document.getElementById('syllabi-status').hidden = (data.syllabi || []).length > 0;
-                var research = data.site.research || {};
-                if (research.link) {
-                    var researchLink = document.getElementById('research-link');
-                    researchLink.href = research.link;
-                    researchLink.textContent = research.label;
-                }
-
-                var tagsData = data.tags || {};
-                var posts = data.posts || [];
-                var list = document.getElementById('post-list');
-                list.innerHTML = '';
-
-                if (posts.length === 0) {
-                    list.innerHTML = '<li><p class="muted">No posts yet.</p></li>';
-                    return;
-                }
-
-                posts.forEach(function(post) {
-                    var li = document.createElement('li');
-                    var statusClass = MKE.normalizeStatus(post.status);
-
-                    // Title row with status and date
-                    var titleRow = document.createElement('div');
-                    titleRow.className = 'post-title-row';
-
-                    var titleSpan = document.createElement('span');
-                    var link = document.createElement('a');
-                    link.href = '/output/' + post.slug + '/';
-                    link.textContent = post.title;
-                    titleSpan.appendChild(link);
-
-                    // Status badge, same look as before
-                    var statusBadge = MKE.statusLabel(post.status, 'post-status ' + statusClass);
-                    if (statusBadge) titleSpan.appendChild(statusBadge);
-
-                    // Tags
-                    (post.tags || []).forEach(function(tag) {
-                        var tagInfo = tagsData[tag] || { label: tag, color: '#666' };
-                        var tagPill = MKE.el('a', { href: MKE.tagUrl(tag), class: 'tag-pill', text: tagInfo.label });
-                        tagPill.style.backgroundColor = tagInfo.color;
-                        titleSpan.appendChild(tagPill);
-                    });
-
-                    var dateSpan = MKE.el('span', { class: 'date', text: MKE.formatDate(post.date) });
-
-                    titleRow.appendChild(titleSpan);
-                    titleRow.appendChild(dateSpan);
-                    li.appendChild(titleRow);
-
-                    var summary = post.summary || post.description;
-                    if (summary) li.appendChild(MKE.el('div', { class: 'post-description', text: summary }));
-
-                    list.appendChild(li);
-                });
-            })
-            .catch(function() {
-                document.getElementById('post-list').innerHTML =
-                    '<li><p class="muted">No posts yet.</p></li>';
-            });
-    </script>
 </body>
 </html>

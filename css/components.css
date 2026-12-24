@@ -347,3 +347,180 @@ h3.page-section-title {
 }
 
 .series-part .unwritten { color: var(--text-secondary); }
+
+/* ---------- Output, its pages and the foot they share (scripts/lib/output.mjs) ---------- */
+
+/* A page's own title, in the same voice as the sentence on the home page */
+.page-title,
+article > h1,
+#page-content > h1 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 2.25rem;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    text-wrap: balance;
+}
+
+/* A list page keeps its small label, as Captures and About do */
+#page-content > h1.list-title {
+    font-family: inherit;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+/* Reading text, the size of the About page */
+.main > article {
+    max-width: 36rem;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.main > article .post-date,
+.entry-meta {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.main--wide { max-width: 1280px; }
+
+.output-page {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
+    gap: 4rem;
+    align-items: start;
+}
+
+/* The series start level with the first piece */
+.output-more { padding-top: 3.9rem; }
+.output-more .page-section-title { margin-top: 0; }
+
+.pieces {
+    list-style: none;
+    display: grid;
+    gap: 2.25rem;
+}
+
+.piece h2,
+.piece h3 {
+    margin: 0;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 400;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+.piece h3,
+.entry-row-title {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.piece a { text-decoration: none; }
+.piece a:hover { text-decoration: underline; }
+
+.piece-summary {
+    max-width: 34rem;
+    margin: 0.4rem 0 0;
+    font-family: 'Source Serif 4', Georgia, serif;
+}
+
+.piece-detail {
+    margin: 0.4rem 0 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.piece-detail .tag-chips { margin-left: 0.75rem; gap: 0.25rem 0.6rem; }
+.piece-detail .tag-chip { font-size: inherit; }
+
+.output-also { margin-top: 2.5rem; }
+.output-also a { color: inherit; }
+
+/* Lists of series, syllabi and playlist notes: no ruled rows, like the home page */
+.entry-row,
+.entry-row:first-child {
+    padding: 0 0 1.75rem;
+    border-bottom: 0;
+}
+
+.entry-row .status { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-weight: 400; }
+
+/* The pieces on either side, at the end of a piece */
+.piece-nav {
+    max-width: 36rem;
+    margin-top: 4rem;
+    font-size: 0.95rem;
+}
+
+.piece-nav p { margin: 0 0 0.35rem; }
+.piece-nav .piece-detail { margin-bottom: 1.25rem; }
+
+.piece-nav-label {
+    display: inline-block;
+    min-width: 3.5rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* One photo from Captures closes the page. It runs to the edges of the column, uncropped. */
+.closing-photo {
+    max-width: 1000px;
+    margin: 5rem -2rem 0;
+}
+
+.closing-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--surface);
+}
+
+.closing-photo figcaption {
+    padding: 0.6rem 2rem 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+@media (max-width: 1000px) {
+    .page-title,
+    article > h1,
+    #page-content > h1 { font-size: 1.75rem; }
+
+    .output-page {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+    }
+
+    .output-more { padding-top: 0; }
+}
+
+@media (max-width: 768px) {
+    .piece h2 { font-size: 1.5rem; }
+
+    /* Tags get a line of their own */
+    .piece-detail .tag-chips {
+        display: flex;
+        margin: 0.2rem 0 0;
+    }
+
+    .closing-photo { margin: 4rem -1.5rem 0; }
+    .closing-photo figcaption { padding: 0.5rem 1.5rem 0; }
+
+    /* Room for a thumb, without moving anything */
+    .piece h2 a,
+    .piece h3 a,
+    .piece-nav a,
+    .output-also a {
+        display: inline-block;
+        padding: 0.5rem 0;
+        margin: -0.5rem 0;
+    }
+}

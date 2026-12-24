@@ -214,7 +214,7 @@
     });
     var body = document.body;
     render([
-      el('h1', { text: body.getAttribute('data-list-title') || 'Series' }),
+      el('h1', { class: 'list-title', text: body.getAttribute('data-list-title') || 'Series' }),
       body.getAttribute('data-list-intro') ? el('p', { class: 'lede muted', text: body.getAttribute('data-list-intro') }) : null,
       rows.length ? el('ul', { class: 'entry-list' }, rows) : empty()
     ]);
