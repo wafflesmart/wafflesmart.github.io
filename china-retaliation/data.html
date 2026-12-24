@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>China retaliation dataset: data and method</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<style>
+  :root { color-scheme: light dark; --bg: light-dark(#ffffff,#16181b); --ink: light-dark(#1a1817,#ecebe8); --soft: light-dark(#5c5853,#a8a49e); --line: light-dark(#e3dfda,#30333a); --econ: light-dark(#0d7680,#3fb5bf); }
+  body { font: 16px/1.55 "Libre Franklin", system-ui, sans-serif; background: var(--bg); color: var(--ink); max-width: 720px; margin: 48px auto; padding: 0 20px; }
+  h1 { font-weight: 800; font-size: 30px; line-height: 1.1; margin-bottom: 6px; }
+  .sub { color: var(--soft); margin-top: 0; }
+  h2 { font-weight: 800; font-size: 20px; margin-top: 36px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td, th { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; vertical-align: top; }
+  a { color: var(--econ); }
+  .note { font-size: 14px; color: var(--soft); }
+  :root[data-theme=light] { color-scheme: light; } :root[data-theme=dark] { color-scheme: dark; }
+  .topbar { display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--line); padding: 0 0 12px; margin-bottom: 28px; }
+  .brand { font-weight: 800; color: var(--ink); text-decoration: none; margin-right: auto; }
+  #theme { font: inherit; font-size: 14px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; min-height: 36px; padding: 4px 12px; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--econ); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="Site">
+<a class="brand" href="./">China retaliation tracker</a>
+<button id="theme" type="button" aria-label="Switch to dark mode">Dark mode</button>
+</nav>
+<script>
+{
+const root=document.documentElement,tb=document.getElementById("theme");
+const setTheme=t=>{root.dataset.theme=t;tb.textContent=t=="dark"?"Light mode":"Dark mode";tb.setAttribute("aria-label",t=="dark"?"Switch to light mode":"Switch to dark mode");try{localStorage.setItem("cr-theme",t)}catch(e){}};
+let saved=null;try{saved=localStorage.getItem("cr-theme")}catch(e){}
+setTheme(saved=="dark"?"dark":"light");
+tb.addEventListener("click",()=>setTheme(root.dataset.theme=="dark"?"light":"dark"));
+}
+</script>
+<h1>The data behind "How China retaliates"</h1>
+<p class="sub">By Matthew Eitel. Data through December 20, 2026. It also supports the essay "Signed and Unsigned: How Beijing Answers Economic Pressure."</p>
+
+<p>When China hits back with tariffs or sanctions, its announcement almost always says which foreign action it is answering. When it hits back with export controls, the announcement never does. China has also never named a US chip rule as the thing it was answering.</p>
+
+<p>This dataset is the evidence. It lists 138 moves by the Chinese government since October 2022, such as export bans, tariffs, sanctions, blacklistings and investigations. It also lists 126 foreign actions, mostly by the United States and its allies, and records which Chinese moves may answer them and how good the evidence is.</p>
+
+<p><a href="./">Open the interactive tracker</a> to see the charts, search every move and read the key sentence of each Chinese announcement in English.</p>
+
+<h2>Download the data</h2>
+<table>
+<tr><th>File</th><th>What it holds</th></tr>
+<tr><td><a href="china-retaliation-dataset.xlsx" download>Everything in one Excel file</a></td><td>All three tables and the codebook. Start here.</td></tr>
+<tr><td><a href="measures.csv" download>China's moves</a><br><span class="note">measures.csv</span></td><td>138 rows. Each gives the date, the agency, what China did, whom it targeted, the reason China gave, the key sentence in Chinese and English, and whether the move still stood on December 20, 2026.</td></tr>
+<tr><td><a href="triggers.csv" download>Foreign actions</a><br><span class="note">triggers.csv</span></td><td>126 rows. Each gives the date, the country and what it did. For 103 of them, the row also gives China's first official statement in reply.</td></tr>
+<tr><td><a href="links.csv" download>Links between the two</a><br><span class="note">links.csv</span></td><td>147 rows. Each pairs one Chinese move with one foreign action and says what evidence connects them.</td></tr>
+<tr><td><a href="codebook.md">Codebook</a><br><span class="note">codebook.md</span></td><td>What every column and value means.</td></tr>
+</table>
+
+<h2>How it was built</h2>
+<p>Every Chinese move rests on a Chinese government web page. News reports and other trackers served only as leads.</p>
+<p>Each link carries one of four kinds of evidence, from strongest to weakest:</p>
+<ol>
+<li>China's announcement names the foreign action.</li>
+<li>The announcement mentions a group of such actions.</li>
+<li>The Commerce Ministry links the two in a separate text, usually a spokesperson's answer.</li>
+<li>China moved within 30 days after the foreign action, or up to a week before it, and no Chinese text connects them. This could be coincidence.</li>
+</ol>
+<p>The dataset records arms sales to Taiwan and other political acts only when a Chinese announcement cites them. It cannot show how often China ignored one, so no count of how often China responds includes them.</p>
+
+<p>The list of foreign tariffs holds 25 decisions aimed at Chinese goods. It leaves out anti-dumping cases that companies asked for, tariffs on a product from every country, and threats that no order carried out. The search was short outside the United States and the European Union, so a few may be missing.</p>
+
+<h2>How far to trust it</h2>
+<p>On December 21, 2026, the final independent checks reopened 20 random rows in each main table and found 18 of 20 right. A sample that small cannot rule out an error rate as high as three in ten. Treat any count under five as a clue to follow up.</p>
+<p>The dataset includes 109 of the 115 Chinese moves that Global Trade Alert, an independent monitor, lists for the same period with a published government text. No check found an invented source or quotation.</p>
+<p>AI models translated the Chinese and checked the translations. A human reader has not yet checked them.</p>
+
+<p class="note">Free to use with credit: Matthew Eitel, China retaliation dataset, December 2026. Corrections are welcome.</p>
+
+</body>
+</html>
