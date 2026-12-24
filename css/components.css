@@ -451,7 +451,8 @@ article > h1,
     border-bottom: 0;
 }
 
-.entry-row .status { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-weight: 400; }
+.entry-row .status,
+.series-part .status { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-weight: 400; }
 
 /* The pieces on either side, at the end of a piece */
 .piece-nav {
@@ -517,7 +518,7 @@ article > h1,
     /* Room for a thumb, without moving anything */
     .piece h2 a,
     .piece h3 a,
-    .piece-nav a,
+    .piece-nav a:not(.tag-chip),
     .output-also a {
         display: inline-block;
         padding: 0.5rem 0;
