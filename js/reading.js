@@ -408,6 +408,7 @@
       hooks.onArrange(by);
       room.destroy();
       places.replaceChildren();
+      places.classList.remove('is-near'); // the new room opens from a distance
       stage.classList.remove('is-ready');
       status.textContent = 'Moving the shelves around...';
       status.hidden = false;
