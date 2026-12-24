@@ -2,7 +2,7 @@
 // the shelves, pull something out and turn it over. js/reading.js loads this file only
 // when the shelves are shown, and falls back to the list if it fails.
 //
-//   const room = await openRoom(stage, items, { onOpen, onClose, onMove });
+//   const room = await openRoom(stage, items, { onOpen, onClose, onMove }, { by: 'era' });
 //   room.open(item); room.close(); room.goTo('records'); room.overview(); room.destroy()
 
 import * as THREE from '../vendor/three/three.module.min.js';
@@ -16,8 +16,8 @@ const NEAR_D = 0.55;                          // closest distance to a shelf
 const COVERS = 12;                            // covers kept in memory after being looked at
 const CORNER = 0.3;                           // the turn at a corner is eased over this length
 
-export async function openRoom(stage, items, hooks) {
-  const plan = planShelves(items);
+export async function openRoom(stage, items, hooks, { by = 'kind' } = {}) {
+  const plan = planShelves(items, by);
   const canvas = document.createElement('canvas');
   canvas.className = 'room-canvas';
   canvas.tabIndex = 0;
@@ -572,6 +572,7 @@ export async function openRoom(stage, items, hooks) {
   let lost = 0;
   function giveUpLater() {
     clearTimeout(lost);
+    if (destroyed) return;
     lost = document.hidden ? 0 : setTimeout(() => { if (renderer.getContext().isContextLost()) hooks.onFail?.(); }, 4000);
   }
   function onVisible() {
@@ -638,6 +639,7 @@ export async function openRoom(stage, items, hooks) {
       watcher.disconnect();
       dark.removeEventListener('change', theme);
       renderer.dispose();
+      renderer.forceContextLoss(); // phones allow only a few of these at a time
       canvas.remove();
       tip.remove();
     },

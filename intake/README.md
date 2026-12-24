@@ -47,6 +47,12 @@ To add items to your Intake feed:
 - `quotes` (optional): lines from the book, shown when its entry is opened.
 - `creatorSort` (optional): the name to sort by, when it is not the last word of the first author's name ("García Márquez").
 
+- `years` (optional): first and last year, such as `[1945, 1953]`, or the same year twice. Negative is BC.
+- `yearsAre`: `covered` for the years a history book is about, `released` for the year a novel, record or film came out.
+- `yearsNote`: why the years are unsure. Remove the line once Matthew confirms them.
+
+After changing years, run `node scripts/build-slices.mjs`.
+
 ```json
 "quotes": [
   { "text": "The line itself.", "where": "p. 42" }

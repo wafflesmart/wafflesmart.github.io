@@ -1,6 +1,8 @@
 // Decides what stands where in the 3D room (js/shelf-room.mjs). No three.js and no
 // page here, so scripts/test-site.mjs can test it. Lengths are in metres.
 
+import { ERA_SHELVES, byYears, eraShelf } from './eras.mjs';
+
 export const CUBE = 0.335;  // inside width and height of one cube
 export const BOARD = 0.03;
 export const PITCH = CUBE + BOARD;
@@ -55,6 +57,23 @@ export const GROUPS = [
   },
 ];
 
+// The same shelves by era: time runs from the left unit to the right one.
+const ERA_CUBES = {
+  before: [['left', 0, 0]],
+  '1730-1780': [['left', 0, 1]],
+  '1780-1830': [['left', 0, 2]],
+  '1830-1880': [['left', 1, 0]],
+  '1880-1930': [['left', 1, 1], ['left', 1, 2]],
+  '1930-1980': [['middle', 0, 1], ['middle', 0, 2], ['middle', 1, 1], ['middle', 1, 2]],
+  '1980-2030': [['middle', 2, 1], ['middle', 2, 2], ['middle', 3, 1], ['middle', 3, 2], ['right', 0, 0], ['right', 0, 1], ['right', 0, 2]],
+  long: [['right', 1, 0], ['right', 1, 1]],
+  undated: [['right', 1, 2]],
+};
+
+const ERA_GROUPS = ERA_SHELVES.map(({ key, label }) => ({
+  key, label, accepts: (item) => eraShelf(item) === key, cubes: ERA_CUBES[key],
+}));
+
 const GAP = 0.0012;
 const MARGIN = 0.008;
 
@@ -80,7 +99,7 @@ export function sizeOf(item) {
 }
 
 /**
- * Places every item. Returns { placed, groups, overflow }:
+ * Places every item, by kind (GROUPS) or by era. Returns { placed, groups, overflow }:
  *   placed  [{ item, group, unit, col, row, x, y, lean, faceOut, size }]
  *           x is the item's centre from the cube's left inside wall; y is its foot
  *           above the cube's floor; lean is in radians.
@@ -88,14 +107,16 @@ export function sizeOf(item) {
  *           are the group's first cube
  *   overflow  items that no cube had room for (the test keeps this empty)
  */
-export function planShelves(items) {
-  const buckets = new Map(GROUPS.map((g) => [g.key, []]));
-  for (const item of items) buckets.get(GROUPS.find((g) => g.accepts(item)).key).push(item);
+export function planShelves(items, by = 'kind') {
+  const shelves = by === 'era' ? ERA_GROUPS : GROUPS;
+  const ordered = by === 'era' ? [...items].sort(byYears) : items;
+  const buckets = new Map(shelves.map((g) => [g.key, []]));
+  for (const item of ordered) buckets.get(shelves.find((g) => g.accepts(item)).key).push(item);
 
   const placed = [];
   const groups = [];
   const overflow = [];
-  for (const group of GROUPS) {
+  for (const group of shelves) {
     const members = buckets.get(group.key);
     if (!members.length) continue;
     const [unit, col, row] = group.cubes[0];
