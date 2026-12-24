@@ -82,6 +82,8 @@
             width: auto;
             background: var(--surface);
         }
+        .tag-more { font-size: 0.85rem; margin: 0.25rem 0 0; }
+        .tag-more a { display: inline-block; padding: 0.4rem 0; color: var(--text-secondary); }
         .tag-back { font-size: 0.85rem; margin: -0.65rem 0 0.85rem; }
         .tag-back a { display: inline-block; padding: 0.65rem 0; color: var(--text-secondary); }
     </style>
@@ -111,6 +113,12 @@
             <div id="tags-container">
                 <p class="muted">Loading...</p>
             </div>
+            <!-- mke:foot -->
+            <figure class="closing-photo">
+                <a href="/captures/"><img src="/photos/display/file-00009.jpg" alt="A wide path between autumn trees, with fallen leaves and people walking." width="2000" height="1325" loading="lazy" decoding="async"></a>
+                <figcaption>Berlin, Nov 2025</figcaption>
+            </figure>
+            <!-- /mke:foot -->
         </main>
     </div>
 
@@ -119,6 +127,7 @@
         // Everything tagged, from every data file: writing, research, photos, bookshelf
         // and intake. /tags/?tag=berlin shows one tag; /tags/ shows them all.
         var PHOTO_TYPES = { capture: true, bookshelf: true };
+        var LONG_LIST = 8;
 
         function selectedTag() {
             var tag = new URLSearchParams(window.location.search).get('tag');
@@ -193,7 +202,16 @@
                 var items = groups[type];
                 section.appendChild(MKE.el('h3', { class: 'tag-type', text: typeLabel(site, type) + ' · ' + items.length }));
                 if (PHOTO_TYPES[type]) section.appendChild(renderPhotos(items));
-                else section.appendChild(MKE.el('ul', { class: 'tag-list' }, items.map(renderItem)));
+                else {
+                    // On the page of all tags a long list shows its start; the tag's own page shows it all.
+                    var shown = !single && items.length > LONG_LIST ? items.slice(0, LONG_LIST - 2) : items;
+                    section.appendChild(MKE.el('ul', { class: 'tag-list' }, shown.map(renderItem)));
+                    if (shown.length < items.length) {
+                        section.appendChild(MKE.el('p', { class: 'tag-more' }, [
+                            MKE.el('a', { href: MKE.tagUrl(tag), text: 'All ' + items.length + ' in ' + (info.label || tag) })
+                        ]));
+                    }
+                }
             });
             return section;
         }

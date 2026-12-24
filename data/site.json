@@ -29,6 +29,7 @@
       "research": "/series/"
     }
   },
+  "closingPhotos": true,
   "trips": {
     "11.25 | BER-PAR": { "places": ["Berlin", "Paris"] }
   },

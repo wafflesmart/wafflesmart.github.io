@@ -7,6 +7,8 @@
 //   <!-- mke:sidebar --> ... <!-- /mke:sidebar -->   the sidebar, built from data/site.json "nav"
 //   <!-- mke:home --> ... <!-- /mke:home -->         home page only: photo and newest items (home.mjs)
 //   <!-- mke:captures --> ... <!-- /mke:captures --> Captures page only: photos by trip (captures.mjs)
+//   <!-- mke:output --> ... <!-- /mke:output -->     Output page only: every piece and the series (output.mjs)
+//   <!-- mke:foot --> ... <!-- /mke:foot -->         pages under Output and the 404 page: closing photo (output.mjs)
 //
 // Everything outside the markers belongs to the page: <title>, meta description,
 // canonical, og:title, og:description, og:type, og:url, page styles and scripts.
@@ -21,6 +23,7 @@ import { join, relative } from 'node:path';
 import { MKE } from './data.mjs';
 import { capturesLines } from './captures.mjs';
 import { homeLines } from './home.mjs';
+import { footLines, outputLines } from './output.mjs';
 import { attr, text } from './html.mjs';
 
 /** Folders that never hold site pages. */
@@ -81,7 +84,14 @@ export function lastUpdated(data) {
 
 /** Inputs for stamping, computed once per build. */
 export function chromeContext(data) {
-  return { site: data.site, updated: lastUpdated(data), home: homeLines(data), captures: capturesLines(data) };
+  return {
+    site: data.site,
+    updated: lastUpdated(data),
+    home: homeLines(data),
+    captures: capturesLines(data),
+    output: outputLines(data),
+    foot: (url) => footLines(data, url),
+  };
 }
 
 // ---------- blocks ----------
@@ -168,6 +178,8 @@ export function stampPage(html, relPath, ctx) {
   out = stampSidebar(out, sidebarLines(ctx.site, url, ctx.updated));
   if (url === '/' && ctx.home) out = stampBlock(out, 'home', ctx.home);
   if (url === '/captures/' && ctx.captures) out = stampBlock(out, 'captures', ctx.captures);
+  if (url === '/output/' && ctx.output) out = stampBlock(out, 'output', ctx.output);
+  if (ctx.foot && hasFoot(ctx.site, url)) out = stampFoot(out, ctx.foot(url));
   return out;
 }
 
@@ -219,6 +231,18 @@ function stampSidebar(html, lines) {
     return html.replace(container, (match, indent) => match + indentBlock(lines, indent + '    ') + '\n');
   }
   return html; // a page with no layout container gets no sidebar
+}
+
+/** Pages under Output, and the not-found page, end with the shared foot (output.mjs). */
+function hasFoot(site, url) {
+  return url === '/404.html' || activeNavPath(site, url) === '/output/';
+}
+
+/** A page without the foot markers gets them as the last thing inside <main>. */
+function stampFoot(html, lines) {
+  if (html.includes('<!-- mke:foot -->')) return stampBlock(html, 'foot', lines);
+  const close = /^([ \t]*)<\/main>[ \t]*$/m;
+  return html.replace(close, (match, indent) => indentBlock(lines, indent + '    ') + '\n' + match);
 }
 
 function stampBlock(html, name, lines) {

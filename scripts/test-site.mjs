@@ -16,6 +16,7 @@ import { runChecks, internalLinks } from './check-site.mjs';
 import { buildOutputs, atomDate, feedTitle } from './build.mjs';
 import { homeIntake, homeLines, homePhoto, linkedDescription, underConstructionLines } from './lib/home.mjs';
 import { capturesLines, groupTrips, monthSpan, rowsFor } from './lib/captures.mjs';
+import { closingPhoto, footLines, outputLines, pieces } from './lib/output.mjs';
 import { activeNavPath, pageUrl, stampPage, lastUpdated } from './lib/chrome.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -455,6 +456,54 @@ test('captures page links trips and places, escapes captions and leaves out draf
   assert.match(html, /data-caption="Paris, Nov 2025. By &lt;the&gt; river"/);
   assert.doesNotMatch(html, /f\.jpg/);
   assert.match(capturesLines({ site: {}, photos: [] }).join('\n'), /No photos yet/);
+});
+
+// ---------- Output page and the foot of its pages ----------
+
+const OUTPUT_DATA = {
+  site: { types: { essay: { path: '/output/', label: 'Essay' }, capture: { path: '/captures/' } }, home: { photo: 'home' } },
+  tags: { history: { label: 'History', color: '#8B7355' } },
+  posts: [
+    { slug: 'newer', type: 'essay', title: 'Newer <one>', date: '2026-01', status: 'draft', tags: [] },
+    { slug: 'older', type: 'essay', title: 'Older one', date: '2025-09', status: 'published', summary: 'A summary.', tags: ['history'] },
+  ],
+  series: [{ slug: 's', type: 'series', title: 'A series', status: 'idea', parts: [{ part: 1, title: 'One' }] }],
+  photos: [
+    { id: 'home', file: 'home.jpg', display: 'display/home.jpg', width: 3, height: 2, location: 'Paris', date: '2025-11-25', status: 'published' },
+    { id: 'wide', file: 'wide.jpg', display: 'display/wide.jpg', width: 3, height: 2, location: 'Berlin', date: '2025-11-25', alt: 'A "wide" view', status: 'published' },
+    { id: 'tall', file: 'tall.jpg', display: 'display/tall.jpg', width: 2, height: 3, location: 'Berlin', date: '2025-11-25', status: 'published' },
+  ],
+};
+
+test('output page lists pieces newest first, with tags as dots and the series', () => {
+  assert.deepEqual(pieces(OUTPUT_DATA).map((p) => p.slug), ['newer', 'older']);
+  const html = outputLines(OUTPUT_DATA).join('\n');
+  assert.match(html, /Newer &lt;one&gt;<\/a><\/h2>/);
+  assert.match(html, /Essay, draft, Jan 2026</);
+  assert.match(html, /Essay, Sep 2025<span class="tag-chips"><a class="tag-chip" href="\/tags\/\?tag=history" style="--tag-color: #8B7355">History</ );
+  assert.match(html, /Series, idea, 1 part</);
+  assert.match(html, /Syllabi<\/a> \(under construction\)/);
+  assert.doesNotMatch(html, /tag-pill/);
+});
+
+test('a piece ends with its neighbours and one wide photo that is not the home photo', () => {
+  const html = footLines(OUTPUT_DATA, '/output/older/').join('\n');
+  assert.match(html, /Newer<\/span> <a href="\/output\/newer\/">/);
+  assert.doesNotMatch(html, /Older<\/span>/);
+  assert.match(html, /src="\/photos\/display\/wide\.jpg" alt="A &quot;wide&quot; view"/);
+  assert.equal(closingPhoto(OUTPUT_DATA, '/series/').slug, 'wide');
+  assert.doesNotMatch(footLines(OUTPUT_DATA, '/series/').join('\n'), /piece-nav/);
+  const off = { ...OUTPUT_DATA, site: { ...OUTPUT_DATA.site, closingPhotos: false } };
+  assert.equal(closingPhoto(off, '/series/'), null);
+});
+
+test('the foot is stamped once inside main on Output pages only', () => {
+  const ctx = { site: { nav: [{ label: 'Output', path: '/output/', includes: ['/series/'] }] }, foot: () => ['<!-- mke:foot -->', '<p>x</p>', '<!-- /mke:foot -->'] };
+  const page = '<html>\n<head>\n    <meta charset="UTF-8">\n</head>\n<body>\n    <main class="main">\n    </main>\n</body>\n</html>';
+  const once = stampPage(page, 'series/index.html', ctx);
+  assert.match(once, /<p>x<\/p>\n\s*<!-- \/mke:foot -->\n    <\/main>/);
+  assert.equal(stampPage(once, 'series/index.html', ctx), once);
+  assert.doesNotMatch(stampPage(page, 'about/index.html', ctx), /mke:foot/);
 });
 
 function copyRepo() {
