@@ -735,6 +735,7 @@ function upsertPublic(photos, draft, images, paths) {
     caption: draft.caption || '',
     tags: Array.isArray(draft.tags) ? draft.tags : [],
   };
+  if (draft.alt) entry.alt = draft.alt;
   if (images) Object.assign(entry, images);
   assertPublished(entry, draft.sourceFile);
   const index = photos.findIndex((photo) => photo.id === draft.id || photo.sourceSha256 === draft.sha256);

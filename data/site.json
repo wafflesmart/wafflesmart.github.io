@@ -29,6 +29,9 @@
       "research": "/series/"
     }
   },
+  "trips": {
+    "11.25 | BER-PAR": { "places": ["Berlin", "Paris"] }
+  },
   "underConstruction": [
     { "label": "World by the Slice", "path": "/series/?id=world-by-the-slice" },
     { "label": "syllabi", "path": "/syllabi/" },

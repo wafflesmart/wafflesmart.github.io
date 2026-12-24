@@ -1,0 +1,198 @@
+/* The Captures page: photos by trip, and the full-window viewer (js/captures.js).
+   Loads after style.css, components.css and home.css (for .statement).
+   Photos run to the edge of the window and are never cropped. */
+
+.main.captures {
+    max-width: none;
+    padding: 2rem 0 4rem;
+    --photo-gap: 8px;
+}
+
+.captures-title,
+.trip-head,
+.trip-index,
+.trip-place,
+.captures-rights {
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+.trip-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.trip + .trip { margin-top: 6rem; }
+
+.trip-head p {
+    margin: 0.5rem 0 0;
+    color: var(--text-secondary);
+}
+
+.trip-place {
+    margin: 0;
+    padding-top: 2.5rem;
+    padding-bottom: 0.9rem;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.trip-head + .trip-place { padding-top: 1.5rem; }
+.trip-head + .trip-photos { margin-top: 1.75rem; }
+
+/* The build works out each photo's share of its row, for a wide window and for a phone.
+   The width keeps a landscape photo with a row to itself inside the window. */
+.trip-photos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--photo-gap);
+    width: min(100%, (100vh - 3rem) * 1.5);
+}
+
+.trip-photos a {
+    display: block;
+    width: calc((100% - var(--photo-gap) * var(--gaps)) * var(--share) - 0.1px);
+    cursor: zoom-in;
+}
+
+.trip-photos a:focus-visible { outline-offset: -4px; outline-width: 4px; }
+
+.trip-photos img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--surface);
+}
+
+.captures-rights {
+    margin: 3rem 0 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* ---------- the viewer ---------- */
+
+html.viewer-open { overflow: hidden; }
+
+.viewer {
+    --bar: 4rem;
+    --room: calc(100vh - var(--bar));
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    max-height: none;
+    border: 0;
+    background: var(--bg);
+    color: var(--text);
+    overflow: hidden;
+}
+
+@supports (height: 100dvh) {
+    .viewer {
+        --room: calc(100dvh - var(--bar));
+        height: 100dvh;
+    }
+}
+
+.viewer:focus { outline: none; }
+.viewer::backdrop { background: var(--bg); }
+
+/* One photo per screen, side by side: a swipe is ordinary scrolling */
+.viewer-track {
+    display: flex;
+    height: var(--room);
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.viewer-track::-webkit-scrollbar { display: none; }
+
+.viewer-slide {
+    flex: 0 0 100%;
+    display: grid;
+    place-items: center;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+}
+
+/* As large as the window allows, without stretching past the file's own size.
+   The small copy, already loaded, shows until the large one arrives. */
+.viewer-slide img {
+    display: block;
+    width: min(100vw, var(--room) * var(--ratio), var(--own-width));
+    height: auto;
+    background-size: 100% 100%;
+}
+
+.viewer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: var(--bar);
+    padding: 0 0.75rem 0 1.5rem;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.viewer-bar p {
+    margin: 0;
+    color: var(--text);
+}
+
+.viewer-bar .viewer-count { color: var(--text-secondary); }
+
+.viewer-buttons {
+    display: flex;
+    flex: none;
+}
+
+.viewer-buttons button {
+    min-height: 44px;
+    padding: 0 0.75rem;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.viewer-buttons button:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.viewer-buttons button:disabled {
+    color: var(--text-secondary);
+    opacity: 0.5;
+    text-decoration: none;
+    cursor: default;
+}
+
+@media (max-width: 768px) {
+    .main.captures {
+        padding: 0.75rem 0 3rem;
+        --photo-gap: 6px;
+    }
+
+    .captures-title,
+    .trip-head,
+    .trip-index,
+    .trip-place,
+    .captures-rights {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+
+    .trip + .trip { margin-top: 4rem; }
+
+    .trip-photos { width: 100%; }
+
+    .trip-photos a {
+        width: calc((100% - var(--photo-gap) * var(--phone-gaps)) * var(--phone-share) - 0.1px);
+    }
+}

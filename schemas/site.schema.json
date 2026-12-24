@@ -58,6 +58,18 @@
         }
       }
     },
+    "trips": {
+      "type": "object",
+      "description": "Optional settings for trips on the Captures page. Each key is a section used in captures/photos/photos.json.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string", "minLength": 1, "description": "Shown instead of the place names." },
+          "places": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "Places in the order to show them." }
+        }
+      }
+    },
     "underConstruction": {
       "type": "array",
       "description": "Things still to come, listed at the foot of the home page. Remove one when it is ready.",
