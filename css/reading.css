@@ -144,6 +144,9 @@
     outline-offset: -2px;
 }
 
+.stage-arrange { background: #f4f1ea; color: #1a1a1a; }
+.stage-arrange:hover { background: #fff; }
+
 .stage-back { display: none; }
 .is-near .stage-back { display: block; background: #f4f1ea; color: #1a1a1a; }
 .is-near .stage-back:hover { background: #fff; }

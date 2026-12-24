@@ -76,14 +76,21 @@
   /**
    * [{ key, label, items }] for the chosen view, without empty sections.
    * view: { status: 'all' | a group key | 'on-shelf', type: 'all' | a type, order }
+   * With order "era" the sections are the eras; that needs the module js/eras.mjs.
    */
-  function sections(items, view) {
+  function sections(items, view, eras) {
     var shown = items.filter(function (item) {
       if (view.type !== 'all' && item.type !== view.type) return false;
       if (view.status === 'all') return true;
       if (view.status === 'on-shelf') return Boolean(item.onShelf);
       return groupOf(item) === view.status;
     });
+    if (view.order === 'era' && eras) {
+      return eras.ERA_SHELVES.map(function (shelf) {
+        var own = shown.filter(function (item) { return eras.eraShelf(item) === shelf.key; });
+        return { key: shelf.key, label: shelf.label, items: own.sort(eras.byYears) };
+      }).filter(function (section) { return section.items.length; });
+    }
     if (view.status === 'on-shelf') {
       return shown.length ? [{ key: 'on-shelf', label: 'On the shelf', items: sortItems(shown, view.order) }] : [];
     }
@@ -133,21 +140,28 @@
     var items = [];
     var tags = {};
     var mode = 'list';
+    var eras = null;
 
     var shelves = shelvesView({
       onOpen: function (item) { setHash(item); },
       onClose: function () { setHash(null); },
       onFail: function () { show('list', true); openFromHash(); },
-      detail: function (item) { return detail(item, tags); }
+      detail: function (item) { return detail(item, tags, eras); },
+      onArrange: setArrangement
     });
 
     function setHash(item) {
       history.replaceState(null, '', item ? '#' + encodeURIComponent(slugOf(item)) : location.pathname + location.search);
     }
 
+    /** /intake/?by=era opens the shelves by era; the address follows the visitor's choice. */
+    function setArrangement(by) {
+      history.replaceState(null, '', location.pathname + (by === 'era' ? '?by=era' : ''));
+    }
+
     function openItem(item) {
       if (mode === 'shelves') return shelves.open(item);
-      renderDialog(dialog, item, tags);
+      renderDialog(dialog, item, tags, eras);
       if (!dialog.open) dialog.showModal();
       dialog.scrollTop = 0;
       setHash(item);
@@ -198,7 +212,7 @@
     }
 
     function render() {
-      var list = sections(items, view);
+      var list = sections(items, view, eras);
       if (!list.length) return message(host, 'Nothing here yet.');
       host.replaceChildren.apply(host, list.map(renderSection));
     }
@@ -248,6 +262,7 @@
       typeSelect.replaceChildren.apply(typeSelect, ['all'].concat(types).map(function (type) {
         return el('option', { value: type, text: TYPE_LABELS[type] || 'Everything' });
       }));
+      if (!eras) document.querySelector('#book-order [value="era"]').remove();
       bindSelect('book-type', 'type');
       bindSelect('book-order', 'order');
       document.getElementById('intake-controls').hidden = false;
@@ -269,10 +284,12 @@
       openItem(items[Math.floor(Math.random() * items.length)]);
     });
 
-    return Promise.all([MKE.fetchJSON('/intake/intake.json'), MKE.fetchJSON('/tags.json')])
+    return Promise.all([MKE.fetchJSON('/intake/intake.json'), MKE.fetchJSON('/tags.json'),
+      import('/js/eras.mjs').catch(function () { return null; })])
       .then(function (results) {
         items = results[0];
         tags = results[1];
+        eras = results[2];
         buildControls();
         render();
         var last = null;
@@ -292,19 +309,20 @@
     return el('button', { type: 'button', class: 'book-close', 'aria-label': 'Close', text: '×' });
   }
 
-  function renderDialog(dialog, item, tags) {
+  function renderDialog(dialog, item, tags, eras) {
     var close = closeButton();
     close.addEventListener('click', function () { dialog.close(); });
     dialog.replaceChildren(close, el('div', { class: 'book-detail' }, [
       item.cover ? el('div', { class: 'book-detail-cover' }, [coverImage(item)]) : null,
-      detail(item, tags)
+      detail(item, tags, eras)
     ]));
   }
 
   /** Title, note, quotes and tags of one item. */
-  function detail(item, tags) {
+  function detail(item, tags, eras) {
     var link = safeLink(item.link);
     var where = [
+      item.years && eras ? (item.yearsAre === 'covered' ? 'About ' : 'From ') + eras.yearsText(item.years) : null,
       item.status ? MKE.statusText(item.status) : null,
       item.onShelf ? 'On the shelf' : null
     ].filter(Boolean).join(' · ');
@@ -329,7 +347,7 @@
 
   var ROOM_TIMEOUT = 20000;
 
-  /** Loads the 3D room the first time it is shown. hooks: onOpen, onClose, onFail, detail. */
+  /** Loads the 3D room the first time it is shown. hooks: onOpen, onClose, onFail, onArrange, detail. */
   function shelvesView(hooks) {
     var stage = document.getElementById('stage');
     var card = document.getElementById('stage-card');
@@ -337,6 +355,7 @@
     var status = document.getElementById('stage-status');
     var loading = null;
     var dead = false;
+    var by = new URLSearchParams(location.search).get('by') === 'era' ? 'era' : 'kind';
 
     function fail(err) {
       if (dead) return;
@@ -357,28 +376,43 @@
           onClose: hideCard,
           onMove: function (where) { places.classList.toggle('is-near', !where.far); },
           onFail: function () { fail(new Error('The 3D view stopped')); }
-        });
+        }, { by: by });
       });
       ready.then(function (room) { if (dead) room.destroy(); }, function () { /* reported below */ });
       return Promise.race([ready, late]).then(function (room) {
-        buildPlaces(room);
+        buildPlaces(room, items);
         status.hidden = true;
         stage.classList.add('is-ready');
         return room;
       }).finally(function () { clearTimeout(timer); });
     }
 
-    function buildPlaces(room) {
+    function buildPlaces(room, items) {
       function place(label, className, go) {
         var node = el('button', { type: 'button', class: 'stage-place ' + className, text: label });
         node.addEventListener('click', function () { room.close(); go(); });
         return node;
       }
       places.replaceChildren.apply(places, [
-        place('Step back', 'stage-back', room.overview)
+        place('Step back', 'stage-back', room.overview),
+        place(by === 'era' ? 'Arrange by kind' : 'Arrange by era', 'stage-arrange', function () { rearrange(room, items); })
       ].concat(room.groups.map(function (group) {
         return place(group.label, '', function () { room.goTo(group.key); });
       })));
+    }
+
+    /** Puts everything back up in the other order: by kind, or by era. */
+    function rearrange(room, items) {
+      by = by === 'era' ? 'kind' : 'era';
+      hideCard();
+      hooks.onArrange(by);
+      room.destroy();
+      places.replaceChildren();
+      stage.classList.remove('is-ready');
+      status.textContent = 'Moving the shelves around...';
+      status.hidden = false;
+      loading = load(items);
+      loading.then(function () { places.querySelector('.stage-arrange').focus({ preventScroll: true }); }, fail);
     }
 
     function showCard(item) {

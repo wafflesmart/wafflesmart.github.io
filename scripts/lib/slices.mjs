@@ -1,41 +1,22 @@
-// The slice pages: everything on the site from one 50-year stretch. Written by
-// scripts/build-slices.mjs from data/slices.json, intake/intake.json ("years") and
-// the notes in output/posts/.
+// The era pages: everything on the site from one 50-year slice. Written by
+// scripts/build-slices.mjs from data/slices.json, intake/intake.json ("years"), the
+// photo catalog and the notes in output/posts/. js/eras.mjs decides what belongs where.
 
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { inSlice, isLongView, sharedYears, yearsText } from '../../js/eras.mjs';
 import { MKE } from './data.mjs';
 import { attr, text } from './html.mjs';
 
-/** Anything wider than this belongs to no single slice ("the long view"). */
-export const LONG_VIEW_YEARS = 100;
-
-export function isLongView(item) {
-  return item.years[1] - item.years[0] > LONG_VIEW_YEARS;
-}
-
-/**
- * True when an item belongs in a slice. The last year of a slice opens the next one,
- * so 1980 is in 1980 to 2030. An item that only partly falls in the slice counts when
- * at least 10 of its years, or a quarter of them, do.
- */
-export function inSlice(item, [from, to]) {
-  if (!item.years || isLongView(item)) return false;
-  const [first, last] = item.years;
-  const shared = Math.min(last, to - 1) - Math.max(first, from) + 1;
-  return shared > 0 && (shared >= 10 || shared * 4 >= last - first + 1);
-}
+/** With this many records, they get a section of their own instead of a line each. */
+const RECORD_SECTION = 5;
+const PHOTOS = 4;
 
 /** The slice's items in the order of its years; items that began earlier come first. */
 export function sliceItems(items, slice) {
   const start = (item) => Math.max(item.years[0], slice.years[0]);
   return items.filter((item) => inSlice(item, slice.years))
     .sort((a, b) => start(a) - start(b) || a.years[1] - b.years[1]);
-}
-
-/** "1949" or "1945 to 1953" */
-export function yearsText([first, last]) {
-  return first === last ? String(first) : `${first} to ${last}`;
 }
 
 /** Where an item sits on the slice's line, in percent, clipped to the slice. */
@@ -67,25 +48,29 @@ export function noteLists(markdown) {
 
 // ---------- the page ----------
 
-export function slicePage(root, slice, data) {
+export function slicePage(root, slice, data, slices) {
   const url = `${data.site.baseUrl}/slices/${slice.slug}/`;
-  const title = `${slice.title} – ${data.site.title}`;
+  const name = yearsText(slice.years);
+  const title = `${name} – ${data.site.title}`;
+  const summary = `Books, records, photos and notes from ${name}.`;
   const items = sliceItems(data.intake, slice);
+  const records = items.filter((item) => item.type === 'music');
+  const apart = records.length >= RECORD_SECTION;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${text(title)}</title>
-    <meta name="description" content="${attr(slice.summary)}">
-    <!-- A sample: not linked from the site, and search engines are asked to skip it. -->
+    <meta name="description" content="${attr(summary)}">
+    <!-- A draft: not linked from the site, and search engines are asked to skip it. -->
     <meta name="robots" content="noindex">
     <!-- mke:head -->
     <!-- /mke:head -->
     <link rel="stylesheet" href="/css/slices.css">
     <link rel="canonical" href="${attr(url)}">
     <meta property="og:title" content="${attr(title)}">
-    <meta property="og:description" content="${attr(slice.summary)}">
+    <meta property="og:description" content="${attr(summary)}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="${attr(url)}">
 </head>
@@ -99,11 +84,15 @@ export function slicePage(root, slice, data) {
         <!-- /mke:sidebar -->
 
         <main class="main slice">
-            <h1 class="slice-title">${text(slice.title)}</h1>
+            <h1 class="slice-title">${text(name)}</h1>
 ${indent([
     ...gap(slice.gaps?.opening),
     ...notesLines(root, slice, data),
-    ...shelfLines(items, slice),
+    ...photoLines(slicePhotos(data.photos, slice)),
+    ...(apart ? recordLines(records, slice) : []),
+    ...shelfLines(apart ? items.filter((item) => item.type !== 'music') : items, slice, apart),
+    ...longViewLines(data.intake, slice),
+    ...eraLinks(slices, slice),
   ], 12)}
         </main>
     </div>
@@ -160,14 +149,70 @@ function listLines(items) {
   ];
 }
 
-function shelfLines(items, slice) {
+/** Up to four published landscape photos from the slice's years, in the order taken. */
+export function slicePhotos(photos, { years: [from, to] }) {
+  const year = (photo) => Number((MKE.toISODate(photo.date) || '0').slice(0, 4));
+  return MKE.publishedPhotos(photos)
+    .filter((photo) => photo.thumb && photo.width > photo.height && year(photo) >= from && year(photo) < to)
+    .slice(0, PHOTOS);
+}
+
+function photoLines(photos) {
+  if (!photos.length) return [];
+  return [
+    '<section class="slice-photos">',
+    '    <h2>Photos</h2>',
+    '    <ul>',
+    ...photos.map((photo) => `        <li><a href="/captures/"><img src="${attr(MKE.photoUrl('/photos/', photo.thumb))}" alt="${attr(photo.caption || MKE.placeDate(photo))}" width="${photo.thumbWidth}" height="${photo.thumbHeight}" loading="lazy" decoding="async"></a></li>`),
+    '    </ul>',
+    '    <p class="slice-key">More are in <a href="/captures/">Captures</a>.</p>',
+    '</section>',
+  ];
+}
+
+function recordLines(records, slice) {
+  return [
+    '<section class="slice-records">',
+    '    <h2>Records</h2>',
+    ...gap(slice.gaps?.records).map((line) => '    ' + line),
+    '    <ul>',
+    ...records.flatMap((item) => [
+      `        <li><a href="${attr(intakeUrl(item))}">`,
+      `            ${coverLine(item)}`,
+      `            <span class="slice-item-title">${text(item.title)}</span>`,
+      `            <span class="slice-item-detail">${text([item.creator, yearsText(item.years)].filter(Boolean).join(', '))}</span>`,
+      '        </a></li>',
+    ]),
+    '    </ul>',
+    '</section>',
+  ];
+}
+
+/** "A bar marks the years a book covers. A dot marks the year a book or film came out." */
+export function keyText(items) {
+  const single = items.filter((item) => item.years[0] === item.years[1]);
+  const kinds = [['book', 'book'], ['music', 'record'], ['movie', 'film']]
+    .filter(([type]) => single.some((item) => item.type === type)).map(([, word]) => word);
+  const list = kinds.length > 1 ? `${kinds.slice(0, -1).join(', ')} or ${kinds.at(-1)}` : kinds[0];
+  const dots = [
+    list && `a ${list} came out`,
+    single.some((item) => item.type === 'speech') && 'a speech was given',
+  ].filter(Boolean).join(' or ');
+  return [
+    single.length < items.length && 'A bar marks the years a book covers.',
+    dots && `A dot marks the year ${dots}.`,
+  ].filter(Boolean).join(' ');
+}
+
+function shelfLines(items, slice, recordsApart) {
   const [from, to] = slice.years;
   const decades = [];
   for (let year = from; year <= to; year += 10) decades.push(year);
+  const noRecords = slice.gaps?.records && !recordsApart && !items.some((item) => item.type === 'music');
   return [
     '<section class="slice-shelf">',
     '    <h2>On the shelves</h2>',
-    '    <p class="slice-key">A bar marks the years a book covers. A dot marks the year a book or film came out.</p>',
+    `    <p class="slice-key">${text(keyText(items))}</p>`,
     ...gap(slice.gaps?.shelf).map((line) => '    ' + line),
     '    <div class="slice-scale" aria-hidden="true"><div>',
     ...decades.map((year) => `        <span style="left: ${((year - from) / (to - from)) * 100}%">${year}</span>`),
@@ -175,24 +220,60 @@ function shelfLines(items, slice) {
     '    <ol>',
     ...items.flatMap((item) => itemLines(item, slice)).map((line) => '        ' + line),
     '    </ol>',
-    ...(items.some((item) => item.type === 'music') ? [] : [
+    ...(noRecords ? [
       '    <p class="slice-key">No records from these years are on the shelves yet.</p>',
-      ...gap(slice.gaps?.records).map((line) => '    ' + line),
-    ]),
+      ...gap(slice.gaps.records).map((line) => '    ' + line),
+    ] : []),
     '</section>',
   ];
 }
 
+/** Histories too wide for one era that still spend ten years or more in this one. */
+function longViewLines(intake, slice) {
+  const wide = intake.filter((item) => item.years && isLongView(item) && sharedYears(item, slice.years) >= 10)
+    .sort((a, b) => a.years[0] - b.years[0]);
+  if (!wide.length) return [];
+  return [
+    '<section class="slice-long">',
+    '    <h2>Longer books that pass through</h2>',
+    '    <ul>',
+    ...wide.map((item) => `        <li><a href="${attr(intakeUrl(item))}">${text(item.title.split(':')[0])}</a> <span>${text(yearsText(item.years))}</span></li>`),
+    '    </ul>',
+    '</section>',
+  ];
+}
+
+function eraLinks(slices, current) {
+  return [
+    '<nav class="slice-eras" aria-label="Eras">',
+    '    <ul>',
+    ...slices.map((slice) => (slice === current
+      ? `        <li aria-current="page">${text(yearsText(slice.years))}</li>`
+      : `        <li><a href="/slices/${attr(slice.slug)}/">${text(yearsText(slice.years))}</a></li>`)),
+    '    </ul>',
+    '</nav>',
+  ];
+}
+
+function intakeUrl(item) {
+  return `/intake/#${encodeURIComponent(item.slug || MKE.slugify(item.title))}`;
+}
+
+function coverLine(item) {
+  return item.cover
+    ? `<img src="${attr(MKE.photoUrl('/intake/covers/', item.cover))}" alt="" loading="lazy" decoding="async">`
+    : `<span class="no-cover" style="background: ${attr(item.spine || '#777')}"></span>`;
+}
+
+const KINDS = { movie: 'Film', music: 'Record', speech: 'Speech' };
+
 function itemLines(item, slice) {
-  const slug = item.slug || MKE.slugify(item.title);
   const { left, width } = markPosition(item.years, slice.years);
   const mark = width ? `class="bar" style="left: ${left}%; width: ${width}%"` : `class="dot" style="left: ${left}%"`;
-  const who = [item.type === 'movie' ? 'Film' : null, item.creator].filter(Boolean).join(' by ');
+  const who = [KINDS[item.type], item.creator].filter(Boolean).join(' by ');
   return [
-    `<li><a href="/intake/#${attr(encodeURIComponent(slug))}">`,
-    item.cover
-      ? `    <img src="${attr(MKE.photoUrl('/intake/covers/', item.cover))}" alt="" loading="lazy" decoding="async">`
-      : `    <span class="no-cover" style="background: ${attr(item.spine || '#777')}"></span>`,
+    `<li><a href="${attr(intakeUrl(item))}">`,
+    `    ${coverLine(item)}`,
     `    <span class="slice-item"><span class="slice-item-title">${text(item.title)}</span>`,
     `        <span class="slice-item-detail">${text([who, yearsText(item.years)].filter(Boolean).join(', '))}</span></span>`,
     `    <span class="slice-line" aria-hidden="true"><span ${mark}></span></span>`,

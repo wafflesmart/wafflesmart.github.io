@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Writes the slice pages (slices/<slug>/index.html) from data/slices.json.
+// Writes the era pages (slices/<slug>/index.html) from data/slices.json.
 //
 //   node scripts/build-slices.mjs
 //
@@ -17,10 +17,11 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /** Returns { relativePath: html } for every slice page, with the shared head and sidebar. */
 export function buildSlices(root = ROOT) {
   const data = loadSiteData(root);
+  const slices = readJSON(root, 'data/slices.json');
   const ctx = chromeContext(data);
-  return Object.fromEntries(readJSON(root, 'data/slices.json').map((slice) => {
+  return Object.fromEntries(slices.map((slice) => {
     const path = `slices/${slice.slug}/index.html`;
-    return [path, stampPage(slicePage(root, slice, data), path, ctx)];
+    return [path, stampPage(slicePage(root, slice, data, slices), path, ctx)];
   }));
 }
 
