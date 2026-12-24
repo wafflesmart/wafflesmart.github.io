@@ -15,6 +15,18 @@
       "properties": { "name": { "type": "string" }, "url": { "type": "string" } }
     },
     "baseUrl": { "type": "string", "pattern": "^https://[^/]+$" },
+    "shareImage": {
+      "type": "object",
+      "required": ["path", "width", "height", "alt"],
+      "additionalProperties": false,
+      "description": "The picture shown when someone sends a link to the site. Must already be a published file.",
+      "properties": {
+        "path": { "type": "string", "pattern": "^/" },
+        "width": { "type": "integer" },
+        "height": { "type": "integer" },
+        "alt": { "type": "string", "minLength": 1 }
+      }
+    },
     "nav": {
       "type": "array",
       "items": {
@@ -43,6 +55,18 @@
           "type": "object",
           "additionalProperties": { "type": "string", "pattern": "^/" },
           "description": "Words in the site description and the section each one opens."
+        }
+      }
+    },
+    "trips": {
+      "type": "object",
+      "description": "Optional settings for trips on the Captures page. Each key is a section used in captures/photos/photos.json.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string", "minLength": 1, "description": "Shown instead of the place names." },
+          "places": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "Places in the order to show them." }
         }
       }
     },

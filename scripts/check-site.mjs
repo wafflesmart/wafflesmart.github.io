@@ -30,6 +30,7 @@ export function runChecks(root = ROOT) {
   checkPageFolders(root, data, errors);
   checkImages(root, data, errors);
   checkHomePhoto(data, errors);
+  checkTrips(data, errors);
   checkHtmlLinks(root, errors);
   checkChrome(root, data, errors);
   return errors;
@@ -134,6 +135,8 @@ function writingTypes(site) {
 }
 
 function checkImages(root, data, errors) {
+  const shared = data.site.shareImage?.path;
+  if (shared) requireFile(root, shared.slice(1), `${SITE_FILE} shareImage`, errors);
   (data.intake || []).forEach((item, i) => {
     if (item.cover) requireFile(root, `intake/covers/${item.cover}`, `${data.paths.intake}[${i}]`, errors);
   });
@@ -161,6 +164,13 @@ function checkHomePhoto(data, errors) {
   const slug = data.site.home?.photo;
   if (slug && !MKE.normalizeAll(data).some((e) => e.type === 'capture' && e.slug === slug)) {
     errors.push(`${SITE_FILE}: home photo "${slug}" is not a published capture`);
+  }
+}
+
+function checkTrips(data, errors) {
+  const sections = new Set((data.photos || []).map((photo) => photo.section));
+  for (const section of Object.keys(data.site.trips || {})) {
+    if (!sections.has(section)) errors.push(`${SITE_FILE}: trip "${section}" is not a section in ${data.paths.photos}`);
   }
 }
 

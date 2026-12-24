@@ -9,6 +9,11 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="alternate" type="application/atom+xml" title="MKE" href="/feed.xml">
     <meta property="og:site_name" content="MKE">
+    <meta property="og:image" content="https://wafflesmart.github.io/photos/display/file-00006.jpg">
+    <meta property="og:image:width" content="2000">
+    <meta property="og:image:height" content="1325">
+    <meta property="og:image:alt" content="A red Metro sign under a globe street lamp, with rooftops low against a grey evening sky.">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/components.css">
     <!-- /mke:head -->
@@ -18,7 +23,6 @@
     <meta property="og:title" content="Annotation – MKE">
     <meta property="og:description" content="A playlist or book, with a note on each song or quote.">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="MKE">
     <meta property="og:url" content="https://wafflesmart.github.io/annotations/playlist.html">
 </head>
 <body data-page="annotation">
@@ -26,12 +30,14 @@
         <!-- mke:sidebar -->
         <aside class="sidebar">
             <a href="/" class="sidebar-logo">MKE</a>
-            <ul class="sidebar-nav">
-                <li><a href="/output/">Output</a></li>
-                <li><a href="/captures/">Captures</a></li>
-                <li><a href="/intake/">Intake</a></li>
-                <li><a href="/about/">About</a></li>
-            </ul>
+            <nav aria-label="Main">
+                <ul class="sidebar-nav">
+                    <li><a href="/output/" class="active">Output</a></li>
+                    <li><a href="/captures/">Captures</a></li>
+                    <li><a href="/intake/">Intake</a></li>
+                    <li><a href="/about/">About</a></li>
+                </ul>
+            </nav>
             <div class="sidebar-footer">
                 <span class="last-updated">Updated <time datetime="2026-12">Dec 2026</time></span>
             </div>

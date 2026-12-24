@@ -9,7 +9,8 @@
 //   sitemap.xml      nav pages and entry pages that exist on disk
 //   *.html           every page gets the shared head and sidebar stamped in between
 //                    <!-- mke:head --> and <!-- mke:sidebar --> markers (scripts/lib/chrome.mjs);
-//                    index.html also gets its photo and newest items (scripts/lib/home.mjs)
+//                    index.html also gets its photo and newest items (scripts/lib/home.mjs),
+//                    and captures/index.html its photos by trip (scripts/lib/captures.mjs)
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -112,8 +113,9 @@ function sitemap(root, site, entries) {
   }
   for (const e of entries) {
     if (!e.url) continue;
-    const latest = pages.get(e.url);
-    if (!latest || (e.date && e.date > latest)) pages.set(e.url, e.date || latest || null);
+    const url = e.url.split('#')[0]; // a place on a page, not a page of its own
+    const latest = pages.get(url);
+    if (!latest || (e.date && e.date > latest)) pages.set(url, e.date || latest || null);
   }
   const urls = [...pages.keys()].filter((u) => fileForUrl(root, u)).sort();
   const lines = [

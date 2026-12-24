@@ -343,13 +343,14 @@
 
   function intakeEntry(item, site) {
     var creator = item.creator ? ' by ' + item.creator : '';
+    var slug = item.slug || slugify(item.title);
     return entry({
       type: 'intake',
       kind: item.type,
-      slug: item.slug || slugify(item.title),
+      slug: slug,
       title: item.title,
       date: toISODate(item.date),
-      url: typePath(site, 'intake', '/intake/'),
+      url: typePath(site, 'intake', '/intake/') + '#' + encodeURIComponent(slug), // opens that item
       tags: item.tags,
       status: item.status,
       summary: item.comment || (item.type ? item.type + creator : ''),

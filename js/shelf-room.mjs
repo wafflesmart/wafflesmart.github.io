@@ -7,11 +7,13 @@
 
 import * as THREE from '../vendor/three/three.module.min.js';
 import { planShelves, UNITS, ROWS, CUBE, BOARD, PITCH, DEPTH, chance } from './shelf-plan.mjs';
+import { turntable, speaker, lamp } from './shelf-props.mjs';
 
 const TURN = THREE.MathUtils.degToRad(48);   // how far the side units turn in
 const HEIGHT = ROWS * PITCH + BOARD;
 const FOV = 52;
 const NEAR_D = 0.55;                          // closest distance to a shelf
+const COVERS = 12;                            // covers kept in memory after being looked at
 const CORNER = 0.3;                           // the turn at a corner is eased over this length
 
 export async function openRoom(stage, items, hooks) {
@@ -33,7 +35,7 @@ export async function openRoom(stage, items, hooks) {
   const texts = drawTextures(plan, renderer);
   const book = new THREE.MeshStandardMaterial({ map: texts.map, roughness: 0.75 });
   const room = buildRoom(scene, wall, plan, texts, book);
-  const lights = addLights(scene);
+  const lights = addLights(scene, room.reading);
 
   const tip = document.createElement('div');
   tip.className = 'room-tip';
@@ -93,6 +95,7 @@ export async function openRoom(stage, items, hooks) {
     lights.sky.intensity = night ? 0.75 : 1.7;
     lights.lamp.intensity = night ? 11 : 15;
     lights.lamp.color.set(night ? '#ffd9a8' : '#fff4e4');
+    lights.reading.intensity = night ? 5 : 0.8;
     draw();
   }
 
@@ -158,6 +161,7 @@ export async function openRoom(stage, items, hooks) {
   }
 
   function overview() {
+    stood = null;
     return moveTo({ u: wall.middle, v: 0.8, d: farthest() });
   }
 
@@ -166,6 +170,7 @@ export async function openRoom(stage, items, hooks) {
   }
 
   function goTo(key) {
+    stood = null;
     const group = plan.groups.find((g) => g.key === key);
     if (!group) return overview();
     if (camera.aspect < 0.8) return moveTo(cubeView(group.unit, group.col, group.row));
@@ -179,6 +184,7 @@ export async function openRoom(stage, items, hooks) {
   // ---------- taking something out ----------
 
   let held = null;
+  let stood = null; // where the visitor was before taking something out, to go back to
   let busy = Promise.resolve();
 
   /** Runs open/close steps one after another, so quick taps cannot tangle them. */
@@ -212,6 +218,7 @@ export async function openRoom(stage, items, hooks) {
     // Bring the shelf holding it into view, and leave room to hold it.
     const at = cubeView(spot.unit, spot.col, spot.row);
     const near = { u: view.u, v: view.v, d: Math.max(view.d, 1.15) };
+    stood = { u: view.u, v: view.v, d: view.d };
     const half = 0.45 * camera.aspect;
     near.u = THREE.MathUtils.clamp(near.u, at.u - half, at.u + half);
     near.v = THREE.MathUtils.clamp(near.v, at.v - 0.35, at.v + 0.35);
@@ -245,6 +252,8 @@ export async function openRoom(stage, items, hooks) {
     const front = home.position.clone();
     front.z += depth + 0.03;
     hooks.onClose?.();
+    if (stood) moveTo(stood, 700);
+    stood = null;
     await tween(460, (t) => {
       mesh.position.lerpVectors(start.p, front, t);
       mesh.quaternion.slerpQuaternions(start.q, home.quaternion, t);
@@ -267,8 +276,10 @@ export async function openRoom(stage, items, hooks) {
 
   /** Where a held item floats: beside the text on a wide screen, above it on a narrow one. */
   function holdPose(spot) {
-    const wide = matchMedia('(min-width: 961px)').matches; // css/reading.css places the card the same way
-    const area = wide ? { x: (width - 380) / 2 / width, y: 0.5, w: (width - 380) / width, h: 1 }
+    // css/reading.css places the card the same way: beside the item on wide or sideways screens.
+    const side = matchMedia('(min-width: 961px)').matches ? 380
+      : matchMedia('(orientation: landscape) and (max-height: 500px)').matches ? 270 : 0;
+    const area = side ? { x: (width - side) / 2 / width, y: 0.5, w: (width - side) / width, h: 1 }
       : { x: 0.5, y: 0.27, w: 1, h: 0.5 };
     const isRecord = spot.item.type === 'music';
     const w = spot.size.depth + (isRecord ? 0.11 : 0);
@@ -311,8 +322,14 @@ export async function openRoom(stage, items, hooks) {
   // ---------- covers ----------
 
   const loader = new THREE.TextureLoader();
+  let dressed = []; // items looked at, latest last
 
+  /** Phones close a page that keeps too many pictures, so the oldest covers are let go. */
   function dressCover(mesh) {
+    if (!mesh.userData.spot.faceOut) {
+      dressed = dressed.filter((m) => m !== mesh).concat(mesh);
+      while (dressed.length > COVERS) undressCover(dressed.shift());
+    }
     if (mesh.userData.cover) return;
     const { spot } = mesh.userData;
     const { item, size } = spot;
@@ -334,7 +351,7 @@ export async function openRoom(stage, items, hooks) {
     wear(new THREE.CanvasTexture(plainCover(item, size)));
     if (!item.cover) return;
     loader.load('/intake/covers/' + encodeURIComponent(item.cover), (texture) => {
-      if (destroyed) return texture.dispose();
+      if (destroyed || mesh.userData.cover !== face) return texture.dispose();
       const { width: w, height: h } = texture.image;
       // Small covers were cut from screenshots and carry a thin shadow at the edge.
       const trim = w < 300 ? 0.035 : 0;
@@ -347,6 +364,15 @@ export async function openRoom(stage, items, hooks) {
       face.material.map?.dispose();
       wear(texture);
     });
+  }
+
+  function undressCover(mesh) {
+    const face = mesh.userData.cover;
+    mesh.userData.cover = null;
+    mesh.remove(face);
+    face.material.map?.dispose();
+    face.material.dispose();
+    face.geometry.dispose();
   }
 
   for (const mesh of room.meshes.values()) if (mesh.userData.spot.faceOut) dressCover(mesh);
@@ -540,10 +566,28 @@ export async function openRoom(stage, items, hooks) {
   canvas.addEventListener('pointerleave', () => { if (!drag) hover(null); });
   canvas.addEventListener('wheel', onWheel, { passive: false });
   canvas.addEventListener('keydown', onKey);
+
+  // Phones may take the graphics away while another app is open and give them back on
+  // return. Only give up when they stay away while the page is in view.
+  let lost = 0;
+  function giveUpLater() {
+    clearTimeout(lost);
+    lost = document.hidden ? 0 : setTimeout(() => { if (renderer.getContext().isContextLost()) hooks.onFail?.(); }, 4000);
+  }
+  function onVisible() {
+    if (renderer.getContext().isContextLost()) giveUpLater();
+    else draw();
+  }
   canvas.addEventListener('webglcontextlost', (event) => {
     event.preventDefault();
-    hooks.onFail?.();
+    giveUpLater();
   });
+  canvas.addEventListener('webglcontextrestored', () => {
+    clearTimeout(lost);
+    renderer.shadowMap.needsUpdate = true;
+    draw();
+  });
+  document.addEventListener('visibilitychange', onVisible);
 
   // ---------- size ----------
 
@@ -588,6 +632,8 @@ export async function openRoom(stage, items, hooks) {
     },
     destroy() {
       destroyed = true;
+      clearTimeout(lost);
+      document.removeEventListener('visibilitychange', onVisible);
       cancelAnimationFrame(frame);
       watcher.disconnect();
       dark.removeEventListener('change', theme);
@@ -713,7 +759,16 @@ function buildRoom(scene, path, plan, texts, bookMaterial) {
     scene.add(post);
   }
 
-  hifi(groups.middle, box, { black: new THREE.MeshStandardMaterial({ color: '#2c2c2e', roughness: 0.5 }), metal });
+  const put = (thing, unit, x, y, z, turn = 0) => {
+    thing.position.set(x, y, z);
+    thing.rotation.y = turn;
+    groups[unit].add(thing);
+    return thing;
+  };
+  put(speaker(), 'middle', cubeX(0) + CUBE / 2, cubeY(0), -0.15, 0.09);
+  put(speaker(), 'middle', cubeX(3) + CUBE / 2, cubeY(0), -0.15, -0.09);
+  put(turntable(), 'middle', cubeX(1) + CUBE + BOARD / 2, cubeY(0), -0.2);
+  const reading = put(lamp(), 'left', -0.2, 0, -0.08);
 
   for (const group of plan.groups) {
     const label = new THREE.Mesh(texts.labelGeometry(group.key), new THREE.MeshBasicMaterial({ map: texts.map }));
@@ -741,7 +796,7 @@ function buildRoom(scene, path, plan, texts, bookMaterial) {
     meshes.set(spot.item, mesh);
   }
 
-  return { meshes, solids, wall, shade, floor };
+  return { meshes, solids, wall, shade, floor, reading: { bulb: reading.userData.bulb, unit: groups.left } };
 }
 
 /** A soft shadow falling from the top of a cube onto the wall behind it. */
@@ -768,35 +823,6 @@ function cubeY(row) {
   return (ROWS - 1 - row) * PITCH + BOARD;
 }
 
-/** Plain stand-ins for the turntable and speakers. */
-function hifi(unit, box, { black, metal }) {
-  const y = cubeY(0);
-  for (const col of [0, 3]) {
-    const x = cubeX(col) + CUBE / 2;
-    box(unit, black, 0.17, 0.27, 0.2, x, y + 0.135, -0.16);
-    for (const [r, h] of [[0.056, 0.095], [0.022, 0.2]]) {
-      const cone = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 0.86, 0.006, 32), new THREE.MeshStandardMaterial({ color: '#111', roughness: 0.4 }));
-      cone.rotation.x = Math.PI / 2;
-      cone.position.set(x, y + h, -0.058);
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.003, 8, 40), metal);
-      ring.position.copy(cone.position).z += 0.002;
-      unit.add(cone, ring);
-    }
-  }
-  const x = cubeX(1) + CUBE + BOARD / 2;
-  box(unit, metal, 0.43, 0.07, 0.34, x, y + 0.045, -0.2);
-  for (const [w, dx] of [[0.034, -0.17], [0.022, 0.12], [0.022, 0.15], [0.022, 0.18]]) box(unit, black, w, 0.012, 0.006, x + dx, y + 0.045, -0.029);
-  const platter = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.014, 48), new THREE.MeshStandardMaterial({ color: '#0e0e0f', roughness: 0.35 }));
-  platter.position.set(x - 0.045, y + 0.088, -0.2);
-  const centre = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.015, 32), new THREE.MeshStandardMaterial({ color: '#b5533c' }));
-  centre.position.copy(platter.position).y += 0.0008;
-  const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.2, 10), metal);
-  arm.rotation.set(Math.PI / 2, 0, 0.45);
-  arm.position.set(x + 0.125, y + 0.108, -0.19);
-  platter.castShadow = arm.castShadow = true;
-  unit.add(platter, centre, arm);
-}
-
 function addDisc(sleeve, item) {
   const disc = new THREE.Group();
   const vinyl = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.002, 64), new THREE.MeshStandardMaterial({ color: '#0d0d0e', roughness: 0.3 }));
@@ -813,7 +839,7 @@ function addDisc(sleeve, item) {
   return disc;
 }
 
-function addLights(scene) {
+function addLights(scene, { bulb, unit }) {
   const sky = new THREE.HemisphereLight('#ffffff', '#b59a7c', 1.7);
   const lamp = new THREE.SpotLight('#fff4e4', 15, 0, 1.15, 0.8, 1.6);
   lamp.position.set(-0.5, 2.7, 2.1);
@@ -825,8 +851,13 @@ function addLights(scene) {
   lamp.shadow.bias = -0.0005;
   lamp.shadow.normalBias = 0.004;
   lamp.shadow.radius = 2;
-  scene.add(sky, lamp, lamp.target);
-  return { sky, lamp };
+  // The pool of light under the reading lamp. No shadows of its own: phones have enough to do.
+  const reading = new THREE.SpotLight('#ffd9a0', 0.9, 0, 0.85, 1, 1.4);
+  scene.updateMatrixWorld(true);
+  bulb.getWorldPosition(reading.position);
+  reading.target.position.copy(unit.localToWorld(new THREE.Vector3(0.42, 0.85, -0.1)));
+  scene.add(sky, lamp, lamp.target, reading, reading.target);
+  return { sky, lamp, reading };
 }
 
 // ---------- drawn spines, covers and labels ----------

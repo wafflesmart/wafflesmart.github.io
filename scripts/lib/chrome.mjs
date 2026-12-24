@@ -3,9 +3,10 @@
 //
 // In a page the stamped parts sit between marker comments:
 //
-//   <!-- mke:head --> ... <!-- /mke:head -->         favicon, color scheme, CSS, feed, og:site_name
+//   <!-- mke:head --> ... <!-- /mke:head -->         favicon, color scheme, CSS, feed, og:site_name, link preview picture
 //   <!-- mke:sidebar --> ... <!-- /mke:sidebar -->   the sidebar, built from data/site.json "nav"
 //   <!-- mke:home --> ... <!-- /mke:home -->         home page only: photo and newest items (home.mjs)
+//   <!-- mke:captures --> ... <!-- /mke:captures --> Captures page only: photos by trip (captures.mjs)
 //
 // Everything outside the markers belongs to the page: <title>, meta description,
 // canonical, og:title, og:description, og:type, og:url, page styles and scripts.
@@ -18,6 +19,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { MKE } from './data.mjs';
+import { capturesLines } from './captures.mjs';
 import { homeLines } from './home.mjs';
 import { attr, text } from './html.mjs';
 
@@ -79,7 +81,7 @@ export function lastUpdated(data) {
 
 /** Inputs for stamping, computed once per build. */
 export function chromeContext(data) {
-  return { site: data.site, updated: lastUpdated(data), home: homeLines(data) };
+  return { site: data.site, updated: lastUpdated(data), home: homeLines(data), captures: capturesLines(data) };
 }
 
 // ---------- blocks ----------
@@ -93,9 +95,23 @@ export function headLines(site) {
     '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
     `<link rel="alternate" type="application/atom+xml" title="${title}" href="/feed.xml">`,
     `<meta property="og:site_name" content="${title}">`,
+    ...shareImageLines(site),
     '<link rel="stylesheet" href="/css/style.css">',
     '<link rel="stylesheet" href="/css/components.css">',
     '<!-- /mke:head -->',
+  ];
+}
+
+/** The picture that Messages and other apps show under a link to any page. */
+function shareImageLines(site) {
+  const image = site.shareImage;
+  if (!image) return [];
+  return [
+    `<meta property="og:image" content="${attr((site.baseUrl || '') + image.path)}">`,
+    `<meta property="og:image:width" content="${image.width}">`,
+    `<meta property="og:image:height" content="${image.height}">`,
+    `<meta property="og:image:alt" content="${attr(image.alt)}">`,
+    '<meta name="twitter:card" content="summary_large_image">',
   ];
 }
 
@@ -105,15 +121,16 @@ export function sidebarLines(site, url, updated) {
     '<!-- mke:sidebar -->',
     '<aside class="sidebar">',
     `    <a href="/" class="sidebar-logo">${text(site.title)}</a>`,
-    '    <ul class="sidebar-nav">',
+    '    <nav aria-label="Main">',
+    '        <ul class="sidebar-nav">',
   ];
   for (const item of site.nav || []) {
     let attrs = '';
     if (item.path === active) attrs += ' class="active"';
     if (item.path === url) attrs += ' aria-current="page"';
-    lines.push(`        <li><a href="${attr(item.path)}"${attrs}>${text(item.label)}</a></li>`);
+    lines.push(`            <li><a href="${attr(item.path)}"${attrs}>${text(item.label)}</a></li>`);
   }
-  lines.push('    </ul>');
+  lines.push('        </ul>', '    </nav>');
   if (updated) {
     lines.push(
       '    <div class="sidebar-footer">',
@@ -149,7 +166,8 @@ export function stampPage(html, relPath, ctx) {
   const url = pageUrl(relPath);
   let out = stampHead(html, ctx.site);
   out = stampSidebar(out, sidebarLines(ctx.site, url, ctx.updated));
-  if (url === '/' && ctx.home) out = stampHome(out, ctx.home);
+  if (url === '/' && ctx.home) out = stampBlock(out, 'home', ctx.home);
+  if (url === '/captures/' && ctx.captures) out = stampBlock(out, 'captures', ctx.captures);
   return out;
 }
 
@@ -203,8 +221,8 @@ function stampSidebar(html, lines) {
   return html; // a page with no layout container gets no sidebar
 }
 
-function stampHome(html, lines) {
-  const marked = /^([ \t]*)<!-- mke:home -->[\s\S]*?<!-- \/mke:home -->[ \t]*$/m;
+function stampBlock(html, name, lines) {
+  const marked = new RegExp(`^([ \\t]*)<!-- mke:${name} -->[\\s\\S]*?<!-- /mke:${name} -->[ \\t]*$`, 'm');
   return html.replace(marked, (_, indent) => indentBlock(lines, indent));
 }
 

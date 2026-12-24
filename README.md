@@ -8,7 +8,7 @@ site itself. GitHub Pages serves the files exactly as they are in this repo.
 
 - `index.html` - the home page
 - `output/` - writing (list in `output/posts.json`, one folder per piece)
-- `captures/` - photographs, grouped by place (`captures/photos/photos.json`)
+- `captures/` - photographs, grouped by trip (`captures/photos/photos.json`); `js/captures.js` and `css/captures.css` are its viewer and layout
 - `intake/` - books, videos and other things taken in (`intake/intake.json`)
 - `js/reading.js`, `js/shelf-room.mjs`, `js/shelf-plan.mjs`, `css/reading.css` - the Intake page: its list, its 3D shelves, and what stands where on them
 - `vendor/three/` - three.js 0.184.0 (free, MIT license), the 3D library behind the shelves; loaded only on the Intake page
@@ -84,6 +84,14 @@ linked to the sections, then the newest item from Output, Research and Intake. R
 Intake shows something marked `reading` first, then the newest dated item, then the first
 in the file. On the About page, spots waiting for Matthew's words are hidden from readers;
 open `/about/?gaps` to see them.
+
+### Captures page
+
+The build writes this page too. Photos that share a `section` in `captures/photos/photos.json`
+are one trip; the newest trip comes first, and its title and dates come from the photos. To name
+a trip yourself, or to choose which place comes first, add it to `trips` in `data/site.json`:
+`"11.25 | BER-PAR": { "title": "A week away", "places": ["Berlin", "Paris"] }`. Photos are never
+cropped. `alt` in the catalog describes a photo for people who cannot see it.
 
 ## Adding photos
 
