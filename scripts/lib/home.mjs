@@ -47,7 +47,7 @@ export function homeLines(data) {
     '        </ol>',
     '    </nav>',
     ...stripLines(stripPhotos(data)).map((line) => '    ' + line),
-    '    ' + creditLine(data),
+    '    ' + creditLine(data, { tags: false }),
     ...dailyScript(site).map((line) => '    ' + line),
     '</div>',
     '<!-- /mke:home -->',

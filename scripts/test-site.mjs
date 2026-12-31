@@ -781,6 +781,7 @@ test('rowDate and creditLine', () => {
   assert.equal(rowDate('2022', false), '');
   assert.match(creditLine({ site: { author: 'A', photoCredit: 'MKE', license: { name: 'CC BY-NC 4.0', url: 'u' } } }), /Photographs by MKE, <a href="u" rel="license">CC BY-NC 4\.0<\/a>/);
   assert.match(creditLine({ site: { author: 'A' } }), /Photographs by A </);
+  assert.doesNotMatch(creditLine({ site: { author: 'A' } }, { tags: false }), /Tags/, 'home leaves the tags link out');
 });
 
 test('the RSS link waits until the feed has something in it', () => {
