@@ -40,7 +40,7 @@ pages load their data files from the site root.
 ## Checks before a commit
 
 ```bash
-node scripts/build.mjs          # rebuild data/index.json, feed.xml, sitemap.xml, robots.txt and the shared page parts
+node scripts/build.mjs          # rebuild data/index.json, feed.xml, sitemap.xml, robots.txt, and the shared page parts
 node scripts/check-site.mjs     # data files, tags, links, images, shared page parts up to date
 node scripts/test-site.mjs      # tests for the scripts and js/site.js
 npm --prefix scripts test       # photo intake tests (needs npm --prefix scripts install once)
@@ -52,17 +52,17 @@ GitHub runs the same checks on every pull request and push
 
 ## Hosting
 
-The same files work on GitHub Pages, Vercel and Cloudflare. Nothing has to be built first.
+The same files work on GitHub Pages, Vercel, and Cloudflare. Nothing has to be built first.
 
 - `wrangler.jsonc` - tells Cloudflare to publish this folder as plain files. Its `name` must match the project name in Cloudflare.
-- `.assetsignore` - what Cloudflare leaves out: tools, notes and settings. A new top-level folder is published unless it is listed here.
+- `.assetsignore` - what Cloudflare leaves out: tools, notes, and settings. A new top-level folder is published unless it is listed here.
 - `_headers` - how long phones keep photos, and a line that keeps the free test address out of search.
 
 To try it as Cloudflare would serve it: `npx wrangler dev`.
 
 **Changing the site's address:** edit `baseUrl` in `data/site.json`, then run
 `node scripts/build.mjs`. That updates the canonical and share links on every page, the feed,
-the sitemap and `robots.txt`. Links between pages carry no address, so they work anywhere.
+the sitemap, and `robots.txt`. Links between pages carry no address, so they work anywhere.
 Once Cloudflare has the site's own address, also set `workers_dev` to `false` in `wrangler.jsonc`.
 
 ### Shared page parts

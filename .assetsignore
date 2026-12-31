@@ -1,4 +1,4 @@
-# Files Cloudflare should not publish: tools, notes and settings, not pages.
+# Files Cloudflare should not publish: tools, notes, and settings, not pages.
 .*
 node_modules
 wrangler.jsonc

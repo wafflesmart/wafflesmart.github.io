@@ -4,7 +4,7 @@
 https://mke.:account.workers.dev/*
   X-Robots-Tag: noindex
 
-# Photos, covers and the 3D library rarely change, so phones may keep them for a day.
+# Photos, covers, and the 3D library rarely change, so phones may keep them for a day.
 /photos/*
   Cache-Control: public, max-age=86400
 /intake/covers/*
