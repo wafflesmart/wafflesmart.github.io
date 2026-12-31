@@ -6,14 +6,18 @@
 // Checks: every data file matches its schema in schemas/; every tag used is in
 // tags.json; every series referenced exists; slugs are unique; writing entries
 // have a page folder; covers and photos exist; internal href/src links in all
-// *.html files resolve; every page's stamped head and sidebar match data/site.json.
+// *.html files resolve; every page's stamped head and bar match data/site.json; each trip
+// has its page, and no page is left from a trip or a section that is gone.
+//
+// A project in data/projects.json may point to a page that is not here yet. That is listed
+// as a note and does not fail the check.
 
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { validate, schemaLoader } from './lib/schema.mjs';
-import { MKE, SCHEMAS, SITE_FILE, fileForUrl, readJSON, sourcePaths } from './lib/data.mjs';
-import { chromeContext, htmlPages, isTemplate, stalePages } from './lib/chrome.mjs';
+import { MKE, SCHEMAS, SITE_FILE, fileForUrl, readJSON, shownProjects, sourcePaths } from './lib/data.mjs';
+import { chromeContext, htmlPages, isTemplate, leftoverPages, stalePages } from './lib/chrome.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const WRITING_SOURCES = ['posts', 'syllabi', 'annotations'];
@@ -31,9 +35,19 @@ export function runChecks(root = ROOT) {
   checkImages(root, data, errors);
   checkHomePhoto(data, errors);
   checkTrips(data, errors);
-  checkHtmlLinks(root, errors);
+  checkHtmlLinks(root, data, errors);
   checkChrome(root, data, errors);
   return errors;
+}
+
+/** Things worth knowing that are not problems: shown projects whose page is not here yet. */
+export function siteNotes(root = ROOT) {
+  return missingProjects(root, loadForCheck(root, []))
+    .map(({ slug, url }) => `project "${slug}" points to ${url}, which is not in this copy of the site yet`);
+}
+
+function missingProjects(root, data) {
+  return shownProjects(data).filter(({ url }) => isInternal(url) && !fileForUrl(root, url));
 }
 
 function loadForCheck(root, errors) {
@@ -110,6 +124,7 @@ function checkSlugs(data, errors) {
   // Writing shares one URL space, so its slugs must be unique across files.
   reportDuplicates('writing', WRITING_SOURCES.flatMap((n) => (data[n] || []).map((x) => x.slug)), errors);
   reportDuplicates('data/series.json', (data.series || []).map((x) => x.slug), errors);
+  reportDuplicates('data/projects.json', (data.projects || []).map((x) => x.slug), errors);
   reportDuplicates('photos', (data.photos || []).map((x) => x.file), errors);
   reportDuplicates('bookshelf', (data.bookshelf || []).map((x) => x.file), errors);
   reportDuplicates('intake', (data.intake || []).map((x) => x.slug || MKE.slugify(x.title)), errors);
@@ -153,7 +168,7 @@ function checkPhotoCatalog(root, data, name, folder, errors) {
   (data[name] || []).forEach((photo, i) => {
     if (photo.status === 'draft' || photo.status === 'approved') return;
     const where = `${data.paths[name]}[${i}]`;
-    for (const key of ['thumb', 'display']) {
+    for (const key of ['thumb', 'display', 'full']) {
       if (!photo[key]) errors.push(`${where}: published photo has no ${key} (run the photo intake)`);
       else requireFile(root, `${folder}/${photo[key]}`, where, errors);
     }
@@ -161,16 +176,23 @@ function checkPhotoCatalog(root, data, name, folder, errors) {
 }
 
 function checkHomePhoto(data, errors) {
-  const slug = data.site.home?.photo;
-  if (slug && !MKE.normalizeAll(data).some((e) => e.type === 'capture' && e.slug === slug)) {
-    errors.push(`${SITE_FILE}: home photo "${slug}" is not a published capture`);
+  const captures = MKE.normalizeAll(data).filter((e) => e.type === 'capture');
+  const { photo, closingPhoto } = data.site.home || {};
+  if (photo && !captures.some((e) => e.slug === photo)) {
+    errors.push(`${SITE_FILE}: home photo "${photo}" is not a published capture`);
+  }
+  if (closingPhoto && !captures.some((e) => e.slug === closingPhoto && e.width > e.height)) {
+    errors.push(`${SITE_FILE}: home closingPhoto "${closingPhoto}" is not a published landscape capture`);
   }
 }
 
 function checkTrips(data, errors) {
   const sections = new Set((data.photos || []).map((photo) => photo.section));
-  for (const section of Object.keys(data.site.trips || {})) {
+  for (const [section, { cover }] of Object.entries(data.site.trips || {})) {
     if (!sections.has(section)) errors.push(`${SITE_FILE}: trip "${section}" is not a section in ${data.paths.photos}`);
+    else if (cover && !MKE.shownPhotos(data.photos).some((p) => p.section === section && (p.id || MKE.slugify(p.file)) === cover)) {
+      errors.push(`${SITE_FILE}: trip "${section}" cover "${cover}" is not a published photo of that trip`);
+    }
   }
 }
 
@@ -180,23 +202,31 @@ function requireFile(root, path, where, errors) {
 
 // ---------- HTML links ----------
 
-function checkHtmlLinks(root, errors) {
+function checkHtmlLinks(root, data, errors) {
+  const awaited = new Set(missingProjects(root, data).map((project) => project.url));
   for (const page of htmlPages(root)) {
     const html = readFileSync(join(root, page), 'utf8');
     if (!html.includes('<meta name="viewport"')) errors.push(`${page}: no viewport tag, so phones show it tiny`);
     for (const link of internalLinks(html)) {
       if (isTemplate(html) && link.includes('{{')) continue; // placeholder in a scaffolding source
+      if (awaited.has(link)) continue; // see siteNotes
       const url = new URL(link, 'https://site.invalid/' + page).pathname;
       if (!fileForUrl(root, url)) errors.push(`${page}: link "${link}" does not resolve`);
     }
   }
 }
 
-/** Every page's stamped head and sidebar must match what the build would write. */
+/** Every page's stamped head and bar must match what the build would write. */
 function checkChrome(root, data, errors) {
   if (errors.length) return; // stamping needs valid data
-  for (const page of Object.keys(stalePages(root, chromeContext(data)))) {
-    errors.push(`${page}: shared head or sidebar is out of date (run node scripts/build.mjs)`);
+  const ctx = chromeContext(data);
+  for (const page of Object.keys(stalePages(root, ctx))) {
+    errors.push(existsSync(join(root, page))
+      ? `${page}: shared head or bar is out of date (run node scripts/build.mjs)`
+      : `${page}: page is missing (run node scripts/build.mjs)`);
+  }
+  for (const page of leftoverPages(root, ctx)) {
+    errors.push(`${page}: its trip or section is gone (run node scripts/build.mjs)`);
   }
 }
 
@@ -218,6 +248,7 @@ function isInternal(value) {
 // ---------- main ----------
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
+  for (const note of siteNotes()) console.log(`check-site: note: ${note}`);
   const errors = runChecks();
   if (errors.length) {
     console.error(`check-site: ${errors.length} problem${errors.length === 1 ? '' : 's'}`);

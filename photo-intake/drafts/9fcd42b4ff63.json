@@ -1,0 +1,23 @@
+{
+  "id": "9fcd42b4ff63",
+  "sourceFile": "austria-2026-93040003.jpg",
+  "sha256": "9fcd42b4ff633f222381b124d4bbae88fdbc4393254ed71ab6f6db04e2779d9d",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Vienna",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "vienna"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "The curved front of a United Nations tower in Vienna behind a row of flags, with a dark blurred strap across the frame.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93040003"
+}

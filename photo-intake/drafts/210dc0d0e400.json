@@ -1,0 +1,23 @@
+{
+  "id": "210dc0d0e400",
+  "sourceFile": "austria-2026-93040022.jpg",
+  "sha256": "210dc0d0e4005cdf810ad23aa03c04172818832dd47f9a933d1eeadec62ac303",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Vienna",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "vienna"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A curved glass roof seen from below, its grid of panes bright against a dark hall.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93040022"
+}

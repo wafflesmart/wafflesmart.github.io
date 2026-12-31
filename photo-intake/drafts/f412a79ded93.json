@@ -1,0 +1,23 @@
+{
+  "id": "f412a79ded93",
+  "sourceFile": "austria-2026-93050033.jpg",
+  "sha256": "f412a79ded933fa407a21f2a26de3bd05975c1c87a5e21feff9c4f12d7d20933",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A police officer in a red-banded cap standing among trees, with the valley beyond.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050033"
+}

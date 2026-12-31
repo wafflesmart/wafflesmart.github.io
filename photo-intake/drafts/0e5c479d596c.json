@@ -1,0 +1,22 @@
+{
+  "id": "0e5c479d596c",
+  "sourceFile": "berlin-2025-img-0600.jpg",
+  "sha256": "0e5c479d596c1042525f9d453ca03203e880c5b7a755b62cded3ca2e3f60cdbe",
+  "status": "published",
+  "date": "2025-11-11",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "11.25",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Berlin",
+  "section": "11.25 | BER-PAR",
+  "caption": "",
+  "tags": [
+    "berlin"
+  ],
+  "camera": "NIKON CORPORATION NIKON D5100",
+  "alt": "A brightly painted stretch of the Berlin Wall with the words The Big Kremlin Wind.",
+  "slug": "berlin-2025-img-0600"
+}

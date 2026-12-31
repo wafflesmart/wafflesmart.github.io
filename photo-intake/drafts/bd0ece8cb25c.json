@@ -1,0 +1,23 @@
+{
+  "id": "bd0ece8cb25c",
+  "sourceFile": "austria-2026-93050027.jpg",
+  "sha256": "bd0ece8cb25c69ea9c08c11e549ab485ad3fa8f622e2f4a4f76c0d81e1df7e49",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "People gathered under a street lamp and a tree, with a sunlit valley behind them.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050027"
+}

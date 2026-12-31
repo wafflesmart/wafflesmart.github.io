@@ -19,16 +19,6 @@ export const UNITS = [
 // [unit, column, row]; items are spread evenly over as many cubes as they need.
 export const GROUPS = [
   {
-    key: 'reading', label: 'Reading now',
-    accepts: (item) => item.status === 'reading',
-    cubes: [['right', 0, 0]],
-  },
-  {
-    key: 'want', label: 'Want to read',
-    accepts: (item) => item.status === 'want' || item.status === 'queued',
-    cubes: [['right', 1, 0]],
-  },
-  {
     key: 'records', label: 'Records',
     accepts: (item) => item.type === 'music',
     cubes: [['middle', 1, 1], ['middle', 2, 1]],

@@ -1,0 +1,23 @@
+{
+  "id": "bf882dc3031a",
+  "sourceFile": "austria-2026-93050029.jpg",
+  "sha256": "bf882dc3031a19a42e6d681c70db0bd75e033188ce1fdcec90013386196de401",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A long wooden building lettered European Forum Alpbach, with a rocky ridge behind it.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050029"
+}

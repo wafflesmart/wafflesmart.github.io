@@ -1,0 +1,23 @@
+{
+  "id": "4e27ac5ca383",
+  "sourceFile": "austria-2026-93050016.jpg",
+  "sha256": "4e27ac5ca38316f6c613756f16eb8ebb4512d71b7780707f52220d6dab2ef17e",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A village in a green valley under heavy cloud, with mountains lit behind it.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050016"
+}

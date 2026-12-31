@@ -284,7 +284,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
     const written = run(process.argv.slice(2));
     console.log('new: wrote');
     for (const file of written) console.log(`  ${file}`);
-    console.log('Next: fill in the summary and tags, then run node scripts/check-site.mjs');
+    console.log('Next: fill in the summary and tags, then run node scripts/build.mjs and node scripts/check-site.mjs');
   } catch (err) {
     console.error(err instanceof UsageError ? err.message : `new: ${err.message}`);
     process.exit(1);

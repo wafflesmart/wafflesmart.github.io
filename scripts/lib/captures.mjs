@@ -1,42 +1,47 @@
-// The Captures page body: published photos grouped by trip, then by place. Stamped into
-// captures/index.html by scripts/build.mjs, so the photos show without any script;
-// js/captures.js adds the full-window viewer.
+// The Captures pages. Stamped or written by scripts/build.mjs, so the photos show without any
+// script; js/captures.js adds the full-window viewer.
+//
+// While there is one trip, captures/index.html shows all of its photos, by place. With more,
+// it is a list with one row per trip, and each trip has a page of its own at
+// captures/<name>/index.html, written whole by the build (MKE.tripSlugs in js/site.js gives
+// the names).
 //
 // A trip is every photo with the same "section" in captures/photos/photos.json. Its title and
-// dates come from its photos. "trips" in data/site.json can give a trip its own title or say
-// which place comes first.
+// dates come from its photos. "trips" in data/site.json can give a trip its own title, say
+// which place comes first, or choose the photo in its row.
 
 import { MKE } from './data.mjs';
-import { attr, text } from './html.mjs';
+import { attr, joinWords, text } from './html.mjs';
+import { creditLine } from './output.mjs';
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
-  'August', 'September', 'October', 'November', 'December'];
-const NO_TRIP = new Set(['', 'unsorted', 'undated']);
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /** How wide a row of photos should be for its height. Lower means larger photos. */
 const ROW_WINDOW = 2.4;
-const ROW_PHONE = 1;
+const ROW_PHONE = 1.5;
 
 /**
- * [{ id, title, dates, places: [{ id, name, photos }] }], newest trip first.
+ * [{ id, slug, title, dates, count, cover, places: [{ id, name, photos }] }], newest trip first.
  * Photos with no trip come last.
  */
 export function groupTrips(photos, settings = {}) {
   const bySection = new Map();
-  for (const photo of MKE.publishedPhotos(photos)) {
-    if (!photo.display || !photo.width || !photo.height) continue;
-    const section = NO_TRIP.has(photo.section || '') ? '' : photo.section;
+  for (const photo of MKE.shownPhotos(photos)) {
+    const section = MKE.tripSection(photo);
     if (!bySection.has(section)) bySection.set(section, []);
     bySection.get(section).push(photo);
   }
-  const trips = [...bySection].map(([section, list]) => makeTrip(section, list, settings[section] || {}));
+  const slugs = MKE.tripSlugs(photos);
+  const trips = [...bySection].map(([section, list]) =>
+    ({ slug: slugs[section], ...makeTrip(section, list, settings[section] || {}) }));
   return trips.sort((a, b) => !a.section - !b.section || b.start.localeCompare(a.start));
 }
 
-function makeTrip(section, photos, { title, places: order = [] }) {
+function makeTrip(section, photos, { title, places: order = [], cover }) {
   const sorted = photos
     .map((photo) => ({ photo, date: MKE.toISODate(photo.date) || '' }))
     .sort((a, b) => a.date.localeCompare(b.date)); // stable: the same day keeps the file's order
+  const byDate = sorted.map(({ photo }) => photo);
   const start = sorted[0].date;
   const id = section ? `trip-${MKE.slugify(section)}` : 'other-photos';
   const groups = new Map(order.map((name) => [name, []]));
@@ -54,16 +59,18 @@ function makeTrip(section, photos, { title, places: order = [] }) {
     start,
     title: title || (section ? joinWords(names) || section : 'Other photos'),
     dates: section ? monthSpan(start, sorted.at(-1).date) : '',
+    count: photos.length,
+    cover: byDate.find((photo) => photoId(photo) === cover) || byDate.find((photo) => photo.width > photo.height) || byDate[0],
     places,
   };
 }
 
-/** "Berlin and Paris", "A, B and C" */
-function joinWords(words) {
-  return words.length > 1 ? `${words.slice(0, -1).join(', ')} and ${words.at(-1)}` : words[0] || '';
+/** The photo's name in addresses. */
+function photoId(photo) {
+  return photo.id || MKE.slugify(photo.file);
 }
 
-/** "November 2025", "November to December 2025", "December 2025 to January 2026" */
+/** "Nov 2025", "Nov to Dec 2025", "Dec 2025 to Jan 2026" */
 export function monthSpan(from, to) {
   const [y1, m1] = from.split('-');
   const [y2, m2] = to.split('-');
@@ -111,32 +118,143 @@ export function capturesLines(data) {
   const trips = groupTrips(data.photos, data.site.trips);
   return [
     '<!-- mke:captures -->',
-    ...tripIndexLines(trips),
-    ...trips.flatMap((trip, i) => tripLines(trip, i === 0)),
+    ...(trips.length > 1 ? tripListLines(trips) : trips.flatMap((trip) => tripLines(trip))),
     ...(trips.length ? [] : ['<p class="trip-head">No photos yet.</p>']),
     '<!-- /mke:captures -->',
   ];
 }
 
-/** Links to each trip, once there is more than one. */
-function tripIndexLines(trips) {
-  if (trips.length < 2) return [];
+/** The line under Captures on the home page, when "nav" in data/site.json gives no text. */
+export function capturesText(data) {
+  const trips = groupTrips(data.photos, data.site.trips).filter((trip) => trip.section);
+  if (!trips.length) return '';
+  if (trips.length > 1) return `Photographs from ${trips.length} trips`;
+  return `Photographs from ${joinWords(placeNames(trips[0])) || trips[0].title}`;
+}
+
+function placeNames(trip) {
+  return trip.places.map((place) => place.name).filter(Boolean);
+}
+
+function photographs(count) {
+  return `${count} photograph${count === 1 ? '' : 's'}`;
+}
+
+// ---------- the list of trips ----------
+
+function tripListLines(trips) {
   return [
-    '<nav class="trip-index" aria-label="Trips">',
-    ...trips.map((trip) => `    <a href="#${attr(trip.id)}">${text([trip.title, trip.dates].filter(Boolean).join(', '))}</a>`),
-    '</nav>',
+    '<ol class="contents trip-list">',
+    ...trips.flatMap((trip, i) => [
+      '<li>',
+      `    ${coverImage(trip.cover, i === 0)}`,
+      '    <div class="trip-row">',
+      `        <a href="/captures/${attr(trip.slug)}/"><span class="contents-name">${text(trip.title)}</span>` +
+        `<span class="contents-dots" aria-hidden="true"></span><span class="contents-count">${trip.count}</span></a>`,
+      ...(trip.dates ? [`        <p>${text(trip.dates)}</p>`] : []),
+      '    </div>',
+      '</li>',
+    ]).map((line) => '    ' + line),
+    '</ol>',
   ];
 }
 
-function tripLines(trip, first) {
-  const named = trip.places.filter((place) => place.name).length > 1;
+function coverImage(photo, first) {
+  const display = MKE.photoUrl('/photos/', photo.display);
+  const thumb = MKE.photoUrl('/photos/', photo.thumb);
+  const srcset = thumb && photo.thumbWidth
+    ? ` srcset="${attr(thumb)} ${photo.thumbWidth}w, ${attr(display)} ${photo.width}w" sizes="(max-width: 47.99rem) 88vw, 36vw"`
+    : '';
+  return `<img class="trip-cover" src="${attr(thumb || display)}"${srcset} alt="${attr(photo.alt || MKE.placeDate(photo))}"` +
+    ` width="${photo.width}" height="${photo.height}"${first ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+}
+
+// ---------- a trip's own page ----------
+
+/** In every trip page, so the build can tell the ones it wrote from other files. */
+export const TRIP_MARKER = '<!-- mke:trip -->';
+
+/**
+ * { "captures/<name>/index.html": html } for every trip, or {} while there is only one.
+ * The shared head and bar are stamped in afterwards, as on any other page (chrome.mjs).
+ */
+export function tripPages(data) {
+  const trips = groupTrips(data.photos, data.site.trips);
+  if (trips.length < 2) return {};
+  return Object.fromEntries(trips.map((trip, i) =>
+    [`captures/${trip.slug}/index.html`, tripPage(data, trip, trips[i - 1], trips[i + 1])]));
+}
+
+function named(trip) {
+  return [trip.title, trip.dates].filter(Boolean).join(', ');
+}
+
+function tripPage(data, trip, previous, next) {
+  const { site } = data;
+  const title = `${named(trip)} – ${site.title}`;
+  const places = joinWords(placeNames(trip));
+  const description = [places ? `Photographs from ${places}` : 'Photographs', trip.dates].filter(Boolean).join(', ') + '.';
+  const link = (label, other) => (other
+    ? [`    <p><span class="piece-nav-label">${label}</span> <a href="/captures/${attr(other.slug)}/">${text(named(other))}</a></p>`]
+    : []);
+  return [
+    '<!DOCTYPE html>',
+    '<html lang="en">',
+    '<head>',
+    '    <meta charset="UTF-8">',
+    '    <meta name="viewport" content="width=device-width, initial-scale=1.0">',
+    `    <title>${text(title)}</title>`,
+    `    <meta name="description" content="${attr(description)}">`,
+    '    <!-- mke:head -->',
+    '    <!-- /mke:head -->',
+    '    <link rel="stylesheet" href="/css/captures.css">',
+    '    <link rel="canonical" href="">',
+    `    <meta property="og:title" content="${attr(title)}">`,
+    `    <meta property="og:description" content="${attr(description)}">`,
+    '    <meta property="og:type" content="website">',
+    '    <meta property="og:url" content="">',
+    '</head>',
+    '<body>',
+    '    <div class="container">',
+    '        <!-- mke:bar -->',
+    '        <!-- /mke:bar -->',
+    '',
+    '        <main id="main" class="main captures">',
+    ...[
+      TRIP_MARKER,
+      ...tripLines(trip, true),
+      '<nav class="piece-nav trip-nav" aria-label="More trips">',
+      ...link('Previous', previous),
+      ...link('Next', next),
+      '    <p><a href="/captures/">All trips</a></p>',
+      '</nav>',
+      '<!-- /mke:trip -->',
+      '',
+      creditLine(data),
+    ].map((line) => (line ? '            ' + line : line)),
+    '        </main>',
+    '    </div>',
+    '',
+    '    <script src="/js/site.js"></script>',
+    '    <script src="/js/captures.js"></script>',
+    '</body>',
+    '</html>',
+    '',
+  ].join('\n');
+}
+
+/** One trip's photos. On /captures/ its head is a quiet line; on its own page it is the page's title. */
+function tripLines(trip, ownPage = false) {
+  const several = placeNames(trip).length > 1;
+  const [title, place] = ownPage ? ['h1', 'h2'] : ['h2', 'h3'];
   return [
     `<section class="trip" id="${attr(trip.id)}" aria-labelledby="${attr(trip.id)}-title">`,
-    '    <header class="trip-head">',
-    `        <h2 class="statement" id="${attr(trip.id)}-title">${named ? linkedTitle(trip) : text(trip.title)}</h2>`,
-    ...(trip.dates ? [`        <p>${text(trip.dates)}</p>`] : []),
+    `    <header class="trip-head${ownPage ? '' : ' trip-head--only'}">`,
+    `        <${title} id="${attr(trip.id)}-title">${several ? linkedTitle(trip) : text(trip.title)}</${title}>`,
+    `        <p>${trip.dates ? `${text(trip.dates)}. ` : ''}${photographs(trip.count)}.` +
+      `${ownPage ? ' <a href="/captures/">All trips</a>' : ''}</p>`,
     '    </header>',
-    ...trip.places.flatMap((place, i) => placeLines(place, named, first && i === 0)).map((line) => '    ' + line),
+    ...trip.places.flatMap((group, i) => placeLines(group, several && place, i === 0)).map((line) => '    ' + line),
     '</section>',
   ];
 }
@@ -151,12 +269,12 @@ function linkedTitle(trip) {
     .join('');
 }
 
-function placeLines(place, named, first) {
+function placeLines(place, heading, first) {
   const ratios = place.photos.map((photo) => photo.width / photo.height);
   const inWindow = shares(ratios, ROW_WINDOW);
   const onPhone = shares(ratios, ROW_PHONE);
   return [
-    ...(named && place.name ? [`<h3 class="trip-place" id="${attr(place.id)}">${text(place.name)}</h3>`] : []),
+    ...(heading && place.name ? [`<${heading} class="trip-place" id="${attr(place.id)}">${text(place.name)}</${heading}>`] : []),
     '<div class="trip-photos">',
     ...place.photos.map((photo, i) => '    ' + photoLink(photo, inWindow[i], onPhone[i], first && i === 0)),
     '</div>',
@@ -170,9 +288,11 @@ function photoLink(photo, inWindow, onPhone, first) {
   const thumb = MKE.photoUrl('/photos/', photo.thumb);
   const srcset = thumb && photo.thumbWidth
     ? ` srcset="${attr(thumb)} ${photo.thumbWidth}w, ${attr(display)} ${photo.width}w"` +
-      ` sizes="(max-width: 768px) ${Math.round(onPhone.share * 100)}vw, ${Math.round(inWindow.share * 100)}vw"`
+      ` sizes="(max-width: 47.99rem) ${Math.round(onPhone.share * 100)}vw, ${Math.round(inWindow.share * 100)}vw"`
     : '';
-  return `<a href="${attr(display)}" id="${attr(photo.id || MKE.slugify(photo.file))}" data-caption="${attr(caption)}"` +
+  const full = MKE.photoUrl('/photos/', photo.full);
+  return `<a href="${attr(display)}" id="${attr(photoId(photo))}" data-caption="${attr(caption)}"` +
+    (full ? ` data-full="${attr(full)}" data-full-width="${photo.fullWidth}"` : '') +
     ` style="--share: ${inWindow.share}; --gaps: ${inWindow.gaps}; --phone-share: ${onPhone.share}; --phone-gaps: ${onPhone.gaps}">` +
     `<img src="${attr(display)}"${srcset} alt="${attr(photo.alt || caption)}" width="${photo.width}" height="${photo.height}"` +
     `${first ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></a>`;

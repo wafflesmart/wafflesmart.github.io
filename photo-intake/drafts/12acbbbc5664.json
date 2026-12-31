@@ -1,0 +1,22 @@
+{
+  "id": "12acbbbc5664",
+  "sourceFile": "paris-2025-img-0824.jpg",
+  "sha256": "12acbbbc5664756c6cdf135cd939a51d7e13dc3e658d2ff4ae9e0f19c494b21e",
+  "status": "published",
+  "date": "2025-11-12",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "11.25",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Paris",
+  "section": "11.25 | BER-PAR",
+  "caption": "",
+  "tags": [
+    "paris"
+  ],
+  "camera": "NIKON CORPORATION NIKON D5100",
+  "alt": "A statue in silhouette at sunset, with the Eiffel Tower small in the distance.",
+  "slug": "paris-2025-img-0824"
+}

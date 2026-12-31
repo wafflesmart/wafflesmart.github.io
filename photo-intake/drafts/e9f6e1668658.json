@@ -1,0 +1,23 @@
+{
+  "id": "e9f6e1668658",
+  "sourceFile": "austria-2026-93050026.jpg",
+  "sha256": "e9f6e1668658d8665a7fe48ca40aa7ab64b505ceec329ff0463608f316e515c4",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A steep meadow with a wooden fence, above a valley of farms and mountains.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050026"
+}

@@ -1,17 +1,20 @@
 # MKE
 
-Matthew's personal website, live at https://wafflesmart.github.io. It is a plain
+Matthew's personal website, live at https://mattheweitel.com. It is a plain
 static site: ordinary web pages with no framework and no build step to run the
-site itself. GitHub Pages serves the files exactly as they are in this repo.
+site itself. The web host serves the files exactly as they are in this repo.
 
 ## What is where
 
 - `index.html` - the home page
-- `output/` - writing (list in `output/posts.json`, one folder per piece)
+- `output/` - the Output page. Pieces hosted here would be listed in `output/posts.json`, one folder per piece; there are none now
+- `data/elsewhere.json` - pieces published on other sites, coverage, citations and talks, listed on the Output page
+- `projects/` - the Projects page (list in `data/projects.json`)
 - `captures/` - photographs, grouped by trip (`captures/photos/photos.json`); `js/captures.js` and `css/captures.css` are its viewer and layout
-- `intake/` - books, videos and other things taken in (`intake/intake.json`)
+- `intake/` - the Input page: books, music, films, and speeches (`intake/intake.json`), grouped by type and sorted by title, author, or genre
 - `js/reading.js`, `js/shelf-room.mjs`, `js/shelf-plan.mjs`, `css/reading.css` - the Intake page: its list, its 3D shelves, and what stands where on them
 - `vendor/three/` - three.js 0.184.0 (free, MIT license), the 3D library behind the shelves; loaded only on the Intake page
+- `vendor/bricolage-grotesque/` - the typeface (free, SIL Open Font License), served from this site
 - `tags/` and `tags.json` - the tags page (everything with a tag, any type; `/tags/?tag=berlin` for one tag) and the tag names and colors
 - `about/` - the about page
 - `photos/` - published photo copies (thumbnails and display size, metadata removed); bookshelf photos in `photos/bookshelf/`
@@ -67,47 +70,87 @@ Once Cloudflare has the site's own address, also set `workers_dev` to `false` in
 
 ### Shared page parts
 
-The sidebar and the shared part of each page's `<head>` (icon, color scheme, style
+The bar on top and the shared part of each page's `<head>` (icon, color scheme, style
 sheets, feed link, site name) are written into every page by `node scripts/build.mjs`.
 They sit between marker comments:
 
 ```html
 <!-- mke:head --> ... <!-- /mke:head -->
-<!-- mke:sidebar --> ... <!-- /mke:sidebar -->
+<!-- mke:bar --> ... <!-- /mke:bar -->
 ```
 
 Do not edit inside the markers. To change the menu, edit `nav` in `data/site.json`
-and run the build. The "Updated" date in the sidebar is the newest date in the data.
-A menu item's `includes` lists other folders that belong to it (series, syllabi and tags sit
-under Output). A page's own title, description and share tags stay outside the markers and are
+and run the build. The home page has no bar: its contents list is the menu.
+The site's name comes from `title` in `data/site.json`, also at the end of every page title.
+A menu item's `includes` lists other folders that belong to it (series, syllabi and annotations sit
+under Output, tags under Input). A page's own title, description and share tags stay outside the markers and are
 edited by hand, except its address (canonical and `og:url`), which the build fills in. A new page anywhere in the site gets the markers on the next build.
 A file containing `<!-- mke:template -->` is left alone. If a page's shared parts are
 out of date, `check-site` says so.
 
 ### Home page and About
 
-The build also writes the home page: one photo, the site description with its words
-linked to the sections, then the newest item from Output, Research and Intake. Run it after any data change. In `data/site.json`:
+The build also writes the home page: a tall photo, the name, the contents list, the newest
+piece of writing, and a closing photo. Run it after any data change. In `data/site.json`:
 
-- `home.photo` is the photo's `slug` in `data/index.json`; `home.photoAlt` describes it.
-  Remove both to use the newest landscape photo.
-- `home.links` lists words in the site description and the section each one opens.
-- `underConstruction` lists what is still to come, at the foot of the home page. Remove an
-  entry when it is ready.
-- `research` says where research lives. To send readers to another site, add
-  `"link": "https://..."` and `"linkText": "..."`. The home page and the Output page follow.
+- `home.photo` and `home.closingPhoto` are photo slugs from `data/index.json`. Their
+  descriptions come from `alt` in the photo catalog.
+- `nav` gives the rows; `text` is the line under a name. Without it, Captures says where its photos are from. The numbers are counted from the data.
+- `photoCredit` is the name in "Photographs by ...".
 
-Intake shows something marked `reading` first, then the newest dated item, then the first
-in the file. On the About page, spots waiting for Matthew's words are hidden from readers;
-open `/about/?gaps` to see them.
+### Output page
+
+Pieces on this site come from `output/posts.json`. Everything published elsewhere is a line in
+`data/elsewhere.json`: `kind` is `writing`, `mention`, `citation` or `talk`, `date` can be a year,
+a month or a day, and a line without a `url` shows as plain text. The newest eight pieces and four
+mentions show; the rest fold away. In `data/site.json`, `newsletter` is the note above the pieces
+(add a `url` when it opens).
+
+The Personal group is for series, courses, and playlist notes. While `data/series.json`,
+`data/syllabi.json` and `data/annotations.json` are empty lists, it says "Under construction." and
+those pages do not exist. Put entries in a file and run the build: it makes the pages from
+`templates/pages/` and lists them under Personal. Empty the file again and the build removes them.
+Personal is never part of the count on the home page. This repo can be read by anyone, so an
+unfinished piece stays out of it until it is approved, not only out of the pages.
+
+### Projects page
+
+The list is `data/projects.json`. Each project needs a `slug`, `title`, `text` (one sentence), `url`
+(`/name/` for a page on this site, or a full `https` address), `kind` and `show`. It can also have a
+`status`, an `essay` (`title`, `outlet` and `url`) and a `credit` line. Only projects with `"show": true`
+appear. With none, the row on the home page and the item in the bar disappear too. The file is public,
+so leave out anything that is not. If a project's page is not in the site yet, `check-site` says so in
+a note and still passes, but the link will not work until the page is there.
+
+### Draft or unverified research
+
+`"status": "draft-unverified"` puts the tag "Draft, unverified" after a title. It works in
+`data/projects.json`, `data/elsewhere.json` and `output/posts.json`. The wording is in `STATUS_LABELS`
+in `js/site.js`, and the look is `.status` in `css/components.css`.
+
+Put this at the top of the research page itself, right under its title:
+
+```html
+<p class="status-banner"><span class="status">Draft, unverified</span> The figures and findings on this page have not been checked and may change.</p>
+```
+
+It needs `css/style.css` (for the colours) and `css/components.css`. A page that does not use them can
+copy the `.status` and `.status-banner` rules and put its own text colour in place of `var(--ink)`.
 
 ### Captures page
 
-The build writes this page too. Photos that share a `section` in `captures/photos/photos.json`
+The build writes this page too. While there is one trip, it shows all the photos. From the second
+trip on, it is a list with one row per trip, and the build writes each trip its own page at
+`captures/<name>/index.html`. Commit those folders; do not edit them. If a trip goes away, the
+build removes its page. The name is the end of the section, so `03.26 | TYO` is `/captures/tyo/`.
+If a later trip has the same code, it gets its year, as in `/captures/tyo-2027/`. Renaming a
+section changes its address.
+
+Photos that share a `section` in `captures/photos/photos.json`
 are one trip; the newest trip comes first, and its title and dates come from the photos. To name
 a trip yourself, or to choose which place comes first, add it to `trips` in `data/site.json`:
-`"11.25 | BER-PAR": { "title": "A week away", "places": ["Berlin", "Paris"] }`. Photos are never
-cropped. `alt` in the catalog describes a photo for people who cannot see it.
+`"11.25 | BER-PAR": { "title": "A week away", "places": ["Berlin", "Paris"] }`. A trip's row shows
+its first landscape photo; `"cover": "file-00006-jpeg"` picks another. Photos are never cropped. `alt` in the catalog describes a photo for people who cannot see it.
 
 ## Adding photos
 
@@ -132,7 +175,7 @@ Camera files used to be served from `/photos/` at full size. They are not served
 
 - Keep originals in `photo-intake/originals/`. The folder is gitignored. Nothing in the HTML or the catalog points at it.
 - GPS, altitude, and the raw EXIF live only in `photo-intake/private/`, also gitignored. Draft sidecars and `captures/photos/photos.json` are checked so a coordinate field or a coordinate pair cannot be written there.
-- Published files are in `photos/thumbs/` (600px on the long edge) and `photos/display/` (2000px). They are re-encoded JPEGs. EXIF, GPS, camera, ICC, and XMP are removed. The script refuses to keep a file if any of that metadata is still present.
+- Published files are in `photos/thumbs/` (600px on the long edge) and `photos/display/` (2000px). They are re-encoded JPEGs. EXIF, GPS, camera, ICC, and XMP are removed. Captures also get a copy in `photos/full/` at the original's size and quality, with the metadata removed and only the color profile kept; the viewer opens that one. The script refuses to keep a file if any of that metadata is still present.
 - The copies that were already in this repository remain in git history from before this change. Check a file out into `photo-intake/originals/` if you want it on disk again, and do not commit that folder. Rewriting history is a separate step; this change stops those files from being deployed going forward.
 
 Payload of the files that were in `/photos/` when this change was made (they had already been resized to 2000px):

@@ -1,0 +1,22 @@
+{
+  "id": "67ef7e4561ca",
+  "sourceFile": "paris-2025-dsc-0802.jpg",
+  "sha256": "67ef7e4561ca3b8bf4f27983b352d60d1011fdcc59f64cd0bad62647e236a9c6",
+  "status": "published",
+  "date": "2025-11-14",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "11.25",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Paris",
+  "section": "11.25 | BER-PAR",
+  "caption": "",
+  "tags": [
+    "paris"
+  ],
+  "camera": "NIKON CORPORATION NIKON D5100",
+  "alt": "The domes and carved front of Sacré-Coeur, with a green bronze horseman.",
+  "slug": "paris-2025-dsc-0802"
+}

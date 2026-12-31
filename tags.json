@@ -1,12 +1,18 @@
 {
-  "history": {"label": "History", "color": "#8B7355", "description": "Writing, reading and research about the past."},
+  "history": {"label": "History", "color": "#8B7355", "description": "Writing, reading, and research about the past."},
   "cold-war": {"label": "Cold War", "color": "#5a7a8a", "description": "The Cold War era, roughly 1945 to 1991."},
-  "culture": {"label": "Culture", "color": "#7a5a8a", "description": "Art, music, film and how people live."},
-  "fiction": {"label": "Fiction", "color": "#6a6a6a", "description": "Novels, stories and plays."},
+  "culture": {"label": "Culture", "color": "#7a5a8a", "description": "Art, music, film, and how people live."},
+  "fiction": {"label": "Fiction", "color": "#6a6a6a", "description": "Novels, stories, and plays."},
   "berlin": {"label": "Berlin", "color": "#5a8a6a", "description": "Photos and notes from Berlin."},
   "paris": {"label": "Paris", "color": "#8a5a6a", "description": "Photos and notes from Paris."},
-  "religion": {"label": "Religion", "color": "#6a7a5a", "description": "Faith, belief and the books about them."},
-  "politics": {"label": "Politics", "color": "#8a6a5a", "description": "Government, power and statecraft."},
-  "music": {"label": "Music", "color": "#5a6a8a", "description": "Albums, songs and playlists."},
-  "bookshelf": {"label": "Bookshelf", "color": "#7a6a5a", "description": "Photos of the bookshelf."}
+  "religion": {"label": "Religion", "color": "#6a7a5a", "description": "Faith, belief, and the books about them."},
+  "politics": {"label": "Politics", "color": "#8a6a5a", "description": "Government, power, and statecraft."},
+  "music": {"label": "Music", "color": "#5a6a8a", "description": "Albums, songs, and playlists."},
+  "bookshelf": {"label": "Bookshelf", "color": "#7a6a5a", "description": "Photos of the bookshelf."},
+  "vienna": {"label": "Vienna", "color": "#8a7a5a", "description": "Photos and notes from Vienna."},
+  "alpbach": {"label": "Alpbach", "color": "#5a8a5a", "description": "Photos and notes from Alpbach."},
+  "chiemsee": {"label": "Chiemsee", "color": "#5a7f8a", "description": "Photos and notes from Chiemsee."},
+  "carrboro": {"label": "Carrboro", "color": "#7a5a6a", "description": "Photos and notes from Carrboro."},
+  "charleston": {"label": "Charleston", "color": "#5a6f8a", "description": "Photos and notes from Charleston."},
+  "atlanta": {"label": "Atlanta", "color": "#8a5f4a", "description": "Photos and notes from Atlanta."}
 }

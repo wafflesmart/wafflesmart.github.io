@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wafflesmart.github.io/schemas/projects.schema.json",
+  "title": "Projects",
+  "description": "data/projects.json: trackers, games and interactives, listed on the Projects page. This file is public, so leave out anything that is not.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["slug", "title", "text", "url", "kind", "show"],
+    "additionalProperties": false,
+    "properties": {
+      "slug": { "$ref": "entry.schema.json#/$defs/slug" },
+      "title": { "type": "string", "minLength": 1 },
+      "text": { "type": "string", "minLength": 1, "description": "One sentence under the title." },
+      "url": { "$ref": "#/$defs/url" },
+      "kind": { "type": "string", "minLength": 1, "description": "e.g. tracker, game, interactive" },
+      "status": { "$ref": "entry.schema.json#/$defs/unverified" },
+      "essay": {
+        "type": "object",
+        "required": ["title", "outlet", "url"],
+        "additionalProperties": false,
+        "description": "The piece that goes with the project.",
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "outlet": { "type": "string", "minLength": 1 },
+          "url": { "$ref": "#/$defs/url" }
+        }
+      },
+      "credit": { "type": "string", "minLength": 1, "description": "One plain line." },
+      "show": { "type": "boolean", "description": "Only projects with true appear on the site." }
+    }
+  },
+  "$defs": {
+    "url": { "type": "string", "pattern": "^(/([^/].*)?|https://.+)$", "description": "A page on this site, like /name/, or a full https address." }
+  }
+}

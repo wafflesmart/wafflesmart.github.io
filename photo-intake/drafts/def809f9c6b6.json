@@ -1,0 +1,23 @@
+{
+  "id": "def809f9c6b6",
+  "sourceFile": "austria-2026-93040034.jpg",
+  "sha256": "def809f9c6b6b7c60f7e3699c9c824165084ac5758cd32bdcdccf6b4990546fb",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Vienna",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "vienna"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A plenary chamber seen from above, with bands of sunlight across its wooden wall.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93040034"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "a2ff925b0c52",
+  "sourceFile": "paris-2025-dsc-0591.jpg",
+  "sha256": "a2ff925b0c52f2bd118dfc54b893aa1f55aa95b55f84a50fb2adb2240dfe0a13",
+  "status": "published",
+  "date": "2025-11-13",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "11.25",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Paris",
+  "section": "11.25 | BER-PAR",
+  "caption": "",
+  "tags": [
+    "paris"
+  ],
+  "camera": "NIKON CORPORATION NIKON D5100",
+  "alt": "A man reading at a brightly lit food stall at night.",
+  "slug": "paris-2025-dsc-0591"
+}

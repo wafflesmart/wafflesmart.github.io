@@ -1,0 +1,23 @@
+{
+  "id": "4f53a72eb95a",
+  "sourceFile": "austria-2026-93050046.jpg",
+  "sha256": "4f53a72eb95a0879a9e0018e6b86700af005ae920c54d6c2158b7e118f436303",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A poem in German on a small sign at Erwin Schrödinger's grave, among red flowers.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050046"
+}

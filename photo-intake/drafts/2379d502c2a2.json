@@ -1,0 +1,23 @@
+{
+  "id": "2379d502c2a2",
+  "sourceFile": "austria-2026-93050034.jpg",
+  "sha256": "2379d502c2a282c1557a287043c8a272bfcfb4d81e413eefbeb7ce86ce9b599d",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A stone carved Europadorf Alpbach, beside another naming it Austria's most beautiful village.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050034"
+}

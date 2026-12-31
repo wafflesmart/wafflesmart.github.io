@@ -1,0 +1,22 @@
+{
+  "id": "652937ef9175",
+  "sourceFile": "berlin-2025-dsc-0177.jpg",
+  "sha256": "652937ef91750068b444974a0e3b900bb62d0e1c74fe143b681d91a695097420",
+  "status": "published",
+  "date": "2025-11-11",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "11.25",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Berlin",
+  "section": "11.25 | BER-PAR",
+  "caption": "",
+  "tags": [
+    "berlin"
+  ],
+  "camera": "NIKON CORPORATION NIKON D5100",
+  "alt": "People waiting to cross a grey Berlin street, with a green walking figure on the signal.",
+  "slug": "berlin-2025-dsc-0177"
+}

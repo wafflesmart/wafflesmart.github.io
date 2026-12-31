@@ -1,0 +1,23 @@
+{
+  "id": "9023f1fbb8ea",
+  "sourceFile": "austria-2026-93040035.jpg",
+  "sha256": "9023f1fbb8ea4a722868440d459954efa9f0000728d7ab2638f1b2a01951b280",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Vienna",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "vienna"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A statue of Athena holding a spear, high on a column against bright clouds.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93040035"
+}

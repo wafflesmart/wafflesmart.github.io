@@ -15,9 +15,9 @@ You are working on a personal website hosted at `wafflesmart.github.io`. It is a
 ├── intake/intake.json      ← Intake items array
 ├── intake/covers/          ← Cover images for intake items
 ├── output/index.html       ← Simple post list
-├── output/thinking-historically-01/index.html  ← Example post
-├── output/under-construction/index.html
-├── output/under-construction-02/index.html
+├── output/example-piece/index.html  ← Example post
+├── output/example-draft/index.html
+├── output/example-draft-02/index.html
 ├── photos/                 ← Photo files referenced by captures
 ```
 
@@ -205,8 +205,8 @@ Execute the following improvements in order. After each task, verify that the si
    ```json
    [
      {
-       "slug": "under-construction-02",
-       "title": "Under Construction 02",
+       "slug": "example-draft-02",
+       "title": "Example draft 02",
        "date": "Jan 2026",
        "status": "draft",
        "description": "",
@@ -215,8 +215,8 @@ Execute the following improvements in order. After each task, verify that the si
        "related_captures": []
      },
      {
-       "slug": "under-construction",
-       "title": "Under Construction",
+       "slug": "example-draft",
+       "title": "Example draft",
        "date": "Jan 2026",
        "status": "draft",
        "description": "",
@@ -225,11 +225,11 @@ Execute the following improvements in order. After each task, verify that the si
        "related_captures": []
      },
      {
-       "slug": "thinking-historically-01",
-       "title": "Thinking Historically 01.",
+       "slug": "example-piece",
+       "title": "Example piece",
        "date": "Sep 2025",
        "status": "in progress",
-       "description": "Notes on American domestic unrest, geopolitical tensions, and cultural soul-searching from the Cold War era through the 1980s.",
+       "description": "What the piece is about, in one sentence.",
        "tags": ["history", "cold-war", "culture"],
        "related_intake": ["Thinking Historically"],
        "related_captures": []
@@ -245,7 +245,7 @@ Execute the following improvements in order. After each task, verify that the si
 
 3. Update `index.html` homepage Output section to also fetch from `posts.json` instead of being hardcoded.
 
-4. On each individual output post page (e.g., `output/thinking-historically-01/index.html`), add a "Related" section at the bottom that links to related Intake items. For now this can be a simple manually-maintained list — the cross-linking system in Task 6 will formalize this.
+4. On each individual output post page (e.g., `output/example-piece/index.html`), add a "Related" section at the bottom that links to related Intake items. For now this can be a simple manually-maintained list — the cross-linking system in Task 6 will formalize this.
 
 **In `css/style.css`:**
 
@@ -341,7 +341,7 @@ This is the connective tissue between Output, Intake, and Captures.
    - "Abraham Lincoln's Lyceum Address" → `["history", "politics"]`
    - "2001: A Space Odyssey" → `["culture"]`
    - Berlin/Paris photos → `["berlin"]` or `["paris"]` based on location
-   - "Thinking Historically 01." post → `["history", "cold-war", "culture"]`
+   - "Example piece" post → `["history", "cold-war", "culture"]`
 
 3. **Render tags on cards/items.** On Intake cards (flip-card-back), render tags as small colored pills below the comment. On Output post list items, render tags inline after the status indicator. On Captures items, show tags in the lightbox caption area.
 

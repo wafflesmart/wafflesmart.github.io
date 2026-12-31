@@ -1,0 +1,23 @@
+{
+  "id": "b1bb2ff3dbd4",
+  "sourceFile": "austria-2026-93050039.jpg",
+  "sha256": "b1bb2ff3dbd421e7a5fc33f2c090ca0836c18018ac9023bd33ea5798135c46ef",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "People sitting on a wide meadow below a pointed mountain.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050039"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "c9097fda3655",
+  "sourceFile": "austria-2026-93040004.jpg",
+  "sha256": "c9097fda365504ee310f3e5ccfedca7bcc8dc1672b9b1b1b8166c40db9224e0d",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Vienna",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "vienna"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A curved United Nations office tower in Vienna above a fountain and a line of flags.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93040004"
+}

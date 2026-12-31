@@ -1,48 +1,268 @@
-/* Shared components used by js/site.js. Loads after style.css and uses its variables. */
+/* Lists and page types shared by several pages. Loads after style.css and uses its variables. */
 
-/* Status label: MKE.statusLabel(status) -> <span class="status status--draft"> */
+/* ---------- a contents list: name, dotted line, count (scripts/lib/html.mjs) ---------- */
+
+.contents { list-style: none; }
+
+.contents li {
+    position: relative;
+    padding: 1.05rem 0;
+    border-top: 1px solid var(--rule);
+}
+
+.contents li:last-child { border-bottom: 1px solid var(--rule); }
+
+.contents a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    text-decoration: none;
+}
+
+/* The whole row opens the link */
+.contents a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.contents a:focus-visible { outline: none; }
+.contents a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.contents-name {
+    font-size: var(--section);
+    font-weight: 450;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.contents a:hover .contents-name {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+.contents-dots {
+    flex: 1;
+    border-bottom: 1.5px dotted var(--accent);
+    opacity: 0.8;
+    transform: translateY(-0.3em);
+}
+
+.contents-count {
+    font-size: 1.25rem;
+    line-height: 1;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+
+.contents p {
+    margin: 0.3rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--soft);
+}
+
+.contents--small li { padding: 0.7rem 0; }
+.contents--small .contents-name { font-size: 1.25rem; }
+.contents--small .contents-count { font-size: 1.0625rem; }
+
+/* ---------- rows: a title and a quiet line, with a hairline under each ---------- */
+
+.rows,
+.entry-list,
+.series-parts,
+.tracks,
+.quotes { list-style: none; }
+
+.row,
+.entry-row {
+    padding: 0.95rem 0 1rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+.rows--ruled,
+.entry-list,
+.group > h2 + .rows { border-top: 1px solid var(--rule); }
+
+.row h2 {
+    font-size: var(--item);
+    font-weight: 500;
+    line-height: 1.28;
+}
+
+.row :is(h2, h3) { overflow-wrap: break-word; }
+.row :is(h2, h3) a { text-decoration: none; }
+.row :is(h2, h3) a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; }
+
+.row .meta { margin: 0.3rem 0 0; }
+
+.row-where {
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.row-year {
+    margin: 1.75rem 0 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.9375rem;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Output (scripts/lib/output.mjs) ---------- */
+
+.output-head .contents { margin-top: 1.75rem; }
+
+.group {
+    padding-top: 3.25rem;
+}
+
+.group-intro {
+    max-width: 30rem;
+    margin: 0.35rem 0 0;
+    font-size: 0.9375rem;
+    color: var(--soft);
+}
+
+.group > h2 + .rows,
+.group-intro + .rows { margin-top: 1.5rem; }
+
+.note {
+    margin-top: 1.5rem;
+    padding: 1.1rem 1.15rem 1.2rem;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+}
+
+.note p {
+    margin: 0.3rem 0 0;
+    font-size: 0.9375rem;
+    color: var(--soft);
+}
+
+.more summary,
+.more-links {
+    margin-top: 0.6rem;
+    font-size: 0.9375rem;
+}
+
+.more summary {
+    width: fit-content;
+    padding: 0.4rem 0;
+    list-style: none;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+.more summary::-webkit-details-marker { display: none; }
+.more summary:hover { text-decoration-color: currentColor; }
+.more[open] summary { color: var(--soft); }
+.more .row-year { margin-top: 1.1rem; }
+
+.more-links { margin-bottom: 0; }
+
+.more-links a {
+    display: inline-block;
+    padding: 0.4rem 0;
+}
+
+/* The contents stay on the left while the lists go by, the way the photo does on Home */
+@media (min-width: 60rem) {
+    .main.output {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        column-gap: 5rem;
+        align-items: start;
+    }
+
+    .output-head {
+        position: sticky;
+        top: 0;
+        grid-row: 1 / span 3;
+        padding-bottom: 2rem;
+    }
+
+    .output > :not(.output-head) { grid-column: 2; }
+}
+
+/* ---------- Projects (scripts/lib/projects.mjs) ---------- */
+
+.projects .rows {
+    max-width: 48rem;
+    margin-top: 2rem;
+}
+
+.row-text {
+    margin: 0.3rem 0 0;
+    color: var(--soft);
+}
+
+/* ---------- "Draft, unverified", for research nobody has checked yet ---------- */
+
+/* Sits right after a title. The build puts an en space before it (statusAfter in
+   scripts/lib/html.mjs): half an em on the same line, and nothing when the tag wraps. */
 .status {
     display: inline-block;
-    font-size: 0.65rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    line-height: 1.4;
-    padding: 0 0.35rem;
-    margin-left: 0.5rem;
-    border: 1px solid var(--border);
-    border-radius: 2px;
-    color: var(--text-muted);
-    vertical-align: middle;
+    padding: 0.15em 0.5em;
+    border: 1px solid var(--ink);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: var(--ink);
     white-space: nowrap;
 }
 
-.status--idea { border-style: dashed; }
-.status--draft { color: var(--text-muted); }
-.status--in-progress { color: var(--text-secondary); border-color: var(--text-muted); }
-.status--published { color: var(--text-secondary); border-color: var(--accent); }
-.status--reading,
-.status--queued,
-.status--want { color: var(--text-secondary); }
-.status--finished,
-.status--reference { color: var(--text-muted); }
+/* The same tag where a script adds it with no space before it */
+.status--spaced { margin-left: 0.5em; }
 
-/* Tag chips: MKE.tagChips(tags, tagsMap) */
+/* At the top of a page of unfinished research */
+.status-banner {
+    margin: 1.5rem 0;
+    padding: 0.8rem 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+
+.status-banner .status { margin-right: 0.35em; }
+
+/* ---------- where a piece stands, and tags (js/site.js) ---------- */
+
+.piece-status {
+    margin-left: 0.6rem;
+    font-size: var(--small);
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: var(--soft);
+    white-space: nowrap;
+}
+
+h1 .piece-status { font-size: 1.0625rem; }
+
 .tag-chips {
     display: inline-flex;
     flex-wrap: wrap;
-    gap: 0.25rem;
-    margin-left: 0.5rem;
+    gap: 0.25rem 0.9rem;
+    margin-left: 0.9rem;
     vertical-align: middle;
 }
 
 .tag-chip {
-    --tag-color: var(--text-muted);
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
-    font-size: 0.7rem;
+    gap: 0.35rem;
+    font-size: var(--small);
     line-height: 1.4;
-    color: var(--text-secondary);
+    color: var(--soft);
     text-decoration: none;
     white-space: nowrap;
     /* A taller tap area that takes no extra room */
@@ -55,139 +275,114 @@
     width: 0.45rem;
     height: 0.45rem;
     border-radius: 50%;
-    background: var(--tag-color);
+    background: var(--tag-color, var(--soft));
 }
 
-.tag-chip:hover,
-.tag-chip:focus-visible {
-    color: var(--text);
+.tag-chip:hover {
+    color: var(--ink);
     text-decoration: underline;
 }
 
-/* ---------- Page types: series, syllabi, annotations, essay and research (js/pages.js) ---------- */
+/* ---------- series, syllabi, annotations, essay and research (js/pages.js) ---------- */
+
+#page-content > :not(h1),
+.sources,
+.method-note,
+.series-nav--bottom { max-width: var(--measure); }
 
 .lede {
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 1.05rem;
-    line-height: 1.7;
-    max-width: 680px;
-    margin-bottom: 1.5rem;
+    max-width: 30rem;
+    margin: 1.1rem 0 0;
+    font-size: var(--item);
+    line-height: 1.4;
 }
 
 .lede p:last-child { margin-bottom: 0; }
 
-.empty-state {
-    margin: 1rem 0 2rem;
-}
+.entry-list { margin-top: 2rem; }
+
+.empty-state { margin: 2rem 0; }
+
+/* "Loading..." while the data arrives */
+[aria-busy] > .muted { margin-top: 2rem; }
 
 .entry-meta {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: baseline;
     gap: 0.25rem 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 0.9rem;
-    margin-bottom: 0.5rem;
+    margin: 0.9rem 0 0;
+    font-size: var(--small);
 }
 
 .entry-meta > :first-child { margin-left: 0; }
 
 .entry-meta-host,
-#entry-meta {
-    margin-bottom: 2rem;
-}
+#entry-meta { margin-bottom: 2.25rem; }
 
 .draft-note {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 0.85rem;
-    font-style: italic;
-    color: var(--text-muted);
-    margin-bottom: 1.5rem;
+    margin: 0.25rem 0 0;
+    font-size: var(--small);
+    color: var(--soft);
 }
 
+/* A heading inside a page: parts, weeks, sources, a shelf in the list */
 .page-section-title {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 0.85rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--text-secondary);
-    margin: 2.5rem 0 1rem;
+    margin: 2.75rem 0 0.9rem;
+    font-size: 1.5rem;
 }
 
 h3.page-section-title {
-    font-size: 0.75rem;
-    margin: 1.25rem 0 0.5rem;
+    margin: 1.25rem 0 0.4rem;
+    font-size: 1.0625rem;
+    color: var(--soft);
 }
 
-.back-link {
-    margin-top: 3rem;
-    font-size: 0.9rem;
+.back-link { margin-top: 2.5rem; }
+
+.back-link a {
+    display: inline-block;
+    padding: 0.5rem 0;
 }
 
-/* Lists of series, syllabi, annotations */
-.entry-list,
-.series-parts,
-.tracks,
-.quotes {
-    list-style: none;
-    padding: 0;
-    max-width: 680px;
+.entry-row-title {
+    font-size: var(--item);
+    font-weight: 500;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
 }
 
-.entry-row {
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--border);
-}
-
-.entry-row:first-child { padding-top: 0; }
-
-.entry-row-title a,
-.series-part-body .entry-row-title a {
-    text-decoration: none;
-}
-
+.entry-row-title a { text-decoration: none; }
 .entry-row-title a:hover { text-decoration: underline; }
+.entry-row-title .unwritten { color: var(--soft); }
 
-.entry-row-summary {
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 0.95rem;
-    margin: 0.2rem 0 0;
-}
+.entry-row-summary { margin: 0.3rem 0 0; }
 
 .entry-row-detail {
-    font-size: 0.8rem;
-    margin: 0.15rem 0 0;
+    margin: 0.3rem 0 0;
+    font-size: var(--small);
 }
 
-/* Series parts */
+.series-parts,
+.tracks,
+.quotes { border-top: 1px solid var(--rule); }
+
 .series-part {
     display: grid;
-    grid-template-columns: 4rem 1fr;
-    gap: 0.75rem;
-    padding: 0.6rem 0;
-    border-bottom: 1px solid var(--border);
+    grid-template-columns: 3.5rem 1fr;
+    align-items: baseline;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--rule);
 }
 
-.series-part-number {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 0.8rem;
-    padding-top: 0.15rem;
-}
+.series-part-number { font-size: var(--small); }
 
-.method-note {
-    max-width: 680px;
-    font-size: 0.95rem;
-    color: var(--text-secondary);
-}
+.method-note { color: var(--soft); }
 
-.method-note p { color: var(--text-secondary); }
-
-/* Syllabus weeks */
 .week {
-    max-width: 680px;
     padding: 1.5rem 0;
-    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--rule);
 }
 
 .week-title {
@@ -195,53 +390,37 @@ h3.page-section-title {
     flex-wrap: wrap;
     gap: 0 0.75rem;
     align-items: baseline;
-    font-size: 1.1rem;
     margin-bottom: 0.5rem;
+    font-size: 1.5rem;
 }
 
 .week-number {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 0.8rem;
+    font-size: var(--small);
     font-weight: 400;
+    letter-spacing: 0;
 }
 
 .readings,
-.questions {
-    padding-left: 1.25rem;
-}
+.questions { padding-left: 1.25rem; }
 
 .readings li,
-.questions li {
-    margin-bottom: 0.4rem;
-}
+.questions li { margin-bottom: 0.4rem; }
 
 .intake-mark {
-    display: inline-block;
-    margin-left: 0.5rem;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 0.7rem;
-    letter-spacing: 0.03em;
-    color: var(--text-muted);
-    text-decoration: none;
+    margin-left: 0.6rem;
+    font-size: var(--small);
+    color: var(--soft);
     white-space: nowrap;
 }
 
-.intake-mark:hover { color: var(--text); text-decoration: underline; }
-
-/* Annotations */
-.source-line {
-    font-size: 0.9rem;
-}
-
-.source-listen {
-    margin-left: 0.75rem;
-}
-
+.source-line { margin-top: 1rem; font-size: 0.9375rem; }
+.source-listen { margin-left: 0.75rem; }
 .source-line > :first-child { margin-left: 0; }
 
-.track {
-    padding: 0.9rem 0;
-    border-bottom: 1px solid var(--border);
+.track,
+.quote {
+    padding: 0.95rem 0 1rem;
+    border-bottom: 1px solid var(--rule);
 }
 
 .track-head {
@@ -252,87 +431,56 @@ h3.page-section-title {
 }
 
 .track-number {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 0.8rem;
+    font-size: var(--small);
     font-variant-numeric: tabular-nums;
 }
 
-.track-title { font-weight: 600; }
+.track-title { font-weight: 500; }
 
 .track-artist {
     grid-column: 2;
-    font-size: 0.85rem;
+    font-size: var(--small);
 }
 
-.track-note {
-    margin: 0.4rem 0 0 2.25rem;
-}
+.track-note { margin: 0.4rem 0 0 2.25rem; }
 
 .track-note p:last-child,
 .quote-note p:last-child { margin-bottom: 0; }
 
-.quote {
-    padding: 1rem 0;
-    border-bottom: 1px solid var(--border);
-}
-
 .quote blockquote {
-    border-left: 2px solid var(--border);
     padding-left: 1rem;
-    font-style: italic;
+    border-left: 1px solid var(--accent);
 }
-
-.quote blockquote p { color: var(--text); }
 
 .quote-cite {
-    font-size: 0.85rem;
     margin: 0 0 0.5rem 1rem;
+    font-size: var(--small);
 }
 
 .quote-note { margin-left: 1rem; }
 
 /* Research parts: series navigation and sources */
-.series-nav-where {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 0.85rem;
-    margin-bottom: 0.5rem;
-}
+.series-nav-where { font-size: var(--small); }
+.series-nav--top { margin-top: 2rem; }
+.series-nav--top + h1 { margin-top: 0.75rem; }
 
 .series-nav--bottom {
-    max-width: 680px;
     margin-top: 3rem;
     padding-top: 1rem;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--rule);
 }
 
 .series-nav-links {
     display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 0.9rem;
-}
-
-.series-nav-next { text-align: left; }
-
-@media (min-width: 600px) {
-    .series-nav-links {
-        flex-direction: row;
-        justify-content: space-between;
-        gap: 1.5rem;
-    }
-
-    .series-nav-next { text-align: right; margin-left: auto; }
-}
-
-.sources,
-.entry .method-note {
-    max-width: 680px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    font-size: 0.9375rem;
 }
 
 .source-list {
     padding-left: 1.5rem;
-    font-size: 0.9rem;
+    font-size: 0.9375rem;
 }
 
 .source-list li {
@@ -340,188 +488,123 @@ h3.page-section-title {
     overflow-wrap: anywhere;
 }
 
-.track-note,
-.quote-note,
-.quote blockquote {
-    font-family: 'Source Serif 4', Georgia, serif;
-}
-
-.series-part .unwritten { color: var(--text-secondary); }
-
-/* ---------- Output, its pages and the foot they share (scripts/lib/output.mjs) ---------- */
-
-/* A page's own title, in the same voice as the sentence on the home page */
-.page-title,
-article > h1,
-#page-content > h1 {
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 2.25rem;
-    font-weight: 400;
-    line-height: 1.2;
-    margin-bottom: 1rem;
-    text-wrap: balance;
-}
-
-/* A list page keeps its small label, as Captures and About do */
-#page-content > h1.list-title {
-    font-family: inherit;
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin-bottom: 1.5rem;
-}
-
-/* Reading text, the size of the About page */
-.main > article {
-    max-width: 36rem;
-    font-size: 1.1rem;
-    line-height: 1.7;
-}
-
-.main > article .post-date,
-.entry-meta {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-}
-
-.main--wide { max-width: 1280px; }
-
-.output-page {
-    display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
-    gap: 4rem;
-    align-items: start;
-}
-
-/* The series start level with the first piece */
-.output-more { padding-top: 3.9rem; }
-.output-more .page-section-title { margin-top: 0; }
-
-.pieces {
-    list-style: none;
-    display: grid;
-    gap: 2.25rem;
-}
-
-.piece h2,
-.piece h3 {
-    margin: 0;
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 1.75rem;
-    font-weight: 400;
-    line-height: 1.2;
-    text-wrap: balance;
-}
-
-.piece h3,
-.entry-row-title {
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 1.25rem;
-    font-weight: 600;
-    line-height: 1.35;
-}
-
-.piece a { text-decoration: none; }
-.piece a:hover { text-decoration: underline; }
-
-.piece-summary {
-    max-width: 34rem;
-    margin: 0.4rem 0 0;
-    font-family: 'Source Serif 4', Georgia, serif;
-}
-
-.piece-detail {
-    margin: 0.4rem 0 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 0.85rem;
-    line-height: 1.6;
-    color: var(--text-secondary);
-}
-
-.piece-detail .tag-chips { margin-left: 0.75rem; gap: 0.25rem 0.6rem; }
-.piece-detail .tag-chip { font-size: inherit; }
-
-.output-also { margin-top: 2.5rem; }
-.output-also a { color: inherit; }
-
-/* Lists of series, syllabi and playlist notes: no ruled rows, like the home page */
-.entry-row,
-.entry-row:first-child {
-    padding: 0 0 1.75rem;
-    border-bottom: 0;
-}
-
-.entry-row .status,
-.series-part .status { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-weight: 400; }
+/* ---------- the foot of pages under Output (scripts/lib/output.mjs) ---------- */
 
 /* The pieces on either side, at the end of a piece */
 .piece-nav {
-    max-width: 36rem;
-    margin-top: 4rem;
-    font-size: 0.95rem;
+    max-width: var(--measure);
+    margin-top: 3.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
 }
 
-.piece-nav p { margin: 0 0 0.35rem; }
-.piece-nav .piece-detail { margin-bottom: 1.25rem; }
+.piece-nav p { margin: 0; }
+.piece-nav .meta { margin-bottom: 0.75rem; }
+
+.piece-nav a:not(.tag-chip) {
+    display: inline-block;
+    padding: 0.35rem 0;
+}
 
 .piece-nav-label {
     display: inline-block;
     min-width: 3.5rem;
-    font-size: 0.85rem;
-    color: var(--text-secondary);
+    font-size: var(--small);
+    color: var(--soft);
 }
 
-/* One photo from Captures closes the page. It runs to the edges of the column, uncropped. */
-.closing-photo {
-    max-width: 1000px;
-    margin: 5rem -2rem 0;
-}
+/* One photo from Captures closes the page, uncropped. On a phone it runs to the edges. */
+.closing-photo { margin: 3.25rem calc(-1 * var(--edge)) 0; }
 
 .closing-photo img {
     display: block;
     width: 100%;
     height: auto;
-    background: var(--surface);
 }
 
 .closing-photo figcaption {
-    padding: 0.6rem 2rem 0;
-    font-size: 0.85rem;
-    color: var(--text-secondary);
+    padding: 0.6rem var(--edge) 0;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--soft);
 }
 
-@media (max-width: 1000px) {
-    .page-title,
-    article > h1,
-    #page-content > h1 { font-size: 1.75rem; }
+.not-found-links { margin-top: 1.1rem; }
 
-    .output-page {
-        grid-template-columns: 1fr;
-        gap: 3.5rem;
-    }
-
-    .output-more { padding-top: 0; }
+.not-found-links a {
+    display: inline-block;
+    padding: 0.5rem 0;
 }
 
-@media (max-width: 768px) {
-    .piece h2 { font-size: 1.5rem; }
-
+@media (max-width: 47.99rem) {
     /* Tags get a line of their own */
-    .piece-detail .tag-chips {
+    .meta .tag-chips {
         display: flex;
-        margin: 0.2rem 0 0;
+        margin: 0.4rem 0 0;
+    }
+}
+
+@media (min-width: 60rem) {
+    .closing-photo {
+        max-width: 60rem;
+        margin-right: 0;
+        margin-left: 0;
     }
 
-    .closing-photo { margin: 4rem -1.5rem 0; }
-    .closing-photo figcaption { padding: 0.5rem 1.5rem 0; }
+    .closing-photo figcaption { padding-left: 0; }
+}
 
-    /* Room for a thumb, without moving anything */
-    .piece h2 a,
-    .piece h3 a,
-    .piece-nav a:not(.tag-chip),
-    .output-also a {
-        display: inline-block;
-        padding: 0.5rem 0;
-        margin: -0.5rem 0;
+.projects-lede {
+    max-width: 34rem;
+    margin: 0 0 2rem;
+}
+
+.latest { margin: 0 0 2.5rem; }
+.latest h3 { margin: 0.4rem 0 0; font-size: 1.5rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; }
+.latest .meta { margin: 0.5rem 0 0; }
+.about-text h1 { margin-bottom: 1.5rem; }
+
+.about-links { display: flex; gap: 0.5rem; list-style: none; margin: 2rem 0 0 -0.625rem; padding: 0; }
+.about-links a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--ink); text-decoration: none; }
+.about-links a:hover { color: var(--accent); }
+
+.print-button { margin-bottom: 1.5rem; }
+
+/* ---------- on paper, or saved as a PDF ---------- */
+
+@media print {
+    :root {
+        --paper: #fff;
+        --ink: #000;
+        --soft: #444;
+        --rule: #ccc;
+        --edge: 0px;
+        --title: 24pt;
+        --section: 15pt;
+    }
+
+    .bar,
+    .skip-link,
+    .print-button,
+    .closing-photo,
+    .piece-nav,
+    .series-nav,
+    .back-link,
+    .credit { display: none; }
+
+    body { font-size: 11pt; }
+    h1 { margin-top: 0; }
+    h1, h2, h3 { break-after: avoid; }
+    li, blockquote, figure, .week { break-inside: avoid; }
+
+    /* Folded lists open up */
+    details::details-content { content-visibility: visible; height: auto; }
+
+    /* A paper link needs its address */
+    .source-list a[href^="http"]::after,
+    .readings a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        color: var(--soft);
+        overflow-wrap: anywhere;
     }
 }

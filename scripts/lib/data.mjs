@@ -22,6 +22,8 @@ export const SCHEMAS = {
   series: 'series.schema.json',
   syllabi: 'syllabus.schema.json',
   annotations: 'annotation.schema.json',
+  elsewhere: 'elsewhere.schema.json',
+  projects: 'projects.schema.json',
 };
 
 export function readJSON(root, relPath) {
@@ -53,4 +55,27 @@ export function fileForUrl(root, url) {
   if (!existsSync(full)) return null;
   if (statSync(full).isDirectory()) return existsSync(join(full, 'index.html')) ? join(full, 'index.html') : null;
   return full;
+}
+
+/** The projects that show anywhere, in the order of data/projects.json. */
+export function shownProjects(data) {
+  return (data.projects || []).filter((project) => project.show);
+}
+
+/** The menu: "nav" from data/site.json, then Projects when at least one project shows. */
+export function menuItems(data) {
+  // "nav" gives the order. Projects is listed there and drops out while no project shows.
+  const nav = data.site.nav || [];
+  const shown = shownProjects(data).length > 0;
+  const listed = nav.some((item) => item.path === '/projects/');
+  return [
+    ...nav.filter((item) => item.path !== '/projects/' || shown),
+    ...(shown && !listed ? [{ label: 'Projects', path: '/projects/' }] : []),
+  ];
+}
+
+/** The entries that go in feed.xml: writing with a page and a date. */
+export function feedEntries(site, entries) {
+  const types = site.types || {};
+  return entries.filter((e) => types[e.type]?.feed && e.url && e.date);
 }

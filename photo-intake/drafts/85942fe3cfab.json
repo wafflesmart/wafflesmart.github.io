@@ -1,0 +1,22 @@
+{
+  "id": "85942fe3cfab",
+  "sourceFile": "berlin-2025-img-0603.jpg",
+  "sha256": "85942fe3cfab5dcd6b3cf0a5217d7326a50a77d9bb5cfac5539dd1eabc72a2e1",
+  "status": "published",
+  "date": "2025-11-11",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "11.25",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Berlin",
+  "section": "11.25 | BER-PAR",
+  "caption": "",
+  "tags": [
+    "berlin"
+  ],
+  "camera": "NIKON CORPORATION NIKON D5100",
+  "alt": "Yellow trains on a wide fan of railway tracks under a grey sky.",
+  "slug": "berlin-2025-img-0603"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "3a76c08cc48f",
+  "sourceFile": "austria-2026-93050035.jpg",
+  "sha256": "3a76c08cc48f39d788bbb5c3ff81e9031f0cc05ce7595decc9eabe4fab67176d",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A white EFA banner strung across a village road between a lamp and a tree.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050035"
+}

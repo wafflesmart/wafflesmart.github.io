@@ -1,0 +1,23 @@
+{
+  "id": "cdaa9905a96d",
+  "sourceFile": "austria-2026-93050021.jpg",
+  "sha256": "cdaa9905a96d0783e34eecc58208255d2f7d12efd37e7db93d008d276a40871b",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "Morning mist lying across a valley, with mountains showing above it.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050021"
+}

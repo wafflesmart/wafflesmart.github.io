@@ -1,14 +1,14 @@
-// The home page body: one photo, the site's one-line description with its words linked
-// to the sections, and the newest item from Output, Research and Intake. Stamped into
-// index.html by scripts/build.mjs.
+// The home page body: one tall photo, the name, the contents list (which is the menu),
+// and a closing photo. Stamped into index.html by scripts/build.mjs.
 //
-// Choices live in data/site.json: "home" picks the photo and the linked words,
-// "research" says where research lives (a page here, or a link to another site).
+// Choices live in data/site.json: "nav" gives the rows and the line under each one (without
+// one, Captures says where its photos are from), and "home" picks the two photos. The Projects
+// row comes from data/projects.json (projects.mjs).
 
-import { MKE } from './data.mjs';
-import { attr, text } from './html.mjs';
-
-const WRITING = new Set(['essay', 'comment', 'annotation', 'syllabus']);
+import { MKE, menuItems } from './data.mjs';
+import { attr, contentsRow, text } from './html.mjs';
+import { closingPhoto, closingPhotoLines, creditLine, dailyScript, outputCount, photoAlt } from './output.mjs';
+import { projectsRow } from './projects.mjs';
 
 /** The capture named in site.home.photo, else the newest landscape capture, else null. */
 export function homePhoto(site, entries) {
@@ -17,126 +17,51 @@ export function homePhoto(site, entries) {
   return chosen || captures.find((e) => e.width > e.height) || captures[0] || null;
 }
 
-/** Something being read now, else the newest dated item, else the first in the file. */
-export function homeIntake(data) {
-  const items = data.intake || [];
-  const reading = items.find((i) => MKE.normalizeStatus(i.status) === 'reading');
-  const dated = items.filter((i) => MKE.toISODate(i.date))
-    .sort((a, b) => MKE.toISODate(b.date).localeCompare(MKE.toISODate(a.date)));
-  return reading || dated[0] || items[0] || null;
+/** How much each section holds, by its path in the menu. A section with no count gets none. */
+export function sectionCounts(data) {
+  return {
+    '/output/': outputCount(data),
+    '/captures/': MKE.publishedPhotos(data.photos).length,
+    '/intake/': (data.intake || []).length,
+  };
 }
 
 export function homeLines(data) {
-  const site = data.site;
-  const entries = MKE.normalizeAll(data); // newest first
-  // Pieces from the same month keep the order of posts.json, where new ones go on top.
-  const place = new Map((data.posts || []).map((post, i) => [post.slug, i]));
-  const readable = entries.filter((e) => e.url && e.date && e.status !== 'idea').sort((a, b) =>
-    b.date.localeCompare(a.date) || (place.get(a.slug) ?? -1) - (place.get(b.slug) ?? -1));
-  const items = [
-    entryItem(site, readable.find((e) => WRITING.has(e.type))),
-    researchItem(site, readable.find((e) => e.type === 'research')),
-    intakeItem(homeIntake(data)),
-  ];
+  const { site } = data;
+  const counts = sectionCounts(data);
+  const rows = menuItems(data).flatMap((item) => contentsRow({
+    label: item.label,
+    href: item.path,
+    count: counts[item.path],
+    detail: item.text, // one plain line under a name, only if "nav" gives one
+    ...(item.path === '/projects/' ? { count: projectsRow(data).count } : {}),
+  }));
   return [
     '<!-- mke:home -->',
-    ...photoLines(site, homePhoto(site, entries)),
+    ...photoLines(data, homePhoto(site, MKE.normalizeAll(data))),
     '<div class="home-text">',
-    `    <h1 class="statement">${linkedDescription(site)}</h1>`,
-    '    <div class="home-recent">',
-    ...items.flat().map((line) => '        ' + line),
-    ...underConstructionLines(site).map((line) => '        ' + line),
-    '    </div>',
+    `    <h1>${text(site.title)}</h1>`,
+    ...(site.description ? [`    <p class="home-line">${text(site.description)}</p>`] : []),
+    '    <nav id="contents" aria-label="Contents">',
+    '        <ol class="contents">',
+    ...rows.map((line) => '            ' + line),
+    '        </ol>',
+    '    </nav>',
+    ...closingPhotoLines(closingPhoto(data, '/')).map((line) => '    ' + line),
+    '    ' + creditLine(data),
+    ...dailyScript(site).map((line) => '    ' + line),
     '</div>',
     '<!-- /mke:home -->',
   ];
 }
 
-/** The description, with each word in site.home.links turned into a link to its section. */
-export function linkedDescription(site) {
-  const description = site.description || site.title;
-  const links = site.home?.links || {};
-  const words = Object.keys(links).filter((word) => description.includes(word));
-  if (!words.length) return text(description);
-  const pattern = new RegExp(`(${words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`);
-  return description.split(pattern)
-    .map((part) => (words.includes(part) ? `<a href="${attr(sectionUrl(site, links[part]))}">${text(part)}</a>` : text(part)))
-    .join('');
-}
-
-/** "Under construction: A, b and c." Links the ones that already have a page. */
-export function underConstructionLines(site) {
-  const names = (site.underConstruction || []).map(({ label, path }) =>
-    (path ? `<a href="${attr(path)}">${text(label)}</a>` : text(label)));
-  if (!names.length) return [];
-  const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
-  return [`<p class="home-detail">Under construction: ${list}.</p>`];
-}
-
-/** Research can live on another site; every other section is a page here. */
-function sectionUrl(site, path) {
-  return site.research?.link && path === site.research.path ? site.research.link : path;
-}
-
-function photoLines(site, photo) {
+function photoLines(data, photo) {
   if (!photo) return [];
-  const chosen = photo.slug === site.home?.photo;
-  const alt = (chosen && site.home.photoAlt) || photo.summary;
-  const ratio = photo.width && photo.height ? ` style="--ratio: ${(photo.width / photo.height).toFixed(4)}"` : '';
   return [
-    `<figure class="home-photo"${ratio}>`,
-    `    <a href="${attr(photo.url)}"><img src="${attr(photo.display)}" alt="${attr(alt)}" width="${photo.width}" height="${photo.height}" fetchpriority="high"></a>`,
+    '<figure class="home-photo">',
+    `    <a href="${attr(photo.url)}"><img src="${attr(photo.display)}" alt="${attr(photoAlt(data, photo))}" width="${photo.width}" height="${photo.height}" fetchpriority="high"></a>`,
     `    <figcaption>${text(photo.summary)}</figcaption>`,
     '</figure>',
   ];
 }
 
-/** "Essay, draft, Jan 2026" */
-function entryItem(site, entry) {
-  if (!entry) return [];
-  const status = entry.status !== 'published' ? MKE.statusText(entry.status).toLowerCase() : '';
-  return item({
-    title: entry.title,
-    href: entry.url,
-    summary: entry.summary,
-    detail: [site.types?.[entry.type]?.label || capitalize(entry.type), status, MKE.formatDate(entry.date)].filter(Boolean).join(', '),
-  });
-}
-
-function researchItem(site, entry) {
-  const { research } = site;
-  if (!research?.link) return entryItem(site, entry);
-  const host = new URL(research.link).hostname;
-  return item({ title: research.linkText || research.label, href: research.link, detail: `${research.label}, on ${host}` });
-}
-
-/** "Book by Robert Dallek", with "reading now" when it is. */
-function intakeItem(found) {
-  if (!found) return [];
-  const kind = capitalize(found.type || 'intake') + (found.creator ? ` by ${found.creator}` : '');
-  const reading = MKE.normalizeStatus(found.status) === 'reading';
-  return item({
-    title: found.title,
-    href: '/intake/#' + encodeURIComponent(found.slug || MKE.slugify(found.title)),
-    summary: found.comment,
-    detail: reading ? `${kind}, reading now` : kind,
-    cover: MKE.photoUrl('/intake/covers/', found.cover),
-  });
-}
-
-function item({ title, href, summary, detail, cover }) {
-  return [
-    `<article class="home-item${cover ? ' home-item--cover' : ''}">`,
-    '    <div>',
-    `        <h2><a href="${attr(href)}">${text(title)}</a></h2>`,
-    summary ? `        <p class="home-summary">${text(summary)}</p>` : null,
-    `        <p class="home-detail">${text(detail)}</p>`,
-    '    </div>',
-    cover ? `    <img src="${attr(cover)}" alt="" loading="lazy">` : null,
-    '</article>',
-  ].filter((line) => line !== null);
-}
-
-function capitalize(word) {
-  return word.charAt(0).toUpperCase() + word.slice(1);
-}

@@ -1,0 +1,23 @@
+{
+  "id": "c0db0f414a30",
+  "sourceFile": "austria-2026-93050015.jpg",
+  "sha256": "c0db0f414a302f5abd1b425710650086fb699639aac3ec3d5b22c204f711b22f",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "Clouds low over a mountain valley, with sunlight on the far peaks.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050015"
+}

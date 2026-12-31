@@ -26,7 +26,7 @@ All photos on the site are by MKE and are licensed [CC BY-NC 4.0](https://creati
 
 3. **Approve, then publish.** Edit the sidecar. An assistant can fill `location`, `section`, `caption`, and `tags` from the private file (on your machine) and from the pictures. Set `"status": "approved"` and run the intake command again.
 
-   Approved photos are written to `photos/thumbs/` (longest edge 600px) and `photos/display/` (longest edge 2000px). EXIF, GPS, camera, ICC, and XMP are removed. The catalog entry becomes `"status": "published"`. Leave a caption blank to show `Place, Month Year` in the viewer. A caption you write is added after that line.
+   Approved photos are written to `photos/thumbs/` (longest edge 600px) and `photos/display/` (longest edge 2000px). EXIF, GPS, camera, ICC, and XMP are removed. Captures also get a copy in `photos/full/` at the original's size and quality, with the metadata removed and only the color profile kept; the viewer opens that one. The catalog entry becomes `"status": "published"`. Leave a caption blank to show `Place, Month Year` in the viewer. A caption you write is added after that line.
 
    The script will not publish a photo whose place is still `Unknown place`. It also refuses to write a public file that contains a coordinate field or a coordinate pair.
 
@@ -43,7 +43,7 @@ Differences from Captures:
 
 - These photos are taken at home, so the script does not keep their GPS at all, not even in the private folder. It does not suggest a place or a series.
 - Bookshelf drafts get the `bookshelf` tag. Write a caption if you want one, for example which shelf it is.
-- Cover drafts have `title`, `creator`, `type` (`book` by default), and `intakeStatus` (`finished`, `reading`, or `want`). A cover will not publish without a title. The file is named after the title. An existing cover is never overwritten; a second copy gets `-2` on the end.
+- Cover drafts have `title`, `creator`, and `type` (`book` by default). A cover will not publish without a title. The file is named after the title. An existing cover is never overwritten; a second copy gets `-2` on the end.
 - Cover drafts never show up in `intake/intake.json`. The entry is added only when the cover is published. The caption becomes the entry's `comment`.
 
 Drafts live in `photo-intake/bookshelf/drafts/` and `photo-intake/covers/drafts/`. The `originals/` and `private/` folders next to them are gitignored like the Captures ones.

@@ -30,12 +30,8 @@
     idea: 'Idea',
     draft: 'Draft',
     'in-progress': 'In progress',
-    published: 'Published',
-    finished: 'Finished',
-    reading: 'Reading',
-    reference: 'Reference',
-    queued: 'Queued',
-    want: 'Want'
+    'draft-unverified': 'Draft, unverified',
+    published: 'Published'
   };
 
   // ---------- text and dates ----------
@@ -119,13 +115,15 @@
   }
 
   /**
-   * <span class="status status--draft">Draft</span>, or null when there is no status.
+   * <span class="piece-status piece-status--draft">Draft</span>, or null when there is no status.
+   * Unfinished research gets the outlined tag instead (.status in css/components.css).
    * className replaces the default classes, e.g. 'post-status draft' for the older look.
    */
   function statusLabel(status, className) {
     var key = normalizeStatus(status);
     if (!key) return null;
-    return el('span', { class: className || 'status status--' + key, text: statusText(key) });
+    var classes = key === 'draft-unverified' ? 'status status--spaced' : 'piece-status piece-status--' + key;
+    return el('span', { class: className || classes, text: statusText(key) });
   }
 
   /** Link to one tag on the tags page. */
@@ -281,11 +279,62 @@
     return [photo.location, date ? formatDate(date.slice(0, 7)) : null].filter(Boolean).join(', ');
   }
 
+  /** Published photos with everything the Captures pages need to show them. */
+  function shownPhotos(photos) {
+    return publishedPhotos(photos).filter(function (photo) {
+      return photo.display && photo.width && photo.height;
+    });
+  }
+
+  /** The trip a photo belongs to: its "section", or '' when it has none. */
+  function tripSection(photo) {
+    var section = photo.section || '';
+    return section === 'unsorted' || section === 'undated' ? '' : section;
+  }
+
+  /**
+   * { section: folder name } for every trip: "03.26 | TYO" is "tyo". When two trips would share
+   * a name, the one that comes first in the catalog keeps it and the later one gets its year
+   * ("tyo-2027"), then its month ("tyo-2027-05"). New photos go at the end of the catalog, so
+   * adding a trip, even an old one, never moves a page that is already there.
+   */
+  function tripSlugs(photos) {
+    var used = { photos: true, 'other-photos': true }; // captures/photos/ holds the catalog
+    var slugs = { '': 'other-photos' };
+    (photos || []).forEach(function (photo) {
+      var section = tripSection(photo || {});
+      if (slugs[section]) return;
+      var code = /^\s*(\d{2})\.(\d{2})\s*\|\s*(.*)$/.exec(section);
+      var name = slugify(code ? code[3] : section) || 'trip';
+      var tries = code ? [name, name + '-20' + code[2], name + '-20' + code[2] + '-' + code[1]] : [name];
+      var slug = tries.filter(function (s) { return !used[s]; })[0];
+      for (var n = 2; !slug; n++) {
+        if (!used[tries[tries.length - 1] + '-' + n]) slug = tries[tries.length - 1] + '-' + n;
+      }
+      used[slug] = true;
+      slugs[section] = slug;
+    });
+    return slugs;
+  }
+
+  /** Where a photo shows: on /captures/ while there is one trip, on its own trip's page after that. */
+  function captureUrls(photos, site) {
+    var base = typePath(site, 'capture', '/captures/');
+    var shown = shownPhotos(photos);
+    var slugs = tripSlugs(photos);
+    var several = shown.some(function (photo) { return tripSection(photo) !== tripSection(shown[0]); });
+    return function (photo) {
+      if (!several || shown.indexOf(photo) < 0) return base;
+      return base + slugs[tripSection(photo)] + '/#' + encodeURIComponent(photo.id || slugify(photo.file));
+    };
+  }
+
   /**
    * Captures (captures/photos/photos.json). Paths in thumb and display are relative to
    * /photos/. Photos are numbered oldest first, the same way the captures page does.
    */
   function captureEntries(photos, site) {
+    var urlFor = captureUrls(photos, site);
     var sorted = publishedPhotos(photos)
       .map(function (photo, index) { return { photo: photo, index: index }; })
       .sort(function (a, b) { return compareText(a.photo.date, b.photo.date) || a.index - b.index; });
@@ -298,7 +347,7 @@
         slug: photo.id || slugify(photo.file),
         title: 'Capture #' + number,
         date: toISODate(photo.date),
-        url: typePath(site, 'capture', '/captures/'),
+        url: urlFor(photo),
         tags: photo.tags,
         status: photo.status || 'published',
         summary: photo.caption || placeDate(photo) || photo.section || '',
@@ -349,10 +398,8 @@
       kind: item.type,
       slug: slug,
       title: item.title,
-      date: toISODate(item.date),
       url: typePath(site, 'intake', '/intake/') + '#' + encodeURIComponent(slug), // opens that item
       tags: item.tags,
-      status: item.status,
       summary: item.comment || (item.type ? item.type + creator : ''),
       thumb: photoUrl('/intake/covers/', item.cover)
     });
@@ -417,6 +464,9 @@
     tagChips: tagChips,
     photoUrl: photoUrl,
     publishedPhotos: publishedPhotos,
+    shownPhotos: shownPhotos,
+    tripSection: tripSection,
+    tripSlugs: tripSlugs,
     placeDate: placeDate,
     fetchJSON: fetchJSON,
     loadData: loadData,

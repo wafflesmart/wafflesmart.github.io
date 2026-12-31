@@ -1,11 +1,26 @@
 /*
- * The photo viewer on the Captures page: one photo at a time, as large as the window allows.
+ * The photo viewer on the Captures pages: one photo at a time, as large as the window allows.
  * Swipe, arrow keys or the buttons move within the same trip. Each photo has its own address
- * (/captures/#file-00006-jpeg), and the browser's Back button closes the viewer.
+ * (#file-00006-jpeg), and the browser's Back button closes the viewer.
  * Without this script the photos still show, and each one links to its large copy.
+ * On the list of trips it only sends an older photo address, /captures/#file-00006-jpeg, to the
+ * page of that photo's trip.
  */
 (function () {
   'use strict';
+
+  if (document.querySelector('.trip-list')) {
+    forward(decodeURIComponent(location.hash.slice(1)));
+    return;
+  }
+
+  function forward(id) {
+    if (!id) return;
+    window.MKE.loadAll().then(function (entries) {
+      var photo = entries.filter(function (e) { return e.type === 'capture' && e.slug === id; })[0];
+      if (photo && photo.url.indexOf('#') > 0) location.replace(photo.url);
+    });
+  }
 
   var el = window.MKE.el;
   if (!window.HTMLDialogElement) return;
@@ -29,6 +44,7 @@
   var links = [];    // that trip's photo links, in page order
   var index = 0;
   var trackWidth = 0;
+  var sharpenTimer = 0;
 
   function photoFromAddress() {
     var id = decodeURIComponent(location.hash.slice(1));
@@ -44,7 +60,7 @@
       alt: small.alt,
       width: width,
       height: height,
-      style: '--ratio: ' + width / height + '; --own-width: ' + width + 'px'
+      style: '--ratio: ' + width / height + '; --own-width: ' + (Number(link.dataset.fullWidth) || width) + 'px'
     });
     return el('div', { class: 'viewer-slide' }, large);
   }
@@ -59,9 +75,34 @@
     large.src = link.href;
   }
 
+  /** Once a photo has stayed on screen a moment, swaps in the full-quality file. */
+  function sharpen(i) {
+    clearTimeout(sharpenTimer);
+    var link = links[i];
+    var large = track.children[i].firstChild;
+    // Only one full-size photo at a time: a phone can run out of memory holding several.
+    track.querySelectorAll('[data-full]').forEach(function (other) {
+      if (other === large) return;
+      delete other.dataset.full;
+      other.src = links[[].indexOf.call(track.children, other.parentNode)].href;
+    });
+    var saving = navigator.connection && navigator.connection.saveData;
+    if (!link.dataset.full || large.dataset.full || saving) return;
+    sharpenTimer = setTimeout(function () {
+      var full = new Image();
+      full.src = link.dataset.full;
+      full.decode().then(function () {
+        if (i !== index || !viewer.open) return;
+        large.dataset.full = 'true';
+        large.src = full.src;
+      }, function () {}); // the copy already on screen stays
+    }, 400);
+  }
+
   function show(i) {
     index = i;
     [i, i + 1, i - 1].forEach(load);
+    sharpen(i);
     Array.prototype.forEach.call(track.children, function (node, n) {
       node.setAttribute('aria-hidden', String(n !== i));
     });
@@ -102,6 +143,7 @@
   /** Puts the page back at the photo that was last on screen. */
   function hide() {
     if (!viewer.open) return;
+    clearTimeout(sharpenTimer);
     var link = links[index];
     document.documentElement.classList.remove('viewer-open');
     viewer.close();
@@ -110,17 +152,18 @@
     // Safari is still finishing the step back here. Switching this on too early makes it
     // return to the photo that was first opened, instead of the last one on screen.
     setTimeout(function () {
-      if (!viewer.open) history.scrollRestoration = 'auto';
-    }, 300);
+      if (viewer.open) return;
+      // Some apps that show the site inside a frame ignore the step back.
+      if (photoFromAddress()) history.replaceState(null, '', location.pathname + location.search);
+      history.scrollRestoration = 'auto';
+    }, 600);
   }
 
   function leave() {
-    if (history.state && history.state.viewer) {
-      history.back(); // popstate hides the viewer
-    } else {
-      history.replaceState(null, '', location.pathname + location.search);
-      hide();
-    }
+    var opened = history.state && history.state.viewer;
+    hide(); // first, so closing never waits on the browser's history
+    if (opened) history.back();
+    else history.replaceState(null, '', location.pathname + location.search);
   }
 
   /** The address decides: a photo's address opens it, anything else closes the viewer. */

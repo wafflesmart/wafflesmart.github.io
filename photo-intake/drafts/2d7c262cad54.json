@@ -1,0 +1,22 @@
+{
+  "id": "2d7c262cad54",
+  "sourceFile": "paris-2025-img-0832.jpg",
+  "sha256": "2d7c262cad54d34f1189001b2e0b2386b22318a2b08d9fcd31cd0eb81348f321",
+  "status": "published",
+  "date": "2025-11-12",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "11.25",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Paris",
+  "section": "11.25 | BER-PAR",
+  "caption": "",
+  "tags": [
+    "paris"
+  ],
+  "camera": "NIKON CORPORATION NIKON D5100",
+  "alt": "A corner café lit up at night under dark buildings.",
+  "slug": "paris-2025-img-0832"
+}

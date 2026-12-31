@@ -1,0 +1,23 @@
+{
+  "id": "94afc60e3db4",
+  "sourceFile": "austria-2026-93040028.jpg",
+  "sha256": "94afc60e3db445e7d71887f47a836194c2e079ea94960a09c1bbf7ad0dda3bc1",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Vienna",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "vienna"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A dark, curved chamber with statues lit between columns, under the edge of a glass ceiling.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93040028"
+}

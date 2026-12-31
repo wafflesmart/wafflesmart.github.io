@@ -1,34 +1,43 @@
-// Shared page chrome: the sidebar and the shared part of <head>, stamped into every
+// Shared page chrome: the bar on top and the shared part of <head>, stamped into every
 // HTML page by scripts/build.mjs and checked by scripts/check-site.mjs.
 //
 // In a page the stamped parts sit between marker comments:
 //
 //   <!-- mke:head --> ... <!-- /mke:head -->         favicon, color scheme, CSS, feed, og:site_name, link preview picture
-//   <!-- mke:sidebar --> ... <!-- /mke:sidebar -->   the sidebar, built from data/site.json "nav"
-//   <!-- mke:home --> ... <!-- /mke:home -->         home page only: photo and newest items (home.mjs)
-//   <!-- mke:captures --> ... <!-- /mke:captures --> Captures page only: photos by trip (captures.mjs)
-//   <!-- mke:output --> ... <!-- /mke:output -->     Output page only: every piece and the series (output.mjs)
-//   <!-- mke:foot --> ... <!-- /mke:foot -->         pages under Output and the 404 page: closing photo (output.mjs)
+//   <!-- mke:bar --> ... <!-- /mke:bar -->           every page but home: the name, the sections and Contents
+//   <!-- mke:home --> ... <!-- /mke:home -->         home page only: the whole page (home.mjs)
+//   <!-- mke:captures --> ... <!-- /mke:captures --> Captures page only: its photos, or the list of trips (captures.mjs)
+//   <!-- mke:output --> ... <!-- /mke:output -->     Output page only: everything written, mentions, Personal (output.mjs)
+//   <!-- mke:projects --> ... <!-- /mke:projects --> Projects page only: its title and rows (projects.mjs)
+//   <!-- mke:foot --> ... <!-- /mke:foot -->         pages under Output, Projects and the 404 page: closing photo, credit (output.mjs)
 //
 // Everything outside the markers belongs to the page: <title>, meta description,
-// og:title, og:description, og:type, page styles and scripts. The exceptions are the
-// canonical and og:url addresses, which the build keeps in step with baseUrl.
+// og:title, og:description, og:type, page styles and scripts. The exceptions the build keeps
+// in step with data/site.json: the canonical and og:url addresses (baseUrl), and the site's
+// name at the end of <title> and og:title (title).
 // Edit data/site.json or this file, never the stamped text in a page: the next build
 // overwrites it.
+//
+// Trip pages (captures/<name>/index.html) are written whole by the build, from captures.mjs.
+//
+// The pages for series, syllabi and annotations exist only while their data file has something in
+// it. The build makes them from templates/pages/ and removes them again when the file is empty.
 //
 // A page with no markers gets them on its first build. A file that contains
 // <!-- mke:template --> is a source for scaffolding new pages and is left alone.
 
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { MKE } from './data.mjs';
-import { capturesLines } from './captures.mjs';
+import { menuItems } from './data.mjs';
+import { TRIP_MARKER, capturesLines, tripPages } from './captures.mjs';
 import { homeLines } from './home.mjs';
-import { footLines, outputLines } from './output.mjs';
+import { creditLine, footLines, outputLines } from './output.mjs';
+import { projectsLines } from './projects.mjs';
 import { attr, text } from './html.mjs';
 
 /** Folders that never hold site pages. */
-export const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'photo-intake', 'docs', 'scripts']);
+// china-retaliation is a standalone research page with its own head, styles, and draft label.
+export const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'photo-intake', 'docs', 'scripts', 'china-retaliation']);
 
 export const TEMPLATE_MARKER = '<!-- mke:template -->';
 
@@ -47,11 +56,47 @@ export function htmlPages(root) {
   return pages.sort();
 }
 
+/** Pages that exist only while their data file has entries, by its name in data/site.json "sources". */
+const SECTION_PAGES = {
+  series: ['series/index.html'],
+  syllabi: ['syllabi/index.html', 'syllabi/course.html'],
+  annotations: ['annotations/index.html', 'annotations/playlist.html'],
+};
+
+/** The section pages the site should have now. */
+function sectionPages(data) {
+  return Object.entries(SECTION_PAGES).flatMap(([name, pages]) => (data[name]?.length ? pages : []));
+}
+
+/** Pages whose reason is gone: a trip no longer in the catalog, or a section with an empty data file. */
+export function leftoverPages(root, ctx) {
+  const sections = new Set(Object.values(SECTION_PAGES).flat());
+  return htmlPages(root).filter((page) => (sections.has(page) && !ctx.sections.includes(page)) ||
+    (/^captures\/[^/]+\/index\.html$/.test(page) && !(page in ctx.trips) &&
+      readFileSync(join(root, page), 'utf8').includes(TRIP_MARKER)));
+}
+
+/** A page as it is now: on disk, or for a new section page its source in templates/pages/. */
+function pageSource(root, page, ctx) {
+  if (page in ctx.trips) return ctx.trips[page];
+  const full = join(root, page);
+  if (existsSync(full) || !ctx.sections.includes(page)) return readFileSync(full, 'utf8');
+  return readFileSync(join(root, 'templates/pages', page), 'utf8').replace(/[ \t]*<!-- mke:template -->\r?\n/, '');
+}
+
+/** { relPath: stampedHtml } for every page the site should have, trip pages included. */
+export function stampPages(root, ctx) {
+  const leftover = new Set(leftoverPages(root, ctx));
+  const pages = new Set([...htmlPages(root), ...Object.keys(ctx.trips), ...ctx.sections]);
+  return Object.fromEntries([...pages].filter((page) => !leftover.has(page)).sort()
+    .map((page) => [page, stampPage(pageSource(root, page, ctx), page, ctx)]));
+}
+
 export function isTemplate(html) {
   return html.includes(TEMPLATE_MARKER);
 }
 
-/** "index.html" -> "/", "about/index.html" -> "/about/", "output/post.html" -> "/output/post.html". */
+/** "index.html" -> "/", "about/index.html" -> "/about/", "syllabi/course.html" -> "/syllabi/course.html". */
 export function pageUrl(relPath) {
   if (relPath === 'index.html') return '/';
   return '/' + relPath.replace(/(^|\/)index\.html$/, '$1');
@@ -71,33 +116,25 @@ export function activeNavPath(site, url) {
   return best;
 }
 
-/**
- * The newest date among all entries (and any "updated" field in the raw data), as ISO.
- * Comes only from the data, so the build gives the same answer every time.
- */
-export function lastUpdated(data) {
-  const dates = MKE.normalizeAll(data).map((e) => e.date);
-  for (const list of Object.values(data)) {
-    if (Array.isArray(list)) for (const item of list) if (item && item.updated) dates.push(MKE.toISODate(item.updated));
-  }
-  return dates.filter(Boolean).sort().at(-1) || null;
-}
-
 /** Inputs for stamping, computed once per build. */
 export function chromeContext(data) {
   return {
     site: data.site,
-    updated: lastUpdated(data),
+    projects: data.projects, // for the menu
+    projectsPage: projectsLines(data),
     home: homeLines(data),
     captures: capturesLines(data),
+    trips: tripPages(data),
+    sections: sectionPages(data),
     output: outputLines(data),
+    credit: creditLine(data),
     foot: (url) => footLines(data, url),
   };
 }
 
 // ---------- blocks ----------
 
-export function headLines(site) {
+export function headLines(site, url = '') {
   const title = attr(site.title);
   return [
     '<!-- mke:head -->',
@@ -106,7 +143,7 @@ export function headLines(site) {
     '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
     `<link rel="alternate" type="application/atom+xml" title="${title}" href="/feed.xml">`,
     `<meta property="og:site_name" content="${title}">`,
-    ...shareImageLines(site),
+    ...shareImageLines(site, url),
     '<link rel="stylesheet" href="/css/style.css">',
     '<link rel="stylesheet" href="/css/components.css">',
     '<!-- /mke:head -->',
@@ -114,8 +151,12 @@ export function headLines(site) {
 }
 
 /** The picture that Messages and other apps show under a link to any page. */
-function shareImageLines(site) {
-  const image = site.shareImage;
+function shareImageLines(site, url) {
+  // A section can have its own card in "shareImages"; its pages below it use the same one.
+  const own = Object.entries(site.shareImages || {})
+    .filter(([path]) => (path === '/' ? url === '/' : url.startsWith(path)))
+    .sort((a, b) => b[0].length - a[0].length)[0];
+  const image = own ? own[1] : site.shareImage;
   if (!image) return [];
   return [
     `<meta property="og:image" content="${attr((site.baseUrl || '') + image.path)}">`,
@@ -126,31 +167,32 @@ function shareImageLines(site) {
   ];
 }
 
-export function sidebarLines(site, url, updated) {
-  const active = activeNavPath(site, url);
-  const lines = [
-    '<!-- mke:sidebar -->',
-    '<aside class="sidebar">',
-    `    <a href="/" class="sidebar-logo">${text(site.title)}</a>`,
-    '    <nav aria-label="Main">',
-    '        <ul class="sidebar-nav">',
-  ];
-  for (const item of site.nav || []) {
+/** The slim bar: the name, the sections on a wide window, and the way back to the contents. */
+export function barLines(ctx, url) {
+  const { site } = ctx;
+  const menu = menuItems(ctx);
+  const active = activeNavPath({ nav: menu }, url);
+  const items = menu.map((item) => {
     let attrs = '';
     if (item.path === active) attrs += ' class="active"';
     if (item.path === url) attrs += ' aria-current="page"';
-    lines.push(`            <li><a href="${attr(item.path)}"${attrs}>${text(item.label)}</a></li>`);
-  }
-  lines.push('        </ul>', '    </nav>');
-  if (updated) {
-    lines.push(
-      '    <div class="sidebar-footer">',
-      `        <span class="last-updated">Updated <time datetime="${attr(updated)}">${text(MKE.formatDate(updated.slice(0, 7)))}</time></span>`,
-      '    </div>',
-    );
-  }
-  lines.push('</aside>', '<!-- /mke:sidebar -->');
-  return lines;
+    if (/^https?:/.test(item.path)) attrs += ' rel="noopener"';
+    return `            <li><a href="${attr(item.path)}"${attrs}>${text(item.label)}</a></li>`;
+  });
+  return [
+    '<!-- mke:bar -->',
+    '<a class="skip-link" href="#main">Skip to content</a>',
+    '<header class="bar">',
+    `    <a class="bar-name" href="/">${text(site.title)}</a>`,
+    '    <nav class="bar-nav" aria-label="Main">',
+    '        <ul class="bar-sections">',
+    ...items,
+    '        </ul>',
+    '        <a class="bar-contents" href="/#contents">Contents</a>',
+    '    </nav>',
+    '</header>',
+    '<!-- /mke:bar -->',
+  ];
 }
 
 function indentBlock(lines, indent) {
@@ -171,21 +213,23 @@ const SHARED_HEAD_LINE = new RegExp(
   ].join('|') + ')[ \\t]*$',
 );
 
-/** Returns the page with its head and sidebar blocks brought up to date. Idempotent. */
+/** Returns the page with its head and bar blocks brought up to date. Idempotent. */
 export function stampPage(html, relPath, ctx) {
   if (isTemplate(html)) return html;
   const url = pageUrl(relPath);
-  let out = stampAddress(stampHead(html, ctx.site), ctx.site, url);
-  out = stampSidebar(out, sidebarLines(ctx.site, url, ctx.updated));
+  let out = stampName(stampAddress(stampHead(html, ctx.site, url), ctx.site, url), url, ctx.site);
+  if (url !== '/') out = stampBar(out, barLines(ctx, url)); // home's contents list is its menu
   if (url === '/' && ctx.home) out = stampBlock(out, 'home', ctx.home);
   if (url === '/captures/' && ctx.captures) out = stampBlock(out, 'captures', ctx.captures);
+  if (url === '/captures/' && ctx.credit) out = out.replace(/<footer class="credit">.*<\/footer>/, () => ctx.credit);
   if (url === '/output/' && ctx.output) out = stampBlock(out, 'output', ctx.output);
+  if (url === '/projects/' && ctx.projectsPage) out = stampBlock(out, 'projects', ctx.projectsPage);
   if (ctx.foot && hasFoot(ctx.site, url)) out = stampFoot(out, ctx.foot(url));
   return out;
 }
 
-function stampHead(html, site) {
-  const lines = headLines(site);
+function stampHead(html, site, url = '') {
+  const lines = headLines(site, url);
   const marked = /^([ \t]*)<!-- mke:head -->[\s\S]*?<!-- \/mke:head -->[ \t]*$/m;
   if (marked.test(html)) return html.replace(marked, (_, indent) => indentBlock(lines, indent));
 
@@ -232,23 +276,30 @@ function stampAddress(html, site, url) {
     .replace(/(<meta property="og:url" content=")[^"]*(")/, (_, before, after) => before + address + after);
 }
 
-function stampSidebar(html, lines) {
-  const marked = /^([ \t]*)<!-- mke:sidebar -->[\s\S]*?<!-- \/mke:sidebar -->[ \t]*$/m;
-  if (marked.test(html)) return html.replace(marked, (_, indent) => indentBlock(lines, indent));
+/** "Page – Site" in <title> and og:title ends with the site's title. Home's is the title alone. */
+function stampName(html, url, site) {
+  const name = text(site.title);
+  const end = url === '/' ? /^[^<"]*$/ : /( – )[^–<"]*$/;
+  const fix = (value) => value.replace(end, (_, dash) => (url === '/' ? name : dash + name));
+  return html
+    .replace(/(<title>)([^<]*)(<\/title>)/, (_, open, value, close) => open + fix(value) + close)
+    .replace(/(<meta property="og:title" content=")([^"]*)(">)/, (_, open, value, close) => open + fix(value) + close);
+}
 
-  const aside = /^([ \t]*)<aside class="sidebar">[\s\S]*?<\/aside>[ \t]*$/m;
-  if (aside.test(html)) return html.replace(aside, (_, indent) => indentBlock(lines, indent));
+function stampBar(html, lines) {
+  const marked = /^([ \t]*)<!-- mke:bar -->[\s\S]*?<!-- \/mke:bar -->[ \t]*$/m;
+  if (marked.test(html)) return html.replace(marked, (_, indent) => indentBlock(lines, indent));
 
   const container = /^([ \t]*)<div class="container">[ \t]*\n/m;
   if (container.test(html)) {
     return html.replace(container, (match, indent) => match + indentBlock(lines, indent + '    ') + '\n');
   }
-  return html; // a page with no layout container gets no sidebar
+  return html; // a page with no layout container gets no bar
 }
 
-/** Pages under Output, and the not-found page, end with the shared foot (output.mjs). */
+/** Pages under Output, Projects, Tags, and the not-found page end with the shared foot (output.mjs). */
 function hasFoot(site, url) {
-  return url === '/404.html' || activeNavPath(site, url) === '/output/';
+  return url === '/404.html' || url === '/projects/' || url === '/tags/' || activeNavPath(site, url) === '/output/';
 }
 
 /** A page without the foot markers gets them as the last thing inside <main>. */
@@ -266,10 +317,9 @@ function stampBlock(html, name, lines) {
 /** { relPath: stampedHtml } for every page whose stamped text differs from what is on disk. */
 export function stalePages(root, ctx) {
   const stale = {};
-  for (const relPath of htmlPages(root)) {
-    const html = readFileSync(join(root, relPath), 'utf8');
-    const stamped = stampPage(html, relPath, ctx);
-    if (stamped !== html) stale[relPath] = stamped;
+  for (const [relPath, stamped] of Object.entries(stampPages(root, ctx))) {
+    const full = join(root, relPath);
+    if (!existsSync(full) || readFileSync(full, 'utf8') !== stamped) stale[relPath] = stamped;
   }
   return stale;
 }

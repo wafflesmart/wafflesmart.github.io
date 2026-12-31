@@ -1,0 +1,22 @@
+{
+  "id": "65b2dc97b6f1",
+  "sourceFile": "paris-2025-img-0881.jpg",
+  "sha256": "65b2dc97b6f100e3b9b2f64636418cba639ab57b87d5acd594c66adb4a463a64",
+  "status": "published",
+  "date": "2025-11-12",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "11.25",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Paris",
+  "section": "11.25 | BER-PAR",
+  "caption": "",
+  "tags": [
+    "paris"
+  ],
+  "camera": "NIKON CORPORATION NIKON D5100",
+  "alt": "The Paris skyline at sunset, with a dome on the left and the Eiffel Tower on the right.",
+  "slug": "paris-2025-img-0881"
+}

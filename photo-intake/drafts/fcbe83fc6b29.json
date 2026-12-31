@@ -1,0 +1,23 @@
+{
+  "id": "fcbe83fc6b29",
+  "sourceFile": "austria-2026-93050005.jpg",
+  "sha256": "fcbe83fc6b29b823c6b8031168401f3c207a4159f25645da6540f58b50866b33",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Chiemsee",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "chiemsee"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "People at tables on a lakeside terrace under a wooden roof.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050005"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "96384d324262",
+  "sourceFile": "austria-2026-93040055.jpg",
+  "sha256": "96384d324262ba10ca5917a799688a10b7d9570369153cb103debec11b89cb5e",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Vienna",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "vienna"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "The spire and patterned tile roof of St. Stephen's Cathedral against a deep blue sky.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93040055"
+}

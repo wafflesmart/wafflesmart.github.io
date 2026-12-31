@@ -1,0 +1,23 @@
+{
+  "id": "d960a0eb2dde",
+  "sourceFile": "austria-2026-93050028.jpg",
+  "sha256": "d960a0eb2dde6d3aa8308df233f35e6a6e96bc553845490828bee16c91e568b5",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "People walking into a village with a church spire, under green hills.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050028"
+}

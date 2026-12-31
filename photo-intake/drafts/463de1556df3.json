@@ -1,0 +1,23 @@
+{
+  "id": "463de1556df3",
+  "sourceFile": "austria-2026-93050050.jpg",
+  "sha256": "463de1556df32da2427efb7d20fd15e0e8f00ba3396583b907942c2394eb982d",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A grassy hilltop looking across to a rocky ridge and a valley of farms.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050050"
+}

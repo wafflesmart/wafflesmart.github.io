@@ -1,0 +1,23 @@
+{
+  "id": "03c8deafe0b1",
+  "sourceFile": "austria-2026-93040038.jpg",
+  "sha256": "03c8deafe0b124504fd1906028c22d319cc76026fbad4280bb7ca0a3c9d33615",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Vienna",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "vienna"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "The front of the Austrian Parliament with its flag and a streak of white cloud behind.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93040038"
+}

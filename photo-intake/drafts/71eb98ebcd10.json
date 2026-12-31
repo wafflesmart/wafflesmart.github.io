@@ -1,0 +1,22 @@
+{
+  "id": "71eb98ebcd10",
+  "sourceFile": "berlin-2025-img-0710.jpg",
+  "sha256": "71eb98ebcd10e7be4d5c017b2b25a8d94b0c89f950c5744d113f96ba281e1f2b",
+  "status": "published",
+  "date": "2025-11-11",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "11.25",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Berlin",
+  "section": "11.25 | BER-PAR",
+  "caption": "",
+  "tags": [
+    "berlin"
+  ],
+  "camera": "NIKON CORPORATION NIKON D5100",
+  "alt": "A stone statue of two figures, one raising a shield, against a grey sky.",
+  "slug": "berlin-2025-img-0710"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "db026815e59d",
+  "sourceFile": "berlin-2025-img-0664.jpg",
+  "sha256": "db026815e59d91357f08864b11686127a75baedf403352bdbe3d428528858bc5",
+  "status": "published",
+  "date": "2025-11-11",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "11.25",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Berlin",
+  "section": "11.25 | BER-PAR",
+  "caption": "",
+  "tags": [
+    "berlin"
+  ],
+  "camera": "NIKON CORPORATION NIKON D5100",
+  "alt": "A white wall lettered East Side Gallery, with a drawing of a Statue of Liberty holding up the Brandenburg Gate.",
+  "slug": "berlin-2025-img-0664"
+}

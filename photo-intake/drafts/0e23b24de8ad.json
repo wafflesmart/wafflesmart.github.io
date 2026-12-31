@@ -1,0 +1,23 @@
+{
+  "id": "0e23b24de8ad",
+  "sourceFile": "austria-2026-93050056.jpg",
+  "sha256": "0e23b24de8ad7c9df4bd620c4d4f804400519817da65c582772ff1abf9a133ce",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "Three hikers standing on a hilltop with mountains behind them.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050056"
+}

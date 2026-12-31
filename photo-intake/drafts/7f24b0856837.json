@@ -1,0 +1,22 @@
+{
+  "id": "7f24b0856837",
+  "sourceFile": "paris-2025-img-0862.jpg",
+  "sha256": "7f24b085683733e1ce73ca0e49dd2b4b1e8fa4f67212c44ea796c378e0200ed7",
+  "status": "published",
+  "date": "2025-11-12",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "11.25",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Paris",
+  "section": "11.25 | BER-PAR",
+  "caption": "",
+  "tags": [
+    "paris"
+  ],
+  "camera": "NIKON CORPORATION NIKON D5100",
+  "alt": "A Paris street corner at dusk, with lit windows and people outside the cafés.",
+  "slug": "paris-2025-img-0862"
+}

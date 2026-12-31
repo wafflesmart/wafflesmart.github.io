@@ -19,10 +19,10 @@ Every item on the site is an **entry**. Common fields:
 | `title` | yes | |
 | `date` | yes | ISO: `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. Display format is done in JS |
 | `updated` | no | ISO date |
-| `status` | yes | `idea`, `draft`, `in-progress`, `published` (intake keeps its own: `finished`, `reading`, `want`) |
+| `status` | yes | `idea`, `draft`, `in-progress`, `published` (intake items have none) |
 | `summary` | no | one or two sentences; used for meta description and lists |
 | `tags` | no | keys from `tags.json` |
-| `series` | no | key from `data/series.json` (e.g. `world-by-the-slice`) |
+| `series` | no | key from `data/series.json` (e.g. `my-series`) |
 | `part` | no | number within the series |
 
 Existing files keep their paths: `output/posts.json` (writing), `captures/photos/photos.json`,
@@ -63,8 +63,7 @@ tags page, feeds, and search.
   pull requests and pushes, Node 22, no deploy.
 - **Tags.** `/tags/` lists every tag with writing, research, series, photos, bookshelf and
   intake grouped by type (labels from `data/site.json` `types`). `/tags/?tag=<key>` shows one.
-- **Pages.** Output list, home page and `output/post.html` use the shared status labels;
-  `post.html` sets its title, description and share tags from the post's data.
+- **Pages.** Output list and home page use the shared status labels.
 
 Still to do: page templates and `scripts/new.mjs` (piece 4, in progress elsewhere), a page
 that shows bookshelf photos, and the site description in `data/site.json` (placeholder).

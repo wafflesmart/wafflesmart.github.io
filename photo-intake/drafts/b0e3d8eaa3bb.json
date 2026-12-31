@@ -1,0 +1,22 @@
+{
+  "id": "b0e3d8eaa3bb",
+  "sourceFile": "paris-2025-dsc-0481.jpg",
+  "sha256": "b0e3d8eaa3bbe80806d356a7f9eb9f89bf3a206df463ab60ee5dcacb5ab1e8f7",
+  "status": "published",
+  "date": "2025-11-13",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "11.25",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Paris",
+  "section": "11.25 | BER-PAR",
+  "caption": "",
+  "tags": [
+    "paris"
+  ],
+  "camera": "NIKON CORPORATION NIKON D5100",
+  "alt": "Light through a tall window onto a painted, gilded ceiling, with the rest in shadow.",
+  "slug": "paris-2025-dsc-0481"
+}

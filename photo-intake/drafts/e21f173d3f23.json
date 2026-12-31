@@ -1,0 +1,23 @@
+{
+  "id": "e21f173d3f23",
+  "sourceFile": "austria-2026-93040039.jpg",
+  "sha256": "e21f173d3f23ccf6e960594f3d73b14738b4a03de4af5ed4651f121934fc822c",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Vienna",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "vienna"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A sunny Vienna street with awnings on one side and trees and parked cars on the other.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93040039"
+}
