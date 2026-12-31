@@ -46,6 +46,10 @@
     cursor: default;
 }
 
+@media (max-width: 22.5rem) {
+    .reading-types button { padding-left: 0.5rem; padding-right: 0.5rem; }
+}
+
 /* ---------- the shelves ---------- */
 
 .room-open .container {

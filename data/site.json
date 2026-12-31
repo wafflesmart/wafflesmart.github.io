@@ -16,7 +16,7 @@
   },
   "shareImages": {
     "/": { "path": "/share/home.jpg", "width": 1200, "height": 630, "alt": "The name Matthew Eitel beside a row of stone arches in a Paris cathedral." },
-    "/output/": { "path": "/share/output.jpg", "width": 1200, "height": 630, "alt": "Output: writing 20, mentioned 13, cited 4." },
+    "/output/": { "path": "/share/output.jpg", "width": 1200, "height": 630, "alt": "Output: writing, mentioned, and cited." },
     "/captures/": { "path": "/share/captures.jpg", "width": 1200, "height": 630, "alt": "Captures, beside the green domes of Berlin Cathedral." },
     "/intake/": { "path": "/share/intake.jpg", "width": 1200, "height": 630, "alt": "Input, beside shelves of books and records." },
     "/projects/": { "path": "/share/projects.jpg", "width": 1200, "height": 630, "alt": "Projects: things to use and explore." }

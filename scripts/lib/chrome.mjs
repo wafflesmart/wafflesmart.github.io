@@ -167,7 +167,7 @@ function shareImageLines(site, url) {
   ];
 }
 
-/** The slim bar: the name, the sections on a wide window, and the way back to the contents. */
+/** The slim bar: the name (a link to About), the sections on a wide window, and the way back to the contents. */
 export function barLines(ctx, url) {
   const { site } = ctx;
   const menu = menuItems(ctx);
@@ -183,7 +183,7 @@ export function barLines(ctx, url) {
     '<!-- mke:bar -->',
     '<a class="skip-link" href="#main">Skip to content</a>',
     '<header class="bar">',
-    `    <a class="bar-name" href="/">${text(site.title)}</a>`,
+    `    <a class="bar-name" href="/about/">${text(site.title)}</a>`,
     '    <nav class="bar-nav" aria-label="Main">',
     '        <ul class="bar-sections">',
     ...items,

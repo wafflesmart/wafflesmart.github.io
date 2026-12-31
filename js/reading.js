@@ -80,9 +80,9 @@
     });
   }
 
-  /** [{ key, label, items }], one for each type that has items. */
-  function sections(items, order, tags) {
-    return TYPES.map(function (type) {
+  /** [{ key, label, items }], one for each type that has items, or only for the type with the key "only". */
+  function sections(items, order, tags, only) {
+    return TYPES.filter(function (type) { return !only || type.key === only; }).map(function (type) {
       var own = items.filter(function (item) { return item.type === type.key; });
       return { key: type.key, label: type.label, items: sortItems(own, order, tags) };
     }).filter(function (section) { return section.items.length; });
@@ -124,6 +124,8 @@
     var dialog = document.getElementById('book-dialog');
     var orderSelect = document.getElementById('book-order');
     var searchBox = document.getElementById('book-search');
+    var typeButtons = document.getElementById('book-types');
+    var onlyType = ''; // '' shows every type
     var items = [];
     var tags = {};
     var mode = 'list';
@@ -196,10 +198,22 @@
     }
 
     function render() {
-      var list = sections(search(items, searchBox.value, tags), orderSelect.value, tags); // browsers restore both fields after "back"
+      var list = sections(search(items, searchBox.value, tags), orderSelect.value, tags, onlyType); // browsers restore both fields after "back"
       if (!list.length) return message(host, items.length ? 'Nothing matches that search.' : 'Nothing here yet.');
       host.replaceChildren.apply(host, list.map(renderSection));
     }
+
+    [{ key: '', label: 'All' }].concat(TYPES).forEach(function (type) {
+      var node = el('button', { type: 'button', 'aria-pressed': String(type.key === onlyType), text: type.label });
+      node.addEventListener('click', function () {
+        onlyType = type.key;
+        typeButtons.querySelectorAll('button').forEach(function (other) {
+          other.setAttribute('aria-pressed', String(other === node));
+        });
+        render();
+      });
+      typeButtons.appendChild(node);
+    });
 
     orderSelect.addEventListener('change', render);
     searchBox.addEventListener('input', render);

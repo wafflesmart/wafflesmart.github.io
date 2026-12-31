@@ -18,7 +18,7 @@ import { homeLines, homePhoto, sectionCounts } from './lib/home.mjs';
 import { capturesLines, capturesText, groupTrips, monthSpan, rowsFor, tripPages } from './lib/captures.mjs';
 import { projectsLines } from './lib/projects.mjs';
 import { statusTag } from './lib/html.mjs';
-import { closingPhoto, creditLine, footLines, outputCount, outputLines, pieces, rowDate, writingRows } from './lib/output.mjs';
+import { closingPhoto, creditLine, footLines, outputCount, outputLines, pieces, rowDate, stripPhotos, writingRows } from './lib/output.mjs';
 import { activeNavPath, htmlPages, pageUrl, stampPage } from './lib/chrome.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -158,6 +158,9 @@ test('Input items have no reading status, in the data or anywhere it is used', (
     for (const key of ['status', 'intakeStatus', 'onShelf', 'guess']) assert.ok(!(key in item), `${item.title}: ${key}`);
   }
   assert.equal(Reading.sections(items, 'title').reduce((n, s) => n + s.items.length, 0), items.length);
+  for (const { key, items: own } of Reading.sections(items, 'title')) { // one type at a time
+    assert.deepEqual(Reading.sections(items, 'title', undefined, key).map((s) => [s.key, s.items]), [[key, own]]);
+  }
   assert.ok(!('status' in load('intake.schema.json').items.properties));
   const [entry] = MKE.normalizeAll({ intake: [{ type: 'book', title: 'Old entry', status: 'want' }] });
   assert.equal(entry.status, '');
@@ -430,7 +433,8 @@ test('home page lists the sections with real counts and keeps the newest piece f
     },
   };
   const html = homeLines(data).join('\n');
-  assert.match(html, /<h1>MKE<\/h1>/);
+  assert.match(html, /<h1><a href="\/about\/">MKE<\/a><\/h1>/);
+  assert.doesNotMatch(html, /One line\./);
   assert.match(html, /contents-name">Output<\/span>.*contents-count">4<\/span><\/a>\n\s*<p>Essays<\/p>/);
   assert.match(html, /<a href="\/about\/"><span class="contents-name">About<\/span><\/a>/);
   assert.doesNotMatch(html, /Part one|home-latest|Only an idea|Old essay/);
@@ -735,7 +739,8 @@ test('output page mixes pieces here and elsewhere, newest first', () => {
   assert.match(html, /<a href="\/output\/newer\/">Newer &lt;one&gt;<\/a><\/h3>\n\s*<p class="meta"><span class="row-where">Here<\/span>, essay, draft, Jan</);
   assert.match(html, /<a href="https:\/\/example\.com\/a" rel="noopener">[\s\S]*?CEPA<\/span>, Oct 7, with A B, C D, and E F</);
   assert.match(html, /<h3>Behind a paywall<\/h3>/);
-  assert.match(html, /Institute<\/span>, Dec 2024</);
+  assert.match(html, /<p class="row-lead">Daily<\/p>[\s\S]*?<p class="meta">Subscribers only, Feb 3</);
+  assert.match(html, /<p class="row-lead">Institute<\/p>\n\s*<h3><a href="https:\/\/example\.com\/c" rel="noopener">A report<\/a><\/h3>\n\s*<p class="meta">Dec 2024</);
   assert.match(html, /Spoke at<\/p>[\s\S]*University<\/span>, Feb 20 2024</);
   assert.match(html, /id="personal"[\s\S]*Series, idea, 1 part</);
   assert.equal(outputCount(data), 4 + 1 + 1); // neither the talk nor the series is counted
@@ -747,6 +752,27 @@ test('output page folds older pieces away and hides empty groups', () => {
   assert.match(html, /<summary>Earlier writing, 2015 to 2016<\/summary>/);
   assert.ok(html.indexOf('Piece 7') < html.indexOf('<details') && html.indexOf('Piece 8') > html.indexOf('<details'));
   assert.doesNotMatch(html, /Mentioned|Cited|Spoke at/);
+});
+
+test('mentions and citations all show, with nothing folded away', () => {
+  const many = ['mention', 'citation'].flatMap((kind) => Array.from({ length: 12 }, (_, i) =>
+    ({ kind, title: `${kind} ${i}`, outlet: 'Daily', date: `${2024 - i}-05-01`, url: `https://example.com/${kind}/${i}` })));
+  const html = outputLines({ site: {}, elsewhere: many }).join('\n');
+  assert.doesNotMatch(html, /<details/);
+  for (const { url } of many) assert.ok(html.includes(`<a href="${url}"`), url);
+});
+
+test('the strip on home has four different small photos, and never the tall one', () => {
+  const photo = (id) => ({ ...OUTPUT_DATA.photos[1], id, display: `display/${id}.jpg`, thumb: `thumbs/${id}.jpg` });
+  const photos = ['home', 'a', 'b', 'c', 'd', 'e', 'f'].map(photo);
+  const site = { ...OUTPUT_DATA.site, home: { photo: 'home', closingPhoto: 'e' } };
+  const strip = stripPhotos({ site, photos });
+  assert.equal(strip[0].thumb, '/photos/thumbs/e.jpg');
+  assert.equal(new Set(strip.map((p) => p.src)).size, 4);
+  assert.ok(!strip.some((p) => p.src.includes('home')));
+  assert.equal(stripPhotos({ site, photos: photos.slice(0, 3) }).length, 2);
+  assert.deepEqual(stripPhotos({ site: { ...site, closingPhotos: false }, photos }), []);
+  assert.match(homeLines({ site, photos }).join('\n'), /<ul class="home-strip"[\s\S]*src="\/photos\/thumbs\/e\.jpg" alt="A &quot;wide&quot; view"/);
 });
 
 test('rowDate and creditLine', () => {

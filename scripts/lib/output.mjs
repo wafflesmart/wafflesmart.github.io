@@ -16,9 +16,8 @@ import { attr, contentsRow, curly, joinWords, statusAfter, text } from './html.m
 const WRITING = new Set(['essay', 'research', 'comment']);
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-/** How many rows of a group show before the rest folds away. */
+/** How many pieces show before the rest folds away. Mentions and citations always all show. */
 const SHOW_WRITING = 8;
-const SHOW_MENTIONS = 4;
 
 /** Pieces with a page, newest first; pieces from one month keep the order of posts.json. */
 export function pieces(data) {
@@ -120,10 +119,28 @@ function rowLines(row, withYear) {
   ];
 }
 
+/**
+ * A mention or a citation: who published it comes first, then the title, then the date.
+ * css/components.css sets the two kinds apart: "mention" puts the outlet beside the headline,
+ * "citation" makes the institution the large line.
+ */
+function sourceRowLines(row, kind, withYear) {
+  const title = row.href ? `<a href="${attr(row.href)}" rel="noopener">${text(row.title)}</a>` : text(row.title);
+  const closed = kind === 'mention' && !row.href ? 'Subscribers only' : '';
+  const meta = [closed, rowDate(row.date, withYear)].filter(Boolean).join(', ');
+  return [
+    `<li class="row row--${kind}">`,
+    `    <p class="row-lead">${text(row.outlet)}</p>`,
+    `    <h3>${title}${statusAfter(row.status)}</h3>`,
+    ...(meta ? [`    <p class="meta">${text(meta)}</p>`] : []),
+    '</li>',
+  ];
+}
+
 const indent = (lines) => lines.map((line) => '    ' + line);
 
 /** Rows under a heading for each year. */
-function byYear(rows) {
+function byYear(rows, lines = rowLines) {
   const years = new Map();
   for (const row of rows) {
     const year = (row.date || '').slice(0, 4);
@@ -133,7 +150,7 @@ function byYear(rows) {
   return [...years].flatMap(([year, list]) => [
     ...(year ? [`<p class="row-year">${year}</p>`] : []),
     '<ol class="rows">',
-    ...indent(list.flatMap((row) => rowLines(row, false))),
+    ...indent(list.flatMap((row) => lines(row, false))),
     '</ol>',
   ]);
 }
@@ -217,11 +234,11 @@ export function outputLines(data) {
     },
     {
       id: 'mentioned', label: 'Mentioned', count: mentions.length, intro: 'News coverage that quotes me or my work.',
-      lines: foldedRows(mentions, SHOW_MENTIONS, 'Earlier mentions'),
+      lines: byYear(mentions, (row, withYear) => sourceRowLines(row, 'mention', withYear)),
     },
     {
       id: 'cited', label: 'Cited', count: citations.length, intro: 'Reports and papers that cite my work.',
-      lines: ['<ol class="rows rows--ruled">', ...indent(citations.flatMap((row) => rowLines(row, true))), '</ol>'],
+      lines: ['<ol class="rows rows--ruled">', ...indent(citations.flatMap((row) => sourceRowLines(row, 'citation', true))), '</ol>'],
     },
     { id: 'personal', label: 'Personal', always: true, lines: personalLines(data) }, // never counted
   ].filter((group) => group.always || group.count);
@@ -284,7 +301,7 @@ export function photoAlt(data, photo) {
   return source?.alt || photo.summary || '';
 }
 
-/** One landscape capture per page; home can name its own. The tall photo is left for home. */
+/** Landscape captures, for the foot of a page and the strip on home. Home's tall photo is left out. */
 function widePhotos(data) {
   return MKE.normalizeAll(data)
     .filter((e) => e.type === 'capture' && e.display && e.width > e.height && e.slug !== data.site.home?.photo)
@@ -292,24 +309,31 @@ function widePhotos(data) {
 }
 
 /**
- * With "closingPhotos": "daily", js/closing.js picks each page's closing photo from this list
- * by the date, so it changes every day. The stamped photo stays as the fallback without scripts.
+ * With "closingPhotos": "daily", js/closing.js picks each page's closing photo and home's strip from this list
+ * by the date, so it changes every day. The stamped photos stay as the fallback without scripts.
  */
 export function closingPhotoList(data) {
   return widePhotos(data).map((photo) => ({
-    src: photo.display, url: photo.url, width: photo.width, height: photo.height,
+    src: photo.display, thumb: photo.thumb || photo.display, url: photo.url, width: photo.width, height: photo.height,
     alt: photoAlt(data, photo), caption: photo.summary,
   }));
 }
 
 export function closingPhoto(data, url) {
-  const { site } = data;
-  if (site.closingPhotos === false) return null;
+  if (data.site.closingPhotos === false) return null;
   const wide = widePhotos(data);
   if (!wide.length) return null;
-  const chosen = url === '/' && wide.find((e) => e.slug === site.home?.closingPhoto);
-  const photo = chosen || wide[hash(url) % wide.length];
+  const photo = wide[hash(url) % wide.length];
   return { ...photo, alt: photoAlt(data, photo) };
+}
+
+/** The photos stamped into home's strip: the one named in site.home.closingPhoto, then others spread over the list. */
+export function stripPhotos(data, count = 4) {
+  if (data.site.closingPhotos === false) return [];
+  const list = closingPhotoList(data);
+  const first = Math.max(0, widePhotos(data).findIndex((e) => e.slug === data.site.home?.closingPhoto));
+  const size = Math.min(count, list.length);
+  return Array.from({ length: size }, (_, i) => list[(first + Math.floor(i * list.length / size)) % list.length]);
 }
 
 export function closingPhotoLines(photo) {
