@@ -5,10 +5,21 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>China retaliation tracker (draft, unverified)</title>
+<meta property="og:title" content="China retaliation tracker (Draft, unverified)">
+<meta property="og:description" content="A tracker of 138 Chinese moves since October 2022, and whether each announcement names a foreign action it answers. Draft, unverified.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mattheweitel.com/china-retaliation/">
+<meta property="og:site_name" content="Matthew Eitel">
+<meta property="og:image" content="https://mattheweitel.com/share/china-retaliation.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How China retaliates. Draft, unverified.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A tracker of 138 moves by the Chinese government since October 2022 (export bans, tariffs, sanctions, blacklistings, and investigations) and the US and allied actions they may answer. It shows whether China's own announcement names the foreign action behind it. Readers can filter by country, type, and reason, and open any row for the Chinese source and an English translation.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
 <style>
+@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/libre-franklin-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/libre-franklin-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+html:not(.has-exports) [data-exports],html.has-exports [data-no-exports]{display:none!important}
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#16181b);--ink:light-dark(#1a1817,#ecebe8);--soft:light-dark(#5c5853,#a8a49e);--line:light-dark(#e3dfda,#30333a);--panel:light-dark(#f6f4f1,#1f2226);
 --econ:light-dark(#0d7680,#3fb5bf);--trade:light-dark(#7a9a3a,#a7c46a);--pol:light-dark(#6a4c93,#a98bd6);--none:light-dark(#b9b2aa,#5d5954);
 --named:light-dark(#990f3d,#e0567f);--cls:light-dark(#d4688a,#b0405f);--ment:light-dark(#efc3d0,#6e3145);--same:light-dark(#dba23a,#8f6516);--tim:light-dark(#eddfb8,#4f4527);--stmt:light-dark(#d9d3cc,#454950);--nil:light-dark(#f1eeea,#26292e)}
@@ -109,11 +120,13 @@ a{color:var(--econ);overflow-wrap:anywhere}
 .more{margin-top:12px}
 #status{color:var(--soft)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.topbar .home{color:var(--soft);font-size:14px;text-decoration:none}.topbar .home:hover{color:var(--ink);text-decoration:underline}@media(max-width:700px){.topbar{flex-wrap:wrap}.topbar .home{width:100%}}
 </style>
 </head>
 <body>
 <nav class="topbar" aria-label="Page sections">
 <div class="wrap">
+<a class="home" href="/">Matthew Eitel</a>
 <a class="brand" href="#top">China retaliation tracker</a>
 <ul class="toc">
 <li><a href="#example">Example</a></li>
@@ -154,7 +167,7 @@ a{color:var(--econ);overflow-wrap:anywhere}
 <div class="ex" style="--c:var(--ment)">
 <h3>China's announcement leaves out the US chip rules</h3>
 <dl><dt>Dec 2, 2024</dt><dd>Washington tightens its chip rules and adds 140 entries to its export blacklist.</dd>
-<dt>Dec 3, 2024</dt><dd>China restricts exports of gallium, germanium and other minerals to the United States. Its announcement says the aim is <q>to safeguard national security and interests</q>. It never mentions the chip rules. A ministry spokesperson criticized US export controls the same day.</dd></dl>
+<dt>Dec 3, 2024</dt><dd>China restricts exports of gallium, germanium, and other minerals to the United States. Its announcement says the aim is <q>to safeguard national security and interests</q>. It never mentions the chip rules. A ministry spokesperson criticized US export controls the same day.</dd></dl>
 <button type="button" data-row="M-0044">Read China's announcement</button>
 </div>
 </div>
@@ -199,15 +212,15 @@ a{color:var(--econ);overflow-wrap:anywhere}
 
 <section class="band" id="effects">
 <div class="wrap">
-<h2>Exports of ten controlled materials fell by more than half</h2>
-<p class="note">China's exports of 14 materials in early 2026, as a share of exports just before it announced controls. A bar that reaches the line means exports are back where they started.</p>
-<figure id="exports-after-controls" data-share data-title="China's exports of controlled materials, early 2026 against the level before controls" data-image="graphics/exports-after-controls.png" data-data="export-volumes.csv" style="margin:0">
+<h2 data-exports>Exports of ten controlled materials fell by more than half</h2>
+<p class="note" data-exports>China's exports of 14 materials in early 2026, as a share of exports just before it announced controls. A bar that reaches the line means exports are back where they started.</p>
+<figure data-exports id="exports-after-controls" data-share data-title="China's exports of controlled materials, early 2026 against the level before controls" data-image="graphics/exports-after-controls.png" data-data="export-volumes.csv" style="margin:0">
 <div class="vols" id="vols"></div>
 <p class="small">Data: <a href="https://sinolytics.de/" rel="noopener">Sinolytics</a> Research, August 2026, by weight, apparently from China Customs figures. Used with permission. The chart is our own. The figures appear to be three-month averages, the latest ending around April 2026.</p>
 <p class="dl">Draft, unverified</p>
 </figure>
-<p class="intro" style="margin-top:22px">Five Chinese orders, issued between July 2023 and April 2025, cover these materials, in some cases only certain forms. The magnet figures appear to count all rare earth magnets, though only some are controlled. All five cited national security, and none named a foreign action. Controls may not explain the whole drop. Germanium exports jumped after the July 2023 announcement, before the rules took effect, so buyers may have stocked up.</p>
-<p class="intro"><b>The blacklist now reaches abroad.</b> China has put foreign organizations on its export blacklist 11 times. The six announcements in 2025 told exporters in China to stop selling them goods with military uses. The five in 2026 also forbid anyone in any other country to pass on such goods from China.</p>
+<p class="intro" data-exports style="margin-top:22px">Five Chinese orders, issued between July 2023 and April 2025, cover these materials, in some cases only certain forms. The magnet figures appear to count all rare earth magnets, though only some are controlled. All five cited national security, and none named a foreign action. Controls may not explain the whole drop. Germanium exports jumped after the July 2023 announcement, before the rules took effect, so buyers may have stocked up.</p>
+<h2 data-no-exports>China's export blacklist now reaches abroad</h2><p class="intro"><b data-exports>The blacklist now reaches abroad.</b> China has put foreign organizations on its export blacklist 11 times. The six announcements in 2025 told exporters in China to stop selling them goods with military uses. The five in 2026 also forbid anyone in any other country to pass on such goods from China.</p>
 </div>
 </section>
 
@@ -264,7 +277,7 @@ a{color:var(--econ);overflow-wrap:anywhere}
 <details class="fold"><summary>Who decides that a move was political?</summary>
 <p>China does. The tracker uses the reason in China's own announcement. That creates a gray area. China has eased three blacklistings of US firms that a ministry spokesperson had linked to Taiwan arms sales or military cooperation. Their announcements gave only a general security reason, so the tracker counts them under national security.</p></details>
 <details class="fold"><summary>Where do the sources and translations come from?</summary>
-<p>Every Chinese move rests on a Chinese government web page. News reports and other trackers served only as leads. The export figures come from Sinolytics, a consultancy focused on China, which gave permission to use them. We read the values off its charts. We compared two materials with outside customs figures: magnets matched closely and antimony followed the same path. We have not checked the other twelve. A script copied the Chinese sentences from those pages. One AI model translated them and a second checked the translations. A human reader has not yet checked them.</p></details>
+<p>Every Chinese move rests on a Chinese government web page. News reports and other trackers served only as leads. <span data-exports>The export figures come from Sinolytics, a consultancy focused on China, which gave permission to use them. We read the values off its charts. We compared three materials with outside trade figures: magnets matched closely, graphite matched for six months and then differed by up to eight points, and antimony followed the same path. We have not checked the other eleven. </span>A script copied the Chinese sentences from those pages. One AI model translated them and a second checked the translations. A human reader has not yet checked them.</p></details>
 <p class="note" id="foot" style="margin-top:20px"></p>
 </div>
 </section>
@@ -412,12 +425,15 @@ $("more").addEventListener("click",()=>{shown+=60;render()});
 addEventListener("claude:export",e=>e.detail.setRows("#list",filtered().map(r=>view=="m"?{Date:r.measure_date,Measure:r.measure_en,Country:r.target_country,Tool:r.measure_type,Ground:r.stated_ground_class,Link:best(byM[r.measure_id]||[])||"no link",Status:r.outcome,Source:r.source_url}:{Date:r.trigger_date,Trigger:r.trigger,Country:r.trigger_country,Class:r.trigger_class,Answer:rung(r),Source:r.trigger_source})));
 
 (async()=>{
- try{[M,T,L,X]=await Promise.all(["measures.csv","triggers.csv","links.csv","export-volumes.csv"].map(load))}catch(e){$("status").textContent="The tables did not load. Keep measures.csv, triggers.csv, links.csv and export-volumes.csv beside this page.";return}
+ try{[M,T,L]=await Promise.all(["measures.csv","triggers.csv","links.csv"].map(load))}catch(e){$("status").textContent="The tables did not load. Keep measures.csv, triggers.csv, and links.csv beside this page.";return}
+ // The export table is optional: without it, everything marked data-exports stays hidden
+ try{X=(await load("export-volumes.csv")).filter(x=>x.material&&x.latest_index)}catch(e){X=[]}
+ document.documentElement.classList.toggle("has-exports",X.length>0);
  for(const l of L){(byM[l.measure_id]??=[]).push(l);(byT[l.trigger_id]??=[]).push(l)}
  for(const m of M)Mi[m.measure_id]=m;for(const t of T)Ti[t.trigger_id]=t;
  $("status").textContent=`Covers October 7, 2022, to December 20, 2026: ${M.length} Chinese moves and ${T.length} actions by the United States and other governments.`;
- $("foot").innerHTML=`The page reads four tables you can download: <a href="measures.csv">Chinese moves</a>, <a href="triggers.csv">foreign actions</a>, <a href="links.csv">the links between them</a>, and <a href="export-volumes.csv">export volumes</a>. <a href="data.html">Data, codebook, and method</a>. By Matthew Eitel, December 2026.`;
- figs();chart();ladder();vols();setFilters();render();
+ $("foot").innerHTML=`The page reads ${X.length?"four":"three"} tables you can download: <a href="measures.csv">Chinese moves</a>, <a href="triggers.csv">foreign actions</a>, ${X.length?'<a href="links.csv">the links between them</a>, and <a href="export-volumes.csv">export volumes</a>':'and <a href="links.csv">the links between them</a>'}. <a href="data.html">Data, codebook, and method</a>. By Matthew Eitel, December 2026.`;
+ figs();chart();ladder();if(X.length)vols();setFilters();render();
  for(const b of document.querySelectorAll("[data-row]"))b.addEventListener("click",()=>{for(const id of["f-country","f-tool","f-ground","f-link","f-year"])$(id).value="";$("q").value=b.dataset.row;setView("m");const d=document.querySelector("#list details");if(d){d.open=true;$("browse").scrollIntoView();d.querySelector("summary").focus({preventScroll:true})}});
 })();
 }

@@ -7,8 +7,8 @@ Matthew Eitel. Updated December 28, 2026.
 
 The dataset records moves the Chinese government has made against foreign countries, companies, and
 people since October 7, 2022, the day Washington issued its first broad controls on advanced chips
-and chipmaking tools for China. It also records the foreign actions those moves may answer. It has
-four tables, saved as UTF-8 CSV files:
+and chipmaking tools for China. It also records the foreign actions those moves may answer. Its
+tables are saved as UTF-8 CSV files:
 
 - `measures.csv`: each official move China made, such as an export ban, a sanction on a foreign
   company, or an extra tariff. The tables call each move a "measure".
@@ -102,7 +102,9 @@ firm before reusing it. We read the values off the lines of its charts. Sinolyti
 the announcement. The figures appear to be three-month averages, so 100 is probably the average of the
 three months ending then. Averaged that way, published customs figures for magnets match in all ten
 months we could compare. The last figure is for about April
-2026. We have not checked the other materials month by month, apart from antimony in late 2024.
+2026. We have not checked the other materials month by month, apart from
+antimony in late 2024, which follows the same path, and graphite, which matches UN trade data for six
+months and then differs by up to eight points through December 2024.
 
 | Field | Meaning |
 | --- | --- |
