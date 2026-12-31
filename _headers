@@ -1,0 +1,17 @@
+# Read by Cloudflare only.
+
+# Keep the free test address out of search results.
+https://mke.:account.workers.dev/*
+  X-Robots-Tag: noindex
+
+# Photos, covers, and the 3D library rarely change, so phones may keep them for a day.
+/photos/*
+  Cache-Control: public, max-age=86400
+/intake/covers/*
+  Cache-Control: public, max-age=86400
+/vendor/*
+  Cache-Control: public, max-age=86400
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

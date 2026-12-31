@@ -1,0 +1,14 @@
+// Cloudflare reads this file to publish the site. It is plain files only: no code runs.
+// The name must match the project's name in the Cloudflare dashboard, or the build fails.
+{
+  "name": "mke",
+  "compatibility_date": "2026-12-30",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  // The free test address. Set to false once the site has its own address.
+  "workers_dev": true,
+  "preview_urls": false
+}

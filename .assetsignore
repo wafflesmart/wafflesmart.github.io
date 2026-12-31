@@ -1,0 +1,12 @@
+# Files Cloudflare should not publish: tools, notes, and settings, not pages.
+.*
+node_modules
+wrangler.jsonc
+/scripts
+/schemas
+/templates
+/docs
+/photo-intake
+/CLAUDE.md
+/claude_code_prompt.md
+README.md

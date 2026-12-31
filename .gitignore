@@ -1,5 +1,6 @@
 node_modules/
 scripts/node_modules/
+.wrangler/
 
 # Phone originals and EXIF sidecars. These can contain GPS.
 # GitHub Pages publishes tracked files, so this ignore list

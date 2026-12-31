@@ -3,10 +3,11 @@
 //
 //   node scripts/build.mjs
 //
-// Outputs (commit them; GitHub Pages serves them as plain files):
+// Outputs (commit them; the web host serves them as plain files):
 //   data/index.json  every entry, normalized the same way as MKE.loadAll()
 //   feed.xml         Atom feed of writing entries (drafts marked in the title)
 //   sitemap.xml      nav pages and entry pages that exist on disk
+//   robots.txt       welcomes search engines and names the sitemap
 //   *.html           every page gets the shared head and sidebar stamped in between
 //                    <!-- mke:head --> and <!-- mke:sidebar --> markers (scripts/lib/chrome.mjs);
 //                    index.html also gets its photo and newest items (scripts/lib/home.mjs),
@@ -28,6 +29,7 @@ export function buildOutputs(root = ROOT) {
     'data/index.json': JSON.stringify(entries, null, 2) + '\n',
     'feed.xml': atomFeed(data.site, feedEntries(data.site, entries)),
     'sitemap.xml': sitemap(root, data.site, entries),
+    'robots.txt': robots(data.site),
   };
   const ctx = chromeContext(data);
   for (const page of htmlPages(root)) {
@@ -125,6 +127,10 @@ function sitemap(root, site, entries) {
     '</urlset>',
   ];
   return lines.join('\n') + '\n';
+}
+
+function robots(site) {
+  return `User-agent: *\nAllow: /\n\nSitemap: ${site.baseUrl}/sitemap.xml\n`;
 }
 
 function sitemapUrl(loc, lastmod) {

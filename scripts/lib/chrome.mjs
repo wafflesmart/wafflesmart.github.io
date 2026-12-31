@@ -11,7 +11,8 @@
 //   <!-- mke:foot --> ... <!-- /mke:foot -->         pages under Output and the 404 page: closing photo (output.mjs)
 //
 // Everything outside the markers belongs to the page: <title>, meta description,
-// canonical, og:title, og:description, og:type, og:url, page styles and scripts.
+// og:title, og:description, og:type, page styles and scripts. The exceptions are the
+// canonical and og:url addresses, which the build keeps in step with baseUrl.
 // Edit data/site.json or this file, never the stamped text in a page: the next build
 // overwrites it.
 //
@@ -174,7 +175,7 @@ const SHARED_HEAD_LINE = new RegExp(
 export function stampPage(html, relPath, ctx) {
   if (isTemplate(html)) return html;
   const url = pageUrl(relPath);
-  let out = stampHead(html, ctx.site);
+  let out = stampAddress(stampHead(html, ctx.site), ctx.site, url);
   out = stampSidebar(out, sidebarLines(ctx.site, url, ctx.updated));
   if (url === '/' && ctx.home) out = stampBlock(out, 'home', ctx.home);
   if (url === '/captures/' && ctx.captures) out = stampBlock(out, 'captures', ctx.captures);
@@ -217,6 +218,18 @@ function stampHead(html, site) {
   }
   kept.splice(insertAt, 0, indentBlock(lines, indent));
   return html.slice(0, headStart) + kept.join('\n') + html.slice(close);
+}
+
+/**
+ * The page's own address, in canonical and og:url, follows baseUrl in data/site.json.
+ * So moving the site to a new address is one edit and a build.
+ */
+function stampAddress(html, site, url) {
+  if (!site.baseUrl) return html;
+  const address = attr(site.baseUrl + url);
+  return html
+    .replace(/(<link rel="canonical" href=")[^"]*(")/, (_, before, after) => before + address + after)
+    .replace(/(<meta property="og:url" content=")[^"]*(")/, (_, before, after) => before + address + after);
 }
 
 function stampSidebar(html, lines) {
