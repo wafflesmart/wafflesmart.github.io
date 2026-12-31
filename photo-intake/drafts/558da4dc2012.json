@@ -1,0 +1,23 @@
+{
+  "id": "558da4dc2012",
+  "sourceFile": "austria-2026-93050003.jpg",
+  "sha256": "558da4dc20122f62a4f4c17742a40fbff75c6839f323cbb6062ad43a2553906e",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Chiemsee",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "chiemsee"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "Small boats on a calm lake, seen past willow branches and a sign that forbids swimming.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050003"
+}

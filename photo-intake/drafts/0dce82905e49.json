@@ -1,0 +1,22 @@
+{
+  "id": "0dce82905e49",
+  "sourceFile": "berlin-2025-img-0686.jpg",
+  "sha256": "0dce82905e49beeec46fa8e062136069fedaa5d7f5b78b84a3c878db08d19b42",
+  "status": "published",
+  "date": "2025-11-11",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "11.25",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Berlin",
+  "section": "11.25 | BER-PAR",
+  "caption": "",
+  "tags": [
+    "berlin"
+  ],
+  "camera": "NIKON CORPORATION NIKON D5100",
+  "alt": "The Berlin television tower fading into fog behind a row of rooftop statues.",
+  "slug": "berlin-2025-img-0686"
+}

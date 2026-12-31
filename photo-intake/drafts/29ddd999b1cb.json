@@ -1,0 +1,22 @@
+{
+  "id": "29ddd999b1cb",
+  "sourceFile": "berlin-2025-img-0628.jpg",
+  "sha256": "29ddd999b1cbb2fea20c924d67ffe83113c94efb3970b7783509a9c047121330",
+  "status": "published",
+  "date": "2025-11-11",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "11.25",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Berlin",
+  "section": "11.25 | BER-PAR",
+  "caption": "",
+  "tags": [
+    "berlin"
+  ],
+  "camera": "NIKON CORPORATION NIKON D5100",
+  "alt": "A face painted in neon stripes on a post, surrounded by graffiti.",
+  "slug": "berlin-2025-img-0628"
+}

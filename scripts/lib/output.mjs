@@ -1,16 +1,24 @@
 // The Output page body and the foot of every Output page. Stamped by scripts/build.mjs.
 //
-//   <!-- mke:output --> ... <!-- /mke:output -->   output/index.html: every piece, then the series
+//   <!-- mke:output --> ... <!-- /mke:output -->   output/index.html: a jump list, then writing here
+//                                                  and elsewhere, mentions, citations and Personal
 //   <!-- mke:foot --> ... <!-- /mke:foot -->       pages under Output: the pieces on either side
-//                                                  (on a piece's own page) and one closing photo
+//                                                  (on a piece's own page), one closing photo
+//                                                  and the photo credit
 //
-// Choices live in data/site.json: "closingPhotos": false turns the photos off, and
-// "research.link" sends the series to another site.
+// Pieces on this site come from output/posts.json; everything published elsewhere comes from
+// data/elsewhere.json. Choices live in data/site.json: "newsletter" is the note at the top of
+// Writing, and "closingPhotos": false turns the photos off.
 
-import { MKE } from './data.mjs';
-import { attr, text } from './html.mjs';
+import { MKE, feedEntries } from './data.mjs';
+import { attr, contentsRow, curly, joinWords, statusAfter, text } from './html.mjs';
 
 const WRITING = new Set(['essay', 'research', 'comment']);
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** How many rows of a group show before the rest folds away. */
+const SHOW_WRITING = 8;
+const SHOW_MENTIONS = 4;
 
 /** Pieces with a page, newest first; pieces from one month keep the order of posts.json. */
 export function pieces(data) {
@@ -42,77 +50,223 @@ function plural(n, word) {
   return `${n} ${word}${n === 1 ? '' : 's'}`;
 }
 
-function seriesLines(data) {
-  const { site } = data;
-  if (site.research?.link) {
-    const host = new URL(site.research.link).hostname;
-    return [
-      '<li class="piece piece--small">',
-      `    <h3><a href="${attr(site.research.link)}">${text(site.research.linkText || site.research.label)}</a></h3>`,
-      `    <p class="piece-detail">${text(site.research.label)}, on ${text(host)}</p>`,
-      '</li>',
-    ];
+/** "Dec 14 2026", "Jan 2026" or "2022"; without the year, "Dec 14", "Jan" or "". */
+export function rowDate(iso, withYear = true) {
+  const [year, month, day] = String(iso || '').split('-');
+  return [month && MONTHS[month - 1], day && Number(day), withYear && year].filter(Boolean).join(' ');
+}
+
+// ---------- rows ----------
+//
+// Every row on the page has one shape:
+// { title, href, outside, outlet, kind: [...], date, coauthors: [...], status }
+// A status here is the tag after the title; a piece's draft or in progress is part of its kind.
+
+function elsewhereRows(data, kind) {
+  return (data.elsewhere || []).filter((item) => item.kind === kind).map((item) => ({
+    title: curly(item.title),
+    href: item.url || null,
+    outside: true,
+    outlet: item.outlet,
+    kind: [],
+    date: item.date,
+    coauthors: item.coauthors || [],
+    status: item.status,
+  })).sort(newestFirst);
+}
+
+/** Rows with the same date keep the order they have in the data. */
+function newestFirst(a, b) {
+  return (b.date || '').localeCompare(a.date || '');
+}
+
+function pieceRow(site, entry) {
+  const unverified = entry.status === 'draft-unverified';
+  const status = entry.status && entry.status !== 'published' && !unverified ? MKE.statusText(entry.status) : '';
+  return {
+    title: entry.title,
+    href: entry.url,
+    outside: false,
+    outlet: 'Here',
+    kind: [site.types?.[entry.type]?.label || entry.type, status].filter(Boolean).map((word) => word.toLowerCase()),
+    date: entry.date,
+    coauthors: [],
+    status: unverified ? entry.status : undefined,
+  };
+}
+
+/** Everything written, on this site and elsewhere, newest first. */
+export function writingRows(data) {
+  return [...elsewhereRows(data, 'writing'), ...pieces(data).map((entry) => pieceRow(data.site, entry))].sort(newestFirst);
+}
+
+/** Pieces, mentions and citations together: the number on the home page. Personal is not counted. */
+export function outputCount(data) {
+  return writingRows(data).length + elsewhereRows(data, 'mention').length +
+    elsewhereRows(data, 'citation').length;
+}
+
+function rowLines(row, withYear) {
+  const title = row.href
+    ? `<a href="${attr(row.href)}"${row.outside ? ' rel="noopener"' : ''}>${text(row.title)}</a>`
+    : text(row.title);
+  const rest = [...row.kind, rowDate(row.date, withYear), row.coauthors.length ? `with ${joinWords(row.coauthors)}` : '']
+    .filter(Boolean).map((part) => `, ${text(part)}`).join('');
+  return [
+    '<li class="row">',
+    `    <h3>${title}${statusAfter(row.status)}</h3>`,
+    `    <p class="meta"><span class="row-where">${text(row.outlet)}</span>${rest}</p>`,
+    '</li>',
+  ];
+}
+
+const indent = (lines) => lines.map((line) => '    ' + line);
+
+/** Rows under a heading for each year. */
+function byYear(rows) {
+  const years = new Map();
+  for (const row of rows) {
+    const year = (row.date || '').slice(0, 4);
+    if (!years.has(year)) years.set(year, []);
+    years.get(year).push(row);
   }
+  return [...years].flatMap(([year, list]) => [
+    ...(year ? [`<p class="row-year">${year}</p>`] : []),
+    '<ol class="rows">',
+    ...indent(list.flatMap((row) => rowLines(row, false))),
+    '</ol>',
+  ]);
+}
+
+/** The newest rows by year, then the rest behind "Earlier writing, 2022 to 2024". */
+function foldedRows(rows, show, label) {
+  const rest = rows.slice(show);
+  if (!rest.length) return byYear(rows);
+  const [from, to] = [rest.at(-1), rest[0]].map((row) => (row.date || '').slice(0, 4));
+  return [
+    ...byYear(rows.slice(0, show)),
+    '<details class="more">',
+    `    <summary>${text(label)}, ${from === to ? from : `${from} to ${to}`}</summary>`,
+    ...indent(byYear(rest)),
+    '</details>',
+  ];
+}
+
+function newsletterLines({ newsletter }) {
+  if (!newsletter) return [];
+  const title = newsletter.url
+    ? `<a href="${attr(newsletter.url)}" rel="noopener">${text(newsletter.title)}</a>` : text(newsletter.title);
+  return [
+    '<div class="note">',
+    `    <h3>${title}</h3>`,
+    `    <p>${text(newsletter.text)}</p>`,
+    '</div>',
+  ];
+}
+
+/** [{ title, href, detail }] */
+function seriesRows(data) {
   const written = new Set(pieces(data).map((p) => p.slug));
-  return (data.series || []).flatMap((series) => {
+  return (data.series || []).map((series) => {
     const parts = series.parts || [];
     const done = parts.filter((p) => p.slug && written.has(p.slug)).length;
     const status = series.status && series.status !== 'published' ? MKE.statusText(series.status).toLowerCase() : '';
-    const detail = ['Series', status, plural(parts.length, 'part') + (done ? `, ${done} written` : '')].filter(Boolean).join(', ');
-    return [
-      '<li class="piece piece--small">',
-      `    <h3><a href="/series/?id=${attr(encodeURIComponent(series.slug))}">${text(series.title)}</a></h3>`,
-      series.summary ? `    <p class="piece-summary">${text(series.summary)}</p>` : null,
-      `    <p class="piece-detail">${text(detail)}</p>`,
-      '</li>',
-    ].filter((line) => line !== null);
+    return {
+      title: series.title,
+      href: `/series/?id=${encodeURIComponent(series.slug)}`,
+      detail: ['Series', status, plural(parts.length, 'part') + (done ? `, ${done} written` : '')].filter(Boolean).join(', '),
+    };
   });
 }
 
-/** "Also here: Syllabi (under construction), playlist notes (under construction) and tags." */
-function alsoLine(data) {
-  const waiting = (count) => (count ? '' : ' (under construction)');
-  const links = [
-    `<a href="/syllabi/">Syllabi</a>${waiting((data.syllabi || []).length)}`,
-    `<a href="/annotations/">playlist notes</a>${waiting((data.annotations || []).length)}`,
-    '<a href="/tags/">everything by tag</a>',
+/** Series, courses and playlist notes. While all three data files are empty, one quiet line. */
+function personalLines(data) {
+  const rows = seriesRows(data);
+  const more = [
+    ...(data.syllabi?.length ? ['<a href="/syllabi/">Syllabi</a>'] : []),
+    ...(data.annotations?.length ? ['<a href="/annotations/">Playlist notes</a>'] : []),
   ];
-  return `<p class="piece-detail output-also">Also here: ${links.slice(0, -1).join(', ')} and ${links.at(-1)}.</p>`;
+  if (!rows.length && !more.length) return ['<p class="muted">Under construction.</p>'];
+  return [
+    ...(rows.length ? ['<ul class="rows">'] : []),
+    ...indent(rows.flatMap((row) => [
+      '<li class="row">',
+      `    <h3><a href="${attr(row.href)}">${text(row.title)}</a></h3>`,
+      `    <p class="meta">${text(row.detail)}</p>`,
+      '</li>',
+    ])),
+    ...(rows.length ? ['</ul>'] : []),
+    ...(more.length ? [`<p class="more-links">${more.join(', ')}</p>`] : []),
+  ];
 }
 
 export function outputLines(data) {
   const { site } = data;
-  const list = pieces(data);
-  const pieceLines = list.flatMap((entry) => {
-    const dots = tagDots(entry.tags, data.tags);
-    return [
-      '<li class="piece">',
-      `    <h2><a href="${attr(entry.url)}">${text(entry.title)}</a></h2>`,
-      entry.summary ? `    <p class="piece-summary">${text(entry.summary)}</p>` : null,
-      `    <p class="piece-detail">${text(detailText(site, entry))}${dots}</p>`,
-      '</li>',
-    ].filter((line) => line !== null);
-  });
-  const series = seriesLines(data);
+  const writing = writingRows(data);
+  const mentions = elsewhereRows(data, 'mention');
+  const citations = elsewhereRows(data, 'citation');
+  const talks = elsewhereRows(data, 'talk');
+  const groups = [
+    {
+      id: 'writing', label: 'Writing', count: writing.length, always: true,
+      lines: [
+        ...newsletterLines(site),
+        ...latestLines(writing[0]),
+        ...(writing.length ? foldedRows(writing, SHOW_WRITING, 'Earlier writing') : ['<p class="muted">Nothing here yet.</p>']),
+      ],
+    },
+    {
+      id: 'mentioned', label: 'Mentioned', count: mentions.length, intro: 'News coverage that quotes me or my work.',
+      lines: foldedRows(mentions, SHOW_MENTIONS, 'Earlier mentions'),
+    },
+    {
+      id: 'cited', label: 'Cited', count: citations.length, intro: 'Reports and papers that cite my work.',
+      lines: ['<ol class="rows rows--ruled">', ...indent(citations.flatMap((row) => rowLines(row, true))), '</ol>'],
+    },
+    { id: 'personal', label: 'Personal', always: true, lines: personalLines(data) }, // never counted
+  ].filter((group) => group.always || group.count);
+  // One quiet row, not a section of its own: it is not in the jump list or the count.
+  const spoke = talks.length
+    ? ['<p class="row-year">Spoke at</p>', '<ol class="rows">', ...indent(talks.flatMap((row) => rowLines(row, true))), '</ol>'] : [];
+  const spokeAfter = groups.some((g) => g.id === 'mentioned') ? 'mentioned' : 'writing';
+
   return [
     '<!-- mke:output -->',
-    '<div class="output-page">',
-    '    <div class="output-pieces">',
-    '        <h1>Output</h1>',
-    list.length ? '        <ol class="pieces">' : '        <p class="muted">Nothing here yet.</p>',
-    ...pieceLines.map((line) => '            ' + line),
-    list.length ? '        </ol>' : null,
-    '    </div>',
-    '    <div class="output-more">',
-    series.length ? '        <h2 class="page-section-title">Series</h2>' : null,
-    series.length ? '        <ul class="pieces">' : null,
-    ...series.map((line) => '            ' + line),
-    series.length ? '        </ul>' : null,
-    '        ' + alsoLine(data),
-    '    </div>',
+    '<header class="output-head">',
+    '    <h1>Output</h1>',
+    '    <nav aria-label="On this page">',
+    '        <ol class="contents contents--small">',
+    ...groups.flatMap((g) => contentsRow({ label: g.label, href: `#${g.id}`, count: g.count })).map((line) => '            ' + line),
+    '        </ol>',
+    '    </nav>',
+    '</header>',
+    '<div class="output-groups">',
+    ...indent(groups.flatMap((g) => [
+      `<section class="group" id="${g.id}" aria-labelledby="${g.id}-title">`,
+      `    <h2 id="${g.id}-title">${text(g.label)}</h2>`,
+      ...(g.intro ? [`    <p class="group-intro">${text(g.intro)}</p>`] : []),
+      ...indent(g.lines),
+      ...indent(g.id === spokeAfter ? spoke : []),
+      '</section>',
+    ])),
     '</div>',
     '<!-- /mke:output -->',
-  ].filter((line) => line !== null);
+  ];
+}
+
+/** "Most recent": the newest piece, here or elsewhere. It follows the data, so it updates by itself. */
+function latestLines(row) {
+  if (!row) return [];
+  const title = row.href
+    ? `<a href="${attr(row.href)}"${row.outside ? ' rel="noopener"' : ''}>${text(row.title)}</a>`
+    : text(row.title);
+  return [
+    '<div class="latest">',
+    '    <p class="row-year">Most recent</p>',
+    `    <h3>${title}${statusAfter(row.status)}</h3>`,
+    `    <p class="meta">${text([row.outlet, ...row.kind, rowDate(row.date)].filter(Boolean).join(', '))}</p>`,
+    '</div>',
+  ];
 }
 
 // ---------- the foot of a page ----------
@@ -124,20 +278,41 @@ function hash(value) {
   return h;
 }
 
-/** One landscape capture per page. The home page's photo is left for home. */
+/** What a photo shows, from the catalog, for people who cannot see it. */
+export function photoAlt(data, photo) {
+  const source = (data.photos || []).find((p) => MKE.photoUrl('/photos/', p.display) === photo.display);
+  return source?.alt || photo.summary || '';
+}
+
+/** One landscape capture per page; home can name its own. The tall photo is left for home. */
+function widePhotos(data) {
+  return MKE.normalizeAll(data)
+    .filter((e) => e.type === 'capture' && e.display && e.width > e.height && e.slug !== data.site.home?.photo)
+    .sort((a, b) => a.slug.localeCompare(b.slug));
+}
+
+/**
+ * With "closingPhotos": "daily", js/closing.js picks each page's closing photo from this list
+ * by the date, so it changes every day. The stamped photo stays as the fallback without scripts.
+ */
+export function closingPhotoList(data) {
+  return widePhotos(data).map((photo) => ({
+    src: photo.display, url: photo.url, width: photo.width, height: photo.height,
+    alt: photoAlt(data, photo), caption: photo.summary,
+  }));
+}
+
 export function closingPhoto(data, url) {
   const { site } = data;
   if (site.closingPhotos === false) return null;
-  const wide = MKE.normalizeAll(data)
-    .filter((e) => e.type === 'capture' && e.display && e.width > e.height && e.slug !== site.home?.photo)
-    .sort((a, b) => a.slug.localeCompare(b.slug));
+  const wide = widePhotos(data);
   if (!wide.length) return null;
-  const photo = wide[hash(url) % wide.length];
-  const source = (data.photos || []).find((p) => MKE.photoUrl('/photos/', p.display) === photo.display);
-  return { ...photo, alt: source?.alt || photo.summary };
+  const chosen = url === '/' && wide.find((e) => e.slug === site.home?.closingPhoto);
+  const photo = chosen || wide[hash(url) % wide.length];
+  return { ...photo, alt: photoAlt(data, photo) };
 }
 
-function closingPhotoLines(photo) {
+export function closingPhotoLines(photo) {
   if (!photo) return [];
   return [
     '<figure class="closing-photo">',
@@ -145,6 +320,15 @@ function closingPhotoLines(photo) {
     `    <figcaption>${text(photo.summary)}</figcaption>`,
     '</figure>',
   ];
+}
+
+/** "Photographs by MKE, CC BY-NC 4.0", then the way to browse by tag and, once the feed has something in it, to follow the site. */
+export function creditLine(data) {
+  const { site } = data;
+  const feed = feedEntries(site, MKE.normalizeAll(data)).length ? ' <a class="credit-link" href="/feed.xml">RSS</a>' : '';
+  const { license } = site;
+  const terms = license?.url ? `<a href="${attr(license.url)}" rel="license">${text(license.name)}</a>` : text(license?.name);
+  return `<footer class="credit">Photographs by ${text(site.photoCredit || site.author)}${terms ? `, ${terms}` : ''} <a class="credit-link" href="/tags/">Tags</a>${feed}</footer>`;
 }
 
 /** On a piece's own page: its tags, the pieces before and after it, and the way back. */
@@ -159,7 +343,7 @@ function pieceNavLines(data, url) {
   const dots = tagDots(entry.tags, data.tags);
   return [
     '<nav class="piece-nav" aria-label="More from Output">',
-    `    <p class="piece-detail">${text(detailText(data.site, entry))}${dots}</p>`,
+    `    <p class="meta">${text(detailText(data.site, entry))}${dots}</p>`,
     link('Newer', list[at - 1]),
     link('Older', list[at + 1]),
     '    <p><a href="/output/">All of Output</a></p>',
@@ -167,11 +351,17 @@ function pieceNavLines(data, url) {
   ].filter((line) => line !== null);
 }
 
+export function dailyScript(site) {
+  return site.closingPhotos === 'daily' ? ['<script src="/js/closing.js" defer></script>'] : [];
+}
+
 export function footLines(data, url) {
   return [
     '<!-- mke:foot -->',
     ...pieceNavLines(data, url),
     ...closingPhotoLines(closingPhoto(data, url)),
+    creditLine(data),
+    ...dailyScript(data.site),
     '<!-- /mke:foot -->',
   ];
 }

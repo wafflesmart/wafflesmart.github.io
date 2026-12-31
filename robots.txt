@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wafflesmart.github.io/sitemap.xml
+Sitemap: https://mattheweitel.com/sitemap.xml

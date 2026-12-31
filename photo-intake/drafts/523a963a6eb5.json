@@ -1,0 +1,22 @@
+{
+  "id": "523a963a6eb5",
+  "sourceFile": "paris-2025-dsc-0560.jpg",
+  "sha256": "523a963a6eb54a866ec13017a3de695ad2bb588fa3a23509f678e8af4ab03864",
+  "status": "published",
+  "date": "2025-11-13",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "11.25",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Paris",
+  "section": "11.25 | BER-PAR",
+  "caption": "",
+  "tags": [
+    "paris"
+  ],
+  "camera": "NIKON CORPORATION NIKON D5100",
+  "alt": "A crow on top of a clipped tree, with the Eiffel Tower behind it in grey light.",
+  "slug": "paris-2025-dsc-0560"
+}

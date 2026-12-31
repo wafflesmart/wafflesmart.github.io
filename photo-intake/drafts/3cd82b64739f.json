@@ -1,0 +1,22 @@
+{
+  "id": "3cd82b64739f",
+  "sourceFile": "paris-2025-dsc-0764.jpg",
+  "sha256": "3cd82b64739f5d92a1d1ce26179c879944f3fa0728bcd3c9a0790459962564ee",
+  "status": "published",
+  "date": "2025-11-14",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "11.25",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Paris",
+  "section": "11.25 | BER-PAR",
+  "caption": "",
+  "tags": [
+    "paris"
+  ],
+  "camera": "NIKON CORPORATION NIKON D5100",
+  "alt": "A carved angel between two arches under a dome.",
+  "slug": "paris-2025-dsc-0764"
+}

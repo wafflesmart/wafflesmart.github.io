@@ -1,0 +1,22 @@
+{
+  "id": "7b2d4d4248b3",
+  "sourceFile": "paris-2025-dsc-0815.jpg",
+  "sha256": "7b2d4d4248b375edaacbbc4cfd96b322c175debeb93b3c1b3e5302a2b1ea06b9",
+  "status": "published",
+  "date": "2025-11-14",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "11.25",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Paris",
+  "section": "11.25 | BER-PAR",
+  "caption": "",
+  "tags": [
+    "paris"
+  ],
+  "camera": "NIKON CORPORATION NIKON D5100",
+  "alt": "A brick and stone apartment building that seems to sink behind a sloping lawn.",
+  "slug": "paris-2025-dsc-0815"
+}

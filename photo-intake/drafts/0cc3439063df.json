@@ -1,0 +1,23 @@
+{
+  "id": "0cc3439063df",
+  "sourceFile": "austria-2026-93050037.jpg",
+  "sha256": "0cc3439063dfb1251b39a49828cb9d04452db85da7f9cbf151115b3853755800",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A white wall painted Gasthof Jakober, beside dark wooden balconies full of flowers.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050037"
+}

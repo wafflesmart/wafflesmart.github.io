@@ -1,0 +1,23 @@
+{
+  "id": "9ba970dc4922",
+  "sourceFile": "austria-2026-93050048.jpg",
+  "sha256": "9ba970dc4922650dc22b54e398c50a303e442ab33f398e72887bed02bbfafa3c",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A wooden house with red flowers on its balcony, half hidden by green bushes.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050048"
+}

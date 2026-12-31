@@ -1,0 +1,23 @@
+{
+  "id": "7cc918242531",
+  "sourceFile": "austria-2026-93050055.jpg",
+  "sha256": "7cc91824253158264f6484655d0b8f4f91f5b97a0584a4bd81ecd3cd2bea6b33",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "Two fir trees on a grassy slope in front of a line of mountains.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050055"
+}

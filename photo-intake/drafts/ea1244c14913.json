@@ -1,0 +1,23 @@
+{
+  "id": "ea1244c14913",
+  "sourceFile": "austria-2026-93040023.jpg",
+  "sha256": "ea1244c14913d42b6ec6d0a7731ba1487c87c098eb181f79f745c091e4defb4e",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Vienna",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "vienna"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A large metal eagle, the Austrian coat of arms, on a ribbed wooden wall.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93040023"
+}

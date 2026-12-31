@@ -1,0 +1,23 @@
+{
+  "id": "a792dfeef49d",
+  "sourceFile": "austria-2026-93050010.jpg",
+  "sha256": "a792dfeef49d146ba3bbe047088c3efcdd62e30b88a3dc1552b777635334bb01",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Chiemsee",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "chiemsee"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A meadow and woods sloping down to a small town, with a wide lake beyond.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050010"
+}

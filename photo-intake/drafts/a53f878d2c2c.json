@@ -1,0 +1,23 @@
+{
+  "id": "a53f878d2c2c",
+  "sourceFile": "austria-2026-93050036.jpg",
+  "sha256": "a53f878d2c2cff249cf62a55fc2f497e8e6b7589d8e7a06c33f6802012216a82",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A large wooden house with flowered balconies above a village road and a rocky ridge.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050036"
+}

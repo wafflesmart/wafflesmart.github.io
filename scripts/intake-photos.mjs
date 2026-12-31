@@ -6,13 +6,15 @@
  * GPS and the rest of the EXIF stay in photo-intake/private/ (gitignored).
  * Draft labels in photo-intake/drafts/ are safe to commit: place, date,
  * series, caption, tags, and camera — never coordinates.
- * Published files are resized JPEGs with metadata removed.
+ * Published files are JPEGs with metadata removed: two smaller sizes for pages, and
+ * one at the original's full quality for the viewer.
  *
  *   node scripts/intake-photos.mjs                 # draft, then publish approved
  *   node scripts/intake-photos.mjs --collection bookshelf
  *   node scripts/intake-photos.mjs --collection covers
  *   node scripts/intake-photos.mjs --geocode       # also ask Nominatim for unknown places
  *   node scripts/intake-photos.mjs --strip-existing
+ *   node scripts/intake-photos.mjs --full          # full-quality copies for photos published without one
  *   node scripts/intake-photos.mjs --check-public
  */
 
@@ -29,6 +31,7 @@ const THUMB_EDGE = 600;
 const DISPLAY_EDGE = 2000;
 const THUMB_QUALITY = 72;
 const DISPLAY_QUALITY = 80;
+const MAX_FULL_BYTES = 25 * 1024 * 1024;
 const CITY_RADIUS_KM = 80;
 const CLUSTER_KM = 30;
 const TRIP_GAP_DAYS = 3;
@@ -126,6 +129,7 @@ const COLLECTIONS = {
     publicDir: 'photos',
     catalog: path.join('captures', 'photos', 'photos.json'),
     sizes: SIZES_THUMB_DISPLAY,
+    full: true, // the viewer opens the photo at its original quality, from photos/full/
     usesPlace: true,
     tags: [],
   },
@@ -575,7 +579,8 @@ function reviewMarkdown(drafts) {
   return text;
 }
 
-function jpegHasPrivateMetadata(buf) {
+/** With colorProfile true, an ICC color profile (what the colors mean, nothing about the photo) is allowed. */
+function jpegHasPrivateMetadata(buf, { colorProfile = false } = {}) {
   if (buf.length < 4 || buf[0] !== 0xff || buf[1] !== 0xd8) return true;
   let i = 2;
   while (i < buf.length - 3) {
@@ -591,11 +596,12 @@ function jpegHasPrivateMetadata(buf) {
     // APP0 (JFIF) is format data, not camera metadata. Everything else in APP/COM is refused.
     const isApp = marker >= 0xe1 && marker <= 0xef;
     const isComment = marker === 0xfe;
-    if (isApp || isComment) return true;
+    const isColorProfile = colorProfile && marker === 0xe2 && buf.toString('latin1', i + 4, i + 15) === 'ICC_PROFILE';
+    if ((isApp && !isColorProfile) || isComment) return true;
     i += 2 + len;
   }
   const head = buf.subarray(0, Math.min(buf.length, 65536)).toString('latin1');
-  if (head.includes('Exif') || head.includes('http://ns.adobe.com/xap') || head.includes('ICC_PROFILE') || head.includes('GPSInfo')) {
+  if (head.includes('Exif') || head.includes('http://ns.adobe.com/xap') || (!colorProfile && head.includes('ICC_PROFILE')) || head.includes('GPSInfo')) {
     return true;
   }
   return false;
@@ -611,6 +617,70 @@ async function assertCleanJpeg(file) {
     throw new Error(`Metadata remains in ${path.basename(file)}`);
   }
   return { width: meta.width, height: meta.height, bytes: buf.length };
+}
+
+/** Full-quality copies keep their color profile; everything else about the camera and place must be gone. */
+async function assertCleanFull(file) {
+  const buf = await fs.readFile(file);
+  const meta = await sharp(buf).metadata();
+  if (jpegHasPrivateMetadata(buf, { colorProfile: true }) || meta.exif || meta.xmp || meta.iptc) {
+    throw new Error(`Metadata remains in ${path.basename(file)}`);
+  }
+  if (buf.length > MAX_FULL_BYTES) {
+    throw new Error(`${path.basename(file)} is over 25 MB, the most Cloudflare serves in one file`);
+  }
+  return { width: meta.width, height: meta.height, bytes: buf.length };
+}
+
+/** Removes every APP2 block but the color profile. jpegtran's "icc" keeps them all, such as an iPhone's preview index. */
+function keepOnlyColorProfile(buf) {
+  const parts = [buf.subarray(0, 2)];
+  let i = 2;
+  while (i < buf.length - 3 && buf[i] === 0xff && buf[i + 1] !== 0xda) {
+    const end = i + 2 + buf.readUInt16BE(i + 2);
+    if (buf[i + 1] !== 0xe2 || buf.toString('latin1', i + 4, i + 15) === 'ICC_PROFILE') parts.push(buf.subarray(i, end));
+    i = end;
+  }
+  return Buffer.concat([...parts, buf.subarray(i)]);
+}
+
+/**
+ * The photo at its original size and quality. For a JPEG, jpegtran drops the metadata and turns the
+ * photo upright without touching the picture itself. Other formats, or a machine without jpegtran
+ * (apt install libjpeg-turbo-progs, or brew install jpeg-turbo), get one near-lossless re-save.
+ */
+async function writeFull(input, output) {
+  await fs.mkdir(path.dirname(output), { recursive: true });
+  const tmp = `${output}.tmp`;
+  const turn = {
+    2: ['-flip', 'horizontal'], 3: ['-rotate', '180'], 4: ['-flip', 'vertical'], 5: ['-transpose'],
+    6: ['-rotate', '90'], 7: ['-transverse'], 8: ['-rotate', '270'],
+  };
+  try {
+    const { orientation, format } = await sharp(input).metadata();
+    let kept = false;
+    if (format === 'jpeg') {
+      try {
+        // -perfect fails, rather than trims, when the photo can't be turned without loss.
+        const turning = turn[orientation] ? [...turn[orientation], '-perfect'] : [];
+        execFileSync('jpegtran', ['-copy', 'icc', '-optimize', '-progressive', ...turning, '-outfile', tmp, input], { stdio: 'pipe' });
+        await fs.writeFile(tmp, keepOnlyColorProfile(await fs.readFile(tmp)));
+        kept = true;
+      } catch (error) {
+        console.warn(`Re-saving ${path.basename(input)} at high quality: ${error.code === 'ENOENT' ? 'jpegtran is not installed' : 'it cannot be turned without loss'}.`);
+      }
+    }
+    if (!kept) {
+      await sharp(input, { failOn: 'none' }).rotate().keepIccProfile()
+        .jpeg({ quality: 97, chromaSubsampling: '4:4:4' }).toFile(tmp);
+    }
+    const info = await assertCleanFull(tmp);
+    await fs.rename(tmp, output);
+    return info;
+  } catch (error) {
+    await fs.rm(tmp, { force: true });
+    throw error;
+  }
 }
 
 async function writeDerivative(input, output, maxEdge, quality) {
@@ -698,6 +768,11 @@ async function publishImages(draft, paths, slugUsed) {
       images.height = info.height;
     }
   }
+  if (paths.collection.full) {
+    const rel = posixJoin('full', `${draft.slug}.jpg`);
+    const info = await writeFull(source, path.join(paths.publicDir, ...rel.split('/')));
+    Object.assign(images, { full: rel, fullWidth: info.width, fullHeight: info.height });
+  }
   return images;
 }
 
@@ -709,7 +784,6 @@ function upsertCover(items, draft, images) {
     creator: draft.creator || '',
     cover: images.cover,
     comment: draft.caption || '',
-    status: draft.intakeStatus || 'finished',
     tags: Array.isArray(draft.tags) ? draft.tags : [],
     sourceSha256: draft.sha256,
   };
@@ -831,7 +905,7 @@ async function intake({ geocode, collectionName }) {
         tags: collection.tags.slice(),
       };
     if (collection.needsTitle) {
-      suggestion.extra = { type: 'book', title: '', creator: '', intakeStatus: 'finished' };
+      suggestion.extra = { type: 'book', title: '', creator: '' };
     }
     const draftPath = path.join(paths.drafts, `${record.id}.json`);
     const previous = await readJson(draftPath, null);
@@ -1094,7 +1168,7 @@ async function walkPublic(dir, problems) {
       continue;
     }
     try {
-      await assertCleanJpeg(full);
+      await (path.basename(dir) === 'full' ? assertCleanFull : assertCleanJpeg)(full);
     } catch (error) {
       problems.push(`${error.message} (${path.relative(rootDir, full)})`);
     }
@@ -1144,7 +1218,26 @@ async function checkPublic() {
     process.exitCode = 1;
     return;
   }
-  console.log(`Public images in ${PUBLIC_IMAGE_DIRS.join(', ')} and photo data have no GPS or other embedded metadata.`);
+  console.log(`Public images in ${PUBLIC_IMAGE_DIRS.join(', ')} and photo data have no GPS or camera metadata.`);
+}
+
+/** Adds photos/full/ copies for published photos whose originals are here and that have none yet. */
+async function fullFromOriginals() {
+  const paths = pathsFromEnv('captures');
+  const photos = await readJson(paths.photosJson, []);
+  const originals = new Map();
+  for (const file of await walkImages(paths.originals)) originals.set(sha256(await fs.readFile(file)), file);
+  let added = 0;
+  for (const photo of photos) {
+    const source = originals.get(photo.sourceSha256);
+    if (photo.full || !source) continue;
+    const rel = posixJoin('full', path.basename(photo.display));
+    const info = await writeFull(source, path.join(paths.publicDir, ...rel.split('/')));
+    Object.assign(photo, { full: rel, fullWidth: info.width, fullHeight: info.height });
+    added += 1;
+  }
+  await writeJson(paths.photosJson, photos);
+  console.log(`Full-quality copies added: ${added}. Published photos without one: ${photos.filter((p) => p.display && !p.full).length}.`);
 }
 
 const argv = process.argv.slice(2);
@@ -1155,7 +1248,9 @@ const run = args.has('--strip-existing')
   ? stripExisting
   : args.has('--check-public')
     ? checkPublic
-    : () => intake({ geocode: args.has('--geocode'), collectionName });
+    : args.has('--full')
+      ? fullFromOriginals
+      : () => intake({ geocode: args.has('--geocode'), collectionName });
 
 run().catch((error) => {
   console.error(error.stack || error.message);

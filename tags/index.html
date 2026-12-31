@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tags – MKE</title>
+    <title>Tags – Matthew Eitel</title>
     <meta name="description" content="Everything on the site grouped by topic.">
     <!-- mke:head -->
     <meta name="color-scheme" content="light dark">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="alternate" type="application/atom+xml" title="MKE" href="/feed.xml">
-    <meta property="og:site_name" content="MKE">
-    <meta property="og:image" content="https://wafflesmart.github.io/photos/display/file-00006.jpg">
+    <link rel="alternate" type="application/atom+xml" title="Matthew Eitel" href="/feed.xml">
+    <meta property="og:site_name" content="Matthew Eitel">
+    <meta property="og:image" content="https://mattheweitel.com/photos/display/file-00006.jpg">
     <meta property="og:image:width" content="2000">
     <meta property="og:image:height" content="1325">
     <meta property="og:image:alt" content="A red Metro sign under a globe street lamp, with rooftops low against a grey evening sky.">
@@ -19,47 +19,43 @@
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/components.css">
     <!-- /mke:head -->
-    <link rel="canonical" href="https://wafflesmart.github.io/tags/">
-    <meta property="og:title" content="Tags – MKE">
+    <link rel="canonical" href="https://mattheweitel.com/tags/">
+    <meta property="og:title" content="Tags – Matthew Eitel">
     <meta property="og:description" content="Everything on the site grouped by topic.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://wafflesmart.github.io/tags/">
+    <meta property="og:url" content="https://mattheweitel.com/tags/">
     <style>
         .tag-index {
             display: flex;
             flex-wrap: wrap;
-            gap: 0 0.9rem;
-            margin-bottom: 2rem;
+            gap: 0 1.1rem;
+            max-width: 48rem;
+            margin-top: 1.25rem;
         }
-        .tag-index .tag-chip { font-size: 0.8rem; margin: 0; }
-        .tag-index .tag-chip[aria-current] { color: var(--text); font-weight: 600; }
-        .tag-count { color: var(--text-muted); font-size: 0.7rem; margin-left: 0.15rem; }
-        .tag-section { margin-bottom: 3rem; }
-        .tag-heading {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 0.25rem;
-        }
+        .tag-index .tag-chip { font-size: 0.9375rem; margin: 0; }
+        .tag-index .tag-chip[aria-current] { color: var(--ink); font-weight: 600; }
+        .tag-count { color: var(--accent); font-variant-numeric: tabular-nums; }
+        #tags-container { max-width: 48rem; }
+        .tag-section { margin-top: 3.25rem; }
+        .tag-heading { display: flex; align-items: center; gap: 0.6rem; }
         .tag-heading::before {
             content: "";
             width: 0.6rem;
             height: 0.6rem;
             border-radius: 50%;
-            background: var(--tag-color, var(--text-muted));
+            background: var(--tag-color, var(--soft));
         }
-        .tag-heading a { color: var(--text); text-decoration: none; }
+        .tag-heading a { text-decoration: none; }
         .tag-heading a:hover { text-decoration: underline; }
-        .tag-description { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem; }
+        .tag-description { margin: 0.35rem 0 0; color: var(--soft); font-size: 0.9375rem; }
         .tag-type {
-            font-size: 0.7rem;
+            margin: 1.75rem 0 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--rule);
+            font-size: 0.9375rem;
             font-weight: 400;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-muted);
-            margin: 1.25rem 0 0.4rem;
+            letter-spacing: 0;
+            color: var(--accent);
         }
         .tag-list { list-style: none; }
         .tag-list li {
@@ -67,47 +63,43 @@
             justify-content: space-between;
             align-items: baseline;
             gap: 1rem;
-            padding: 0.3rem 0;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid var(--rule);
+            line-height: 1.35;
         }
         /* Long one-word titles wrap instead of pushing the page sideways */
         .tag-list li > :first-child { min-width: 0; overflow-wrap: anywhere; }
-        .tag-list a { color: var(--text); text-decoration: none; padding: 0.4rem 0; }
+        .tag-list a { font-weight: 500; letter-spacing: -0.02em; text-decoration: none; padding: 0.4rem 0; }
         .tag-list a:hover { text-decoration: underline; }
-        .tag-list .tag-kind { display: inline-block; color: var(--text-muted); font-size: 0.8rem; margin-left: 0.4rem; }
-        .tag-list .date { color: var(--text-muted); font-size: 0.85rem; white-space: nowrap; }
-        .tag-photos { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-        .tag-photos img {
-            display: block;
-            height: 72px;
-            width: auto;
-            background: var(--surface);
-        }
-        .tag-more { font-size: 0.85rem; margin: 0.25rem 0 0; }
-        .tag-more a { display: inline-block; padding: 0.4rem 0; color: var(--text-secondary); }
-        .tag-back { font-size: 0.85rem; margin: -0.65rem 0 0.85rem; }
-        .tag-back a { display: inline-block; padding: 0.65rem 0; color: var(--text-secondary); }
+        .tag-list .tag-kind { color: var(--soft); font-size: var(--small); margin-left: 0.6rem; }
+        .tag-list .date { color: var(--soft); font-size: var(--small); white-space: nowrap; }
+        .tag-photos { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 0.9rem; }
+        .tag-photos img { display: block; height: 96px; width: auto; background: var(--rule); }
+        .tag-more { font-size: 0.9375rem; margin: 0.6rem 0 0; }
+        .tag-more a, .tag-back a { display: inline-block; padding: 0.4rem 0; }
+        .tag-back { font-size: 0.9375rem; margin: 1rem 0 -1.5rem; }
     </style>
 </head>
 <body>
     <div class="container">
-        <!-- mke:sidebar -->
-        <aside class="sidebar">
-            <a href="/" class="sidebar-logo">MKE</a>
-            <nav aria-label="Main">
-                <ul class="sidebar-nav">
-                    <li><a href="/output/" class="active">Output</a></li>
+        <!-- mke:bar -->
+        <a class="skip-link" href="#main">Skip to content</a>
+        <header class="bar">
+            <a class="bar-name" href="/">Matthew Eitel</a>
+            <nav class="bar-nav" aria-label="Main">
+                <ul class="bar-sections">
+                    <li><a href="/output/">Output</a></li>
+                    <li><a href="/intake/" class="active">Input</a></li>
+                    <li><a href="/projects/">Projects</a></li>
                     <li><a href="/captures/">Captures</a></li>
-                    <li><a href="/intake/">Intake</a></li>
                     <li><a href="/about/">About</a></li>
                 </ul>
+                <a class="bar-contents" href="/#contents">Contents</a>
             </nav>
-            <div class="sidebar-footer">
-                <span class="last-updated">Updated <time datetime="2026-12">Dec 2026</time></span>
-            </div>
-        </aside>
-        <!-- /mke:sidebar -->
+        </header>
+        <!-- /mke:bar -->
 
-        <main class="main">
+        <main id="main" class="main">
             <h1>Tags</h1>
             <nav class="tag-index" id="tag-index" aria-label="All tags"></nav>
             <div id="tags-container">
@@ -115,9 +107,11 @@
             </div>
             <!-- mke:foot -->
             <figure class="closing-photo">
-                <a href="/captures/"><img src="/photos/display/file-00009.jpg" alt="A wide path between autumn trees, with fallen leaves and people walking." width="2000" height="1325" loading="lazy" decoding="async"></a>
-                <figcaption>Berlin, Nov 2025</figcaption>
+                <a href="/captures/6fb/#f97fef0a7aca"><img src="/photos/display/6fb-2026-dsc-0456.jpg" alt="A horned monster drawn on a red wall, with the words Have a Nice Trip!" width="2000" height="1325" loading="lazy" decoding="async"></a>
+                <figcaption>Atlanta, Mar 2026</figcaption>
             </figure>
+            <footer class="credit">Photographs by MKE, <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a> <a class="credit-link" href="/tags/">Tags</a></footer>
+            <script src="/js/closing.js" defer></script>
             <!-- /mke:foot -->
         </main>
     </div>
@@ -200,7 +194,7 @@
             entries.forEach(function(e) { (groups[e.type] = groups[e.type] || []).push(e); });
             typeOrder(site, groups).forEach(function(type) {
                 var items = groups[type];
-                section.appendChild(MKE.el('h3', { class: 'tag-type', text: typeLabel(site, type) + ' · ' + items.length }));
+                section.appendChild(MKE.el('h3', { class: 'tag-type', text: typeLabel(site, type) + ', ' + items.length }));
                 if (PHOTO_TYPES[type]) section.appendChild(renderPhotos(items));
                 else {
                     // On the page of all tags a long list shows its start; the tag's own page shows it all.
@@ -231,7 +225,7 @@
                     var found = own(byTag, current);
                     var label = (info && info.label) || current;
                     document.title = label + ' – Tags – ' + (site.title || 'MKE');
-                    container.appendChild(MKE.el('p', { class: 'tag-back' }, [MKE.el('a', { href: '/tags/', text: '← All tags' })]));
+                    container.appendChild(MKE.el('p', { class: 'tag-back' }, [MKE.el('a', { href: '/tags/', text: 'All tags' })]));
                     if (found) {
                         container.appendChild(renderSection(current, found, tagsMap, site, true));
                     } else {

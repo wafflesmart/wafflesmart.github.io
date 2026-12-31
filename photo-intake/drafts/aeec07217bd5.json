@@ -1,0 +1,22 @@
+{
+  "id": "aeec07217bd5",
+  "sourceFile": "paris-2025-dsc-0583.jpg",
+  "sha256": "aeec07217bd5562217b5207ebbab1cf49b2d54ce11992a4cc65fc488583125df",
+  "status": "published",
+  "date": "2025-11-13",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "11.25",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Paris",
+  "section": "11.25 | BER-PAR",
+  "caption": "",
+  "tags": [
+    "paris"
+  ],
+  "camera": "NIKON CORPORATION NIKON D5100",
+  "alt": "The upper half of the Eiffel Tower, dark against pale blue.",
+  "slug": "paris-2025-dsc-0583"
+}

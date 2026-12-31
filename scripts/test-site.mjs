@@ -4,20 +4,22 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validate, schemaLoader } from './lib/schema.mjs';
 import { createRequire } from 'node:module';
 import { CUBE, planShelves, sizeOf } from '../js/shelf-plan.mjs';
-import { MKE } from './lib/data.mjs';
-import { runChecks, internalLinks } from './check-site.mjs';
-import { buildOutputs, atomDate, feedTitle } from './build.mjs';
-import { homeIntake, homeLines, homePhoto, linkedDescription, underConstructionLines } from './lib/home.mjs';
-import { capturesLines, groupTrips, monthSpan, rowsFor } from './lib/captures.mjs';
-import { closingPhoto, footLines, outputLines, pieces } from './lib/output.mjs';
-import { activeNavPath, pageUrl, stampPage, lastUpdated } from './lib/chrome.mjs';
+import { MKE, loadSiteData } from './lib/data.mjs';
+import { runChecks, internalLinks, siteNotes } from './check-site.mjs';
+import { buildOutputs, atomDate, feedTitle, removeLeftovers, writeOutputs } from './build.mjs';
+import { homeLines, homePhoto, sectionCounts } from './lib/home.mjs';
+import { capturesLines, capturesText, groupTrips, monthSpan, rowsFor, tripPages } from './lib/captures.mjs';
+import { projectsLines } from './lib/projects.mjs';
+import { statusTag } from './lib/html.mjs';
+import { closingPhoto, creditLine, footLines, outputCount, outputLines, pieces, rowDate, writingRows } from './lib/output.mjs';
+import { activeNavPath, htmlPages, pageUrl, stampPage } from './lib/chrome.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const Reading = createRequire(import.meta.url)('../js/reading.js');
@@ -61,7 +63,7 @@ test('normalizeAll tolerates old post fields and sorts newest first', () => {
       { file: 'A B.jpeg', date: '2025-11-25', tags: ['berlin'], thumb: 'thumbs/a b.jpg', display: 'display/a b.jpg', width: 2000, height: 1325 },
       { file: 'C.jpeg', date: '2025-12-01', status: 'draft' },
     ],
-    intake: [{ type: 'book', title: 'A Book', cover: 'a.jpg', status: 'finished' }],
+    intake: [{ type: 'book', title: 'A Book', cover: 'a.jpg' }],
   });
   assert.deepEqual(entries.map((e) => e.slug), ['new', 'a-b-jpeg', 'old', 'a-book']);
   const old = entries.find((e) => e.slug === 'old');
@@ -99,32 +101,67 @@ test('normalizeAll includes published bookshelf photos', () => {
   assert.deepEqual(Object.keys(MKE.byTag(entries)), ['bookshelf']);
 });
 
-test('intake groups: no status means shelf only, queued counts as want', () => {
+test('the Input list groups by type, in a set order, without empty groups', () => {
   const items = [
-    { type: 'book', title: 'Owned', onShelf: true },
-    { type: 'book', title: 'Read', status: 'finished', onShelf: true },
-    { type: 'music', title: 'Album', status: 'finished' },
-    { type: 'book', title: 'Later', status: 'queued' },
+    { type: 'speech', title: 'A Speech' },
+    { type: 'music', title: 'An Album' },
+    { type: 'book', title: 'The Zebra' },
+    { type: 'book', title: 'A Yak' },
   ];
-  const view = (over) => Reading.sections(items, { status: 'all', type: 'all', order: 'added', ...over })
-    .map((s) => [s.key, s.items.map((i) => i.title)]);
-  assert.deepEqual(view(), [['finished', ['Read', 'Album']], ['want', ['Later']], ['shelf', ['Owned']]]);
-  assert.deepEqual(view({ status: 'on-shelf' }), [['on-shelf', ['Owned', 'Read']]]);
-  assert.deepEqual(view({ status: 'finished', type: 'book' }), [['finished', ['Read']]]);
-  assert.deepEqual(view({ status: 'reading' }), []);
+  assert.deepEqual(Reading.sections(items, 'title').map((s) => [s.label, s.items.map((i) => i.title)]),
+    [['Books', ['A Yak', 'The Zebra']], ['Music', ['An Album']], ['Speeches', ['A Speech']]]);
+  assert.deepEqual(Reading.sections([...items, { type: 'movie', title: 'F' }], 'title').map((s) => s.label), ['Books', 'Music', 'Films', 'Speeches']);
+  assert.deepEqual(Reading.sections([], 'title'), []);
 });
 
-test('intake sorting ignores articles and uses surnames, blanks last', () => {
+test('Input sorting: title ignores articles, author uses last names, genre uses tag names, blanks last', () => {
   const items = [
-    { title: 'Holy Bible' },
-    { title: 'The Road', creator: 'Cormac McCarthy' },
-    { title: "'Salem's Lot", creator: 'Stephen King' },
+    { title: 'Holy Bible', tags: ['religion'] },
+    { title: 'The Road', creator: 'Cormac McCarthy', tags: ['fiction'] },
+    { title: "'Salem's Lot", creator: 'Stephen King', tags: ['fiction', 'religion'] },
     { title: 'Strength to Love', creator: 'Martin Luther King Jr.' },
-    { title: 'Love in the Time of Cholera', creator: 'Gabriel García Márquez', creatorSort: 'García Márquez' },
+    { title: 'Malibu', creator: 'Anderson .Paak', tags: ['unknown'] },
+    { title: 'Love in the Time of Cholera', creator: 'Gabriel García Márquez', creatorSort: 'García Márquez', tags: ['fiction'] },
   ];
-  const titles = (order) => Reading.sortItems(items, order).map((i) => i.title);
-  assert.deepEqual(titles('title'), ['Holy Bible', 'Love in the Time of Cholera', 'The Road', "'Salem's Lot", 'Strength to Love']);
-  assert.deepEqual(titles('creator'), ['Love in the Time of Cholera', "'Salem's Lot", 'Strength to Love', 'The Road', 'Holy Bible']);
+  const tags = { fiction: { label: 'Novels' }, religion: { label: 'Faith' } };
+  const titles = (order) => Reading.sortItems(items, order, tags).map((i) => i.title);
+  assert.deepEqual(titles('title'), ['Holy Bible', 'Love in the Time of Cholera', 'Malibu', 'The Road', "'Salem's Lot", 'Strength to Love']);
+  assert.deepEqual(titles('creator'), ['Love in the Time of Cholera', "'Salem's Lot", 'Strength to Love', 'The Road', 'Malibu', 'Holy Bible']);
+  assert.deepEqual(titles('genre'), ['Holy Bible', 'Love in the Time of Cholera', 'The Road', "'Salem's Lot", 'Malibu', 'Strength to Love']);
+  assert.equal(items[0].title, 'Holy Bible'); // the list itself is not reordered
+});
+
+test('Input search needs every word, and looks past accents and curly quotes', () => {
+  const tags = { talks: { label: 'Speeches and sermons' } };
+  const items = [
+    { type: 'book', title: "'Salem\u2019s Lot", creator: 'Stephen King' },
+    { type: 'book', title: 'Strength to Love', creator: 'Martin Luther King Jr.', tags: ['talks'] },
+    { type: 'book', title: 'Love in the Time of Cholera', creator: 'Gabriel Garc\u00eda M\u00e1rquez' },
+  ];
+  const find = (query) => Reading.search(items, query, tags).map((i) => i.creator.split(' ')[0]);
+  assert.deepEqual(find('king'), ['Stephen', 'Martin']);
+  assert.deepEqual(find(' KING  love '), ['Martin']);
+  assert.deepEqual(find("salem's"), ['Stephen']);
+  assert.deepEqual(find('marquez'), ['Gabriel']);
+  assert.deepEqual(find('sermons'), ['Martin']);
+  assert.deepEqual(find('zebra'), []);
+  assert.equal(find('   ').length, 3);
+});
+
+test('every page has somewhere for "Skip to content" to go', () => {
+  for (const page of htmlPages(ROOT)) assert.match(readFileSync(join(ROOT, page), 'utf8'), /<main id="main"/, page);
+});
+
+test('Input items have no reading status, in the data or anywhere it is used', () => {
+  const items = JSON.parse(readFileSync(join(ROOT, 'intake/intake.json'), 'utf8'));
+  for (const item of items) {
+    for (const key of ['status', 'intakeStatus', 'onShelf', 'guess']) assert.ok(!(key in item), `${item.title}: ${key}`);
+  }
+  assert.equal(Reading.sections(items, 'title').reduce((n, s) => n + s.items.length, 0), items.length);
+  assert.ok(!('status' in load('intake.schema.json').items.properties));
+  const [entry] = MKE.normalizeAll({ intake: [{ type: 'book', title: 'Old entry', status: 'want' }] });
+  assert.equal(entry.status, '');
+  assert.doesNotMatch(readFileSync(join(ROOT, 'intake/index.html'), 'utf8'), /Reading now|Finished|Want|status-filters|on the shelf/i);
 });
 
 test('shelf plan: every item of the real list gets a place, and nothing overlaps', () => {
@@ -148,10 +185,10 @@ test('shelf plan: every item of the real list gets a place, and nothing overlaps
   }
 });
 
-test('shelf plan: reading and want get their own cubes, and an overfull group is reported', () => {
+test('shelf plan: an old status changes nothing, and an overfull group is reported', () => {
   const book = (n, extra) => ({ type: 'book', title: 'Book ' + n, tags: ['fiction'], ...extra });
   const { groups } = planShelves([book(1, { status: 'reading' }), book(2, { status: 'want' }), book(3)]);
-  assert.deepEqual(groups.map((g) => g.key), ['reading', 'want', 'fiction']);
+  assert.deepEqual(groups.map((g) => g.key), ['fiction']);
   const many = Array.from({ length: 200 }, (_, i) => book(i));
   const crowded = planShelves(many);
   assert.ok(crowded.overflow.length > 0);
@@ -172,6 +209,10 @@ test('validator accepts the real data files', () => {
   assert.deepEqual(validate(load('site.schema.json'), site, load), []);
   const posts = JSON.parse(readFileSync(join(ROOT, 'output/posts.json'), 'utf8'));
   assert.deepEqual(validate(load('writing.schema.json'), posts, load), []);
+  assert.deepEqual(validate(load('writing.schema.json'), PERSONAL.posts, load), []);
+  assert.deepEqual(validate(load('series.schema.json'), PERSONAL.series, load), []);
+  assert.deepEqual(validate(load('syllabus.schema.json'), PERSONAL.syllabi, load), []);
+  assert.deepEqual(validate(load('annotation.schema.json'), PERSONAL.annotations, load), []);
 });
 
 test('validator reports bad values with paths', () => {
@@ -267,7 +308,6 @@ test('build output has the expected shape', () => {
     for (const key of ['type', 'title', 'date', 'url', 'tags', 'status', 'summary', 'thumb']) assert.ok(key in e, key);
   }
   assert.match(out['feed.xml'], /<feed xmlns="http:\/\/www.w3.org\/2005\/Atom">/);
-  assert.match(out['feed.xml'], /\(draft\)<\/title>/);
   const { baseUrl } = JSON.parse(readFileSync(join(ROOT, 'data/site.json'), 'utf8'));
   assert.ok(out['sitemap.xml'].includes(`<loc>${baseUrl}/output/</loc>`));
   assert.ok(out['robots.txt'].includes(`Sitemap: ${baseUrl}/sitemap.xml`));
@@ -288,12 +328,14 @@ const SITE = {
   title: 'MKE',
   nav: [{ label: 'Output', path: '/output/' }, { label: 'Tags', path: '/tags/' }],
 };
-const CTX = { site: SITE, updated: '2026-02-14' };
+const CTX = { site: SITE };
+const PROJECT = { slug: 'one', title: 'Tracker <one>', text: 'What it does.', url: '/one/', kind: 'tracker', status: 'draft-unverified', show: true };
+const TAG = '&ensp;<span class="status">Draft, unverified</span>';
 
 test('pageUrl and activeNavPath', () => {
   assert.equal(pageUrl('index.html'), '/');
   assert.equal(pageUrl('about/index.html'), '/about/');
-  assert.equal(pageUrl('output/post.html'), '/output/post.html');
+  assert.equal(pageUrl('syllabi/course.html'), '/syllabi/course.html');
   assert.equal(activeNavPath(SITE, '/output/x/'), '/output/');
   assert.equal(activeNavPath(SITE, '/'), null);
 });
@@ -317,14 +359,14 @@ test('stampPage adds markers to a plain page, moves shared lines, and is idempot
   assert.equal((once.match(/css\/style\.css/g) || []).length, 1);
   assert.match(once, /<!-- mke:head -->[\s\S]*components\.css[\s\S]*<!-- \/mke:head -->[\s\S]*og:url[\s\S]*<style>/);
   assert.match(once, /href="\/feed.xml"/);
-  assert.match(once, /<div class="container">\n        <!-- mke:sidebar -->/);
+  assert.match(once, /<div class="container">\n        <!-- mke:bar -->/);
   assert.match(once, /<a href="\/output\/" class="active">Output<\/a>/);
-  assert.match(once, /Updated <time datetime="2026-02-14">Feb 2026<\/time>/);
+  assert.match(once, /<a class="bar-contents" href="\/#contents">Contents<\/a>/);
   assert.match(once, /<title>X<\/title>/);
 });
 
 test('stampPage replaces an existing block and leaves templates alone', () => {
-  const page = '<head>\n  <!-- mke:head -->\n  old\n  <!-- /mke:head -->\n</head>\n<body>\n  <!-- mke:sidebar -->old<!-- /mke:sidebar -->\n</body>\n';
+  const page = '<head>\n  <!-- mke:head -->\n  old\n  <!-- /mke:head -->\n</head>\n<body>\n  <!-- mke:bar -->old<!-- /mke:bar -->\n</body>\n';
   const out = stampPage(page, 'tags/index.html', CTX);
   assert.doesNotMatch(out, /old/);
   assert.match(out, /  <link rel="stylesheet" href="\/css\/components.css">/);
@@ -333,16 +375,29 @@ test('stampPage replaces an existing block and leaves templates alone', () => {
   assert.equal(stampPage(template, 'templates/essay.html', CTX), template);
 });
 
-test('lastUpdated is the newest data date', () => {
-  assert.equal(lastUpdated({ site: {}, posts: [{ slug: 'a', title: 'A', date: '2025-09', updated: '2026-03-02' }] }), '2026-03-02');
+test('home gets no bar, and Projects is in the bar only when a project shows', () => {
+  const page = '<head>\n</head>\n<body>\n    <div class="container">\n    </div>\n</body>\n';
+  assert.doesNotMatch(stampPage(page, 'index.html', CTX), /mke:bar/);
+  const bar = (show, path = 'about/index.html') => stampPage(page, path, { site: SITE, projects: [{ ...PROJECT, show }] });
+  assert.match(bar(true), /<li><a href="\/projects\/">Projects<\/a><\/li>/);
+  assert.match(bar(true, 'projects/index.html'), /<a href="\/projects\/" class="active" aria-current="page">Projects<\/a>/);
+  assert.doesNotMatch(bar(false), /Projects/);
 });
 
-test('check-site flags a page whose sidebar was edited by hand', () => {
+test('the site name at the end of each title follows site.json', () => {
+  const page = '<head>\n    <title>A – B – Old name</title>\n    <meta property="og:title" content="About – Old name">\n</head>\n';
+  const out = stampPage(page, 'about/index.html', CTX);
+  assert.match(out, /<title>A – B – MKE<\/title>/);
+  assert.match(out, /content="About – MKE">/);
+  assert.match(stampPage('<head>\n    <title>Old name</title>\n</head>\n', 'index.html', CTX), /<title>MKE<\/title>/);
+});
+
+test('check-site flags a page whose bar was edited by hand', () => {
   const dir = copyRepo();
   try {
     const path = join(dir, 'about/index.html');
     writeFileSync(path, readFileSync(path, 'utf8').replace('>Captures<', '>Photos<'));
-    assert.match(runChecks(dir).join('\n'), /about\/index.html: shared head or sidebar is out of date/);
+    assert.match(runChecks(dir).join('\n'), /about\/index.html: shared head or bar is out of date/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -363,38 +418,111 @@ const HOME = {
     { file: 'wide.jpg', date: '2025-11', location: 'Paris', display: 'display/wide.jpg', width: 3, height: 2 },
     { file: 'tall.jpg', date: '2025-12', location: 'Berlin', display: 'display/tall.jpg', width: 2, height: 3 },
   ],
-  intake: [{ type: 'book', title: 'First', status: 'finished' }, { type: 'book', title: 'Second', status: 'reading' }],
+  intake: [{ type: 'book', title: 'First' }, { type: 'book', title: 'Second' }],
 };
 
-test('home page shows the newest readable item from each section', () => {
-  const html = homeLines(HOME).join('\n');
-  assert.match(html, /New &lt;essay&gt;/);
-  assert.match(html, /Essay, draft, Feb 2026/);
-  assert.match(html, /href="\/output\/part-1\/">Part one/);
-  assert.match(html, /Second[\s\S]*Book, reading now/);
-  assert.doesNotMatch(html, /Only an idea|Old essay|same-month|First/);
+test('home page lists the sections with real counts and keeps the newest piece for Output', () => {
+  const data = {
+    ...HOME,
+    site: {
+      ...HOME.site,
+      nav: [{ label: 'Output', path: '/output/', text: 'Essays' }, { label: 'About', path: '/about/' }],
+    },
+  };
+  const html = homeLines(data).join('\n');
+  assert.match(html, /<h1>MKE<\/h1>/);
+  assert.match(html, /contents-name">Output<\/span>.*contents-count">4<\/span><\/a>\n\s*<p>Essays<\/p>/);
+  assert.match(html, /<a href="\/about\/"><span class="contents-name">About<\/span><\/a>/);
+  assert.doesNotMatch(html, /Part one|home-latest|Only an idea|Old essay/);
+  assert.match(outputLines(data).join('\n'), /<p class="row-year">Most recent<\/p>\n\s*<h3><a href="\/output\/part-1\/">Part one<\/a><\/h3>\n\s*<p class="meta">Here, research, Mar 2026</);
 });
 
-test('home page research row can link to another site', () => {
-  const research = { label: 'Research', path: '/series/', link: 'https://example.com/', linkText: 'Read it there' };
-  const html = homeLines({ ...HOME, site: { ...HOME.site, research } }).join('\n');
-  assert.match(html, /href="https:\/\/example.com\/">Read it there/);
-  assert.match(html, /Research, on example.com/);
-  assert.doesNotMatch(html, /Part one/);
+// ---------- projects and the "Draft, unverified" tag ----------
+
+test('with no shown project there is no row on home, and the page says so', () => {
+  for (const projects of [undefined, [], [{ ...PROJECT, show: false }]]) {
+    const data = { ...HOME, projects };
+    assert.doesNotMatch(homeLines(data).join('\n'), /Projects|Tracker/);
+    const html = projectsLines(data).join('\n');
+    assert.match(html, /<h1>Projects<\/h1>\n<p class="muted empty-state">Nothing here yet\.<\/p>/);
+    assert.doesNotMatch(html, /Tracker|<ul/);
+  }
 });
 
-test('linkedDescription links words to their sections', () => {
-  const site = { description: 'Photos & research.', home: { links: { Photos: '/captures/', research: '/series/', missing: '/x/' } } };
-  assert.equal(linkedDescription(site), '<a href="/captures/">Photos</a> &amp; <a href="/series/">research</a>.');
-  site.research = { label: 'Research', path: '/series/', link: 'https://example.com/' };
-  assert.match(linkedDescription(site), /<a href="https:\/\/example.com\/">research<\/a>/);
-  assert.equal(linkedDescription({ description: 'A <b>' }), 'A &lt;b&gt;');
+test('a shown project has a row on home and on its page, with its status', () => {
+  const data = { ...HOME, projects: [PROJECT, { ...PROJECT, slug: 'two', title: 'Hidden', show: false }] };
+  const home = homeLines(data).join('\n');
+  assert.match(home, /<a href="\/projects\/"><span class="contents-name">Projects<.*contents-count">1<\/span><\/a>/);
+  assert.doesNotMatch(home, /Tracker|class="status"/);
+  const page = projectsLines(data).join('\n');
+  assert.ok(page.includes(`<h2><a href="/one/">Tracker &lt;one&gt;</a>${TAG}</h2>`), page);
+  assert.match(page, /<p class="row-text">What it does\.<\/p>\n\s*<\/li>/);
+  assert.doesNotMatch(home + page, /Hidden/);
 });
 
-test('underConstructionLines lists what is to come', () => {
-  assert.deepEqual(underConstructionLines({}), []);
-  const [line] = underConstructionLines({ underConstruction: [{ label: 'A', path: '/a/' }, { label: 'b' }, { label: 'c' }] });
-  assert.match(line, /Under construction: <a href="\/a\/">A<\/a>, b and c\./);
+test('a project can have an essay, a credit and no status; home tags Projects only when every project is unverified', () => {
+  const plain = { ...PROJECT, status: undefined, url: 'https://example.com/', credit: 'With A & B', essay: { title: 'Why', outlet: 'CEPA', url: 'https://example.com/why' } };
+  const page = projectsLines({ projects: [plain] }).join('\n');
+  assert.match(page, /<h2><a href="https:\/\/example\.com\/" rel="noopener">Tracker &lt;one&gt;<\/a><\/h2>/);
+  assert.match(page, /Essay: <a href="https:\/\/example\.com\/why" rel="noopener">Why<\/a>, CEPA<\/p>/);
+  assert.match(page, /<p class="meta">With A &amp; B<\/p>/);
+  const row = (...projects) => homeLines({ ...HOME, projects }).join('\n');
+  const [a, b, c] = ['A', 'B', 'C'].map((title) => ({ ...plain, title }));
+  assert.match(row(a, b, c), /contents-count">3<\/span><\/a>\n\s*<\/li>/);
+  assert.doesNotMatch(row(a, { ...b, status: 'draft-unverified' }), /class="status"/);
+});
+
+test('an unverified piece has the tag after its title on Output and as the most recent piece', () => {
+  const data = {
+    site: { title: 'MKE' },
+    elsewhere: [{ kind: 'writing', title: 'Away', outlet: 'CEPA', date: '2026-02', url: 'https://example.com/', status: 'draft-unverified' }],
+    posts: [{ slug: 'here', type: 'research', title: 'Here', date: '2026-01', status: 'draft-unverified' }],
+  };
+  const html = outputLines(data).join('\n');
+  assert.ok(html.includes(`<h3><a href="https://example.com/" rel="noopener">Away</a>${TAG}</h3>`), html);
+  assert.ok(html.includes(`<h3><a href="/output/here/">Here</a>${TAG}</h3>`), html);
+  assert.match(html, /Here<\/span>, research, Jan</);
+  assert.match(html, /Most recent<\/p>\n\s*<h3><a href="https:\/\/example\.com\/" rel="noopener">Away<\/a>/);
+  assert.doesNotMatch(outputLines({ site: {}, posts: HOME.posts }).join('\n'), /class="status"/);
+});
+
+test('statusTag has one wording, and the README snippet uses it', () => {
+  assert.equal(statusTag('draft-unverified'), '<span class="status">Draft, unverified</span>');
+  assert.equal(statusTag(undefined), '');
+  assert.ok(readFileSync(join(ROOT, 'README.md'), 'utf8').includes(`<p class="status-banner">${statusTag('draft-unverified')} The figures`));
+});
+
+test('a project whose page is not here yet is a note, and other bad links still fail', () => {
+  const dir = copyRepo();
+  try {
+    const path = join(dir, 'data/projects.json');
+    writeFileSync(path, JSON.stringify([{ ...PROJECT, url: '/later/' }, { ...PROJECT, slug: 'here', url: '/about/' }]));
+    writeOutputs(dir);
+    assert.deepEqual(runChecks(dir), []);
+    assert.deepEqual(siteNotes(dir), ['project "one" points to /later/, which is not in this copy of the site yet']);
+    assert.match(readFileSync(join(dir, 'sitemap.xml'), 'utf8'), /\/projects\/<\/loc>/);
+
+    writeFileSync(path, JSON.stringify([{ ...PROJECT, url: '/later/', show: false }]));
+    writeOutputs(dir);
+    assert.deepEqual([runChecks(dir), siteNotes(dir)], [[], []]);
+    assert.doesNotMatch(readFileSync(join(dir, 'sitemap.xml'), 'utf8'), /\/projects\//);
+
+    writeFileSync(path, JSON.stringify([{ ...PROJECT, url: '//later/', status: 'draft' }]));
+    const errors = runChecks(dir).join('\n');
+    assert.match(errors, /projects\.json: \$\[0\]\.url/);
+    assert.match(errors, /projects\.json: \$\[0\]\.status/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('counts on the real home page match the data files', () => {
+  const read = (path) => JSON.parse(readFileSync(join(ROOT, path), 'utf8'));
+  const counts = sectionCounts(loadSiteData(ROOT));
+  const elsewhere = read('data/elsewhere.json').filter((e) => e.kind !== 'talk').length;
+  assert.equal(counts['/output/'], elsewhere + read('output/posts.json').length);
+  assert.equal(counts['/intake/'], read('intake/intake.json').length);
+  assert.equal(counts['/captures/'], read('captures/photos/photos.json').filter((p) => p.status === 'published').length);
 });
 
 test('homePhoto prefers the chosen photo, then the newest landscape', () => {
@@ -402,13 +530,6 @@ test('homePhoto prefers the chosen photo, then the newest landscape', () => {
   assert.equal(homePhoto({}, entries).slug, 'wide-jpg');
   assert.equal(homePhoto({ home: { photo: 'tall-jpg' } }, entries).slug, 'tall-jpg');
   assert.equal(homePhoto({}, []), null);
-});
-
-test('homeIntake falls back from reading to newest dated to first', () => {
-  const items = [{ title: 'a' }, { title: 'b', date: '2026-01' }, { title: 'c', date: '2026-02' }];
-  assert.equal(homeIntake({ intake: items }).title, 'c');
-  assert.equal(homeIntake({ intake: [items[0]] }).title, 'a');
-  assert.equal(homeIntake({}), null);
 });
 
 test('a page\'s own address follows baseUrl', () => {
@@ -434,7 +555,7 @@ const TRIPS = [
 test('groupTrips puts the newest trip first and photos with no trip last', () => {
   const trips = groupTrips(TRIPS);
   assert.deepEqual(trips.map((t) => t.title), ['Atlanta', 'Berlin and Paris', 'Other photos']);
-  assert.deepEqual(trips.map((t) => t.dates), ['March to April 2026', 'November 2025', '']);
+  assert.deepEqual(trips.map((t) => t.dates), ['Mar to Apr 2026', 'Nov 2025', '']);
   assert.equal(trips[0].places[0].photos.length, 2);
 });
 
@@ -446,9 +567,9 @@ test('site settings can name a trip and order its places', () => {
 });
 
 test('monthSpan names one month, two months, or two years', () => {
-  assert.equal(monthSpan('2025-11-25', '2025-11-28'), 'November 2025');
-  assert.equal(monthSpan('2025-11-25', '2025-12-01'), 'November to December 2025');
-  assert.equal(monthSpan('2025-12-30', '2026-01-02'), 'December 2025 to January 2026');
+  assert.equal(monthSpan('2025-11-25', '2025-11-28'), 'Nov 2025');
+  assert.equal(monthSpan('2025-11-25', '2025-12-01'), 'Nov to Dec 2025');
+  assert.equal(monthSpan('2025-12-30', '2026-01-02'), 'Dec 2025 to Jan 2026');
   assert.equal(monthSpan('2025', '2025'), '2025');
 });
 
@@ -458,13 +579,127 @@ test('rowsFor keeps every photo in order', () => {
   assert.deepEqual(rowsFor([], 2.4), []);
 });
 
-test('captures page links trips and places, escapes captions and leaves out drafts', () => {
-  const html = capturesLines({ site: {}, photos: TRIPS }).join('\n');
-  assert.match(html, /class="trip-index"/);
+const ONE_TRIP = TRIPS.filter((p) => p.section === '11.25 | BER-PAR');
+
+test('with one trip the captures page shows its photos, and there are no trip pages', () => {
+  const data = { site: {}, photos: ONE_TRIP };
+  const html = capturesLines(data).join('\n');
   assert.match(html, /<a href="#trip-11-25-ber-par-berlin">Berlin<\/a> and <a/);
   assert.match(html, /data-caption="Paris, Nov 2025. By &lt;the&gt; river"/);
-  assert.doesNotMatch(html, /f\.jpg/);
+  assert.doesNotMatch(html, /trip-list|All trips/);
+  assert.deepEqual(tripPages(data), {});
+  assert.deepEqual(new Set(MKE.normalizeAll(data).map((e) => e.url)), new Set(['/captures/']));
   assert.match(capturesLines({ site: {}, photos: [] }).join('\n'), /No photos yet/);
+});
+
+test('with several trips the captures page lists them, newest first, with no trip last', () => {
+  const html = capturesLines({ site: {}, photos: TRIPS }).join('\n');
+  assert.deepEqual([...html.matchAll(/<a href="([^"]+)"><span class="contents-name">([^<]+)<.*?contents-count">(\d+)</g)].map((m) => m.slice(1)), [
+    ['/captures/atl/', 'Atlanta', '2'],
+    ['/captures/ber-par/', 'Berlin and Paris', '2'],
+    ['/captures/other-photos/', 'Other photos', '1'],
+  ]);
+  assert.match(html, /<p>Mar to Apr 2026<\/p>/);
+  assert.equal(html.match(/<img /g).length, 3);
+  assert.equal(html.match(/loading="lazy"/g).length, 2);
+  assert.doesNotMatch(html, /trip-photos|f\.jpg/);
+});
+
+test('each trip gets a page with its photos and links to its neighbours', () => {
+  const pages = tripPages({ site: { title: 'MKE' }, photos: TRIPS });
+  assert.deepEqual(Object.keys(pages), ['captures/atl/index.html', 'captures/ber-par/index.html', 'captures/other-photos/index.html']);
+  const html = pages['captures/ber-par/index.html'];
+  assert.match(html, /<title>Berlin and Paris, Nov 2025 – MKE<\/title>/);
+  assert.match(html, /<h1 [^>]*><a href="#trip-11-25-ber-par-berlin">Berlin<\/a> and <a/);
+  assert.match(html, /<p>Nov 2025\. 2 photographs\. <a href="\/captures\/">All trips<\/a><\/p>/);
+  assert.match(html, /id="a-jpg" data-caption="Paris, Nov 2025. By &lt;the&gt; river"/);
+  assert.doesNotMatch(html, /c\.jpg|e\.jpg/);
+  assert.match(html, /Previous<\/span> <a href="\/captures\/atl\/">Atlanta, Mar to Apr 2026</);
+  assert.match(html, /Next<\/span> <a href="\/captures\/other-photos\/">Other photos</);
+  assert.doesNotMatch(pages['captures/atl/index.html'], /Previous<|f\.jpg/);
+});
+
+test('a photo links to its place on its trip\'s page', () => {
+  const data = { site: {}, photos: TRIPS };
+  const pages = tripPages(data);
+  for (const entry of MKE.normalizeAll(data)) {
+    const [path, id] = entry.url.split('#');
+    assert.ok(pages[`${path.slice(1)}index.html`].includes(` id="${id}"`), entry.url);
+  }
+});
+
+test('trip names are short, unique, and stay put when trips are added', () => {
+  const slugs = (...sections) => {
+    const all = MKE.tripSlugs(sections.map((section) => ({ section })));
+    return sections.map((section) => all[section]);
+  };
+  assert.deepEqual(slugs('03.26 | TYO', '05.27 | TYO', '09.27 | TYO', '01.24 | TYO'), ['tyo', 'tyo-2027', 'tyo-2027-09', 'tyo-2024']);
+  assert.deepEqual(slugs('', '01.26 | Photos', 'A walk', 'A walk!', '東京'), ['other-photos', 'photos-2026', 'a-walk', 'a-walk-2', 'trip']);
+});
+
+test('a trip\'s cover is its first landscape photo, or the one named in the settings', () => {
+  const photos = [
+    shot('late.jpg', 'T', '2026-01-03'),
+    shot('tall.jpg', 'T', '2026-01-01', 'Rome', { width: 2, height: 3 }),
+    shot('wide.jpg', 'T', '2026-01-02'),
+  ];
+  const cover = (list, settings) => groupTrips(list, settings)[0].cover.file;
+  assert.equal(cover(photos), 'wide.jpg');
+  assert.equal(cover([photos[1]]), 'tall.jpg');
+  assert.equal(cover(photos, { T: { cover: 'late-jpg' } }), 'late.jpg');
+  assert.equal(cover(photos, { T: { cover: 'gone' } }), 'wide.jpg');
+});
+
+test('Captures can say where its photos are from, and the home page shows a line only when the menu gives one', () => {
+  assert.equal(capturesText({ site: {}, photos: [] }), '');
+  assert.equal(capturesText({ site: {}, photos: ONE_TRIP }), 'Photographs from Berlin and Paris');
+  const three = [...ONE_TRIP, shot('g.jpg', '11.25 | BER-PAR', '2025-11-29', 'Rome')];
+  assert.equal(capturesText({ site: {}, photos: three }), 'Photographs from Berlin, Paris, and Rome');
+  assert.equal(capturesText({ site: {}, photos: TRIPS }), 'Photographs from 2 trips');
+  const home = (text) => homeLines({ photos: TRIPS, site: { nav: [{ label: 'Captures', path: '/captures/', text }] } }).join('\n');
+  assert.doesNotMatch(home(undefined), /<p>/);
+  assert.match(home('My own line'), /<p>My own line<\/p>/);
+});
+
+test('the build writes trip pages, checks them, and removes those of trips that are gone', () => {
+  const dir = copyRepo();
+  try {
+    const path = join(dir, 'captures/photos/photos.json');
+    // Start from a single trip, however many the site has.
+    const photos = JSON.parse(readFileSync(path, 'utf8')).filter((photo) => photo.section === '11.25 | BER-PAR');
+    const before = JSON.stringify(photos);
+    writeFileSync(path, before);
+    const siteFile = join(dir, 'data/site.json');
+    const site = JSON.parse(readFileSync(siteFile, 'utf8'));
+    site.trips = { '11.25 | BER-PAR': site.trips['11.25 | BER-PAR'] };
+    writeFileSync(siteFile, JSON.stringify(site));
+    writeOutputs(dir);
+    removeLeftovers(dir);
+    const copy = { ...photos[0], id: 'new-one', file: 'New one.jpeg', section: '03.26 | TYO', location: 'Tokyo', date: '2026-03-02' };
+    writeFileSync(path, JSON.stringify([...photos, copy]));
+    const written = writeOutputs(dir);
+    assert.ok(written.includes('captures/tyo/index.html') && written.includes('captures/ber-par/index.html'));
+    assert.deepEqual(writeOutputs(dir), []);
+    assert.deepEqual(runChecks(dir), []);
+    const page = readFileSync(join(dir, 'captures/tyo/index.html'), 'utf8');
+    assert.match(page, /<link rel="canonical" href="https:\/\/[^"]+\/captures\/tyo\/">/);
+    assert.match(page, /<a href="\/captures\/" class="active">Captures<\/a>/);
+    assert.match(readFileSync(join(dir, 'sitemap.xml'), 'utf8'), /\/captures\/tyo\/<\/loc><lastmod>2026-03-02</);
+    assert.match(readFileSync(join(dir, 'index.html'), 'utf8'), /href="\/captures\/ber-par\/#file-00004-jpeg"/);
+
+    rmSync(join(dir, 'captures/tyo'), { recursive: true });
+    assert.match(runChecks(dir).join('\n'), /captures\/index.html: link "\/captures\/tyo\/" does not resolve/);
+    writeOutputs(dir);
+
+    writeFileSync(path, before);
+    assert.match(runChecks(dir).join('\n'), /captures\/ber-par\/index.html: its trip or section is gone/);
+    writeOutputs(dir);
+    assert.deepEqual(removeLeftovers(dir), ['captures/ber-par/index.html', 'captures/tyo/index.html']);
+    assert.ok(!existsSync(join(dir, 'captures/ber-par')) && existsSync(path));
+    assert.deepEqual(runChecks(dir), []);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 // ---------- Output page and the foot of its pages ----------
@@ -484,15 +719,49 @@ const OUTPUT_DATA = {
   ],
 };
 
-test('output page lists pieces newest first, with tags as dots and the series', () => {
+const ELSEWHERE = [
+  { kind: 'writing', title: 'Biden\'s "big" rule', outlet: 'CEPA', date: '2025-10-07', coauthors: ['A B', 'C D', 'E F'], url: 'https://example.com/a' },
+  { kind: 'writing', title: 'No day known', outlet: 'CEPA', date: '2025', url: 'https://example.com/b' },
+  { kind: 'mention', title: 'Behind a paywall', outlet: 'Daily', date: '2026-02-03' },
+  { kind: 'citation', title: 'A report', outlet: 'Institute', date: '2024-12', url: 'https://example.com/c' },
+  { kind: 'talk', title: 'A talk', outlet: 'University', date: '2024-02-20' },
+];
+
+test('output page mixes pieces here and elsewhere, newest first', () => {
   assert.deepEqual(pieces(OUTPUT_DATA).map((p) => p.slug), ['newer', 'older']);
-  const html = outputLines(OUTPUT_DATA).join('\n');
-  assert.match(html, /Newer &lt;one&gt;<\/a><\/h2>/);
-  assert.match(html, /Essay, draft, Jan 2026</);
-  assert.match(html, /Essay, Sep 2025<span class="tag-chips"><a class="tag-chip" href="\/tags\/\?tag=history" style="--tag-color: #8B7355">History</ );
-  assert.match(html, /Series, idea, 1 part</);
-  assert.match(html, /Syllabi<\/a> \(under construction\)/);
-  assert.doesNotMatch(html, /tag-pill/);
+  const data = { ...OUTPUT_DATA, elsewhere: ELSEWHERE };
+  assert.deepEqual(writingRows(data).map((r) => r.title), ['Newer <one>', 'Biden’s “big” rule', 'Older one', 'No day known']);
+  const html = outputLines(data).join('\n');
+  assert.match(html, /<a href="\/output\/newer\/">Newer &lt;one&gt;<\/a><\/h3>\n\s*<p class="meta"><span class="row-where">Here<\/span>, essay, draft, Jan</);
+  assert.match(html, /<a href="https:\/\/example\.com\/a" rel="noopener">[\s\S]*?CEPA<\/span>, Oct 7, with A B, C D, and E F</);
+  assert.match(html, /<h3>Behind a paywall<\/h3>/);
+  assert.match(html, /Institute<\/span>, Dec 2024</);
+  assert.match(html, /Spoke at<\/p>[\s\S]*University<\/span>, Feb 20 2024</);
+  assert.match(html, /id="personal"[\s\S]*Series, idea, 1 part</);
+  assert.equal(outputCount(data), 4 + 1 + 1); // neither the talk nor the series is counted
+});
+
+test('output page folds older pieces away and hides empty groups', () => {
+  const many = Array.from({ length: 10 }, (_, i) => ({ kind: 'writing', title: `Piece ${i}`, outlet: 'CEPA', date: `${2024 - i}-05-01`, url: 'https://example.com/' }));
+  const html = outputLines({ site: {}, elsewhere: many }).join('\n');
+  assert.match(html, /<summary>Earlier writing, 2015 to 2016<\/summary>/);
+  assert.ok(html.indexOf('Piece 7') < html.indexOf('<details') && html.indexOf('Piece 8') > html.indexOf('<details'));
+  assert.doesNotMatch(html, /Mentioned|Cited|Spoke at/);
+});
+
+test('rowDate and creditLine', () => {
+  assert.equal(rowDate('2026-12-04'), 'Dec 4 2026');
+  assert.equal(rowDate('2026-12', false), 'Dec');
+  assert.equal(rowDate('2022', false), '');
+  assert.match(creditLine({ site: { author: 'A', photoCredit: 'MKE', license: { name: 'CC BY-NC 4.0', url: 'u' } } }), /Photographs by MKE, <a href="u" rel="license">CC BY-NC 4\.0<\/a>/);
+  assert.match(creditLine({ site: { author: 'A' } }), /Photographs by A </);
+});
+
+test('the RSS link waits until the feed has something in it', () => {
+  const site = { author: 'A', types: { essay: { path: '/output/', label: 'Essay', feed: true } } };
+  assert.doesNotMatch(creditLine({ site }), /RSS/);
+  const posts = [{ slug: 'x', type: 'essay', title: 'X', date: '2026-12', status: 'published' }];
+  assert.match(creditLine({ site, posts }), /href="\/feed.xml">RSS</);
 });
 
 test('a piece ends with its neighbours and one wide photo that is not the home photo', () => {
@@ -515,9 +784,78 @@ test('the foot is stamped once inside main on Output pages only', () => {
   assert.doesNotMatch(stampPage(page, 'about/index.html', ctx), /mke:foot/);
 });
 
+// Made-up personal entries, one of each kind, for the code that shows them.
+const PERSONAL = {
+  posts: [{ slug: 'sample-series-01', type: 'research', title: 'Sample part', date: '2026-02', status: 'draft', tags: [], series: 'sample-series', part: 1 }],
+  series: [{ slug: 'sample-series', type: 'series', title: 'Sample series', date: '2026-01', status: 'in-progress', tags: [], parts: [{ part: 1, title: 'Sample part', slug: 'sample-series-01', status: 'draft' }] }],
+  syllabi: [{ slug: 'sample-course', type: 'syllabus', title: 'Sample course', date: '2026-01', status: 'draft', tags: [], weeks: [] }],
+  annotations: [{ slug: 'sample-playlist', type: 'annotation', kind: 'playlist', title: 'Sample playlist', date: '2026-01', status: 'draft', tags: [], source: { title: 'Sample playlist' }, notes: [] }],
+};
+const PERSONAL_FILES = { posts: 'output/posts.json', series: 'data/series.json', syllabi: 'data/syllabi.json', annotations: 'data/annotations.json' };
+const PERSONAL_PAGES = ['series/index.html', 'syllabi/index.html', 'syllabi/course.html', 'annotations/index.html', 'annotations/playlist.html'];
+const PERSONAL_ADDRESS = /\/(?:series|syllabi|annotations)\/|\/output\/[a-z0-9]/;
+
+function writePersonal(dir, data) {
+  for (const [name, path] of Object.entries(PERSONAL_FILES)) writeFileSync(join(dir, path), JSON.stringify(data[name] || []));
+}
+
+test('with no personal entries, Output says so and nothing else mentions them', () => {
+  const dir = copyRepo();
+  try {
+    writePersonal(dir, {});
+    writeOutputs(dir);
+    const html = readFileSync(join(dir, 'output/index.html'), 'utf8');
+    assert.match(html, /<h2 id="personal-title">Personal<\/h2>\n\s*<p class="muted">Under construction\.<\/p>\n\s*<\/section>/);
+    assert.match(html, /<a href="#personal"><span class="contents-name">Personal<\/span><\/a>/); // no count
+    const data = loadSiteData(dir);
+    const counted = data.elsewhere.filter((e) => ['writing', 'mention', 'citation'].includes(e.kind)).length;
+    assert.equal(outputCount(data), counted);
+    assert.equal(outputCount({ ...data, series: PERSONAL.series }), counted);
+    for (const file of ['feed.xml', 'sitemap.xml', 'data/index.json', 'output/index.html']) {
+      assert.doesNotMatch(readFileSync(join(dir, file), 'utf8'), PERSONAL_ADDRESS, file);
+    }
+    for (const page of PERSONAL_PAGES) assert.ok(!existsSync(join(dir, page)), page);
+    assert.deepEqual(runChecks(dir), []);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('putting personal entries back brings their pages back, and emptying the files removes them', () => {
+  const dir = copyRepo();
+  try {
+    writePersonal(dir, { ...PERSONAL, posts: [], series: [{ ...PERSONAL.series[0], parts: [] }] });
+    assert.match(runChecks(dir).join('\n'), /syllabus "sample-course": page .* does not exist/);
+    writeOutputs(dir);
+    assert.deepEqual(writeOutputs(dir), []); // one build is enough
+    assert.deepEqual(runChecks(dir), []);
+    for (const page of PERSONAL_PAGES) {
+      const html = readFileSync(join(dir, page), 'utf8');
+      assert.doesNotMatch(html, /mke:template/);
+      assert.match(html, /class="bar-name"[\s\S]*class="credit"/);
+    }
+    const output = readFileSync(join(dir, 'output/index.html'), 'utf8');
+    assert.match(output, /<a href="\/series\/\?id=sample-series">Sample series<\/a>[\s\S]*href="\/syllabi\/"[\s\S]*href="\/annotations\/"/);
+    assert.doesNotMatch(output, /Under construction\.<\/p>\n\s*<\/section>/);
+    assert.match(readFileSync(join(dir, 'sitemap.xml'), 'utf8'), /\/syllabi\/course\.html\?id=sample-course</);
+    assert.match(readFileSync(join(dir, 'feed.xml'), 'utf8'), /Sample playlist \(draft\)<\/title>/);
+
+    writePersonal(dir, {});
+    assert.match(runChecks(dir).join('\n'), /series\/index\.html: its trip or section is gone/);
+    writeOutputs(dir);
+    assert.doesNotMatch(readFileSync(join(dir, 'sitemap.xml'), 'utf8'), PERSONAL_ADDRESS);
+    assert.deepEqual(removeLeftovers(dir).sort(), [...PERSONAL_PAGES].sort());
+    assert.ok(!existsSync(join(dir, 'syllabi')));
+    assert.deepEqual(writeOutputs(dir), []);
+    assert.deepEqual(runChecks(dir), []);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 function copyRepo() {
   const dir = mkdtempSync(join(tmpdir(), 'mke-check-'));
-  for (const path of ['data', 'schemas', 'js', 'css', 'output', 'captures', 'intake', 'photos', 'tags', 'series', 'syllabi', 'annotations', 'about', 'index.html', '404.html', 'tags.json', 'feed.xml', 'favicon.svg', 'apple-touch-icon.png']) {
+  for (const path of ['data', 'schemas', 'js', 'css', 'output', 'captures', 'intake', 'photos', 'tags', 'templates', 'about', 'projects', 'index.html', '404.html', 'tags.json', 'feed.xml', 'favicon.svg', 'apple-touch-icon.png']) {
     cpSync(join(ROOT, path), join(dir, path), { recursive: true });
   }
   return dir;

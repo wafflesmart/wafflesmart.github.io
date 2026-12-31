@@ -1,0 +1,22 @@
+{
+  "id": "25724385ee0f",
+  "sourceFile": "paris-2025-dsc-0441.jpg",
+  "sha256": "25724385ee0f659d3ee892cb56c2791279a35626544cc96c19ae351bc69447b2",
+  "status": "published",
+  "date": "2025-11-13",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "11.25",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Paris",
+  "section": "11.25 | BER-PAR",
+  "caption": "",
+  "tags": [
+    "paris"
+  ],
+  "camera": "NIKON CORPORATION NIKON D5100",
+  "alt": "An old cannon on white blocks in a stone arcade.",
+  "slug": "paris-2025-dsc-0441"
+}

@@ -1,34 +1,6 @@
-/* Home and About pages. Loads after style.css and components.css.
-   On both, the photo runs to the edge of the window and is never cropped. */
-
-.main.home,
-.main.about {
-    max-width: none;
-    padding: 0 0 5rem;
-}
-
-/* The one large sentence on each page */
-.statement {
-    margin: 0;
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 2.25rem;
-    font-weight: 400;
-    line-height: 1.25;
-    color: var(--text);
-    text-wrap: balance;
-}
-
-.statement a {
-    text-decoration-thickness: 2px;
-    text-underline-offset: 5px;
-}
+/* Home and About. Loads after style.css and components.css. */
 
 /* ---------- Home ---------- */
-
-/* As large as fits in the window with its caption showing */
-.home-photo {
-    width: min(100%, (100vh - 3rem) * var(--ratio, 1.5));
-}
 
 .home-photo img {
     display: block;
@@ -37,121 +9,117 @@
 }
 
 .home-photo figcaption {
-    padding: 0.6rem 2rem 0;
-    font-size: 0.85rem;
-    color: var(--text-secondary);
+    padding: 0.6rem var(--edge) 0;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--soft);
 }
 
-.home-text {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: 4rem;
-    max-width: 1100px;
-    padding: 4rem 2rem 0;
+.main.home { padding: 0; }
+
+.home-text { padding: 0 var(--edge); }
+
+.home h1 {
+    margin-top: 2.25rem;
+    font-size: min(15vw, 7rem);
+    line-height: 0.94;
 }
 
-.home-recent {
-    display: grid;
-    gap: 2.25rem;
-    align-content: start;
-    padding-top: 0.5rem;
+.home-line {
+    max-width: 30rem;
+    margin: 1.1rem 0 0;
+    font-size: var(--item);
+    line-height: 1.4;
 }
 
-.home-item--cover {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 88px;
-    gap: 1.5rem;
-    align-items: start;
+.home .contents { margin-top: 3rem; }
+#contents { scroll-margin-top: 1.5rem; }
+
+.home-latest { margin-top: 3.25rem; }
+
+.home-latest h2 {
+    font-size: 1.625rem;
+    line-height: 1.18;
 }
 
-.home-item img {
-    display: block;
-    width: 100%;
-    height: auto;
+.home-latest .meta { margin: 0.6rem 0 0; }
+
+/* The photo fills the left side and stays while the text goes by */
+@media (min-width: 60rem) {
+    .main.home {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        align-items: start;
+    }
+
+    .home-photo {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+    }
+
+    .home-photo img {
+        height: 100vh;
+        object-fit: cover;
+    }
+
+    .home-photo figcaption {
+        position: absolute;
+        bottom: 1rem;
+        left: 0;
+        color: #fff;
+        text-shadow: 0 0 12px #000;
+    }
+
+    .home-text { padding: 4rem 5rem 0 4.5rem; }
+
+    /* As large as the column allows: the name is five to five and a half times its own
+       height, more at small sizes, where the letters are drawn wider */
+    .home h1 {
+        margin-top: 0;
+        font-size: min(7rem, (6 / 11 * 100vw - 9.5rem) / 5.6);
+    }
+
+    /* The contents are beside the photo here, so a link to them shows the page from the top */
+    #contents { scroll-margin-top: 100vh; }
 }
-
-.home-item h2 {
-    margin: 0;
-    font-size: 1.25rem;
-    font-weight: 600;
-    line-height: 1.35;
-    text-wrap: balance;
-}
-
-.home-item h2 a { text-decoration: none; }
-.home-item h2 a:hover { text-decoration: underline; }
-
-.home-recent p { margin: 0; }
-.home-item p { margin-top: 0.35rem; }
-
-.home-recent .home-detail {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-}
-
-.home-detail a { color: inherit; }
 
 /* ---------- About ---------- */
 
-.main.about {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) min(42%, 75vh);
-    gap: 4rem;
-    align-items: start;
+.statement {
+    margin: 1.75rem 0 2rem;
+    font-size: 1.625rem;
+    font-weight: 450;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
 }
-
-.about-text {
-    max-width: 36rem;
-    padding: 2rem 0 0 2rem;
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 1.1rem;
-    line-height: 1.7;
-}
-
-.about-text h1 {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-}
-
-.about-text .statement { margin-bottom: 2.5rem; }
 
 .about-photo {
     display: block;
-    width: 100%;
+    width: calc(100% + 2 * var(--edge));
+    max-width: none;
     height: auto;
+    margin: 2.5rem calc(-1 * var(--edge)) 0;
 }
 
-/* Places waiting for Matthew's words; only shown at /about/?gaps */
-[data-gap]:not([hidden]) {
-    padding: 0.75rem 1rem;
-    border: 1px dashed var(--text-secondary);
-    color: var(--text-secondary);
-}
 
-@media (max-width: 1000px) {
-    .statement { font-size: 1.75rem; }
-
-    .home-text {
-        grid-template-columns: 1fr;
-        gap: 2.75rem;
-    }
-
-    .main.about { gap: 2rem; }
-}
-
-@media (max-width: 768px) {
-    .home-photo figcaption { padding: 0.5rem 1.5rem 0; }
-
-    .home-text { padding: 2.25rem 1.5rem 0; }
-
-    .home-recent { padding-top: 0; }
-
+@media (min-width: 60rem) {
     .main.about {
-        grid-template-columns: 1fr;
-        padding-bottom: 3rem;
+        display: grid;
+        grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+        column-gap: 5rem;
+        align-items: start;
+        padding-bottom: 5rem;
     }
 
-    .about-photo { order: -1; }
+    .about-text { max-width: var(--measure); }
 
-    .about-text { padding: 0 1.5rem; }
+    .about-photo {
+        width: 100%;
+        max-height: calc(100vh - 6rem);
+        object-fit: contain;
+        object-position: right top;
+        margin: 2.1rem 0 0;
+    }
 }

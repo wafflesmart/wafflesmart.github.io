@@ -1,71 +1,1709 @@
 [
   {
-    "type": "series",
-    "kind": "series",
-    "slug": "world-by-the-slice",
-    "title": "World by the Slice",
-    "date": "2026-12",
-    "url": "/series/?id=world-by-the-slice",
+    "type": "capture",
+    "kind": "photo",
+    "slug": "558da4dc2012",
+    "title": "Capture #079",
+    "date": "2026-09",
+    "url": "/captures/austria/#558da4dc2012",
     "tags": [
-      "history"
+      "chiemsee"
     ],
-    "status": "idea",
-    "summary": "The world in six 50-year slices, from 1730 to 2030.",
-    "thumb": null,
-    "display": null,
-    "width": null,
-    "height": null,
-    "series": null,
-    "part": null
-  },
-  {
-    "type": "essay",
-    "kind": "essay",
-    "slug": "under-construction",
-    "title": "Under Construction",
-    "date": "2026-01",
-    "url": "/output/under-construction/",
-    "tags": [],
-    "status": "draft",
-    "summary": "",
-    "thumb": null,
-    "display": null,
-    "width": null,
-    "height": null,
-    "series": null,
-    "part": null
-  },
-  {
-    "type": "essay",
-    "kind": "essay",
-    "slug": "under-construction-02",
-    "title": "Under Construction 02",
-    "date": "2026-01",
-    "url": "/output/under-construction-02/",
-    "tags": [],
-    "status": "draft",
-    "summary": "",
-    "thumb": null,
-    "display": null,
-    "width": null,
-    "height": null,
+    "status": "published",
+    "summary": "Chiemsee, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050003.jpg",
+    "display": "/photos/display/austria-2026-93050003.jpg",
+    "width": 731,
+    "height": 1037,
     "series": null,
     "part": null
   },
   {
     "type": "capture",
     "kind": "photo",
-    "slug": "file-00001-jpeg",
-    "title": "Capture #001",
-    "date": "2025-11-25",
-    "url": "/captures/",
+    "slug": "fcbe83fc6b29",
+    "title": "Capture #080",
+    "date": "2026-09",
+    "url": "/captures/austria/#fcbe83fc6b29",
+    "tags": [
+      "chiemsee"
+    ],
+    "status": "published",
+    "summary": "Chiemsee, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050005.jpg",
+    "display": "/photos/display/austria-2026-93050005.jpg",
+    "width": 731,
+    "height": 1037,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "a792dfeef49d",
+    "title": "Capture #081",
+    "date": "2026-09",
+    "url": "/captures/austria/#a792dfeef49d",
+    "tags": [
+      "chiemsee"
+    ],
+    "status": "published",
+    "summary": "Chiemsee, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050010.jpg",
+    "display": "/photos/display/austria-2026-93050010.jpg",
+    "width": 731,
+    "height": 1037,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "f4e357f6332a",
+    "title": "Capture #082",
+    "date": "2026-09",
+    "url": "/captures/austria/#f4e357f6332a",
+    "tags": [
+      "chiemsee"
+    ],
+    "status": "published",
+    "summary": "Chiemsee, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050012.jpg",
+    "display": "/photos/display/austria-2026-93050012.jpg",
+    "width": 1037,
+    "height": 731,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "c0db0f414a30",
+    "title": "Capture #083",
+    "date": "2026-09",
+    "url": "/captures/austria/#c0db0f414a30",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050015.jpg",
+    "display": "/photos/display/austria-2026-93050015.jpg",
+    "width": 731,
+    "height": 1037,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "4e27ac5ca383",
+    "title": "Capture #084",
+    "date": "2026-09",
+    "url": "/captures/austria/#4e27ac5ca383",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050016.jpg",
+    "display": "/photos/display/austria-2026-93050016.jpg",
+    "width": 1037,
+    "height": 731,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "c45e420df5cb",
+    "title": "Capture #085",
+    "date": "2026-09",
+    "url": "/captures/austria/#c45e420df5cb",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050018.jpg",
+    "display": "/photos/display/austria-2026-93050018.jpg",
+    "width": 1037,
+    "height": 675,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "cdaa9905a96d",
+    "title": "Capture #086",
+    "date": "2026-09",
+    "url": "/captures/austria/#cdaa9905a96d",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050021.jpg",
+    "display": "/photos/display/austria-2026-93050021.jpg",
+    "width": 1037,
+    "height": 731,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "4271e3de5be4",
+    "title": "Capture #087",
+    "date": "2026-09",
+    "url": "/captures/austria/#4271e3de5be4",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050025.jpg",
+    "display": "/photos/display/austria-2026-93050025.jpg",
+    "width": 731,
+    "height": 1037,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "e9f6e1668658",
+    "title": "Capture #088",
+    "date": "2026-09",
+    "url": "/captures/austria/#e9f6e1668658",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050026.jpg",
+    "display": "/photos/display/austria-2026-93050026.jpg",
+    "width": 1037,
+    "height": 731,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "bd0ece8cb25c",
+    "title": "Capture #089",
+    "date": "2026-09",
+    "url": "/captures/austria/#bd0ece8cb25c",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050027.jpg",
+    "display": "/photos/display/austria-2026-93050027.jpg",
+    "width": 1037,
+    "height": 731,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "d960a0eb2dde",
+    "title": "Capture #090",
+    "date": "2026-09",
+    "url": "/captures/austria/#d960a0eb2dde",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050028.jpg",
+    "display": "/photos/display/austria-2026-93050028.jpg",
+    "width": 1037,
+    "height": 731,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "bf882dc3031a",
+    "title": "Capture #091",
+    "date": "2026-09",
+    "url": "/captures/austria/#bf882dc3031a",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050029.jpg",
+    "display": "/photos/display/austria-2026-93050029.jpg",
+    "width": 1037,
+    "height": 622,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "ead397187c16",
+    "title": "Capture #092",
+    "date": "2026-09",
+    "url": "/captures/austria/#ead397187c16",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050030.jpg",
+    "display": "/photos/display/austria-2026-93050030.jpg",
+    "width": 1037,
+    "height": 731,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "60f7d92df0e0",
+    "title": "Capture #093",
+    "date": "2026-09",
+    "url": "/captures/austria/#60f7d92df0e0",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050031.jpg",
+    "display": "/photos/display/austria-2026-93050031.jpg",
+    "width": 581,
+    "height": 1037,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "0a57b884b87b",
+    "title": "Capture #094",
+    "date": "2026-09",
+    "url": "/captures/austria/#0a57b884b87b",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050032.jpg",
+    "display": "/photos/display/austria-2026-93050032.jpg",
+    "width": 678,
+    "height": 594,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "f412a79ded93",
+    "title": "Capture #095",
+    "date": "2026-09",
+    "url": "/captures/austria/#f412a79ded93",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050033.jpg",
+    "display": "/photos/display/austria-2026-93050033.jpg",
+    "width": 637,
+    "height": 808,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "2379d502c2a2",
+    "title": "Capture #096",
+    "date": "2026-09",
+    "url": "/captures/austria/#2379d502c2a2",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050034.jpg",
+    "display": "/photos/display/austria-2026-93050034.jpg",
+    "width": 1037,
+    "height": 731,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "3a76c08cc48f",
+    "title": "Capture #097",
+    "date": "2026-09",
+    "url": "/captures/austria/#3a76c08cc48f",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050035.jpg",
+    "display": "/photos/display/austria-2026-93050035.jpg",
+    "width": 1037,
+    "height": 731,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "a53f878d2c2c",
+    "title": "Capture #098",
+    "date": "2026-09",
+    "url": "/captures/austria/#a53f878d2c2c",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050036.jpg",
+    "display": "/photos/display/austria-2026-93050036.jpg",
+    "width": 731,
+    "height": 1037,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "0cc3439063df",
+    "title": "Capture #099",
+    "date": "2026-09",
+    "url": "/captures/austria/#0cc3439063df",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050037.jpg",
+    "display": "/photos/display/austria-2026-93050037.jpg",
+    "width": 1037,
+    "height": 731,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "f4cae9488564",
+    "title": "Capture #100",
+    "date": "2026-09",
+    "url": "/captures/austria/#f4cae9488564",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050038.jpg",
+    "display": "/photos/display/austria-2026-93050038.jpg",
+    "width": 731,
+    "height": 1037,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "b1bb2ff3dbd4",
+    "title": "Capture #101",
+    "date": "2026-09",
+    "url": "/captures/austria/#b1bb2ff3dbd4",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050039.jpg",
+    "display": "/photos/display/austria-2026-93050039.jpg",
+    "width": 1037,
+    "height": 731,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "f1735bf1935e",
+    "title": "Capture #102",
+    "date": "2026-09",
+    "url": "/captures/austria/#f1735bf1935e",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050040.jpg",
+    "display": "/photos/display/austria-2026-93050040.jpg",
+    "width": 731,
+    "height": 1037,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "c15012d3dce6",
+    "title": "Capture #103",
+    "date": "2026-09",
+    "url": "/captures/austria/#c15012d3dce6",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050041.jpg",
+    "display": "/photos/display/austria-2026-93050041.jpg",
+    "width": 978,
+    "height": 731,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "0aa085123322",
+    "title": "Capture #104",
+    "date": "2026-09",
+    "url": "/captures/austria/#0aa085123322",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050043.jpg",
+    "display": "/photos/display/austria-2026-93050043.jpg",
+    "width": 1037,
+    "height": 731,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "51f0ad93bcc1",
+    "title": "Capture #105",
+    "date": "2026-09",
+    "url": "/captures/austria/#51f0ad93bcc1",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050044.jpg",
+    "display": "/photos/display/austria-2026-93050044.jpg",
+    "width": 1037,
+    "height": 731,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "86b251e7d161",
+    "title": "Capture #106",
+    "date": "2026-09",
+    "url": "/captures/austria/#86b251e7d161",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050045.jpg",
+    "display": "/photos/display/austria-2026-93050045.jpg",
+    "width": 535,
+    "height": 867,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "4f53a72eb95a",
+    "title": "Capture #107",
+    "date": "2026-09",
+    "url": "/captures/austria/#4f53a72eb95a",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050046.jpg",
+    "display": "/photos/display/austria-2026-93050046.jpg",
+    "width": 731,
+    "height": 1037,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "e26df2b9e860",
+    "title": "Capture #108",
+    "date": "2026-09",
+    "url": "/captures/austria/#e26df2b9e860",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050047.jpg",
+    "display": "/photos/display/austria-2026-93050047.jpg",
+    "width": 731,
+    "height": 900,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "9ba970dc4922",
+    "title": "Capture #109",
+    "date": "2026-09",
+    "url": "/captures/austria/#9ba970dc4922",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050048.jpg",
+    "display": "/photos/display/austria-2026-93050048.jpg",
+    "width": 731,
+    "height": 1036,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "463de1556df3",
+    "title": "Capture #110",
+    "date": "2026-09",
+    "url": "/captures/austria/#463de1556df3",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050050.jpg",
+    "display": "/photos/display/austria-2026-93050050.jpg",
+    "width": 1037,
+    "height": 731,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "da9eb68d3c32",
+    "title": "Capture #111",
+    "date": "2026-09",
+    "url": "/captures/austria/#da9eb68d3c32",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050051.jpg",
+    "display": "/photos/display/austria-2026-93050051.jpg",
+    "width": 1037,
+    "height": 731,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "694f2387e84a",
+    "title": "Capture #112",
+    "date": "2026-09",
+    "url": "/captures/austria/#694f2387e84a",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050052.jpg",
+    "display": "/photos/display/austria-2026-93050052.jpg",
+    "width": 731,
+    "height": 1037,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "0a5b44203bae",
+    "title": "Capture #113",
+    "date": "2026-09",
+    "url": "/captures/austria/#0a5b44203bae",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050054.jpg",
+    "display": "/photos/display/austria-2026-93050054.jpg",
+    "width": 1037,
+    "height": 731,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "7cc918242531",
+    "title": "Capture #114",
+    "date": "2026-09",
+    "url": "/captures/austria/#7cc918242531",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050055.jpg",
+    "display": "/photos/display/austria-2026-93050055.jpg",
+    "width": 1037,
+    "height": 731,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "0e23b24de8ad",
+    "title": "Capture #115",
+    "date": "2026-09",
+    "url": "/captures/austria/#0e23b24de8ad",
+    "tags": [
+      "alpbach"
+    ],
+    "status": "published",
+    "summary": "Alpbach, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93050056.jpg",
+    "display": "/photos/display/austria-2026-93050056.jpg",
+    "width": 1037,
+    "height": 731,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "9fcd42b4ff63",
+    "title": "Capture #116",
+    "date": "2026-09",
+    "url": "/captures/austria/#9fcd42b4ff63",
+    "tags": [
+      "vienna"
+    ],
+    "status": "published",
+    "summary": "Vienna, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93040003.jpg",
+    "display": "/photos/display/austria-2026-93040003.jpg",
+    "width": 1037,
+    "height": 731,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "c9097fda3655",
+    "title": "Capture #117",
+    "date": "2026-09",
+    "url": "/captures/austria/#c9097fda3655",
+    "tags": [
+      "vienna"
+    ],
+    "status": "published",
+    "summary": "Vienna, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93040004.jpg",
+    "display": "/photos/display/austria-2026-93040004.jpg",
+    "width": 731,
+    "height": 1037,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "e3db895b79c9",
+    "title": "Capture #118",
+    "date": "2026-09",
+    "url": "/captures/austria/#e3db895b79c9",
+    "tags": [
+      "vienna"
+    ],
+    "status": "published",
+    "summary": "Vienna, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93040005.jpg",
+    "display": "/photos/display/austria-2026-93040005.jpg",
+    "width": 731,
+    "height": 1037,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "f99c91fafefa",
+    "title": "Capture #119",
+    "date": "2026-09",
+    "url": "/captures/austria/#f99c91fafefa",
+    "tags": [
+      "vienna"
+    ],
+    "status": "published",
+    "summary": "Vienna, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93040006.jpg",
+    "display": "/photos/display/austria-2026-93040006.jpg",
+    "width": 1037,
+    "height": 731,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "00e4e3017f61",
+    "title": "Capture #120",
+    "date": "2026-09",
+    "url": "/captures/austria/#00e4e3017f61",
+    "tags": [
+      "vienna"
+    ],
+    "status": "published",
+    "summary": "Vienna, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93040009.jpg",
+    "display": "/photos/display/austria-2026-93040009.jpg",
+    "width": 731,
+    "height": 1037,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "8f338fc28349",
+    "title": "Capture #121",
+    "date": "2026-09",
+    "url": "/captures/austria/#8f338fc28349",
+    "tags": [
+      "vienna"
+    ],
+    "status": "published",
+    "summary": "Vienna, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93040013.jpg",
+    "display": "/photos/display/austria-2026-93040013.jpg",
+    "width": 690,
+    "height": 979,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "471d064b7f7c",
+    "title": "Capture #122",
+    "date": "2026-09",
+    "url": "/captures/austria/#471d064b7f7c",
+    "tags": [
+      "vienna"
+    ],
+    "status": "published",
+    "summary": "Vienna, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93040014.jpg",
+    "display": "/photos/display/austria-2026-93040014.jpg",
+    "width": 731,
+    "height": 1037,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "210dc0d0e400",
+    "title": "Capture #123",
+    "date": "2026-09",
+    "url": "/captures/austria/#210dc0d0e400",
+    "tags": [
+      "vienna"
+    ],
+    "status": "published",
+    "summary": "Vienna, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93040022.jpg",
+    "display": "/photos/display/austria-2026-93040022.jpg",
+    "width": 731,
+    "height": 1037,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "ea1244c14913",
+    "title": "Capture #124",
+    "date": "2026-09",
+    "url": "/captures/austria/#ea1244c14913",
+    "tags": [
+      "vienna"
+    ],
+    "status": "published",
+    "summary": "Vienna, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93040023.jpg",
+    "display": "/photos/display/austria-2026-93040023.jpg",
+    "width": 577,
+    "height": 819,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "3923060d8f42",
+    "title": "Capture #125",
+    "date": "2026-09",
+    "url": "/captures/austria/#3923060d8f42",
+    "tags": [
+      "vienna"
+    ],
+    "status": "published",
+    "summary": "Vienna, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93040026.jpg",
+    "display": "/photos/display/austria-2026-93040026.jpg",
+    "width": 731,
+    "height": 1037,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "184ca05a60ff",
+    "title": "Capture #126",
+    "date": "2026-09",
+    "url": "/captures/austria/#184ca05a60ff",
+    "tags": [
+      "vienna"
+    ],
+    "status": "published",
+    "summary": "Vienna, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93040027.jpg",
+    "display": "/photos/display/austria-2026-93040027.jpg",
+    "width": 1037,
+    "height": 731,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "94afc60e3db4",
+    "title": "Capture #127",
+    "date": "2026-09",
+    "url": "/captures/austria/#94afc60e3db4",
+    "tags": [
+      "vienna"
+    ],
+    "status": "published",
+    "summary": "Vienna, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93040028.jpg",
+    "display": "/photos/display/austria-2026-93040028.jpg",
+    "width": 731,
+    "height": 1037,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "def809f9c6b6",
+    "title": "Capture #128",
+    "date": "2026-09",
+    "url": "/captures/austria/#def809f9c6b6",
+    "tags": [
+      "vienna"
+    ],
+    "status": "published",
+    "summary": "Vienna, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93040034.jpg",
+    "display": "/photos/display/austria-2026-93040034.jpg",
+    "width": 731,
+    "height": 1037,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "9023f1fbb8ea",
+    "title": "Capture #129",
+    "date": "2026-09",
+    "url": "/captures/austria/#9023f1fbb8ea",
+    "tags": [
+      "vienna"
+    ],
+    "status": "published",
+    "summary": "Vienna, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93040035.jpg",
+    "display": "/photos/display/austria-2026-93040035.jpg",
+    "width": 731,
+    "height": 1037,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "0a2812e890f8",
+    "title": "Capture #130",
+    "date": "2026-09",
+    "url": "/captures/austria/#0a2812e890f8",
+    "tags": [
+      "vienna"
+    ],
+    "status": "published",
+    "summary": "Vienna, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93040036.jpg",
+    "display": "/photos/display/austria-2026-93040036.jpg",
+    "width": 731,
+    "height": 1037,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "0a2aa1a7dce4",
+    "title": "Capture #131",
+    "date": "2026-09",
+    "url": "/captures/austria/#0a2aa1a7dce4",
+    "tags": [
+      "vienna"
+    ],
+    "status": "published",
+    "summary": "Vienna, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93040037.jpg",
+    "display": "/photos/display/austria-2026-93040037.jpg",
+    "width": 731,
+    "height": 1037,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "03c8deafe0b1",
+    "title": "Capture #132",
+    "date": "2026-09",
+    "url": "/captures/austria/#03c8deafe0b1",
+    "tags": [
+      "vienna"
+    ],
+    "status": "published",
+    "summary": "Vienna, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93040038.jpg",
+    "display": "/photos/display/austria-2026-93040038.jpg",
+    "width": 1037,
+    "height": 731,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "e21f173d3f23",
+    "title": "Capture #133",
+    "date": "2026-09",
+    "url": "/captures/austria/#e21f173d3f23",
+    "tags": [
+      "vienna"
+    ],
+    "status": "published",
+    "summary": "Vienna, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93040039.jpg",
+    "display": "/photos/display/austria-2026-93040039.jpg",
+    "width": 855,
+    "height": 542,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "96384d324262",
+    "title": "Capture #134",
+    "date": "2026-09",
+    "url": "/captures/austria/#96384d324262",
+    "tags": [
+      "vienna"
+    ],
+    "status": "published",
+    "summary": "Vienna, Sep 2026",
+    "thumb": "/photos/thumbs/austria-2026-93040055.jpg",
+    "display": "/photos/display/austria-2026-93040055.jpg",
+    "width": 731,
+    "height": 1037,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "f97fef0a7aca",
+    "title": "Capture #072",
+    "date": "2026-03-09",
+    "url": "/captures/6fb/#f97fef0a7aca",
+    "tags": [
+      "atlanta"
+    ],
+    "status": "published",
+    "summary": "Atlanta, Mar 2026",
+    "thumb": "/photos/thumbs/6fb-2026-dsc-0456.jpg",
+    "display": "/photos/display/6fb-2026-dsc-0456.jpg",
+    "width": 2000,
+    "height": 1325,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "76c0a95d5671",
+    "title": "Capture #073",
+    "date": "2026-03-09",
+    "url": "/captures/6fb/#76c0a95d5671",
+    "tags": [
+      "atlanta"
+    ],
+    "status": "published",
+    "summary": "Atlanta, Mar 2026",
+    "thumb": "/photos/thumbs/6fb-2026-dsc-0460.jpg",
+    "display": "/photos/display/6fb-2026-dsc-0460.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "0b810fc166c3",
+    "title": "Capture #074",
+    "date": "2026-03-09",
+    "url": "/captures/6fb/#0b810fc166c3",
+    "tags": [
+      "atlanta"
+    ],
+    "status": "published",
+    "summary": "Atlanta, Mar 2026",
+    "thumb": "/photos/thumbs/6fb-2026-dsc-0479.jpg",
+    "display": "/photos/display/6fb-2026-dsc-0479.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "35a28d62f22c",
+    "title": "Capture #075",
+    "date": "2026-03-09",
+    "url": "/captures/6fb/#35a28d62f22c",
+    "tags": [
+      "atlanta"
+    ],
+    "status": "published",
+    "summary": "Atlanta, Mar 2026",
+    "thumb": "/photos/thumbs/6fb-2026-dsc-0525.jpg",
+    "display": "/photos/display/6fb-2026-dsc-0525.jpg",
+    "width": 2000,
+    "height": 1620,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "0f8da10ab6c5",
+    "title": "Capture #076",
+    "date": "2026-03-09",
+    "url": "/captures/6fb/#0f8da10ab6c5",
+    "tags": [
+      "atlanta"
+    ],
+    "status": "published",
+    "summary": "Atlanta, Mar 2026",
+    "thumb": "/photos/thumbs/6fb-2026-dsc-0562.jpg",
+    "display": "/photos/display/6fb-2026-dsc-0562.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "26953afd005a",
+    "title": "Capture #077",
+    "date": "2026-03-09",
+    "url": "/captures/6fb/#26953afd005a",
+    "tags": [
+      "atlanta"
+    ],
+    "status": "published",
+    "summary": "Atlanta, Mar 2026",
+    "thumb": "/photos/thumbs/6fb-2026-dsc-0663.jpg",
+    "display": "/photos/display/6fb-2026-dsc-0663.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "fbf22c6ff714",
+    "title": "Capture #078",
+    "date": "2026-03-09",
+    "url": "/captures/6fb/#fbf22c6ff714",
+    "tags": [
+      "atlanta"
+    ],
+    "status": "published",
+    "summary": "Atlanta, Mar 2026",
+    "thumb": "/photos/thumbs/6fb-2026-dsc-0760.jpg",
+    "display": "/photos/display/6fb-2026-dsc-0760.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "6fe9e8398657",
+    "title": "Capture #069",
+    "date": "2026-03-07",
+    "url": "/captures/6fb/#6fe9e8398657",
+    "tags": [
+      "charleston"
+    ],
+    "status": "published",
+    "summary": "Charleston, South Carolina, Mar 2026",
+    "thumb": "/photos/thumbs/6fb-2026-dsc-0233.jpg",
+    "display": "/photos/display/6fb-2026-dsc-0233.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "6b1227384112",
+    "title": "Capture #070",
+    "date": "2026-03-07",
+    "url": "/captures/6fb/#6b1227384112",
+    "tags": [
+      "charleston"
+    ],
+    "status": "published",
+    "summary": "Charleston, South Carolina, Mar 2026",
+    "thumb": "/photos/thumbs/6fb-2026-dsc-0292.jpg",
+    "display": "/photos/display/6fb-2026-dsc-0292.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "3951247dd003",
+    "title": "Capture #071",
+    "date": "2026-03-07",
+    "url": "/captures/6fb/#3951247dd003",
+    "tags": [
+      "charleston"
+    ],
+    "status": "published",
+    "summary": "Charleston, South Carolina, Mar 2026",
+    "thumb": "/photos/thumbs/6fb-2026-dsc-0362.jpg",
+    "display": "/photos/display/6fb-2026-dsc-0362.jpg",
+    "width": 1586,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "8196a4e438a5",
+    "title": "Capture #066",
+    "date": "2026-03-06",
+    "url": "/captures/6fb/#8196a4e438a5",
+    "tags": [
+      "carrboro"
+    ],
+    "status": "published",
+    "summary": "Carrboro, North Carolina, Mar 2026",
+    "thumb": "/photos/thumbs/6fb-2026-dsc-0039.jpg",
+    "display": "/photos/display/6fb-2026-dsc-0039.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "b832597b1019",
+    "title": "Capture #067",
+    "date": "2026-03-06",
+    "url": "/captures/6fb/#b832597b1019",
+    "tags": [
+      "carrboro"
+    ],
+    "status": "published",
+    "summary": "Carrboro, North Carolina, Mar 2026",
+    "thumb": "/photos/thumbs/6fb-2026-dsc-0124.jpg",
+    "display": "/photos/display/6fb-2026-dsc-0124.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "82a00cb40b54",
+    "title": "Capture #068",
+    "date": "2026-03-06",
+    "url": "/captures/6fb/#82a00cb40b54",
+    "tags": [
+      "carrboro"
+    ],
+    "status": "published",
+    "summary": "Carrboro, North Carolina, Mar 2026",
+    "thumb": "/photos/thumbs/6fb-2026-img-2781.jpg",
+    "display": "/photos/display/6fb-2026-img-2781.jpg",
+    "width": 1125,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "43cae71bfec8",
+    "title": "Capture #049",
+    "date": "2025-11-14",
+    "url": "/captures/ber-par/#43cae71bfec8",
     "tags": [
       "paris"
     ],
     "status": "published",
     "summary": "Paris, Nov 2025",
-    "thumb": "/photos/thumbs/file-00001.jpg",
-    "display": "/photos/display/file-00001.jpg",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0599.jpg",
+    "display": "/photos/display/paris-2025-dsc-0599.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "6b65209f9156",
+    "title": "Capture #050",
+    "date": "2025-11-14",
+    "url": "/captures/ber-par/#6b65209f9156",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0624.jpg",
+    "display": "/photos/display/paris-2025-dsc-0624.jpg",
+    "width": 1775,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "69e0ae625f1e",
+    "title": "Capture #051",
+    "date": "2025-11-14",
+    "url": "/captures/ber-par/#69e0ae625f1e",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0640.jpg",
+    "display": "/photos/display/paris-2025-dsc-0640.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "b9c0d060d644",
+    "title": "Capture #052",
+    "date": "2025-11-14",
+    "url": "/captures/ber-par/#b9c0d060d644",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0679.jpg",
+    "display": "/photos/display/paris-2025-dsc-0679.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "d89bc939afe2",
+    "title": "Capture #053",
+    "date": "2025-11-14",
+    "url": "/captures/ber-par/#d89bc939afe2",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0680.jpg",
+    "display": "/photos/display/paris-2025-dsc-0680.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "758e17daf86b",
+    "title": "Capture #054",
+    "date": "2025-11-14",
+    "url": "/captures/ber-par/#758e17daf86b",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0695.jpg",
+    "display": "/photos/display/paris-2025-dsc-0695.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "9c1204bc55e1",
+    "title": "Capture #055",
+    "date": "2025-11-14",
+    "url": "/captures/ber-par/#9c1204bc55e1",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0738.jpg",
+    "display": "/photos/display/paris-2025-dsc-0738.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "094370f7c54f",
+    "title": "Capture #056",
+    "date": "2025-11-14",
+    "url": "/captures/ber-par/#094370f7c54f",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0753.jpg",
+    "display": "/photos/display/paris-2025-dsc-0753.jpg",
+    "width": 1310,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "3cd82b64739f",
+    "title": "Capture #057",
+    "date": "2025-11-14",
+    "url": "/captures/ber-par/#3cd82b64739f",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0764.jpg",
+    "display": "/photos/display/paris-2025-dsc-0764.jpg",
+    "width": 1929,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "c2060fa6650b",
+    "title": "Capture #058",
+    "date": "2025-11-14",
+    "url": "/captures/ber-par/#c2060fa6650b",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0796.jpg",
+    "display": "/photos/display/paris-2025-dsc-0796.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "67ef7e4561ca",
+    "title": "Capture #059",
+    "date": "2025-11-14",
+    "url": "/captures/ber-par/#67ef7e4561ca",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0802.jpg",
+    "display": "/photos/display/paris-2025-dsc-0802.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "7b2d4d4248b3",
+    "title": "Capture #060",
+    "date": "2025-11-14",
+    "url": "/captures/ber-par/#7b2d4d4248b3",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0815.jpg",
+    "display": "/photos/display/paris-2025-dsc-0815.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "247b95f206b6",
+    "title": "Capture #061",
+    "date": "2025-11-14",
+    "url": "/captures/ber-par/#247b95f206b6",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0833.jpg",
+    "display": "/photos/display/paris-2025-dsc-0833.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "3068f6cf0102",
+    "title": "Capture #062",
+    "date": "2025-11-14",
+    "url": "/captures/ber-par/#3068f6cf0102",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0844.jpg",
+    "display": "/photos/display/paris-2025-dsc-0844.jpg",
+    "width": 2000,
+    "height": 1896,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "93a1327bcde3",
+    "title": "Capture #063",
+    "date": "2025-11-14",
+    "url": "/captures/ber-par/#93a1327bcde3",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0846.jpg",
+    "display": "/photos/display/paris-2025-dsc-0846.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "d059f28e3a92",
+    "title": "Capture #064",
+    "date": "2025-11-14",
+    "url": "/captures/ber-par/#d059f28e3a92",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0849.jpg",
+    "display": "/photos/display/paris-2025-dsc-0849.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "853d9c5e6af7",
+    "title": "Capture #065",
+    "date": "2025-11-14",
+    "url": "/captures/ber-par/#853d9c5e6af7",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0860.jpg",
+    "display": "/photos/display/paris-2025-dsc-0860.jpg",
+    "width": 1349,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "5121700af646",
+    "title": "Capture #034",
+    "date": "2025-11-13",
+    "url": "/captures/ber-par/#5121700af646",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0374.jpg",
+    "display": "/photos/display/paris-2025-dsc-0374.jpg",
+    "width": 2000,
+    "height": 1325,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "25724385ee0f",
+    "title": "Capture #035",
+    "date": "2025-11-13",
+    "url": "/captures/ber-par/#25724385ee0f",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0441.jpg",
+    "display": "/photos/display/paris-2025-dsc-0441.jpg",
+    "width": 1889,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "00f84c3e0a62",
+    "title": "Capture #036",
+    "date": "2025-11-13",
+    "url": "/captures/ber-par/#00f84c3e0a62",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-img-1066.jpg",
+    "display": "/photos/display/paris-2025-img-1066.jpg",
+    "width": 1567,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "ea92609b556d",
+    "title": "Capture #037",
+    "date": "2025-11-13",
+    "url": "/captures/ber-par/#ea92609b556d",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0455.jpg",
+    "display": "/photos/display/paris-2025-dsc-0455.jpg",
     "width": 1325,
     "height": 2000,
     "series": null,
@@ -75,9 +1713,9 @@
     "type": "capture",
     "kind": "photo",
     "slug": "file-00002-jpeg",
-    "title": "Capture #002",
-    "date": "2025-11-25",
-    "url": "/captures/",
+    "title": "Capture #038",
+    "date": "2025-11-13",
+    "url": "/captures/ber-par/#file-00002-jpeg",
     "tags": [
       "paris"
     ],
@@ -93,17 +1731,17 @@
   {
     "type": "capture",
     "kind": "photo",
-    "slug": "file-00003-jpeg",
-    "title": "Capture #003",
-    "date": "2025-11-25",
-    "url": "/captures/",
+    "slug": "file-00010-jpeg",
+    "title": "Capture #039",
+    "date": "2025-11-13",
+    "url": "/captures/ber-par/#file-00010-jpeg",
     "tags": [
       "paris"
     ],
     "status": "published",
     "summary": "Paris, Nov 2025",
-    "thumb": "/photos/thumbs/file-00003.jpg",
-    "display": "/photos/display/file-00003.jpg",
+    "thumb": "/photos/thumbs/file-00010.jpg",
+    "display": "/photos/display/file-00010.jpg",
     "width": 1325,
     "height": 2000,
     "series": null,
@@ -112,17 +1750,17 @@
   {
     "type": "capture",
     "kind": "photo",
-    "slug": "file-00004-jpeg",
-    "title": "Capture #004",
-    "date": "2025-11-25",
-    "url": "/captures/",
+    "slug": "2c3bc32ca4b7",
+    "title": "Capture #040",
+    "date": "2025-11-13",
+    "url": "/captures/ber-par/#2c3bc32ca4b7",
     "tags": [
       "paris"
     ],
     "status": "published",
     "summary": "Paris, Nov 2025",
-    "thumb": "/photos/thumbs/file-00004.jpg",
-    "display": "/photos/display/file-00004.jpg",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0479.jpg",
+    "display": "/photos/display/paris-2025-dsc-0479.jpg",
     "width": 1325,
     "height": 2000,
     "series": null,
@@ -131,19 +1769,171 @@
   {
     "type": "capture",
     "kind": "photo",
-    "slug": "file-00005-jpeg",
-    "title": "Capture #005",
-    "date": "2025-11-25",
-    "url": "/captures/",
+    "slug": "b0e3d8eaa3bb",
+    "title": "Capture #041",
+    "date": "2025-11-13",
+    "url": "/captures/ber-par/#b0e3d8eaa3bb",
     "tags": [
       "paris"
     ],
     "status": "published",
     "summary": "Paris, Nov 2025",
-    "thumb": "/photos/thumbs/file-00005.jpg",
-    "display": "/photos/display/file-00005.jpg",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0481.jpg",
+    "display": "/photos/display/paris-2025-dsc-0481.jpg",
     "width": 1325,
     "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "file-00001-jpeg",
+    "title": "Capture #042",
+    "date": "2025-11-13",
+    "url": "/captures/ber-par/#file-00001-jpeg",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/file-00001.jpg",
+    "display": "/photos/display/file-00001.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "7891816165e5",
+    "title": "Capture #043",
+    "date": "2025-11-13",
+    "url": "/captures/ber-par/#7891816165e5",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0505.jpg",
+    "display": "/photos/display/paris-2025-dsc-0505.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "90c5da01501b",
+    "title": "Capture #044",
+    "date": "2025-11-13",
+    "url": "/captures/ber-par/#90c5da01501b",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0533.jpg",
+    "display": "/photos/display/paris-2025-dsc-0533.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "523a963a6eb5",
+    "title": "Capture #045",
+    "date": "2025-11-13",
+    "url": "/captures/ber-par/#523a963a6eb5",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0560.jpg",
+    "display": "/photos/display/paris-2025-dsc-0560.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "68d370e3e327",
+    "title": "Capture #046",
+    "date": "2025-11-13",
+    "url": "/captures/ber-par/#68d370e3e327",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0581.jpg",
+    "display": "/photos/display/paris-2025-dsc-0581.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "aeec07217bd5",
+    "title": "Capture #047",
+    "date": "2025-11-13",
+    "url": "/captures/ber-par/#aeec07217bd5",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0583.jpg",
+    "display": "/photos/display/paris-2025-dsc-0583.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "a2ff925b0c52",
+    "title": "Capture #048",
+    "date": "2025-11-13",
+    "url": "/captures/ber-par/#a2ff925b0c52",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-dsc-0591.jpg",
+    "display": "/photos/display/paris-2025-dsc-0591.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "12acbbbc5664",
+    "title": "Capture #019",
+    "date": "2025-11-12",
+    "url": "/captures/ber-par/#12acbbbc5664",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-img-0824.jpg",
+    "display": "/photos/display/paris-2025-img-0824.jpg",
+    "width": 2000,
+    "height": 1325,
     "series": null,
     "part": null
   },
@@ -151,9 +1941,9 @@
     "type": "capture",
     "kind": "photo",
     "slug": "file-00006-jpeg",
-    "title": "Capture #006",
-    "date": "2025-11-25",
-    "url": "/captures/",
+    "title": "Capture #020",
+    "date": "2025-11-12",
+    "url": "/captures/ber-par/#file-00006-jpeg",
     "tags": [
       "paris"
     ],
@@ -169,17 +1959,17 @@
   {
     "type": "capture",
     "kind": "photo",
-    "slug": "file-00007-jpeg",
-    "title": "Capture #007",
-    "date": "2025-11-25",
-    "url": "/captures/",
+    "slug": "65b2dc97b6f1",
+    "title": "Capture #021",
+    "date": "2025-11-12",
+    "url": "/captures/ber-par/#65b2dc97b6f1",
     "tags": [
-      "berlin"
+      "paris"
     ],
     "status": "published",
-    "summary": "Berlin, Nov 2025",
-    "thumb": "/photos/thumbs/file-00007.jpg",
-    "display": "/photos/display/file-00007.jpg",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-img-0881.jpg",
+    "display": "/photos/display/paris-2025-img-0881.jpg",
     "width": 2000,
     "height": 1325,
     "series": null,
@@ -188,19 +1978,399 @@
   {
     "type": "capture",
     "kind": "photo",
-    "slug": "file-00008-jpeg",
-    "title": "Capture #008",
-    "date": "2025-11-25",
-    "url": "/captures/",
+    "slug": "6a7c268d4144",
+    "title": "Capture #022",
+    "date": "2025-11-12",
+    "url": "/captures/ber-par/#6a7c268d4144",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-img-0894.jpg",
+    "display": "/photos/display/paris-2025-img-0894.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "7f24b0856837",
+    "title": "Capture #023",
+    "date": "2025-11-12",
+    "url": "/captures/ber-par/#7f24b0856837",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-img-0862.jpg",
+    "display": "/photos/display/paris-2025-img-0862.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "761de7d9ae14",
+    "title": "Capture #024",
+    "date": "2025-11-12",
+    "url": "/captures/ber-par/#761de7d9ae14",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-img-0861.jpg",
+    "display": "/photos/display/paris-2025-img-0861.jpg",
+    "width": 2000,
+    "height": 1325,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "file-00005-jpeg",
+    "title": "Capture #025",
+    "date": "2025-11-12",
+    "url": "/captures/ber-par/#file-00005-jpeg",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/file-00005.jpg",
+    "display": "/photos/display/file-00005.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "file-00004-jpeg",
+    "title": "Capture #026",
+    "date": "2025-11-12",
+    "url": "/captures/ber-par/#file-00004-jpeg",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/file-00004.jpg",
+    "display": "/photos/display/file-00004.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "c9c94d355e19",
+    "title": "Capture #027",
+    "date": "2025-11-12",
+    "url": "/captures/ber-par/#c9c94d355e19",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-img-0879.jpg",
+    "display": "/photos/display/paris-2025-img-0879.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "0dd01d4370e5",
+    "title": "Capture #028",
+    "date": "2025-11-12",
+    "url": "/captures/ber-par/#0dd01d4370e5",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-img-0892.jpg",
+    "display": "/photos/display/paris-2025-img-0892.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "file-00003-jpeg",
+    "title": "Capture #029",
+    "date": "2025-11-12",
+    "url": "/captures/ber-par/#file-00003-jpeg",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/file-00003.jpg",
+    "display": "/photos/display/file-00003.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "1fd0e0107cbe",
+    "title": "Capture #030",
+    "date": "2025-11-12",
+    "url": "/captures/ber-par/#1fd0e0107cbe",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-img-0813.jpg",
+    "display": "/photos/display/paris-2025-img-0813.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "56832999910a",
+    "title": "Capture #031",
+    "date": "2025-11-12",
+    "url": "/captures/ber-par/#56832999910a",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-img-0891.jpg",
+    "display": "/photos/display/paris-2025-img-0891.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "bea894d0bf8a",
+    "title": "Capture #032",
+    "date": "2025-11-12",
+    "url": "/captures/ber-par/#bea894d0bf8a",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-img-0985.jpg",
+    "display": "/photos/display/paris-2025-img-0985.jpg",
+    "width": 1759,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "2d7c262cad54",
+    "title": "Capture #033",
+    "date": "2025-11-12",
+    "url": "/captures/ber-par/#2d7c262cad54",
+    "tags": [
+      "paris"
+    ],
+    "status": "published",
+    "summary": "Paris, Nov 2025",
+    "thumb": "/photos/thumbs/paris-2025-img-0832.jpg",
+    "display": "/photos/display/paris-2025-img-0832.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "0e5c479d596c",
+    "title": "Capture #001",
+    "date": "2025-11-11",
+    "url": "/captures/ber-par/#0e5c479d596c",
     "tags": [
       "berlin"
     ],
     "status": "published",
     "summary": "Berlin, Nov 2025",
-    "thumb": "/photos/thumbs/file-00008.jpg",
-    "display": "/photos/display/file-00008.jpg",
+    "thumb": "/photos/thumbs/berlin-2025-img-0600.jpg",
+    "display": "/photos/display/berlin-2025-img-0600.jpg",
     "width": 2000,
     "height": 1325,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "29ddd999b1cb",
+    "title": "Capture #002",
+    "date": "2025-11-11",
+    "url": "/captures/ber-par/#29ddd999b1cb",
+    "tags": [
+      "berlin"
+    ],
+    "status": "published",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/berlin-2025-img-0628.jpg",
+    "display": "/photos/display/berlin-2025-img-0628.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "046bf49ccb78",
+    "title": "Capture #003",
+    "date": "2025-11-11",
+    "url": "/captures/ber-par/#046bf49ccb78",
+    "tags": [
+      "berlin"
+    ],
+    "status": "published",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/berlin-2025-img-0657.jpg",
+    "display": "/photos/display/berlin-2025-img-0657.jpg",
+    "width": 2000,
+    "height": 1325,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "145374d33033",
+    "title": "Capture #004",
+    "date": "2025-11-11",
+    "url": "/captures/ber-par/#145374d33033",
+    "tags": [
+      "berlin"
+    ],
+    "status": "published",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/berlin-2025-img-0659.jpg",
+    "display": "/photos/display/berlin-2025-img-0659.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "60740b32ad93",
+    "title": "Capture #005",
+    "date": "2025-11-11",
+    "url": "/captures/ber-par/#60740b32ad93",
+    "tags": [
+      "berlin"
+    ],
+    "status": "published",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/berlin-2025-img-0661.jpg",
+    "display": "/photos/display/berlin-2025-img-0661.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "f76b2da7c114",
+    "title": "Capture #006",
+    "date": "2025-11-11",
+    "url": "/captures/ber-par/#f76b2da7c114",
+    "tags": [
+      "berlin"
+    ],
+    "status": "published",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/berlin-2025-img-0662.jpg",
+    "display": "/photos/display/berlin-2025-img-0662.jpg",
+    "width": 2000,
+    "height": 1325,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "db026815e59d",
+    "title": "Capture #007",
+    "date": "2025-11-11",
+    "url": "/captures/ber-par/#db026815e59d",
+    "tags": [
+      "berlin"
+    ],
+    "status": "published",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/berlin-2025-img-0664.jpg",
+    "display": "/photos/display/berlin-2025-img-0664.jpg",
+    "width": 2000,
+    "height": 1325,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "29d6577c253a",
+    "title": "Capture #008",
+    "date": "2025-11-11",
+    "url": "/captures/ber-par/#29d6577c253a",
+    "tags": [
+      "berlin"
+    ],
+    "status": "published",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/berlin-2025-img-0665.jpg",
+    "display": "/photos/display/berlin-2025-img-0665.jpg",
+    "width": 1325,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "85942fe3cfab",
+    "title": "Capture #009",
+    "date": "2025-11-11",
+    "url": "/captures/ber-par/#85942fe3cfab",
+    "tags": [
+      "berlin"
+    ],
+    "status": "published",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/berlin-2025-img-0603.jpg",
+    "display": "/photos/display/berlin-2025-img-0603.jpg",
+    "width": 1325,
+    "height": 2000,
     "series": null,
     "part": null
   },
@@ -208,9 +2378,9 @@
     "type": "capture",
     "kind": "photo",
     "slug": "file-00009-jpeg",
-    "title": "Capture #009",
-    "date": "2025-11-25",
-    "url": "/captures/",
+    "title": "Capture #010",
+    "date": "2025-11-11",
+    "url": "/captures/ber-par/#file-00009-jpeg",
     "tags": [
       "berlin"
     ],
@@ -226,59 +2396,152 @@
   {
     "type": "capture",
     "kind": "photo",
-    "slug": "file-00010-jpeg",
-    "title": "Capture #010",
-    "date": "2025-11-25",
-    "url": "/captures/",
+    "slug": "file-00008-jpeg",
+    "title": "Capture #011",
+    "date": "2025-11-11",
+    "url": "/captures/ber-par/#file-00008-jpeg",
     "tags": [
-      "paris"
+      "berlin"
     ],
     "status": "published",
-    "summary": "Paris, Nov 2025",
-    "thumb": "/photos/thumbs/file-00010.jpg",
-    "display": "/photos/display/file-00010.jpg",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/file-00008.jpg",
+    "display": "/photos/display/file-00008.jpg",
+    "width": 2000,
+    "height": 1325,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "cda607f95111",
+    "title": "Capture #012",
+    "date": "2025-11-11",
+    "url": "/captures/ber-par/#cda607f95111",
+    "tags": [
+      "berlin"
+    ],
+    "status": "published",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/berlin-2025-img-0734.jpg",
+    "display": "/photos/display/berlin-2025-img-0734.jpg",
     "width": 1325,
     "height": 2000,
     "series": null,
     "part": null
   },
   {
-    "type": "research",
-    "kind": "research",
-    "slug": "thinking-historically-01",
-    "title": "Thinking Historically 01.",
-    "date": "2025-09",
-    "url": "/output/thinking-historically-01/",
+    "type": "capture",
+    "kind": "photo",
+    "slug": "71eb98ebcd10",
+    "title": "Capture #013",
+    "date": "2025-11-11",
+    "url": "/captures/ber-par/#71eb98ebcd10",
     "tags": [
-      "history",
-      "cold-war",
-      "culture"
+      "berlin"
     ],
-    "status": "in-progress",
-    "summary": "Notes on American domestic unrest, geopolitical tensions, and cultural soul-searching from the Cold War era through the 1980s.",
-    "thumb": null,
-    "display": null,
-    "width": null,
-    "height": null,
-    "series": "thinking-historically",
-    "part": 1
+    "status": "published",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/berlin-2025-img-0710.jpg",
+    "display": "/photos/display/berlin-2025-img-0710.jpg",
+    "width": 2000,
+    "height": 1325,
+    "series": null,
+    "part": null
   },
   {
-    "type": "series",
-    "kind": "series",
-    "slug": "thinking-historically",
-    "title": "Thinking Historically",
-    "date": "2025-09",
-    "url": "/series/?id=thinking-historically",
+    "type": "capture",
+    "kind": "photo",
+    "slug": "file-00007-jpeg",
+    "title": "Capture #014",
+    "date": "2025-11-11",
+    "url": "/captures/ber-par/#file-00007-jpeg",
     "tags": [
-      "history"
+      "berlin"
     ],
-    "status": "in-progress",
-    "summary": "Notes on reading the present through the past.",
-    "thumb": null,
-    "display": null,
-    "width": null,
-    "height": null,
+    "status": "published",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/file-00007.jpg",
+    "display": "/photos/display/file-00007.jpg",
+    "width": 2000,
+    "height": 1325,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "efb6fd30bee9",
+    "title": "Capture #015",
+    "date": "2025-11-11",
+    "url": "/captures/ber-par/#efb6fd30bee9",
+    "tags": [
+      "berlin"
+    ],
+    "status": "published",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/berlin-2025-img-0692.jpg",
+    "display": "/photos/display/berlin-2025-img-0692.jpg",
+    "width": 1154,
+    "height": 2000,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "0dce82905e49",
+    "title": "Capture #016",
+    "date": "2025-11-11",
+    "url": "/captures/ber-par/#0dce82905e49",
+    "tags": [
+      "berlin"
+    ],
+    "status": "published",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/berlin-2025-img-0686.jpg",
+    "display": "/photos/display/berlin-2025-img-0686.jpg",
+    "width": 2000,
+    "height": 1325,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "652937ef9175",
+    "title": "Capture #017",
+    "date": "2025-11-11",
+    "url": "/captures/ber-par/#652937ef9175",
+    "tags": [
+      "berlin"
+    ],
+    "status": "published",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/berlin-2025-dsc-0177.jpg",
+    "display": "/photos/display/berlin-2025-dsc-0177.jpg",
+    "width": 2000,
+    "height": 1325,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "capture",
+    "kind": "photo",
+    "slug": "bbbc65428d78",
+    "title": "Capture #018",
+    "date": "2025-11-11",
+    "url": "/captures/ber-par/#bbbc65428d78",
+    "tags": [
+      "berlin"
+    ],
+    "status": "published",
+    "summary": "Berlin, Nov 2025",
+    "thumb": "/photos/thumbs/berlin-2025-img-0766.jpg",
+    "display": "/photos/display/berlin-2025-img-0766.jpg",
+    "width": 2000,
+    "height": 1325,
     "series": null,
     "part": null
   },
@@ -311,7 +2574,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Stephen King",
     "thumb": "/intake/covers/salems-lot.jpg",
     "display": null,
@@ -331,7 +2594,7 @@
       "fiction",
       "politics"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by George Orwell",
     "thumb": "/intake/covers/1984.jpg",
     "display": null,
@@ -350,7 +2613,7 @@
     "tags": [
       "culture"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "movie",
     "thumb": "/intake/covers/2001-space-odyssey.jpg",
     "display": null,
@@ -369,7 +2632,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Arthur C. Clarke",
     "thumb": "/intake/covers/2001-space-odyssey-novel.jpg",
     "display": null,
@@ -426,7 +2689,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by George R.R. Martin",
     "thumb": "/intake/covers/clash-of-kings.jpg",
     "display": null,
@@ -445,7 +2708,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by George R.R. Martin",
     "thumb": "/intake/covers/dance-with-dragons.jpg",
     "display": null,
@@ -464,7 +2727,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Ernest Hemingway",
     "thumb": "/intake/covers/farewell-to-arms.jpg",
     "display": null,
@@ -483,7 +2746,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by George R.R. Martin",
     "thumb": "/intake/covers/feast-for-crows.jpg",
     "display": null,
@@ -502,7 +2765,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by George R.R. Martin",
     "thumb": "/intake/covers/game-of-thrones.jpg",
     "display": null,
@@ -521,7 +2784,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by William Shakespeare",
     "thumb": "/intake/covers/midsummer-nights-dream.jpg",
     "display": null,
@@ -540,7 +2803,7 @@
     "tags": [
       "history"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Howard Zinn",
     "thumb": "/intake/covers/peoples-history.jpg",
     "display": null,
@@ -559,7 +2822,7 @@
     "tags": [
       "politics"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Barack Obama",
     "thumb": "/intake/covers/a-promised-land.jpg",
     "display": null,
@@ -578,7 +2841,7 @@
     "tags": [
       "music"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "music by Sturgill Simpson",
     "thumb": "/intake/covers/sailors-guide-to-earth.jpg",
     "display": null,
@@ -597,7 +2860,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by George R.R. Martin",
     "thumb": "/intake/covers/storm-of-swords.jpg",
     "display": null,
@@ -617,7 +2880,7 @@
       "history",
       "politics"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "speech by Abraham Lincoln",
     "thumb": "/intake/covers/lincoln-lyceum-address.jpg",
     "display": null,
@@ -636,7 +2899,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Mark Twain",
     "thumb": "/intake/covers/huckleberry-finn.jpg",
     "display": null,
@@ -656,7 +2919,7 @@
       "history",
       "politics"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Fareed Zakaria",
     "thumb": "/intake/covers/age-of-revolutions.jpg",
     "display": null,
@@ -675,7 +2938,7 @@
     "tags": [
       "history"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Ron Chernow",
     "thumb": "/intake/covers/alexander-hamilton.jpg",
     "display": null,
@@ -714,7 +2977,7 @@
       "fiction",
       "politics"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by George Orwell",
     "thumb": "/intake/covers/animal-farm.jpg",
     "display": null,
@@ -752,7 +3015,7 @@
     "tags": [
       "history"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by James M. McPherson",
     "thumb": "/intake/covers/battle-cry-of-freedom.jpg",
     "display": null,
@@ -790,7 +3053,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Cormac McCarthy",
     "thumb": "/intake/covers/blood-meridian.jpg",
     "display": null,
@@ -809,7 +3072,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Aldous Huxley",
     "thumb": "/intake/covers/brave-new-world.jpg",
     "display": null,
@@ -848,7 +3111,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Kurt Vonnegut",
     "thumb": "/intake/covers/cats-cradle.jpg",
     "display": null,
@@ -887,7 +3150,7 @@
       "history",
       "politics"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Chris Miller",
     "thumb": "/intake/covers/chip-war.jpg",
     "display": null,
@@ -945,7 +3208,7 @@
       "history",
       "politics"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Henry Kissinger",
     "thumb": "/intake/covers/diplomacy.jpg",
     "display": null,
@@ -983,7 +3246,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Bram Stoker",
     "thumb": "/intake/covers/dracula.jpg",
     "display": null,
@@ -1002,7 +3265,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Frank Herbert",
     "thumb": "/intake/covers/dune.jpg",
     "display": null,
@@ -1021,7 +3284,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Frank Herbert",
     "thumb": "/intake/covers/dune-messiah.jpg",
     "display": null,
@@ -1040,7 +3303,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Orson Scott Card",
     "thumb": "/intake/covers/enders-game.jpg",
     "display": null,
@@ -1098,7 +3361,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Hunter S. Thompson",
     "thumb": "/intake/covers/fear-and-loathing.jpg",
     "display": null,
@@ -1155,7 +3418,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Mary Shelley",
     "thumb": "/intake/covers/frankenstein.jpg",
     "display": null,
@@ -1174,7 +3437,7 @@
     "tags": [
       "history"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Evan Wright",
     "thumb": "/intake/covers/generation-kill.jpg",
     "display": null,
@@ -1212,7 +3475,7 @@
     "tags": [
       "history"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Jeffry A. Frieden",
     "thumb": "/intake/covers/global-capitalism.jpg",
     "display": null,
@@ -1231,7 +3494,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Eric Nylund",
     "thumb": "/intake/covers/halo-first-strike.jpg",
     "display": null,
@@ -1250,7 +3513,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Eric Nylund",
     "thumb": "/intake/covers/halo-fall-of-reach.jpg",
     "display": null,
@@ -1269,7 +3532,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by William C. Dietz",
     "thumb": "/intake/covers/halo-the-flood.jpg",
     "display": null,
@@ -1327,7 +3590,7 @@
       "history",
       "berlin"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Erik Larson",
     "thumb": "/intake/covers/in-the-garden-of-beasts.jpg",
     "display": null,
@@ -1346,7 +3609,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Dan Brown",
     "thumb": "/intake/covers/inferno.jpg",
     "display": null,
@@ -1404,7 +3667,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Gabriel García Márquez",
     "thumb": "/intake/covers/love-in-the-time-of-cholera.jpg",
     "display": null,
@@ -1423,7 +3686,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by William Shakespeare",
     "thumb": "/intake/covers/macbeth.jpg",
     "display": null,
@@ -1481,7 +3744,7 @@
     "tags": [
       "religion"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by C.S. Lewis",
     "thumb": "/intake/covers/mere-christianity.jpg",
     "display": null,
@@ -1519,7 +3782,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by John Berendt",
     "thumb": "/intake/covers/midnight-garden.jpg",
     "display": null,
@@ -1595,7 +3858,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by J.D. Salinger",
     "thumb": "/intake/covers/nine-stories.jpg",
     "display": null,
@@ -1633,7 +3896,7 @@
     "tags": [
       "politics"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Robert Kagan",
     "thumb": "/intake/covers/of-paradise-and-power.jpg",
     "display": null,
@@ -1652,7 +3915,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Jack Kerouac",
     "thumb": "/intake/covers/on-the-road-original-scroll.jpg",
     "display": null,
@@ -1671,7 +3934,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Gabriel García Márquez",
     "thumb": "/intake/covers/one-hundred-years-of-solitude.jpg",
     "display": null,
@@ -1730,7 +3993,7 @@
       "history",
       "paris"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Margaret MacMillan",
     "thumb": "/intake/covers/paris-1919.jpg",
     "display": null,
@@ -1749,7 +4012,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Jonathan Maberry",
     "thumb": "/intake/covers/patient-zero.jpg",
     "display": null,
@@ -1768,7 +4031,7 @@
     "tags": [
       "history"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Trevor Royle",
     "thumb": "/intake/covers/patton.jpg",
     "display": null,
@@ -1787,7 +4050,7 @@
     "tags": [
       "history"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Ulysses S. Grant",
     "thumb": "/intake/covers/grant-memoirs.jpg",
     "display": null,
@@ -1844,7 +4107,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Kurt Vonnegut",
     "thumb": "/intake/covers/player-piano.jpg",
     "display": null,
@@ -1863,7 +4126,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Andy Weir",
     "thumb": "/intake/covers/project-hail-mary.jpg",
     "display": null,
@@ -1882,7 +4145,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Ernest Cline",
     "thumb": "/intake/covers/ready-player-one.jpg",
     "display": null,
@@ -1902,7 +4165,7 @@
       "history",
       "religion"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by E.E.Y. Hales",
     "thumb": "/intake/covers/revolution-and-papacy.jpg",
     "display": null,
@@ -1921,7 +4184,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Emily St. John Mandel",
     "thumb": "/intake/covers/sea-of-tranquility.jpg",
     "display": null,
@@ -1941,7 +4204,7 @@
       "religion",
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Hermann Hesse",
     "thumb": "/intake/covers/siddhartha.jpg",
     "display": null,
@@ -1960,7 +4223,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Kurt Vonnegut",
     "thumb": "/intake/covers/slaughterhouse-five.jpg",
     "display": null,
@@ -1999,7 +4262,7 @@
       "music",
       "culture"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "music by OutKast",
     "thumb": "/intake/covers/outkast-southernplayalisticadillacmuzik.jpg",
     "display": null,
@@ -2037,7 +4300,7 @@
     "tags": [
       "history"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Marie-Claire Bergère",
     "thumb": "/intake/covers/sun-yat-sen.jpg",
     "display": null,
@@ -2057,7 +4320,7 @@
       "history",
       "politics"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Doris Kearns Goodwin",
     "thumb": "/intake/covers/team-of-rivals.jpg",
     "display": null,
@@ -2076,7 +4339,7 @@
     "tags": [
       "politics"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Jeffrey Ding",
     "thumb": "/intake/covers/technology-and-great-powers.jpg",
     "display": null,
@@ -2114,7 +4377,7 @@
     "tags": [
       "politics"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Henry A. Kissinger, Eric Schmidt, Daniel Huttenlocher",
     "thumb": "/intake/covers/age-of-ai.jpg",
     "display": null,
@@ -2133,7 +4396,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Paulo Coelho",
     "thumb": "/intake/covers/the-alchemist.jpg",
     "display": null,
@@ -2173,7 +4436,7 @@
       "history",
       "politics"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Malcolm X and Alex Haley",
     "thumb": "/intake/covers/autobiography-of-malcolm-x.jpg",
     "display": null,
@@ -2230,7 +4493,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Markus Zusak",
     "thumb": "/intake/covers/the-book-thief.jpg",
     "display": null,
@@ -2250,7 +4513,7 @@
       "history",
       "politics"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Doris Kearns Goodwin",
     "thumb": "/intake/covers/bully-pulpit.jpg",
     "display": null,
@@ -2269,7 +4532,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Theophrastus",
     "thumb": "/intake/covers/characters-of-theophrastus.jpg",
     "display": null,
@@ -2326,7 +4589,7 @@
     "tags": [
       "history"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Erik Larson",
     "thumb": "/intake/covers/demon-of-unrest.jpg",
     "display": null,
@@ -2345,7 +4608,7 @@
     "tags": [
       "history"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Erik Larson",
     "thumb": "/intake/covers/devil-in-the-white-city.jpg",
     "display": null,
@@ -2364,7 +4627,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by J.R.R. Tolkien",
     "thumb": "/intake/covers/fellowship-of-the-ring.jpg",
     "display": null,
@@ -2383,7 +4646,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Ayn Rand",
     "thumb": "/intake/covers/the-fountainhead.jpg",
     "display": null,
@@ -2422,7 +4685,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Donna Tartt",
     "thumb": "/intake/covers/the-goldfinch.jpg",
     "display": null,
@@ -2460,7 +4723,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by J.R.R. Tolkien",
     "thumb": "/intake/covers/the-hobbit.jpg",
     "display": null,
@@ -2519,7 +4782,7 @@
       "history",
       "cold-war"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Robert Dallek",
     "thumb": "/intake/covers/lost-peace.jpg",
     "display": null,
@@ -2538,7 +4801,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Dan Brown",
     "thumb": "/intake/covers/lost-symbol.jpg",
     "display": null,
@@ -2576,7 +4839,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Andy Weir",
     "thumb": "/intake/covers/the-martian.jpg",
     "display": null,
@@ -2614,7 +4877,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Leonard Wibberley",
     "thumb": "/intake/covers/mouse-that-roared.jpg",
     "display": null,
@@ -2692,7 +4955,7 @@
       "religion",
       "culture"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Joseph Campbell",
     "thumb": "/intake/covers/power-of-myth.jpg",
     "display": null,
@@ -2750,7 +5013,7 @@
       "history",
       "politics"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Michael Mandelbaum",
     "thumb": "/intake/covers/rise-and-fall-of-peace-on-earth.jpg",
     "display": null,
@@ -2808,7 +5071,7 @@
     "tags": [
       "religion"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by C.S. Lewis",
     "thumb": "/intake/covers/screwtape-letters.jpg",
     "display": null,
@@ -2827,7 +5090,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Stephen King",
     "thumb": "/intake/covers/the-shining.jpg",
     "display": null,
@@ -2865,7 +5128,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by J.R.R. Tolkien",
     "thumb": "/intake/covers/two-towers.jpg",
     "display": null,
@@ -2904,7 +5167,7 @@
     "tags": [
       "history"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Francis J. Gavin",
     "thumb": "/intake/covers/thinking-historically.jpg",
     "display": null,
@@ -2923,7 +5186,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Harper Lee",
     "thumb": "/intake/covers/to-kill-a-mockingbird.jpg",
     "display": null,
@@ -2942,7 +5205,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Seth Grahame-Smith",
     "thumb": "/intake/covers/unholy-night.jpg",
     "display": null,
@@ -2981,7 +5244,7 @@
     "tags": [
       "politics"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Mohammed Soliman",
     "thumb": "/intake/covers/west-asia.jpg",
     "display": null,
@@ -3060,7 +5323,7 @@
       "history",
       "politics"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Henry Kissinger",
     "thumb": "/intake/covers/world-order.jpg",
     "display": null,
@@ -3079,7 +5342,7 @@
     "tags": [
       "fiction"
     ],
-    "status": "finished",
+    "status": "",
     "summary": "book by Max Brooks",
     "thumb": "/intake/covers/world-war-z.jpg",
     "display": null,

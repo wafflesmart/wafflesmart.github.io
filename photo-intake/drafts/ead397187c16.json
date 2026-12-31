@@ -1,0 +1,23 @@
+{
+  "id": "ead397187c16",
+  "sourceFile": "austria-2026-93050030.jpg",
+  "sha256": "ead397187c16f3d80e12d9cd7c769c3c3056375f81d939009583007590f50504",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A dark wooden house with red geraniums along its balconies and a red and white flag.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050030"
+}

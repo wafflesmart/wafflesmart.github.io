@@ -1,0 +1,23 @@
+{
+  "id": "4271e3de5be4",
+  "sourceFile": "austria-2026-93050025.jpg",
+  "sha256": "4271e3de5be4a231ee0e6cace9c09be8fdbea51a2d642e728533fb2ead6c17f8",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A broad green mountainside dotted with farmhouses, framed by a dark fir branch.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050025"
+}

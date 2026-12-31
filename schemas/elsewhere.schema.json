@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wafflesmart.github.io/schemas/elsewhere.schema.json",
+  "title": "Elsewhere",
+  "description": "data/elsewhere.json: pieces published on other sites, coverage, citations and talks, listed on the Output page. Without a url the row is plain text.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["kind", "title", "outlet", "date"],
+    "additionalProperties": false,
+    "properties": {
+      "kind": { "enum": ["writing", "mention", "citation", "talk"] },
+      "title": { "type": "string", "minLength": 1, "description": "The title as the outlet printed it." },
+      "outlet": { "type": "string", "minLength": 1 },
+      "date": { "$ref": "entry.schema.json#/$defs/isoDate" },
+      "coauthors": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "uniqueItems": true },
+      "url": { "type": "string", "pattern": "^https://" },
+      "status": { "$ref": "entry.schema.json#/$defs/unverified" }
+    }
+  }
+}

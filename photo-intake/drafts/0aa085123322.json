@@ -1,0 +1,23 @@
+{
+  "id": "0aa085123322",
+  "sourceFile": "austria-2026-93050043.jpg",
+  "sha256": "0aa085123322db15c81e8d7058de5ca53fa12c6626e537eb34d1f28d39d87411",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "Low sun behind cloud over a dark valley with a church spire.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050043"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "7891816165e5",
+  "sourceFile": "paris-2025-dsc-0505.jpg",
+  "sha256": "7891816165e5fcf719b328b8bdc5419201061a16092363e08ac93583844c91a8",
+  "status": "published",
+  "date": "2025-11-13",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "11.25",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Paris",
+  "section": "11.25 | BER-PAR",
+  "caption": "",
+  "tags": [
+    "paris"
+  ],
+  "camera": "NIKON CORPORATION NIKON D5100",
+  "alt": "A painted and gilded church ceiling above a gold altar canopy.",
+  "slug": "paris-2025-dsc-0505"
+}

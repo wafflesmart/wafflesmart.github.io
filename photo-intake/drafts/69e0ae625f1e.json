@@ -1,0 +1,22 @@
+{
+  "id": "69e0ae625f1e",
+  "sourceFile": "paris-2025-dsc-0640.jpg",
+  "sha256": "69e0ae625f1ee0aa787a221218878fee2d7f36550b1be5da7c2268f1eb6ace1a",
+  "status": "published",
+  "date": "2025-11-14",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "11.25",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Paris",
+  "section": "11.25 | BER-PAR",
+  "caption": "",
+  "tags": [
+    "paris"
+  ],
+  "camera": "NIKON CORPORATION NIKON D5100",
+  "alt": "A yellow postbox stencilled with two helmeted figures and the words Stop Waiting for Friday.",
+  "slug": "paris-2025-dsc-0640"
+}

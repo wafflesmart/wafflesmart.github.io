@@ -1,0 +1,23 @@
+{
+  "id": "471d064b7f7c",
+  "sourceFile": "austria-2026-93040014.jpg",
+  "sha256": "471d064b7f7c2fe0ca51342e66e97fdbb111fdc5877c25c62e17ecd4cd8e900d",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Vienna",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "vienna"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A dark exhibition room with glowing display cases and signs reading Presse and Protokoll.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93040014"
+}

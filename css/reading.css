@@ -2,13 +2,12 @@
 
 .reading-head {
     display: flex;
-    align-items: center;
+    flex-wrap: wrap;
+    align-items: flex-end;
     justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
+    gap: 1rem 2rem;
+    margin-bottom: 1.5rem;
 }
-
-.reading-head h1 { margin: 0; }
 
 .reading-views {
     display: flex;
@@ -16,26 +15,30 @@
     gap: 0.6rem;
 }
 
+/* The same height as the pair of buttons, which has a border around it */
+.reading-views .filter-btn { align-self: stretch; }
+
 .reading-toggle {
     display: inline-flex;
-    border: 1px solid var(--border);
-    border-radius: 3px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
     overflow: hidden;
 }
 
 .reading-toggle button {
-    padding: 0.4rem 0.8rem;
+    padding: 0.45rem 0.8rem;
     border: 0;
-    background: var(--bg);
-    color: var(--text-secondary);
+    background: var(--paper);
+    color: var(--soft);
     font: inherit;
-    font-size: 0.85rem;
+    font-size: var(--small);
+    line-height: 1.4;
     cursor: pointer;
 }
 
 .reading-toggle button[aria-pressed="true"] {
-    background: var(--text);
-    color: var(--bg);
+    background: var(--ink);
+    color: var(--paper);
 }
 
 .reading-toggle button:disabled {
@@ -45,19 +48,28 @@
 
 /* ---------- the shelves ---------- */
 
-.room-open .main {
+.room-open .container {
     display: flex;
     flex-direction: column;
-    max-width: none;
     height: 100vh;
     height: 100svh;
-    padding: 1.25rem 0 0;
 }
 
+.room-open .main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0;
+}
+
+/* The shelves need the height, so the title is a little tighter here */
 .room-open .reading-head {
     margin: 0;
-    padding: 0 1.25rem 1rem 2rem;
+    padding: 0 var(--edge) 1rem;
 }
+
+.room-open h1 { margin-top: 1rem; }
 
 .room-open #shelves-view {
     flex: 1;
@@ -100,10 +112,10 @@
     position: absolute;
     max-width: min(22rem, calc(100% - 1rem));
     padding: 0.3rem 0.6rem;
-    border-radius: 3px;
+    border-radius: 4px;
     background: #1a1a1a;
     color: #f4f1ea;
-    font-size: 0.85rem;
+    font-size: var(--small);
     line-height: 1.35;
     transform: translate(-50%, -100%);
     pointer-events: none;
@@ -128,11 +140,11 @@
     min-height: 2.5rem;
     padding: 0 0.95rem;
     border: 0;
-    border-radius: 3px;
+    border-radius: 4px;
     background: rgba(20, 19, 18, 0.82);
     color: #f4f1ea;
     font: inherit;
-    font-size: 0.85rem;
+    font-size: var(--small);
     cursor: pointer;
 }
 
@@ -159,33 +171,50 @@
     overflow-y: auto;
     border-radius: 4px;
     /* Not fully opaque: Chromium drops part of the canvas behind an opaque full-width card. */
-    background: var(--bg); /* for iPhones before iOS 16.2 */
-    background: color-mix(in srgb, var(--bg) 97%, transparent);
+    background: var(--paper); /* for iPhones before iOS 16.2 */
+    background: color-mix(in srgb, var(--paper) 97%, transparent);
     transform: translateY(-50%);
 }
 
 /* ---------- controls ---------- */
 
-.reading-controls .intake-filters {
-    margin-bottom: 0.6rem;
+.reading-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
 }
+
+.reading-search {
+    flex: 1 1 9rem;
+    max-width: 16rem;
+    min-width: 0;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem; /* smaller text makes iPhones zoom in on tap */
+}
+
+.reading-search::placeholder { color: var(--soft); opacity: 1; }
 
 .reading-select {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    margin: 0.25rem 1rem 0 0;
-    font-size: 0.85rem;
-    color: var(--text-secondary);
+    font-size: var(--small);
+    color: var(--soft);
 }
 
 .reading-select select {
     font: inherit;
     font-size: 1rem; /* smaller text makes iPhones zoom in on tap */
-    color: var(--text);
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 3px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
     padding: 0.3rem 0.4rem;
 }
 
@@ -201,8 +230,11 @@
 
 .book-count {
     margin-left: 0.5rem;
+    font-size: 1.0625rem;
     font-weight: 400;
-    color: var(--text-secondary);
+    letter-spacing: 0;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
 }
 
 .book-covers,
@@ -228,7 +260,7 @@
     padding: 0;
     border: 0;
     background: none;
-    color: var(--text);
+    color: var(--ink);
     font: inherit;
     text-align: left;
     text-decoration: none;
@@ -257,13 +289,14 @@
 
 .book-title,
 .book-creator,
+.book-genre,
 .book-has-note {
     display: block;
     line-height: 1.35;
 }
 
 .book-title {
-    font-size: 0.85rem;
+    font-size: var(--small);
 }
 
 .book-tile .book-title {
@@ -277,13 +310,10 @@
 }
 
 .book-creator,
+.book-genre,
 .book-has-note {
-    font-size: 0.78rem;
-    color: var(--text-secondary);
-}
-
-.book-has-note {
-    font-style: italic;
+    font-size: 0.8125rem;
+    color: var(--soft);
 }
 
 .book-tile:hover .book-title,
@@ -300,7 +330,7 @@
 
 .book-rows li {
     break-inside: avoid;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--rule);
 }
 
 .book-row {
@@ -308,7 +338,9 @@
 }
 
 .book-row .book-title {
-    font-size: 0.95rem;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
 }
 
 /* ---------- one book ---------- */
@@ -319,10 +351,10 @@
     margin: auto;
     padding: 2rem;
     overflow-y: auto;
-    border: 1px solid var(--border);
+    border: 1px solid var(--rule);
     border-radius: 4px;
-    background: var(--bg);
-    color: var(--text);
+    background: var(--paper);
+    color: var(--ink);
 }
 
 .book-dialog::backdrop {
@@ -337,7 +369,7 @@
     height: 2.75rem;
     border: 0;
     background: none;
-    color: var(--text-secondary);
+    color: var(--soft);
     font-size: 1.5rem;
     line-height: 1;
     cursor: pointer;
@@ -363,40 +395,17 @@
 }
 
 .book-detail-text h2 {
-    margin: 0 1.5rem 0.25rem 0;
-    font-size: 1.15rem;
-    line-height: 1.35;
+    margin: 0 1.5rem 0.4rem 0;
+    font-size: 1.5rem;
+    line-height: 1.18;
 }
 
 .book-detail-creator {
     margin-bottom: 0.25rem;
 }
 
-.book-detail-where {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-}
-
-.book-detail-note,
-.book-quotes blockquote {
-    font-family: 'Source Serif 4', Georgia, serif;
-}
-
-.book-guess { font-style: italic; }
-
 .book-detail-note {
     white-space: pre-line;
-}
-
-.book-quotes figure {
-    margin-bottom: 1rem;
-    padding-left: 1rem;
-    border-left: 2px solid var(--border);
-}
-
-.book-quotes figcaption {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
 }
 
 .book-detail-text .tag-chips {
@@ -412,8 +421,9 @@
         gap: 1.5rem 0.9rem;
     }
 
-    .book-tile .book-title { font-size: 0.78rem; }
-    .book-tile .book-creator { font-size: 0.72rem; }
+    .book-tile .book-title { font-size: 0.8125rem; }
+    .book-tile .book-creator,
+    .book-tile .book-genre { font-size: 0.72rem; }
 
     .book-rows { columns: 1; }
 
@@ -427,37 +437,6 @@
     .book-detail-cover {
         flex: none;
         width: 140px;
-    }
-}
-
-/* The sidebar becomes a row on top at this width (css/style.css). */
-@media (max-width: 768px) {
-    .room-open .container {
-        height: 100vh;
-        height: 100svh;
-        min-height: 0;
-    }
-
-    .room-open .main {
-        height: auto;
-        min-height: 0;
-        padding: 0;
-    }
-
-    .room-open .reading-head { padding: 0 1.5rem 0.75rem; }
-}
-
-/* The smallest iPhones */
-@media (max-width: 360px) {
-    .reading-head { gap: 0.4rem; }
-    .reading-head h1 { font-size: 1.25rem; }
-    .reading-views { gap: 0.35rem; }
-
-    .reading-views .filter-btn,
-    .reading-toggle button {
-        padding: 0.4rem 0.42rem;
-        font-size: 0.8rem;
-        white-space: nowrap;
     }
 }
 
@@ -478,8 +457,9 @@
 
 /* A phone held sideways: the card moves to the side, as on a wide screen. */
 @media (max-width: 960px) and (orientation: landscape) and (max-height: 500px) {
-    .room-open .main { padding-top: 0.6rem; }
-    .room-open .reading-head { padding-bottom: 0.6rem; }
+    .bar { padding-top: 0; }
+    .room-open .reading-head { padding-bottom: 0.5rem; }
+    .room-open h1 { margin-top: 0; font-size: 1.875rem; }
 
     .stage-card {
         top: 0;

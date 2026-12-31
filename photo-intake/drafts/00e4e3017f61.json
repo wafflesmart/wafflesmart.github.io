@@ -1,0 +1,23 @@
+{
+  "id": "00e4e3017f61",
+  "sourceFile": "austria-2026-93040009.jpg",
+  "sha256": "00e4e3017f61cacd090f0df769ac92cabfca4eab8e0f84229787de7476b7676f",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Vienna",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "vienna"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "Looking up at the stone front of the Grand Ferdinand hotel.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93040009"
+}

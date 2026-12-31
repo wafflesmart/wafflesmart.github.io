@@ -1,0 +1,23 @@
+{
+  "id": "f99c91fafefa",
+  "sourceFile": "austria-2026-93040006.jpg",
+  "sha256": "f99c91fafefa7bfea6b639f97dbc65e23d674fd5934b20bdc6b4a48567f90378",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Vienna",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "vienna"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "The Danube Tower and the hills beyond Vienna, seen from a high window over a curved office block.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93040006"
+}

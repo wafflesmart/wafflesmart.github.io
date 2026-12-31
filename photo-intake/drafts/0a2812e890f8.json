@@ -1,0 +1,23 @@
+{
+  "id": "0a2812e890f8",
+  "sourceFile": "austria-2026-93040036.jpg",
+  "sha256": "0a2812e890f89cf9a94ce8404e0292674b398f81e3f451ede3491f46870ebfd0",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Vienna",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "vienna"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "The columns and carved pediment of the Austrian Parliament, with a flag flying above.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93040036"
+}

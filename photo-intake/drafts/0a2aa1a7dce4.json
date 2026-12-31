@@ -1,0 +1,23 @@
+{
+  "id": "0a2aa1a7dce4",
+  "sourceFile": "austria-2026-93040037.jpg",
+  "sha256": "0a2aa1a7dce4e00072109e3f0e42da6215af19fb3b95b125c196c35005b53518",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Vienna",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "vienna"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "The Austrian Parliament's columns at an angle under a wide blue sky.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93040037"
+}

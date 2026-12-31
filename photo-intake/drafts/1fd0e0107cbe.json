@@ -1,0 +1,22 @@
+{
+  "id": "1fd0e0107cbe",
+  "sourceFile": "paris-2025-img-0813.jpg",
+  "sha256": "1fd0e0107cbe92e846cb7c57022812026d0ebd460743797092697670747dbe7b",
+  "status": "published",
+  "date": "2025-11-12",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "11.25",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Paris",
+  "section": "11.25 | BER-PAR",
+  "caption": "",
+  "tags": [
+    "paris"
+  ],
+  "camera": "NIKON CORPORATION NIKON D5100",
+  "alt": "A Paris street at night, with a café sign glowing and one person walking.",
+  "slug": "paris-2025-img-0813"
+}

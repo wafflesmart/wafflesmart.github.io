@@ -1,0 +1,23 @@
+{
+  "id": "da9eb68d3c32",
+  "sourceFile": "austria-2026-93050051.jpg",
+  "sha256": "da9eb68d3c320ef1420febe26195011d249a7376b2f994785e002dfb813a8141",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "Forested slopes falling away to a valley, with a pale mountain range beyond.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050051"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "c15012d3dce6",
+  "sourceFile": "austria-2026-93050041.jpg",
+  "sha256": "c15012d3dce63b4affac4a80aaaf909ffa19bb9ce964b193f89c93c50bb29280",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "People sitting on a green slope with a few farmhouses and a rocky ridge above.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050041"
+}

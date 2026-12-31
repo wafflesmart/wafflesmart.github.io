@@ -1,44 +1,47 @@
 {
-  "title": "MKE",
-  "description": "Photos, essays, reading notes and research by MKE.",
-  "author": "MKE",
+  "title": "Matthew Eitel",
+  "description": "Photos, essays, reading notes, and research.",
+  "author": "Matthew Eitel",
+  "photoCredit": "MKE",
   "license": {
     "name": "CC BY-NC 4.0",
     "url": "https://creativecommons.org/licenses/by-nc/4.0/"
   },
-  "baseUrl": "https://wafflesmart.github.io",
+  "baseUrl": "https://mattheweitel.com",
   "shareImage": {
     "path": "/photos/display/file-00006.jpg",
     "width": 2000,
     "height": 1325,
     "alt": "A red Metro sign under a globe street lamp, with rooftops low against a grey evening sky."
   },
+  "shareImages": {
+    "/": { "path": "/share/home.jpg", "width": 1200, "height": 630, "alt": "The name Matthew Eitel beside a row of stone arches in a Paris cathedral." },
+    "/output/": { "path": "/share/output.jpg", "width": 1200, "height": 630, "alt": "Output: writing 20, mentioned 13, cited 4." },
+    "/captures/": { "path": "/share/captures.jpg", "width": 1200, "height": 630, "alt": "Captures, beside the green domes of Berlin Cathedral." },
+    "/intake/": { "path": "/share/intake.jpg", "width": 1200, "height": 630, "alt": "Input, beside shelves of books and records." },
+    "/projects/": { "path": "/share/projects.jpg", "width": 1200, "height": 630, "alt": "Projects: things to use and explore." }
+  },
   "nav": [
-    { "label": "Output", "path": "/output/", "includes": ["/series/", "/syllabi/", "/annotations/", "/tags/"] },
+    { "label": "Output", "path": "/output/", "includes": ["/series/", "/syllabi/", "/annotations/"] },
+    { "label": "Input", "path": "/intake/", "includes": ["/tags/"] },
+    { "label": "Projects", "path": "/projects/" },
     { "label": "Captures", "path": "/captures/" },
-    { "label": "Intake", "path": "/intake/" },
     { "label": "About", "path": "/about/" }
   ],
   "home": {
-    "photo": "file-00006-jpeg",
-    "photoAlt": "A red Metro sign under a globe street lamp, with rooftops low against a grey evening sky.",
-    "links": {
-      "Photos": "/captures/",
-      "essays": "/output/",
-      "reading notes": "/intake/",
-      "research": "/series/"
-    }
+    "photo": "file-00004-jpeg",
+    "closingPhoto": "file-00007-jpeg"
   },
-  "closingPhotos": true,
+  "newsletter": {
+    "title": "Terminus",
+    "text": "My newsletter on Substack. Under construction."
+  },
+  "closingPhotos": "daily",
   "trips": {
-    "11.25 | BER-PAR": { "places": ["Berlin", "Paris"] }
+    "11.25 | BER-PAR": { "places": ["Berlin", "Paris"], "cover": "file-00006-jpeg" },
+    "03.26 | 6FB": { "title": "6FB on Tour", "cover": "35a28d62f22c" },
+    "09.26 | Austria": { "title": "Austria", "places": ["Chiemsee", "Alpbach", "Vienna"], "cover": "e9f6e1668658" }
   },
-  "underConstruction": [
-    { "label": "World by the Slice", "path": "/series/?id=world-by-the-slice" },
-    { "label": "syllabi", "path": "/syllabi/" },
-    { "label": "playlist notes", "path": "/annotations/" }
-  ],
-  "research": { "label": "Research", "path": "/series/" },
   "sources": {
     "posts": "/output/posts.json",
     "photos": "/captures/photos/photos.json",
@@ -47,7 +50,9 @@
     "tags": "/tags.json",
     "series": "/data/series.json",
     "syllabi": "/data/syllabi.json",
-    "annotations": "/data/annotations.json"
+    "annotations": "/data/annotations.json",
+    "elsewhere": "/data/elsewhere.json",
+    "projects": "/data/projects.json"
   },
   "types": {
     "essay": { "path": "/output/", "label": "Essay", "feed": true },
@@ -58,6 +63,6 @@
     "series": { "path": "/series/", "page": "/series/?id=", "label": "Series", "feed": false },
     "capture": { "path": "/captures/", "label": "Photo", "feed": false },
     "bookshelf": { "path": "/intake/", "label": "Bookshelf", "feed": false },
-    "intake": { "path": "/intake/", "label": "Intake", "feed": false }
+    "intake": { "path": "/intake/", "label": "Input", "feed": false }
   }
 }

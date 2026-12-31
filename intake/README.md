@@ -4,56 +4,33 @@ To add items to your Intake feed:
 
 1. **Update intake.json** - Add an entry for your item:
 
-## Books, Music, Movies (with cover images)
-
 ```json
 {
   "type": "book",
   "title": "Book Title",
   "creator": "Author Name",
   "cover": "cover-image.jpg",
-  "comment": "Your thoughts on this book..."
+  "comment": "Your thoughts on this book...",
+  "tags": ["fiction"],
+  "spine": "#1f3f74"
 }
 ```
 
-- `type`: One of `book`, `music`, `movie`
+- `type`: One of `book`, `music`, `movie`, `speech`. The list groups by it: Books, Music, Films, and Speeches.
 - `title`: The title
-- `creator`: Author, artist, or director
-- `cover`: Filename of cover image (upload to `/intake/covers/`)
-- `comment`: Your notes/review (optional)
+- `creator`: Author, artist, director, or speaker
+- `cover` (optional): Filename of the cover image (upload to `/intake/covers/`)
+- `comment` (optional): Your notes
+- `tags`: Keys from `tags.json`. The first one is the genre that "Sort by Genre" uses.
+- `spine` (optional): The colour of the spine on the 3D shelves
 
-## Videos, Speeches (text-only cards)
+Three more, only when needed:
 
-```json
-{
-  "type": "video",
-  "title": "Video Title",
-  "creator": "Creator/Speaker",
-  "comment": "Your thoughts..."
-}
-```
+- `creatorSort`: the name to sort by, when it is not the last word of the first creator's name ("García Márquez").
+- `slug`: its own address, when two items share a title.
+- `link`: where to read or watch it. Shown as "Read it here".
 
-- `type`: One of `video`, `speech`
-- `title`: The title
-- `creator`: Source or speaker name
-- `comment`: Your notes (optional)
-
-## Status, shelf and quotes
-
-- `status`: `reading`, `finished`, `reference` or `want`. Leave it out for a book that is on the shelf but not known to be read. In the list it shows under "Also on the shelf".
-- `onShelf`: `true` for books in the bookshelf photos. Shown as "On the shelf".
-- `guess`: `true` for a title read off a blurry spine. The page says so. Remove the line once Matthew confirms it.
-- `spine` (optional): the colour of the spine on the 3D shelves, such as `"#1f3f74"`.
-- `quotes` (optional): lines from the book, shown when its entry is opened.
-- `creatorSort` (optional): the name to sort by, when it is not the last word of the first author's name ("García Márquez").
-
-```json
-"quotes": [
-  { "text": "The line itself.", "where": "p. 42" }
-]
-```
-
-An item without a cover is listed as plain text under the covers.
+There is no reading status. An item without a cover is listed as plain text under the covers.
 `/intake/#chip-war` opens one item directly.
 
 ## Cover Images

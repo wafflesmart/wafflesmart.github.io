@@ -3,51 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Intake – MKE</title>
-    <meta name="description" content="Shelves of books, records and films to look through, with short comments.">
+    <title>Input – Matthew Eitel</title>
+    <meta name="description" content="Books, music, films, and speeches.">
     <!-- mke:head -->
     <meta name="color-scheme" content="light dark">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="alternate" type="application/atom+xml" title="MKE" href="/feed.xml">
-    <meta property="og:site_name" content="MKE">
-    <meta property="og:image" content="https://wafflesmart.github.io/photos/display/file-00006.jpg">
-    <meta property="og:image:width" content="2000">
-    <meta property="og:image:height" content="1325">
-    <meta property="og:image:alt" content="A red Metro sign under a globe street lamp, with rooftops low against a grey evening sky.">
+    <link rel="alternate" type="application/atom+xml" title="Matthew Eitel" href="/feed.xml">
+    <meta property="og:site_name" content="Matthew Eitel">
+    <meta property="og:image" content="https://mattheweitel.com/share/intake.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Input, beside shelves of books and records.">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/components.css">
     <!-- /mke:head -->
     <link rel="stylesheet" href="/css/reading.css">
-    <link rel="canonical" href="https://wafflesmart.github.io/intake/">
-    <meta property="og:title" content="Intake – MKE">
-    <meta property="og:description" content="Shelves of books, records and films to look through, with short comments.">
+    <link rel="canonical" href="https://mattheweitel.com/intake/">
+    <meta property="og:title" content="Input – Matthew Eitel">
+    <meta property="og:description" content="Books, music, films, and speeches.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://wafflesmart.github.io/intake/">
+    <meta property="og:url" content="https://mattheweitel.com/intake/">
 </head>
 <body>
     <div class="container">
-        <!-- mke:sidebar -->
-        <aside class="sidebar">
-            <a href="/" class="sidebar-logo">MKE</a>
-            <nav aria-label="Main">
-                <ul class="sidebar-nav">
+        <!-- mke:bar -->
+        <a class="skip-link" href="#main">Skip to content</a>
+        <header class="bar">
+            <a class="bar-name" href="/">Matthew Eitel</a>
+            <nav class="bar-nav" aria-label="Main">
+                <ul class="bar-sections">
                     <li><a href="/output/">Output</a></li>
+                    <li><a href="/intake/" class="active" aria-current="page">Input</a></li>
+                    <li><a href="/projects/">Projects</a></li>
                     <li><a href="/captures/">Captures</a></li>
-                    <li><a href="/intake/" class="active" aria-current="page">Intake</a></li>
                     <li><a href="/about/">About</a></li>
                 </ul>
+                <a class="bar-contents" href="/#contents">Contents</a>
             </nav>
-            <div class="sidebar-footer">
-                <span class="last-updated">Updated <time datetime="2026-12">Dec 2026</time></span>
-            </div>
-        </aside>
-        <!-- /mke:sidebar -->
+        </header>
+        <!-- /mke:bar -->
 
-        <main class="main">
+        <main id="main" class="main">
             <div class="reading-head">
-                <h1>Intake</h1>
+                <h1>Input</h1>
                 <div class="reading-views">
                     <button type="button" class="filter-btn" id="random-item">Surprise me</button>
                     <span class="reading-toggle" role="group" aria-label="View">
@@ -68,15 +68,12 @@
             <div id="list-view">
                 <p class="muted" id="shelves-note" hidden>The shelves could not open here, so this is the list.</p>
                 <div class="reading-controls" id="intake-controls" hidden>
-                    <div class="intake-filters" id="status-filters" role="group" aria-label="Status"></div>
-                    <label class="reading-select">Show
-                        <select id="book-type"></select>
-                    </label>
+                    <input type="search" class="reading-search" id="book-search" aria-label="Search titles, authors, and genres" placeholder="Search" autocomplete="off" spellcheck="false" enterkeyhint="search">
                     <label class="reading-select">Sort by
                         <select id="book-order">
-                            <option value="added">Added</option>
                             <option value="title">Title</option>
                             <option value="creator">Author</option>
+                            <option value="genre">Genre</option>
                         </select>
                     </label>
                 </div>

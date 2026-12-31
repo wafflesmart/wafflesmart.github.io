@@ -1,0 +1,23 @@
+{
+  "id": "e3db895b79c9",
+  "sourceFile": "austria-2026-93040005.jpg",
+  "sha256": "e3db895b79c9672196c460eddd50886275f7b1fdb01d9cf47949b0d752ba4b37",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Vienna",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "vienna"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "Two curved concrete and glass towers against a cloudy sky, with flags at the bottom edge.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93040005"
+}

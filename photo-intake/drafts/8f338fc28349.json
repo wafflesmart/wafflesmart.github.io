@@ -1,0 +1,23 @@
+{
+  "id": "8f338fc28349",
+  "sourceFile": "austria-2026-93040013.jpg",
+  "sha256": "8f338fc2834985a49cb9e60362ba97dd8fb45e4b805c52c89cacbd2370517ed2",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Vienna",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "vienna"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A dark room lined with lit shelves, with a tall window onto a pale building across the street.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93040013"
+}

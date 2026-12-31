@@ -1,0 +1,23 @@
+{
+  "id": "86b251e7d161",
+  "sourceFile": "austria-2026-93050045.jpg",
+  "sha256": "86b251e7d1611eefd33b9fd17e8061cb2a7f4cbed17a268fde1e1bbeaaaf4bf5",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A white church tower with a green spire and a clock, against broken cloud.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050045"
+}

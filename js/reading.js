@@ -3,7 +3,7 @@
  * Needs js/site.js first.
  *
  * In a page:  MKEReading.intake()
- * In node:    require('../js/reading.js') gives the pure helpers (groupOf, sortItems, sections).
+ * In node:    require('../js/reading.js') gives the pure helpers (search, sortItems, sections).
  */
 (function (root, factory) {
   var inNode = typeof module === 'object' && module.exports;
@@ -15,21 +15,13 @@
 
   var el = MKE.el;
 
-  // Order of the sections on the page. "shelf" holds books with no status:
-  // they are on the bookshelf, and the page makes no claim that they have been read.
-  // "always" keeps a filter button even while its section is empty.
-  var GROUPS = [
-    { key: 'reading', label: 'Reading', always: true },
-    { key: 'finished', label: 'Finished', always: true },
-    { key: 'reference', label: 'Reference' },
-    { key: 'want', label: 'Want', always: true },
-    { key: 'shelf', label: 'Also on the shelf' }
+  // The headings of the list, in this order.
+  var TYPES = [
+    { key: 'book', label: 'Books' },
+    { key: 'music', label: 'Music' },
+    { key: 'movie', label: 'Films' },
+    { key: 'speech', label: 'Speeches' }
   ];
-
-  var TYPE_LABELS = {
-    book: 'Books', music: 'Music', movie: 'Movies', video: 'Videos', speech: 'Speeches',
-    playlist: 'Playlists', article: 'Articles', podcast: 'Podcasts'
-  };
 
   // ---------- pure helpers ----------
 
@@ -37,59 +29,62 @@
     return item.slug || MKE.slugify(item.title);
   }
 
-  function groupOf(item) {
-    var status = MKE.normalizeStatus(item.status);
-    if (status === 'queued') return 'want';
-    return status || 'shelf';
-  }
-
   function titleKey(item) {
     return String(item.title).replace(/^[^\p{L}\p{N}]+/u, '').replace(/^(the|a|an)\s+/i, '');
   }
 
-  /** Surname of the first creator: "Martin Luther King Jr." -> "King". */
+  /** Last name of the first creator: "Martin Luther King Jr." -> "King". creatorSort in the data overrides it. */
   function creatorKey(item) {
     if (item.creatorSort) return item.creatorSort;
     var first = String(item.creator || '').split(/,| and | & /)[0].replace(/\s+Jr\.?$/i, '').trim();
-    return first.split(/\s+/).pop();
+    return first.split(/\s+/).pop().replace(/^[^\p{L}\p{N}]+/u, ''); // "Anderson .Paak" -> "Paak"
   }
 
   function compare(a, b) {
     return a.localeCompare(b, 'en', { sensitivity: 'base', numeric: true });
   }
 
-  /** order: "added" keeps the order of the file; "title" and "creator" sort, blanks last. */
-  function sortItems(items, order) {
-    var list = items.slice();
-    if (order === 'title') return list.sort(function (a, b) { return compare(titleKey(a), titleKey(b)); });
-    if (order === 'creator') {
-      return list.sort(function (a, b) {
-        var x = creatorKey(a);
-        var y = creatorKey(b);
-        if (!x !== !y) return x ? -1 : 1;
-        return compare(x, y) || compare(titleKey(a), titleKey(b));
-      });
-    }
-    return list;
+  /** The name of an item's first tag, or ''. tags is tags.json. */
+  function genreOf(item, tags) {
+    var tag = (item.tags || [])[0];
+    if (!tag) return '';
+    return (tags && tags[tag] && tags[tag].label) || tag;
   }
 
-  /**
-   * [{ key, label, items }] for the chosen view, without empty sections.
-   * view: { status: 'all' | a group key | 'on-shelf', type: 'all' | a type, order }
-   */
-  function sections(items, view) {
-    var shown = items.filter(function (item) {
-      if (view.type !== 'all' && item.type !== view.type) return false;
-      if (view.status === 'all') return true;
-      if (view.status === 'on-shelf') return Boolean(item.onShelf);
-      return groupOf(item) === view.status;
-    });
-    if (view.status === 'on-shelf') {
-      return shown.length ? [{ key: 'on-shelf', label: 'On the shelf', items: sortItems(shown, view.order) }] : [];
+  /** order: "title", "creator" or "genre". Items with no creator or no tag come last; ties go by title. */
+  function sortItems(items, order, tags) {
+    function key(item) {
+      if (order === 'creator') return creatorKey(item);
+      return order === 'genre' ? genreOf(item, tags) : '';
     }
-    return GROUPS.map(function (group) {
-      var own = shown.filter(function (item) { return groupOf(item) === group.key; });
-      return { key: group.key, label: group.label, items: sortItems(own, view.order) };
+    return items.slice().sort(function (a, b) {
+      var x = key(a);
+      var y = key(b);
+      if (!x !== !y) return x ? -1 : 1;
+      return compare(x, y) || compare(titleKey(a), titleKey(b));
+    });
+  }
+
+  /** Lower case, without accents or curly quotes: "Köln" -> "koln". */
+  function plain(value) {
+    return String(value).normalize('NFD').replace(/\p{M}/gu, '').replace(/[\u2018\u2019]/g, "'").toLowerCase();
+  }
+
+  /** Items with every word of the query somewhere in the title, the creator or the names of the tags. */
+  function search(items, query, tags) {
+    var words = plain(query).split(/\s+/).filter(Boolean);
+    return items.filter(function (item) {
+      var names = (item.tags || []).map(function (tag) { return (tags && tags[tag] && tags[tag].label) || tag; });
+      var text = plain([item.title, item.creator || ''].concat(names).join(' '));
+      return words.every(function (word) { return text.indexOf(word) !== -1; });
+    });
+  }
+
+  /** [{ key, label, items }], one for each type that has items. */
+  function sections(items, order, tags) {
+    return TYPES.map(function (type) {
+      var own = items.filter(function (item) { return item.type === type.key; });
+      return { key: type.key, label: type.label, items: sortItems(own, order, tags) };
     }).filter(function (section) { return section.items.length; });
   }
 
@@ -108,15 +103,13 @@
     });
   }
 
-  function hasNote(item) {
-    return Boolean(item.comment || (item.quotes && item.quotes.length));
-  }
-
-  function titleLines(item) {
+  /** genre: shown only while the list is sorted by it, so the order makes sense. */
+  function titleLines(item, genre) {
     return [
       el('span', { class: 'book-title', text: item.title }),
       item.creator ? el('span', { class: 'book-creator', text: item.creator }) : null,
-      hasNote(item) ? el('span', { class: 'book-has-note', text: 'Note' }) : null
+      genre ? el('span', { class: 'book-genre', text: genre }) : null,
+      item.comment ? el('span', { class: 'book-has-note', text: 'Note' }) : null
     ];
   }
 
@@ -129,7 +122,8 @@
   function intake() {
     var host = document.getElementById('intake-list');
     var dialog = document.getElementById('book-dialog');
-    var view = { status: 'all', type: 'all', order: 'added' };
+    var orderSelect = document.getElementById('book-order');
+    var searchBox = document.getElementById('book-search');
     var items = [];
     var tags = {};
     var mode = 'list';
@@ -181,6 +175,10 @@
       return el('li', null, [node]);
     }
 
+    function lines(item) {
+      return titleLines(item, orderSelect.value === 'genre' ? genreOf(item, tags) : '');
+    }
+
     function renderSection(section) {
       var covers = section.items.filter(function (i) { return i.cover; });
       var plain = section.items.filter(function (i) { return !i.cover; });
@@ -189,69 +187,22 @@
           section.label, el('span', { class: 'book-count', text: String(section.items.length) })
         ]),
         covers.length ? el('ul', { class: 'book-covers' }, covers.map(function (item) {
-          return button(item, 'book-tile', [el('span', { class: 'book-cover' }, [coverImage(item, true)])].concat(titleLines(item)));
+          return button(item, 'book-tile', [el('span', { class: 'book-cover' }, [coverImage(item, true)])].concat(lines(item)));
         })) : null,
         plain.length ? el('ul', { class: 'book-rows' }, plain.map(function (item) {
-          return button(item, 'book-row', titleLines(item));
+          return button(item, 'book-row', lines(item));
         })) : null
       ]);
     }
 
     function render() {
-      var list = sections(items, view);
-      if (!list.length) return message(host, 'Nothing here yet.');
+      var list = sections(search(items, searchBox.value, tags), orderSelect.value, tags); // browsers restore both fields after "back"
+      if (!list.length) return message(host, items.length ? 'Nothing matches that search.' : 'Nothing here yet.');
       host.replaceChildren.apply(host, list.map(renderSection));
     }
 
-    function statusButtons(options) {
-      var row = document.getElementById('status-filters');
-      row.replaceChildren.apply(row, options.map(function (option) {
-        var active = view.status === option[0];
-        var node = el('button', {
-          type: 'button',
-          class: 'filter-btn' + (active ? ' active' : ''),
-          'aria-pressed': String(active),
-          text: option[1]
-        });
-        node.addEventListener('click', function () {
-          view.status = option[0];
-          row.querySelectorAll('button').forEach(function (other) {
-            other.classList.toggle('active', other === node);
-            other.setAttribute('aria-pressed', String(other === node));
-          });
-          render();
-        });
-        return node;
-      }));
-    }
-
-    function bindSelect(id, key) {
-      var select = document.getElementById(id);
-      view[key] = select.value; // browsers restore a select after "back"
-      select.addEventListener('change', function () {
-        view[key] = select.value;
-        render();
-      });
-    }
-
-    function buildControls() {
-      var groups = GROUPS.filter(function (g) {
-        return g.key !== 'shelf' && (g.always || items.some(function (i) { return groupOf(i) === g.key; }));
-      }).map(function (g) { return [g.key, g.label]; });
-      if (items.some(function (i) { return i.onShelf; })) groups.push(['on-shelf', 'On the shelf']);
-      statusButtons([['all', 'All']].concat(groups));
-
-      var types = Object.keys(TYPE_LABELS).filter(function (type) {
-        return items.some(function (i) { return i.type === type; });
-      });
-      var typeSelect = document.getElementById('book-type');
-      typeSelect.replaceChildren.apply(typeSelect, ['all'].concat(types).map(function (type) {
-        return el('option', { value: type, text: TYPE_LABELS[type] || 'Everything' });
-      }));
-      bindSelect('book-type', 'type');
-      bindSelect('book-order', 'order');
-      document.getElementById('intake-controls').hidden = false;
-    }
+    orderSelect.addEventListener('change', render);
+    searchBox.addEventListener('input', render);
 
     dialog.addEventListener('click', function (event) {
       if (event.target === dialog) dialog.close(); // the backdrop
@@ -273,7 +224,7 @@
       .then(function (results) {
         items = results[0];
         tags = results[1];
-        buildControls();
+        document.getElementById('intake-controls').hidden = false;
         render();
         var last = null;
         try { last = sessionStorage.getItem('intake-view'); } catch (err) { /* private mode */ }
@@ -301,25 +252,13 @@
     ]));
   }
 
-  /** Title, note, quotes and tags of one item. */
+  /** Title, creator, note and tags of one item. */
   function detail(item, tags) {
     var link = safeLink(item.link);
-    var where = [
-      item.status ? MKE.statusText(item.status) : null,
-      item.onShelf ? 'On the shelf' : null
-    ].filter(Boolean).join(' · ');
     return el('div', { class: 'book-detail-text' }, [
       el('h2', { id: 'book-title', text: item.title }),
       item.creator ? el('p', { class: 'book-detail-creator', text: item.creator }) : null,
-      where ? el('p', { class: 'book-detail-where', text: where }) : null,
-      item.guess ? el('p', { class: 'book-detail-where book-guess', text: 'A guess from a blurry spine, not confirmed yet.' }) : null,
       item.comment ? el('p', { class: 'book-detail-note', text: item.comment }) : null,
-      (item.quotes || []).length ? el('div', { class: 'book-quotes' }, item.quotes.map(function (quote) {
-        return el('figure', null, [
-          el('blockquote', { text: quote.text }),
-          quote.where ? el('figcaption', { text: quote.where }) : null
-        ]);
-      })) : null,
       link ? el('p', null, [el('a', { href: link, target: '_blank', rel: 'noopener', text: 'Read it here' })]) : null,
       (item.tags || []).length ? MKE.tagChips(item.tags, tags) : null
     ]);
@@ -420,7 +359,7 @@
   return {
     intake: intake,
     slugOf: slugOf,
-    groupOf: groupOf,
+    search: search,
     sortItems: sortItems,
     sections: sections
   };

@@ -1,0 +1,23 @@
+{
+  "id": "51f0ad93bcc1",
+  "sourceFile": "austria-2026-93050044.jpg",
+  "sha256": "51f0ad93bcc1fd4bb0df3c79f6e0299198737288854eb14532980ea0869b943d",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A village graveyard with wrought iron crosses and beds of red and white flowers.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050044"
+}

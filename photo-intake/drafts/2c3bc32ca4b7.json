@@ -1,0 +1,22 @@
+{
+  "id": "2c3bc32ca4b7",
+  "sourceFile": "paris-2025-dsc-0479.jpg",
+  "sha256": "2c3bc32ca4b7bfc66ac2ee1c1e70f88ca0bf47b7db54c2301eb9c1278cd05505",
+  "status": "published",
+  "date": "2025-11-13",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "11.25",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Paris",
+  "section": "11.25 | BER-PAR",
+  "caption": "",
+  "tags": [
+    "paris"
+  ],
+  "camera": "NIKON CORPORATION NIKON D5100",
+  "alt": "The dark inside of a dome above a round stained glass window.",
+  "slug": "paris-2025-dsc-0479"
+}

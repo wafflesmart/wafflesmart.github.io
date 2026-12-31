@@ -9,6 +9,7 @@
     "title": { "type": "string", "minLength": 1 },
     "description": { "type": "string" },
     "author": { "type": "string" },
+    "photoCredit": { "type": "string", "minLength": 1, "description": "Name in the photo credit line. The author is used without it." },
     "license": {
       "type": "object",
       "required": ["name"],
@@ -27,6 +28,10 @@
         "alt": { "type": "string", "minLength": 1 }
       }
     },
+    "shareImages": {
+      "type": "object",
+      "description": "A share card for one section, keyed by its path. Pages under that path use it too. 1200 by 630."
+    },
     "nav": {
       "type": "array",
       "items": {
@@ -36,6 +41,7 @@
         "properties": {
           "label": { "type": "string", "minLength": 1 },
           "path": { "type": "string", "pattern": "^/" },
+          "text": { "type": "string", "description": "One plain line under the name in the home page contents. Without it, Captures says where its photos are from." },
           "includes": {
             "type": "array",
             "items": { "type": "string", "pattern": "^/.*/$" },
@@ -47,20 +53,26 @@
     "home": {
       "type": "object",
       "additionalProperties": false,
-      "description": "The large home page photo, and links inside the one-line description. Without a photo the newest landscape capture is used.",
+      "description": "The home page's two photos. Without a photo the newest landscape capture is used.",
       "properties": {
         "photo": { "type": "string", "minLength": 1, "description": "Slug of a capture in data/index.json." },
-        "photoAlt": { "type": "string", "description": "What the photo shows, for screen readers." },
-        "links": {
-          "type": "object",
-          "additionalProperties": { "type": "string", "pattern": "^/" },
-          "description": "Words in the site description and the section each one opens."
-        }
+        "closingPhoto": { "type": "string", "minLength": 1, "description": "Slug of the landscape capture that ends the page." }
+      }
+    },
+    "newsletter": {
+      "type": "object",
+      "required": ["title", "text"],
+      "additionalProperties": false,
+      "description": "The note at the top of Writing on the Output page. Add url once there is something to link to.",
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "text": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "pattern": "^https://" }
       }
     },
     "closingPhotos": {
-      "type": "boolean",
-      "description": "Pages under Output end with one photo from Captures. Set to false to turn that off."
+      "enum": [true, false, "daily"],
+      "description": "Pages end with one photo from Captures. false turns that off. \"daily\" changes each page's photo every day (js/closing.js); true keeps one fixed photo per page."
     },
     "trips": {
       "type": "object",
@@ -70,33 +82,9 @@
         "additionalProperties": false,
         "properties": {
           "title": { "type": "string", "minLength": 1, "description": "Shown instead of the place names." },
-          "places": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "Places in the order to show them." }
+          "places": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "Places in the order to show them." },
+          "cover": { "type": "string", "minLength": 1, "description": "Slug of the photo in the trip's row, from data/index.json. Without it, the first landscape photo." }
         }
-      }
-    },
-    "underConstruction": {
-      "type": "array",
-      "description": "Things still to come, listed at the foot of the home page. Remove one when it is ready.",
-      "items": {
-        "type": "object",
-        "required": ["label"],
-        "additionalProperties": false,
-        "properties": {
-          "label": { "type": "string", "minLength": 1 },
-          "path": { "type": "string", "pattern": "^/" }
-        }
-      }
-    },
-    "research": {
-      "type": "object",
-      "required": ["label", "path"],
-      "additionalProperties": false,
-      "description": "Where research lives. Set link to send readers to another site, e.g. a Substack.",
-      "properties": {
-        "label": { "type": "string", "minLength": 1 },
-        "path": { "type": "string", "pattern": "^/" },
-        "link": { "type": "string", "pattern": "^https://" },
-        "linkText": { "type": "string", "description": "Shown on the home page when link is set." }
       }
     },
     "sources": {

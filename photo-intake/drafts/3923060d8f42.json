@@ -1,0 +1,23 @@
+{
+  "id": "3923060d8f42",
+  "sourceFile": "austria-2026-93040026.jpg",
+  "sha256": "3923060d8f429ba6ac28507cc68efadcd30bdee672ef0965721ea4e92595f6ed",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Vienna",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "vienna"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "The corner of a glass ceiling with a gilded edge above a dark, columned chamber.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93040026"
+}

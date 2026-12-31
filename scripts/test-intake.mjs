@@ -267,7 +267,7 @@ async function bookshelfAndCovers() {
   await sharp({ create: { width: 10, height: 10, channels: 3, background: '#000' } }).jpeg().toFile(existingCover);
   const existingBytes = await fs.readFile(existingCover);
   const intakeJson = path.join(tmp, 'intake', 'intake.json');
-  await fs.writeFile(intakeJson, JSON.stringify([{ type: 'book', title: 'Mere Christianity', cover: 'mere-christianity.jpg', status: 'finished' }], null, 2));
+  await fs.writeFile(intakeJson, JSON.stringify([{ type: 'book', title: 'Mere Christianity', cover: 'mere-christianity.jpg' }], null, 2));
 
   await sampleJpeg(path.join(shelfOriginals, 'shelf-left.jpg'), homeGps);
   await sampleJpeg(path.join(shelfOriginals, 'shelf-right.jpg'), { ...homeGps, date: '2026:12:02 10:00:00' });
@@ -325,7 +325,7 @@ async function bookshelfAndCovers() {
   assert(items.length === 2, `expected one new intake entry, got ${items.length - 1}`);
   const added = items[1];
   assert(added.cover === 'mere-christianity-2.jpg', `cover file was ${added.cover}`);
-  assert(added.title === 'Mere Christianity' && added.status === 'finished', 'intake entry fields were not kept');
+  assert(added.title === 'Mere Christianity' && !('status' in added), 'intake entry fields were not kept');
   assert((await fs.readFile(existingCover)).equals(existingBytes), 'an existing cover was overwritten');
   await assertStripped(path.join(tmp, 'intake', 'covers', added.cover), 1000);
   drafts = await readDrafts(coverDrafts);

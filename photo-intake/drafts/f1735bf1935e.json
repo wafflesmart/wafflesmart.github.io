@@ -1,0 +1,23 @@
+{
+  "id": "f1735bf1935e",
+  "sourceFile": "austria-2026-93050040.jpg",
+  "sha256": "f1735bf1935ebfca31ebc9495cc131a9181ea73b77b217a2b8f57f3efc1a5715",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A group sitting in a circle on the grass under a rocky ridge.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050040"
+}

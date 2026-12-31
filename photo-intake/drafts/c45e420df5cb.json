@@ -1,0 +1,23 @@
+{
+  "id": "c45e420df5cb",
+  "sourceFile": "austria-2026-93050018.jpg",
+  "sha256": "c45e420df5cb087a3a7f007f0ead4d4602e3b41818bfeca6438eb97b559313ad",
+  "status": "published",
+  "date": "2026-09",
+  "suggested": {
+    "location": "Unknown place",
+    "section": "12.26",
+    "caption": "",
+    "tags": []
+  },
+  "location": "Alpbach",
+  "section": "09.26 | Austria",
+  "caption": "",
+  "tags": [
+    "alpbach"
+  ],
+  "camera": "NORITSU KOKI EZ Controller",
+  "alt": "A green valley and a pointed mountain, with cloud drifting over the ridge.",
+  "dateNote": "No capture date in the file. This is the file modified date. Correct it before approving.",
+  "slug": "austria-2026-93050018"
+}
