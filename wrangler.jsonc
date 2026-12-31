@@ -8,7 +8,7 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
-  // The free test address. Set to false once the site has its own address.
-  "workers_dev": true,
+  // The free test address stays off, because the site has its own address.
+  "workers_dev": false,
   "preview_urls": false
 }
