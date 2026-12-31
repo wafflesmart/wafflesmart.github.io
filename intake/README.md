@@ -25,8 +25,8 @@ To add items to your Intake feed:
 - `cover` (optional): Filename of the cover image (upload to `/intake/covers/`)
 - `year`: When it was published, released, or given. Old works have words instead: `"Written about 1606"`
 - `about`: One short sentence, for books, films, and speeches
-- `link`: A page with more about it. Books lead to Google Books, albums to Apple Music
-- `song` (albums): The first song, `{ "title", "id", "preview" }`, which "Play" puts on the turntable. Skips short intros and skits. Look it up at `https://itunes.apple.com/lookup?entity=song&id=<album number>`: `trackId` is the id, `previewUrl` the preview. Apple asks for the line "courtesy of iTunes" and the link to the album beside it
+- `link`: A page with more about it. Books lead to Google Books, albums to Spotify, beside the Apple Music link in `song`
+- `song` (albums): The first song, `{ "title", "id", "preview", "album" }`, which "Play" puts on the turntable. Skips short intros and skits. Look it up at `https://itunes.apple.com/lookup?entity=song&id=<album number>`: `trackId` is the id, `previewUrl` the preview, and `collectionViewUrl` the album. Apple asks for the line "courtesy of iTunes" and that link beside the sample
 - `comment` (optional): Your notes
 - `tags`: Keys from `tags.json`. The first one is the genre that "Sort by Genre" uses.
 - `spine` (optional): The colour of the spine on the 3D shelves

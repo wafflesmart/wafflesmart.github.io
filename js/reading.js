@@ -142,7 +142,9 @@
       el('span', { class: 'play-icon', 'aria-hidden': 'true' }), label
     ]);
     var line = el('span', { class: 'play-line' });
-    var note = el('p', { class: 'play-note', role: 'status', text: '30-second sample, courtesy of iTunes' });
+    // Apple asks for this line, and for the album link below it, wherever a sample plays.
+    var credit = '30-second sample, courtesy of iTunes';
+    var note = el('p', { class: 'play-note', role: 'status', text: credit });
 
     function set(next) {
       state = next;
@@ -197,7 +199,7 @@
       turn += 1;
       var mine = turn;
       retried = false;
-      note.textContent = '30-second sample, courtesy of iTunes';
+      note.textContent = credit;
       sound = sound || new Audio();
       sound.onerror = onError;
       sound.ontimeupdate = function () {
@@ -386,7 +388,11 @@
     ]));
   }
 
-  var LINKS = { book: 'Read more about the book', music: 'Hear the album on Apple Music', movie: 'More about the film', speech: 'Read it here' };
+  var LINKS = { book: 'Read more about the book', movie: 'More about the film', speech: 'Read it here' };
+
+  function outLink(url, text) {
+    return el('a', { href: safeLink(url), target: '_blank', rel: 'noopener', text: text });
+  }
 
   /** 1949 -> "Published 1949". Old works have words instead: "Written about 500 BC". */
   function yearText(item) {
@@ -407,7 +413,9 @@
       item.song ? playBlock(item, deck) : null,
       item.about ? el('p', { class: 'book-detail-about', text: item.about }) : null,
       item.comment ? el('p', { class: 'book-detail-note', text: item.comment }) : null,
-      link ? el('p', { class: 'book-detail-link' }, [el('a', { href: link, target: '_blank', rel: 'noopener', text: LINKS[item.type] })]) : null,
+      item.song ? el('p', { class: 'book-detail-link' }, [
+        'Listen on ', outLink(item.song.album, 'Apple Music'), ' or ', outLink(link, 'Spotify')
+      ]) : link ? el('p', { class: 'book-detail-link' }, [outLink(link, LINKS[item.type])]) : null,
       (item.tags || []).length ? MKE.tagChips(item.tags, tags) : null
     ]);
   }

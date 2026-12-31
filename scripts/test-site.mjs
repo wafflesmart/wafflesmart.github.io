@@ -174,7 +174,7 @@ test('Input details: every book says when, what, and where to read more; every a
       assert.ok(item.about && item.link, item.title);
       assert.ok(item.year || item.title === 'Holy Bible', `${item.title}: no year`);
     }
-    if (item.type === 'music') assert.ok(item.song && item.year && /^https:\/\/music\.apple\.com\//.test(item.link), item.title);
+    if (item.type === 'music') assert.ok(item.song && item.year && /^https:\/\/open\.spotify\.com\/album\/\w{22}$/.test(item.link), item.title);
     assert.doesNotMatch(item.about || '', /\u2014|\u2013/, item.title);
   }
   const ids = items.filter((i) => i.song).map((i) => i.song.id);

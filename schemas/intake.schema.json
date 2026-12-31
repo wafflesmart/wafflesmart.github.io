@@ -20,10 +20,11 @@
       "about": { "type": "string", "minLength": 1, "maxLength": 200 },
       "song": {
         "type": "object",
-        "required": ["title", "id", "preview"],
+        "required": ["title", "id", "preview", "album"],
         "properties": {
           "title": { "type": "string", "minLength": 1 },
           "id": { "type": "integer", "description": "Apple's number for the song. Used to find the sample again if it moves." },
+          "album": { "type": "string", "pattern": "^https://music\\.apple\\.com/", "description": "The album on Apple Music, shown beside the Spotify link. Apple asks for it wherever the sample plays." },
           "preview": { "type": "string", "pattern": "^https://audio-ssl\\.itunes\\.apple\\.com/" }
         }
       },
