@@ -2644,6 +2644,25 @@
   {
     "type": "intake",
     "kind": "music",
+    "slug": "2012-2017",
+    "title": "2012 - 2017",
+    "date": null,
+    "url": "/intake/#2012-2017",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Against All Logic",
+    "thumb": "/intake/covers/2012-2017-against-all-logic.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
     "slug": "2014-forest-hills-drive",
     "title": "2014 Forest Hills Drive",
     "date": null,
@@ -2673,6 +2692,44 @@
     "status": "",
     "summary": "music by J. Cole",
     "thumb": "/intake/covers/4-your-eyez-only.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "4-44",
+    "title": "4:44",
+    "date": null,
+    "url": "/intake/#4-44",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Jay-Z",
+    "thumb": "/intake/covers/4-44-jay-z.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "album-title-goes-here",
+    "title": "> album title goes here <",
+    "date": null,
+    "url": "/intake/#album-title-goes-here",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by deadmau5",
+    "thumb": "/intake/covers/album-title-goes-here-deadmau5.jpg",
     "display": null,
     "width": null,
     "height": null,
@@ -2711,6 +2768,25 @@
     "status": "",
     "summary": "book by George R.R. Martin",
     "thumb": "/intake/covers/dance-with-dragons.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "a-deeper-understanding",
+    "title": "A Deeper Understanding",
+    "date": null,
+    "url": "/intake/#a-deeper-understanding",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by The War on Drugs",
+    "thumb": "/intake/covers/a-deeper-understanding-the-war-on-drugs.jpg",
     "display": null,
     "width": null,
     "height": null,
@@ -2871,6 +2947,25 @@
   },
   {
     "type": "intake",
+    "kind": "music",
+    "slug": "atliens",
+    "title": "ATLiens",
+    "date": null,
+    "url": "/intake/#atliens",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by OutKast",
+    "thumb": "/intake/covers/atliens-outkast.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
     "kind": "speech",
     "slug": "abraham-lincoln-s-lyceum-address",
     "title": "Abraham Lincoln's Lyceum Address",
@@ -2968,6 +3063,25 @@
   },
   {
     "type": "intake",
+    "kind": "music",
+    "slug": "an-evening-with-silk-sonic",
+    "title": "An Evening with Silk Sonic",
+    "date": null,
+    "url": "/intake/#an-evening-with-silk-sonic",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Silk Sonic",
+    "thumb": "/intake/covers/an-evening-with-silk-sonic-silk-sonic.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
     "kind": "book",
     "slug": "animal-farm",
     "title": "Animal Farm",
@@ -3007,6 +3121,25 @@
   },
   {
     "type": "intake",
+    "kind": "music",
+    "slug": "automatic-for-the-people",
+    "title": "Automatic for the People",
+    "date": null,
+    "url": "/intake/#automatic-for-the-people",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by R.E.M.",
+    "thumb": "/intake/covers/automatic-for-the-people-r-e-m.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
     "kind": "book",
     "slug": "battle-cry-of-freedom",
     "title": "Battle Cry of Freedom",
@@ -3018,6 +3151,44 @@
     "status": "",
     "summary": "book by James M. McPherson",
     "thumb": "/intake/covers/battle-cry-of-freedom.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "battle-studies",
+    "title": "Battle Studies",
+    "date": null,
+    "url": "/intake/#battle-studies",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by John Mayer",
+    "thumb": "/intake/covers/battle-studies-john-mayer.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "because-the-internet",
+    "title": "Because the Internet",
+    "date": null,
+    "url": "/intake/#because-the-internet",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Childish Gambino",
+    "thumb": "/intake/covers/because-the-internet-childish-gambino.jpg",
     "display": null,
     "width": null,
     "height": null,
@@ -3065,6 +3236,25 @@
   {
     "type": "intake",
     "kind": "book",
+    "slug": "bloodlands",
+    "title": "Bloodlands",
+    "date": null,
+    "url": "/intake/#bloodlands",
+    "tags": [
+      "history"
+    ],
+    "status": "",
+    "summary": "book by Timothy Snyder",
+    "thumb": "/intake/covers/bloodlands.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
     "slug": "brave-new-world",
     "title": "Brave New World",
     "date": null,
@@ -3075,6 +3265,25 @@
     "status": "",
     "summary": "book by Aldous Huxley",
     "thumb": "/intake/covers/brave-new-world.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "bucket-list-project",
+    "title": "Bucket List Project",
+    "date": null,
+    "url": "/intake/#bucket-list-project",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Saba",
+    "thumb": "/intake/covers/bucket-list-project-saba.jpg",
     "display": null,
     "width": null,
     "height": null,
@@ -3095,6 +3304,44 @@
     "status": "",
     "summary": "book by Michael Green",
     "thumb": "/intake/covers/by-more-than-providence.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "call-me-if-you-get-lost",
+    "title": "CALL ME IF YOU GET LOST",
+    "date": null,
+    "url": "/intake/#call-me-if-you-get-lost",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Tyler, the Creator",
+    "thumb": "/intake/covers/call-me-if-you-get-lost-tyler-the-creator.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "chromakopia",
+    "title": "CHROMAKOPIA",
+    "date": null,
+    "url": "/intake/#chromakopia",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Tyler, the Creator",
+    "thumb": "/intake/covers/chromakopia-tyler-the-creator.jpg",
     "display": null,
     "width": null,
     "height": null,
@@ -3162,6 +3409,120 @@
   {
     "type": "intake",
     "kind": "music",
+    "slug": "cole-world-the-sideline-story",
+    "title": "Cole World: The Sideline Story",
+    "date": null,
+    "url": "/intake/#cole-world-the-sideline-story",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by J. Cole",
+    "thumb": "/intake/covers/cole-world-the-sideline-story-j-cole.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "come-around-sundown",
+    "title": "Come Around Sundown",
+    "date": null,
+    "url": "/intake/#come-around-sundown",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Kings of Leon",
+    "thumb": "/intake/covers/come-around-sundown-kings-of-leon.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "continuum",
+    "title": "Continuum",
+    "date": null,
+    "url": "/intake/#continuum",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by John Mayer",
+    "thumb": "/intake/covers/continuum-john-mayer.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "culture",
+    "title": "Culture",
+    "date": null,
+    "url": "/intake/#culture",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Migos",
+    "thumb": "/intake/covers/culture-migos.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "currents",
+    "title": "Currents",
+    "date": null,
+    "url": "/intake/#currents",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Tame Impala",
+    "thumb": "/intake/covers/currents-tame-impala.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "cuttin-grass-vol-1",
+    "title": "Cuttin' Grass, Vol. 1",
+    "date": null,
+    "url": "/intake/#cuttin-grass-vol-1",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Sturgill Simpson",
+    "thumb": "/intake/covers/cuttin-grass-vol-1-sturgill-simpson.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
     "slug": "damn",
     "title": "DAMN.",
     "date": null,
@@ -3172,6 +3533,25 @@
     "status": "",
     "summary": "music by Kendrick Lamar",
     "thumb": "/intake/covers/damn.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "ds2",
+    "title": "DS2",
+    "date": null,
+    "url": "/intake/#ds2",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Future",
+    "thumb": "/intake/covers/ds2-future.jpg",
     "display": null,
     "width": null,
     "height": null,
@@ -3354,6 +3734,25 @@
   {
     "type": "intake",
     "kind": "book",
+    "slug": "fahrenheit-451",
+    "title": "Fahrenheit 451",
+    "date": null,
+    "url": "/intake/#fahrenheit-451",
+    "tags": [
+      "fiction"
+    ],
+    "status": "",
+    "summary": "book by Ray Bradbury",
+    "thumb": "/intake/covers/fahrenheit-451.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
     "slug": "fear-and-loathing-in-las-vegas",
     "title": "Fear and Loathing in Las Vegas",
     "date": null,
@@ -3429,6 +3828,25 @@
   },
   {
     "type": "intake",
+    "kind": "music",
+    "slug": "gnx",
+    "title": "GNX",
+    "date": null,
+    "url": "/intake/#gnx",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Kendrick Lamar",
+    "thumb": "/intake/covers/gnx-kendrick-lamar.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
     "kind": "book",
     "slug": "generation-kill",
     "title": "Generation Kill",
@@ -3478,6 +3896,25 @@
     "status": "",
     "summary": "book by Jeffry A. Frieden",
     "thumb": "/intake/covers/global-capitalism.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "greatest-hits",
+    "title": "Greatest Hits",
+    "date": null,
+    "url": "/intake/#greatest-hits",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by James Taylor",
+    "thumb": "/intake/covers/greatest-hits-james-taylor.jpg",
     "display": null,
     "width": null,
     "height": null,
@@ -3543,6 +3980,25 @@
   },
   {
     "type": "intake",
+    "kind": "book",
+    "slug": "hamlet",
+    "title": "Hamlet",
+    "date": null,
+    "url": "/intake/#hamlet",
+    "tags": [
+      "fiction"
+    ],
+    "status": "",
+    "summary": "book by William Shakespeare",
+    "thumb": "/intake/covers/hamlet.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
     "kind": "music",
     "slug": "high-top-mountain",
     "title": "High Top Mountain",
@@ -3563,6 +4019,26 @@
   {
     "type": "intake",
     "kind": "book",
+    "slug": "hillbilly-elegy",
+    "title": "Hillbilly Elegy",
+    "date": null,
+    "url": "/intake/#hillbilly-elegy",
+    "tags": [
+      "politics",
+      "culture"
+    ],
+    "status": "",
+    "summary": "book by J.D. Vance",
+    "thumb": "/intake/covers/hillbilly-elegy.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
     "slug": "holy-bible",
     "title": "Holy Bible",
     "date": null,
@@ -3573,6 +4049,63 @@
     "status": "",
     "summary": "book",
     "thumb": null,
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "hot-fuss",
+    "title": "Hot Fuss",
+    "date": null,
+    "url": "/intake/#hot-fuss",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by The Killers",
+    "thumb": "/intake/covers/hot-fuss-the-killers.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "hybrid-theory",
+    "title": "Hybrid Theory",
+    "date": null,
+    "url": "/intake/#hybrid-theory",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Linkin Park",
+    "thumb": "/intake/covers/hybrid-theory-linkin-park.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "igor",
+    "title": "IGOR",
+    "date": null,
+    "url": "/intake/#igor",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Tyler, the Creator",
+    "thumb": "/intake/covers/igor-tyler-the-creator.jpg",
     "display": null,
     "width": null,
     "height": null,
@@ -3631,6 +4164,101 @@
     "status": "",
     "summary": "book by Robert Art and Robert Jervis",
     "thumb": "/intake/covers/international-politics.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "it",
+    "title": "It",
+    "date": null,
+    "url": "/intake/#it",
+    "tags": [
+      "fiction"
+    ],
+    "status": "",
+    "summary": "book by Stephen King",
+    "thumb": "/intake/covers/it.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "kod",
+    "title": "KOD",
+    "date": null,
+    "url": "/intake/#kod",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by J. Cole",
+    "thumb": "/intake/covers/kod-j-cole.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "lasers",
+    "title": "Lasers",
+    "date": null,
+    "url": "/intake/#lasers",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Lupe Fiasco",
+    "thumb": "/intake/covers/lasers-lupe-fiasco.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "legend",
+    "title": "Legend",
+    "date": null,
+    "url": "/intake/#legend",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Bob Marley and the Wailers",
+    "thumb": "/intake/covers/legend-bob-marley-and-the-wailers.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "let-s-get-it-thug-motivation-101",
+    "title": "Let's Get It: Thug Motivation 101",
+    "date": null,
+    "url": "/intake/#let-s-get-it-thug-motivation-101",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Jeezy",
+    "thumb": "/intake/covers/lets-get-it-thug-motivation-101-jeezy.jpg",
     "display": null,
     "width": null,
     "height": null,
@@ -3737,6 +4365,25 @@
   {
     "type": "intake",
     "kind": "book",
+    "slug": "meditations",
+    "title": "Meditations",
+    "date": null,
+    "url": "/intake/#meditations",
+    "tags": [
+      "religion"
+    ],
+    "status": "",
+    "summary": "book by Marcus Aurelius",
+    "thumb": "/intake/covers/meditations.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
     "slug": "mere-christianity",
     "title": "Mere Christianity",
     "date": null,
@@ -3766,6 +4413,25 @@
     "status": "",
     "summary": "music by Sturgill Simpson",
     "thumb": "/intake/covers/metamodern-sounds-in-country-music.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "meteora",
+    "title": "Meteora",
+    "date": null,
+    "url": "/intake/#meteora",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Linkin Park",
+    "thumb": "/intake/covers/meteora-linkin-park.jpg",
     "display": null,
     "width": null,
     "height": null,
@@ -3804,6 +4470,25 @@
     "status": "",
     "summary": "book by Shyam Sankar",
     "thumb": "/intake/covers/mobilize.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "mr-morale-the-big-steppers",
+    "title": "Mr. Morale & The Big Steppers",
+    "date": null,
+    "url": "/intake/#mr-morale-the-big-steppers",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Kendrick Lamar",
+    "thumb": "/intake/covers/mr-morale-the-big-steppers-kendrick-lamar.jpg",
     "display": null,
     "width": null,
     "height": null,
@@ -3945,6 +4630,25 @@
   },
   {
     "type": "intake",
+    "kind": "music",
+    "slug": "only-by-the-night",
+    "title": "Only by the Night",
+    "date": null,
+    "url": "/intake/#only-by-the-night",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Kings of Leon",
+    "thumb": "/intake/covers/only-by-the-night-kings-of-leon.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
     "kind": "book",
     "slug": "otis-redding",
     "title": "Otis Redding",
@@ -3996,6 +4700,25 @@
     "status": "",
     "summary": "book by Margaret MacMillan",
     "thumb": "/intake/covers/paris-1919.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "passage-du-desir",
+    "title": "Passage du Desir",
+    "date": null,
+    "url": "/intake/#passage-du-desir",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Johnny Blue Skies",
+    "thumb": "/intake/covers/passage-du-desir-johnny-blue-skies.jpg",
     "display": null,
     "width": null,
     "height": null,
@@ -4137,6 +4860,44 @@
   },
   {
     "type": "intake",
+    "kind": "music",
+    "slug": "purgatory",
+    "title": "Purgatory",
+    "date": null,
+    "url": "/intake/#purgatory",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Tyler Childers",
+    "thumb": "/intake/covers/purgatory-tyler-childers.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "random-access-memories",
+    "title": "Random Access Memories",
+    "date": null,
+    "url": "/intake/#random-access-memories",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Daft Punk",
+    "thumb": "/intake/covers/random-access-memories-daft-punk.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
     "kind": "book",
     "slug": "ready-player-one",
     "title": "Ready Player One",
@@ -4148,6 +4909,44 @@
     "status": "",
     "summary": "book by Ernest Cline",
     "thumb": "/intake/covers/ready-player-one.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "reasonable-doubt",
+    "title": "Reasonable Doubt",
+    "date": null,
+    "url": "/intake/#reasonable-doubt",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Jay-Z",
+    "thumb": "/intake/covers/reasonable-doubt-jay-z.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "recovery",
+    "title": "Recovery",
+    "date": null,
+    "url": "/intake/#recovery",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Eminem",
+    "thumb": "/intake/covers/recovery-eminem.jpg",
     "display": null,
     "width": null,
     "height": null,
@@ -4168,6 +4967,44 @@
     "status": "",
     "summary": "book by E.E.Y. Hales",
     "thumb": "/intake/covers/revolution-and-papacy.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "romeo-and-juliet",
+    "title": "Romeo and Juliet",
+    "date": null,
+    "url": "/intake/#romeo-and-juliet",
+    "tags": [
+      "fiction"
+    ],
+    "status": "",
+    "summary": "book by William Shakespeare",
+    "thumb": "/intake/covers/romeo-and-juliet.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "sound-fury",
+    "title": "SOUND & FURY",
+    "date": null,
+    "url": "/intake/#sound-fury",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Sturgill Simpson",
+    "thumb": "/intake/covers/sound-fury-sturgill-simpson.jpg",
     "display": null,
     "width": null,
     "height": null,
@@ -4254,6 +5091,25 @@
   {
     "type": "intake",
     "kind": "music",
+    "slug": "soul-food",
+    "title": "Soul Food",
+    "date": null,
+    "url": "/intake/#soul-food",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Goodie Mob",
+    "thumb": "/intake/covers/soul-food-goodie-mob.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
     "slug": "southernplayalisticadillacmuzik",
     "title": "Southernplayalisticadillacmuzik",
     "date": null,
@@ -4273,6 +5129,44 @@
   },
   {
     "type": "intake",
+    "kind": "music",
+    "slug": "speakerboxxx-the-love-below",
+    "title": "Speakerboxxx/The Love Below",
+    "date": null,
+    "url": "/intake/#speakerboxxx-the-love-below",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by OutKast",
+    "thumb": "/intake/covers/speakerboxxx-the-love-below-outkast.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "stankonia",
+    "title": "Stankonia",
+    "date": null,
+    "url": "/intake/#stankonia",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by OutKast",
+    "thumb": "/intake/covers/stankonia-outkast.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
     "kind": "book",
     "slug": "strength-to-love",
     "title": "Strength to Love",
@@ -4284,6 +5178,25 @@
     "status": "",
     "summary": "book by Martin Luther King Jr.",
     "thumb": "/intake/covers/strength-to-love.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "summertime-dream",
+    "title": "Summertime Dream",
+    "date": null,
+    "url": "/intake/#summertime-dream",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Gordon Lightfoot",
+    "thumb": "/intake/covers/summertime-dream-gordon-lightfoot.jpg",
     "display": null,
     "width": null,
     "height": null,
@@ -4342,6 +5255,44 @@
     "status": "",
     "summary": "book by Jeffrey Ding",
     "thumb": "/intake/covers/technology-and-great-powers.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "temple-of-the-dog",
+    "title": "Temple of the Dog",
+    "date": null,
+    "url": "/intake/#temple-of-the-dog",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Temple of the Dog",
+    "thumb": "/intake/covers/temple-of-the-dog.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "ten",
+    "title": "Ten",
+    "date": null,
+    "url": "/intake/#ten",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Pearl Jam",
+    "thumb": "/intake/covers/ten-pearl-jam.jpg",
     "display": null,
     "width": null,
     "height": null,
@@ -4447,6 +5398,25 @@
   },
   {
     "type": "intake",
+    "kind": "music",
+    "slug": "the-ballad-of-dood-juanita",
+    "title": "The Ballad of Dood & Juanita",
+    "date": null,
+    "url": "/intake/#the-ballad-of-dood-juanita",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Sturgill Simpson",
+    "thumb": "/intake/covers/the-ballad-of-dood-juanita-sturgill-simpson.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
     "kind": "book",
     "slug": "the-bitter-struggle",
     "title": "The Bitter Struggle",
@@ -4477,6 +5447,25 @@
     "status": "",
     "summary": "music by Jay-Z",
     "thumb": "/intake/covers/the-black-album.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "the-blueprint",
+    "title": "The Blueprint",
+    "date": null,
+    "url": "/intake/#the-blueprint",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Jay-Z",
+    "thumb": "/intake/covers/the-blueprint-jay-z.jpg",
     "display": null,
     "width": null,
     "height": null,
@@ -4582,6 +5571,25 @@
   {
     "type": "intake",
     "kind": "book",
+    "slug": "the-da-vinci-code",
+    "title": "The Da Vinci Code",
+    "date": null,
+    "url": "/intake/#the-da-vinci-code",
+    "tags": [
+      "fiction"
+    ],
+    "status": "",
+    "summary": "book by Dan Brown",
+    "thumb": "/intake/covers/the-da-vinci-code.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
     "slug": "the-demon-of-unrest",
     "title": "The Demon of Unrest",
     "date": null,
@@ -4611,6 +5619,25 @@
     "status": "",
     "summary": "book by Erik Larson",
     "thumb": "/intake/covers/devil-in-the-white-city.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "the-eminem-show",
+    "title": "The Eminem Show",
+    "date": null,
+    "url": "/intake/#the-eminem-show",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Eminem",
+    "thumb": "/intake/covers/the-eminem-show-eminem.jpg",
     "display": null,
     "width": null,
     "height": null,
@@ -4745,6 +5772,25 @@
     "status": "",
     "summary": "book by Edward Shawcross",
     "thumb": "/intake/covers/the-last-emperor-of-mexico.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "the-lonesome-jubilee",
+    "title": "The Lonesome Jubilee",
+    "date": null,
+    "url": "/intake/#the-lonesome-jubilee",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by John Mellencamp",
+    "thumb": "/intake/covers/the-lonesome-jubilee-john-mellencamp.jpg",
     "display": null,
     "width": null,
     "height": null,
@@ -4889,6 +5935,44 @@
   {
     "type": "intake",
     "kind": "book",
+    "slug": "the-odyssey",
+    "title": "The Odyssey",
+    "date": null,
+    "url": "/intake/#the-odyssey",
+    "tags": [
+      "fiction"
+    ],
+    "status": "",
+    "summary": "book by Homer",
+    "thumb": "/intake/covers/the-odyssey.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "the-off-season",
+    "title": "The Off-Season",
+    "date": null,
+    "url": "/intake/#the-off-season",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by J. Cole",
+    "thumb": "/intake/covers/the-off-season-j-cole.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
     "slug": "the-path-to-power",
     "title": "The Path to Power",
     "date": null,
@@ -4958,6 +6042,45 @@
     "status": "",
     "summary": "book by Joseph Campbell",
     "thumb": "/intake/covers/power-of-myth.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "book",
+    "slug": "the-prince",
+    "title": "The Prince",
+    "date": null,
+    "url": "/intake/#the-prince",
+    "tags": [
+      "politics",
+      "history"
+    ],
+    "status": "",
+    "summary": "book by Niccolò Machiavelli",
+    "thumb": "/intake/covers/the-prince.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "the-queen-is-dead",
+    "title": "The Queen Is Dead",
+    "date": null,
+    "url": "/intake/#the-queen-is-dead",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by The Smiths",
+    "thumb": "/intake/covers/the-queen-is-dead-the-smiths.jpg",
     "display": null,
     "width": null,
     "height": null,
@@ -5197,6 +6320,63 @@
   },
   {
     "type": "intake",
+    "kind": "music",
+    "slug": "to-pimp-a-butterfly",
+    "title": "To Pimp a Butterfly",
+    "date": null,
+    "url": "/intake/#to-pimp-a-butterfly",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Kendrick Lamar",
+    "thumb": "/intake/covers/to-pimp-a-butterfly-kendrick-lamar.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "trap-muzik",
+    "title": "Trap Muzik",
+    "date": null,
+    "url": "/intake/#trap-muzik",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by T.I.",
+    "thumb": "/intake/covers/trap-muzik-t-i.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "traveller",
+    "title": "Traveller",
+    "date": null,
+    "url": "/intake/#traveller",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Chris Stapleton",
+    "thumb": "/intake/covers/traveller-chris-stapleton.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
     "kind": "book",
     "slug": "unholy-night",
     "title": "Unholy Night",
@@ -5208,6 +6388,82 @@
     "status": "",
     "summary": "book by Seth Grahame-Smith",
     "thumb": "/intake/covers/unholy-night.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "urban-hymns",
+    "title": "Urban Hymns",
+    "date": null,
+    "url": "/intake/#urban-hymns",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by The Verve",
+    "thumb": "/intake/covers/urban-hymns-the-verve.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "ventura",
+    "title": "Ventura",
+    "date": null,
+    "url": "/intake/#ventura",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Anderson .Paak",
+    "thumb": "/intake/covers/ventura-anderson-paak.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "viva-la-vida-or-death-and-all-his-friends",
+    "title": "Viva la Vida or Death and All His Friends",
+    "date": null,
+    "url": "/intake/#viva-la-vida-or-death-and-all-his-friends",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Coldplay",
+    "thumb": "/intake/covers/viva-la-vida-or-death-and-all-his-friends-coldplay.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "vs",
+    "title": "Vs.",
+    "date": null,
+    "url": "/intake/#vs",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Pearl Jam",
+    "thumb": "/intake/covers/vs-pearl-jam.jpg",
     "display": null,
     "width": null,
     "height": null,
@@ -5345,6 +6601,44 @@
     "status": "",
     "summary": "book by Max Brooks",
     "thumb": "/intake/covers/world-war-z.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "yourself-or-someone-like-you",
+    "title": "Yourself or Someone Like You",
+    "date": null,
+    "url": "/intake/#yourself-or-someone-like-you",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Matchbox Twenty",
+    "thumb": "/intake/covers/yourself-or-someone-like-you-matchbox-twenty.jpg",
+    "display": null,
+    "width": null,
+    "height": null,
+    "series": null,
+    "part": null
+  },
+  {
+    "type": "intake",
+    "kind": "music",
+    "slug": "good-kid-m-a-a-d-city",
+    "title": "good kid, m.A.A.d city",
+    "date": null,
+    "url": "/intake/#good-kid-m-a-a-d-city",
+    "tags": [
+      "music"
+    ],
+    "status": "",
+    "summary": "music by Kendrick Lamar",
+    "thumb": "/intake/covers/good-kid-m-a-a-d-city-kendrick-lamar.jpg",
     "display": null,
     "width": null,
     "height": null,

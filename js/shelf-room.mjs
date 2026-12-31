@@ -4,16 +4,20 @@
 //
 //   const room = await openRoom(stage, items, { onOpen, onClose, onMove });
 //   room.open(item); room.close(); room.goTo('records'); room.overview(); room.destroy()
+//   room.play(item) puts the album on the turntable. It resolves to true when the needle
+//   is down; the sound itself is js/reading.js. room.progress(0..1) moves the arm along,
+//   and room.rest() takes the needle off.
 
 import * as THREE from '../vendor/three/three.module.min.js';
 import { planShelves, UNITS, ROWS, CUBE, BOARD, PITCH, DEPTH, chance } from './shelf-plan.mjs';
-import { turntable, speaker, lamp } from './shelf-props.mjs';
+import { turntable, speaker, lamp, ARM, LID_OPEN } from './shelf-props.mjs';
 
 const TURN = THREE.MathUtils.degToRad(48);   // how far the side units turn in
 const HEIGHT = ROWS * PITCH + BOARD;
 const FOV = 52;
 const NEAR_D = 0.55;                          // closest distance to a shelf
 const COVERS = 12;                            // covers kept in memory after being looked at
+const TURNS = (33.3 / 60) * 2 * Math.PI;      // how fast a record turns, in radians a second
 const CORNER = 0.3;                           // the turn at a corner is eased over this length
 
 export async function openRoom(stage, items, hooks) {
@@ -49,6 +53,9 @@ export async function openRoom(stage, items, hooks) {
   const tweens = new Set();
   let frame = 0;
   let destroyed = false;
+  let hurry = false;    // skips to the end of what is moving, when the visitor closes early
+  let spinning = false; // the record on the turntable
+  let spun = 0;
 
   function draw() {
     if (!frame && !destroyed) frame = requestAnimationFrame(render);
@@ -58,15 +65,16 @@ export async function openRoom(stage, items, hooks) {
     frame = 0;
     for (const t of [...tweens]) t(now);
     glide(now);
+    spin(now);
     placeCamera(camera, view);
     renderer.render(scene, camera);
-    if (tweens.size || view.speedU || view.speedV) draw();
+    if (tweens.size || spinning || view.speedU || view.speedV) draw();
   }
 
   /** Runs step(0..1) over ms, eased. Resolves at the end, or at once with reduced motion. */
   function tween(ms, step) {
     return new Promise((done) => {
-      if (reduced.matches || !ms) {
+      if (reduced.matches || hurry || !ms) {
         step(1);
         draw();
         return done();
@@ -74,7 +82,7 @@ export async function openRoom(stage, items, hooks) {
       let start = null;
       const tick = (now) => {
         if (start === null) start = now;
-        const t = Math.min(1, (now - start) / ms);
+        const t = hurry ? 1 : Math.min(1, (now - start) / ms);
         step(t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
         if (t === 1) {
           tweens.delete(tick);
@@ -102,7 +110,8 @@ export async function openRoom(stage, items, hooks) {
   // ---------- where the visitor stands ----------
 
   // u runs along the shelves from left to right, v is eye height, d is the distance.
-  const view = { u: wall.middle, v: 0.8, d: 1.5, speedU: 0, speedV: 0, last: 0 };
+  // deck goes from 0 to 1 as the visitor leans in over the turntable.
+  const view = { u: wall.middle, v: 0.8, d: 1.5, deck: 0, speedU: 0, speedV: 0, last: 0 };
   let width = 1;
   let height = 1;
 
@@ -121,6 +130,10 @@ export async function openRoom(stage, items, hooks) {
     cam.position.copy(point).addScaledVector(normal, at.d);
     cam.position.y = at.v;
     cam.lookAt(point.x, at.v, point.z);
+    if (at.deck) {
+      cam.position.lerp(deckEye.position, at.deck);
+      cam.quaternion.slerp(deckEye.quaternion, at.deck);
+    }
     cam.updateMatrixWorld();
   }
 
@@ -145,12 +158,12 @@ export async function openRoom(stage, items, hooks) {
   function moveTo(target, ms = 700) {
     const id = ++moveId;
     view.speedU = view.speedV = 0;
-    const from = { u: view.u, v: view.v, d: view.d };
-    const to = { ...from, ...target };
+    const from = { u: view.u, v: view.v, d: view.d, deck: view.deck };
+    const to = { ...from, deck: 0, ...target };
     hideTip();
     return tween(ms, (t) => {
       if (id !== moveId) return;
-      for (const k of ['u', 'v', 'd']) view[k] = from[k] + (to[k] - from[k]) * t;
+      for (const k of ['u', 'v', 'd', 'deck']) view[k] = from[k] + (to[k] - from[k]) * t;
       clampView();
       if (t === 1) reportMove();
     });
@@ -174,8 +187,8 @@ export async function openRoom(stage, items, hooks) {
     const group = plan.groups.find((g) => g.key === key);
     if (!group) return overview();
     if (camera.aspect < 0.8) return moveTo(cubeView(group.unit, group.col, group.row));
-    // Stand in the middle of the group's cubes.
-    const spots = plan.placed.filter((p) => p.group === key);
+    // Stand in the middle of the group's cubes, on the unit it starts on.
+    const spots = plan.placed.filter((p) => p.group === key && p.unit === group.unit);
     const mean = (f) => spots.reduce((sum, s) => sum + f(cubeView(s.unit, s.col, s.row)), 0) / spots.length;
     const cubes = new Set(spots.map((s) => [s.unit, s.col, s.row].join())).size;
     return moveTo({ u: mean((v) => v.u), v: mean((v) => v.v), d: cubes > 1 ? 1.05 : 0.8 });
@@ -196,14 +209,24 @@ export async function openRoom(stage, items, hooks) {
   function open(item) {
     return queue(async () => {
       const mesh = room.meshes.get(item);
-      if (!mesh || held?.mesh === mesh) return;
+      if (!mesh || held?.mesh === mesh || deck?.mesh === mesh) return;
+      if (deck) await leaveDeck();
       if (held) await putBack();
       await takeOut(mesh);
     });
   }
 
   function close() {
-    return queue(async () => { if (held) await putBack(); });
+    const told = Boolean(deck); // the card goes at once, the rest takes a moment
+    if (deck) {
+      hurry = !deck.ready;
+      hooks.onClose?.();
+    }
+    return queue(async () => {
+      if (deck && !told) hooks.onClose?.();
+      if (deck) await leaveDeck();
+      if (held) await putBack();
+    });
   }
 
   async function takeOut(mesh) {
@@ -243,7 +266,8 @@ export async function openRoom(stage, items, hooks) {
     held.ready = true;
   }
 
-  async function putBack() {
+  /** stay: the record is on its way to the turntable, so only the sleeve goes back. */
+  async function putBack(stay = false) {
     const { mesh, home } = held;
     held.ready = false;
     const depth = mesh.userData.spot.size.depth;
@@ -251,9 +275,11 @@ export async function openRoom(stage, items, hooks) {
     const start = { p: mesh.position.clone(), q: mesh.quaternion.clone() };
     const front = home.position.clone();
     front.z += depth + 0.03;
-    hooks.onClose?.();
-    if (stood) moveTo(stood, 700);
-    stood = null;
+    if (!stay) {
+      hooks.onClose?.();
+      if (stood) moveTo(stood, 700);
+      stood = null;
+    }
     await tween(460, (t) => {
       mesh.position.lerpVectors(start.p, front, t);
       mesh.quaternion.slerpQuaternions(start.q, home.quaternion, t);
@@ -274,13 +300,18 @@ export async function openRoom(stage, items, hooks) {
     mesh.traverse((part) => { if (part === mesh || part === mesh.userData.cover) part.receiveShadow = on; });
   }
 
-  /** Where a held item floats: beside the text on a wide screen, above it on a narrow one. */
-  function holdPose(spot) {
+  /** The part of the picture the card leaves free: its middle and its size, from 0 to 1. */
+  function freeArea() {
     // css/reading.css places the card the same way: beside the item on wide or sideways screens.
     const side = matchMedia('(min-width: 961px)').matches ? 380
       : matchMedia('(orientation: landscape) and (max-height: 500px)').matches ? 270 : 0;
-    const area = side ? { x: (width - side) / 2 / width, y: 0.5, w: (width - side) / width, h: 1 }
+    return side ? { x: (width - side) / 2 / width, y: 0.5, w: (width - side) / width, h: 1 }
       : { x: 0.5, y: 0.27, w: 1, h: 0.5 };
+  }
+
+  /** Where a held item floats: beside the text on a wide screen, above it on a narrow one. */
+  function holdPose(spot) {
+    const area = freeArea();
     const isRecord = spot.item.type === 'music';
     const w = spot.size.depth + (isRecord ? 0.11 : 0);
     const tan = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
@@ -304,6 +335,172 @@ export async function openRoom(stage, items, hooks) {
     held.mesh.quaternion.copy(held.pose.quaternion);
     placeVeil(held.pose.z);
     draw();
+  }
+
+  // ---------- playing a record ----------
+
+  const player = room.player.userData;
+  const armUp = player.arm.position.y + ARM.lift;
+  const armDown = player.arm.position.y;
+  const deckEye = { position: new THREE.Vector3(), quaternion: new THREE.Quaternion() };
+  let deck = null; // { mesh, ready } while an album is on the turntable
+
+  /** Leans in over the turntable, so that it sits in the middle of the free area. */
+  function aimAtDeck() {
+    const area = freeArea();
+    const tan = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+    const away = Math.max(0.5 / (2 * tan * camera.aspect * area.w), 0.4 / (2 * tan * area.h), 0.75);
+    const down = area.y < 0.5 ? 0.62 : 0.46; // the angle looked down at
+    const target = player.platter.getWorldPosition(new THREE.Vector3());
+    target.x += 0.03; // the middle of the turntable, not of the record
+    deckEye.quaternion.setFromEuler(new THREE.Euler(-down, 0, 0));
+    const seen = 2 * away * tan;
+    deckEye.position.set((0.5 - area.x) * seen * camera.aspect, (area.y - 0.5) * seen, away)
+      .applyQuaternion(deckEye.quaternion).add(target);
+  }
+
+  function spin(now) {
+    const dt = Math.min(0.05, (now - spun) / 1000);
+    spun = now;
+    if (spinning) player.platter.rotation.y -= TURNS * dt;
+  }
+
+  /** The cover printed on the record's label. */
+  function printLabel(material, texture, item) {
+    material.map = texture;
+    material.color.set(texture ? '#ffffff' : item.spine || '#b5533c');
+    material.needsUpdate = true;
+  }
+
+  function play(item) {
+    return queue(async () => {
+      const mesh = room.meshes.get(item);
+      if (!mesh?.userData.disc) return false;
+      if (deck && deck.mesh !== mesh) await leaveDeck();
+      if (!deck) {
+        if (held && held.mesh !== mesh) await putBack();
+        if (!held) await takeOut(mesh);
+        await toDeck(mesh, item);
+      }
+      deck.ready = false;
+      await needleDown();
+      deck.ready = true;
+      const landed = !hurry;
+      hurry = false;
+      return landed;
+    }).then(Boolean);
+  }
+
+  /** Slides the record out of its sleeve, carries it over and lays it on the platter. */
+  async function toDeck(mesh, item) {
+    deck = { mesh, ready: false };
+    const { disc } = mesh.userData;
+    const loose = player.record.clone(true);
+    const print = loose.children[loose.children.length - 1];
+    print.material = player.label.material.clone();
+    printLabel(print.material, null, item);
+    let picture = null;
+    let landed = false;
+    if (item.cover) loader.load('/intake/covers/' + encodeURIComponent(item.cover), (texture) => {
+      texture.colorSpace = THREE.SRGBColorSpace;
+      picture = texture;
+      printLabel(landed ? player.label.material : print.material, texture, item);
+      draw();
+    });
+
+    const facing = mesh.getWorldQuaternion(new THREE.Quaternion())
+      .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), -Math.PI / 2));
+    const from = disc.getWorldPosition(new THREE.Vector3());
+    const out = from.clone().add(new THREE.Vector3(0.2, 0, 0).applyQuaternion(camera.quaternion));
+    loose.position.copy(from);
+    loose.quaternion.copy(facing);
+    loose.visible = true;
+    loose.traverse((part) => { part.castShadow = false; });
+    scene.add(loose);
+    disc.visible = false;
+    await tween(380, (t) => { loose.position.lerpVectors(from, out, t); });
+
+    aimAtDeck();
+    player.record.visible = false;
+    const rest = player.record.getWorldPosition(new THREE.Vector3());
+    const above = rest.clone().add(new THREE.Vector3(0, 0.055, 0));
+    const front = above.clone().add(new THREE.Vector3(0, 0.03, 0.36));
+    const flat = new THREE.Quaternion();
+    await Promise.all([
+      putBack(true),
+      moveTo({ u: wall.middle, v: 1.2, d: 1, deck: 1 }, 1200),
+      tween(1200, (t) => {
+        loose.position.lerpVectors(out, front, t);
+        loose.quaternion.slerpQuaternions(facing, flat, t);
+        player.lid.rotation.x = LID_OPEN * Math.max(player.lid.rotation.x / LID_OPEN, t * 2 - 1, 0);
+      }),
+    ]);
+    await tween(420, (t) => { loose.position.lerpVectors(front, above, t); });
+    await tween(240, (t) => { loose.position.lerpVectors(above, rest, t); });
+
+    player.platter.rotation.y = 0;
+    player.label.material.map?.dispose();
+    printLabel(player.label.material, picture, item);
+    landed = true;
+    player.record.visible = true;
+    scene.remove(loose);
+    print.material.dispose();
+    renderer.shadowMap.needsUpdate = true;
+  }
+
+  async function needleDown() {
+    spinning = !reduced.matches;
+    const { arm } = player;
+    const from = arm.rotation.y;
+    await tween(650, (t) => {
+      arm.position.y = armDown + (armUp - armDown) * Math.min(1, t * 4);
+      arm.rotation.y = from + (ARM.start - from) * t;
+    });
+    await tween(220, (t) => { arm.position.y = armUp + (armDown - armUp) * t; });
+  }
+
+  async function needleUp() {
+    const { arm } = player;
+    const from = arm.rotation.y;
+    if (from) {
+      await tween(600, (t) => {
+        arm.position.y = armDown + (armUp - armDown) * Math.min(1, t * 4, (1 - t) * 4);
+        arm.rotation.y = from * (1 - t);
+      });
+    }
+    spinning = false;
+  }
+
+  /** The arm goes home and the visitor steps back. The record stays where it is. */
+  async function leaveDeck() {
+    hurry = false;
+    const { mesh } = deck;
+    const back = stood || { u: wall.middle, v: 0.8, d: farthest() };
+    stood = null;
+    await Promise.all([
+      needleUp(),
+      moveTo(back, 900),
+      tween(900, (t) => { player.lid.rotation.x = LID_OPEN * (1 - t); }),
+    ]);
+    mesh.userData.disc.visible = true;
+    renderer.shadowMap.needsUpdate = true;
+    deck = null;
+    draw();
+  }
+
+  function progress(part) {
+    if (!deck?.ready || !player.arm.rotation.y) return;
+    player.arm.rotation.y = ARM.start + (ARM.end - ARM.start) * THREE.MathUtils.clamp(part, 0, 1);
+    draw();
+  }
+
+  /** Takes the needle off and stops the record. The visitor stays at the turntable. */
+  function rest() {
+    if (deck && !deck.ready) hurry = true;
+    return queue(async () => {
+      hurry = false;
+      if (deck) await needleUp();
+    });
   }
 
   // A dark sheet between the held item and the shelves.
@@ -433,7 +630,7 @@ export async function openRoom(stage, items, hooks) {
     canvas.setPointerCapture(event.pointerId);
     const p = local(event);
     pointers.set(event.pointerId, p);
-    moveId += 1; // a finger on the glass stops any travel
+    if (!deck) moveId += 1; // a finger on the glass stops any travel
     view.speedU = view.speedV = 0;
     if (pointers.size === 1) drag = { start: p, last: p, moved: false, pinch: 0 };
     else if (pointers.size === 2 && drag) Object.assign(drag, { moved: true, pinch: spread(), d: view.d });
@@ -442,13 +639,13 @@ export async function openRoom(stage, items, hooks) {
   function onMove(event) {
     const p = local(event);
     if (!drag) {
-      if (event.pointerType === 'mouse' && !held) hover(pick(p.x, p.y), p.x, p.y);
+      if (event.pointerType === 'mouse' && !held && !deck) hover(pick(p.x, p.y), p.x, p.y);
       return;
     }
     if (!pointers.has(event.pointerId)) return;
     pointers.set(event.pointerId, p);
     if (pointers.size === 2) {
-      if (!held && drag.pinch) {
+      if (!held && !deck && drag.pinch) {
         view.d = (drag.d * drag.pinch) / Math.max(20, spread());
         clampView();
         reportMove();
@@ -468,6 +665,7 @@ export async function openRoom(stage, items, hooks) {
       refreshHeld();
       return;
     }
+    if (deck) return;
     hover(null);
     const scale = perPixel();
     const dt = Math.max(8, p.time - last.time) / 1000;
@@ -499,6 +697,7 @@ export async function openRoom(stage, items, hooks) {
   }
 
   function tap(p, pointerType) {
+    if (deck) return void close();
     if (held) {
       if (pick(p.x, p.y) !== held.mesh) close();
       return;
@@ -521,7 +720,7 @@ export async function openRoom(stage, items, hooks) {
 
   function onWheel(event) {
     event.preventDefault();
-    if (held) return;
+    if (held || deck) return;
     moveId += 1;
     const px = event.deltaMode === 1 ? 16 : 1;
     if (event.ctrlKey || Math.abs(event.deltaY) >= Math.abs(event.deltaX)) {
@@ -536,8 +735,8 @@ export async function openRoom(stage, items, hooks) {
   }
 
   function onKey(event) {
-    if (event.key === 'Escape' && held) return void close();
-    if (held || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === 'Escape' && (held || deck)) return void close();
+    if (held || deck || event.ctrlKey || event.metaKey || event.altKey) return;
     const step = view.d * 0.12;
     const moves = {
       ArrowLeft: () => { view.u -= step; }, ArrowRight: () => { view.u += step; },
@@ -601,9 +800,10 @@ export async function openRoom(stage, items, hooks) {
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    if (wasFar && !held) view.d = farthest();
+    if (wasFar && !held && !deck) view.d = farthest();
     clampView();
     refreshHeld();
+    if (deck) aimAtDeck();
     draw();
   }
 
@@ -624,12 +824,17 @@ export async function openRoom(stage, items, hooks) {
     close,
     goTo,
     overview,
+    play,
+    progress,
+    rest,
     focus: () => canvas.focus({ preventScroll: true }),
     /** Screen position of an item, for tests. */
     locate(item) {
       const p = room.meshes.get(item).getWorldPosition(new THREE.Vector3()).project(camera);
       return { x: ((p.x + 1) / 2) * width, y: ((1 - p.y) / 2) * height };
     },
+    /** For tests: whether an album is on the turntable and the needle is down. */
+    deckState: () => ({ on: Boolean(deck), ready: Boolean(deck?.ready), spinning, lean: view.deck }),
     destroy() {
       destroyed = true;
       clearTimeout(lost);
@@ -699,6 +904,7 @@ function buildRoom(scene, path, plan, texts, bookMaterial) {
   const meshes = new Map();
   const solids = [];
   const groups = {};
+  const used = new Set(plan.placed.map((spot) => [spot.unit, spot.col, spot.row].join()));
 
   const box = (parent, material, w, h, d, x, y, z) => {
     const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
@@ -732,12 +938,13 @@ function buildRoom(scene, path, plan, texts, bookMaterial) {
     // The wall seen through each cube. It also tells a tap which cube it hit.
     for (let c = 0; c < part.cols; c++) {
       for (let r = 0; r < ROWS; r++) {
-        const sheet = new THREE.Mesh(new THREE.PlaneGeometry(PITCH, CUBE), r === ROWS - 1 ? cloth : shade);
+        const sheet = new THREE.Mesh(new THREE.PlaneGeometry(PITCH, CUBE), r === ROWS - 1 && !used.has([part.key, c, r].join()) ? cloth : shade);
         sheet.position.set(cubeX(c) + CUBE / 2, cubeY(r) + CUBE / 2, -DEPTH + 0.01);
         sheet.userData.cube = [part.key, c, r];
         unit.add(sheet);
         solids.push(sheet);
       }
+      if (used.has([part.key, c, ROWS - 1].join())) continue;
       const bin = box(unit, cloth, CUBE - 0.02, CUBE - 0.045, DEPTH - 0.03, cubeX(c) + CUBE / 2, cubeY(ROWS - 1) + (CUBE - 0.045) / 2, -DEPTH / 2 - 0.01);
       const grip = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.006, 8, 24), metal);
       grip.scale.y = 0.55;
@@ -767,7 +974,7 @@ function buildRoom(scene, path, plan, texts, bookMaterial) {
   };
   put(speaker(), 'middle', cubeX(0) + CUBE / 2, cubeY(0), -0.15, 0.09);
   put(speaker(), 'middle', cubeX(3) + CUBE / 2, cubeY(0), -0.15, -0.09);
-  put(turntable(), 'middle', cubeX(1) + CUBE + BOARD / 2, cubeY(0), -0.2);
+  const player = put(turntable(), 'middle', cubeX(1) + CUBE + BOARD / 2, cubeY(0), -0.2);
   const reading = put(lamp(), 'left', -0.2, 0, -0.08);
 
   for (const group of plan.groups) {
@@ -796,7 +1003,7 @@ function buildRoom(scene, path, plan, texts, bookMaterial) {
     meshes.set(spot.item, mesh);
   }
 
-  return { meshes, solids, wall, shade, floor, reading: { bulb: reading.userData.bulb, unit: groups.left } };
+  return { meshes, solids, wall, shade, floor, player, reading: { bulb: reading.userData.bulb, unit: groups.left } };
 }
 
 /** A soft shadow falling from the top of a cube onto the wall behind it. */

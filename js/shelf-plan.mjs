@@ -8,7 +8,8 @@ export const DEPTH = 0.39;
 export const ROWS = 4;
 
 // Three shelf units around the visitor. Every unit is ROWS cubes high; the bottom row
-// holds baskets and the top row of the middle unit holds the turntable and speakers.
+// holds baskets where nothing else stands, and the top row of the middle unit holds the
+// turntable and speakers.
 export const UNITS = [
   { key: 'left', cols: 2 },
   { key: 'middle', cols: 4 },
@@ -21,7 +22,7 @@ export const GROUPS = [
   {
     key: 'records', label: 'Records',
     accepts: (item) => item.type === 'music',
-    cubes: [['middle', 1, 1], ['middle', 2, 1]],
+    cubes: [['middle', 1, 1], ['middle', 2, 1], ['middle', 1, 2], ['middle', 2, 2], ['middle', 1, 3], ['middle', 2, 3]],
   },
   {
     key: 'film', label: 'Film and speeches',
@@ -31,7 +32,7 @@ export const GROUPS = [
   {
     key: 'fiction', label: 'Fiction',
     accepts: (item) => hasTag(item, 'fiction'),
-    cubes: [['left', 0, 0], ['left', 1, 0], ['left', 0, 1], ['left', 1, 1], ['left', 0, 2], ['left', 1, 2]],
+    cubes: [['left', 0, 0], ['left', 1, 0], ['left', 0, 1], ['left', 1, 1], ['left', 0, 2], ['left', 1, 2], ['left', 0, 3], ['left', 1, 3]],
   },
   {
     key: 'ideas', label: 'Faith and ideas',
@@ -41,7 +42,7 @@ export const GROUPS = [
   {
     key: 'history', label: 'History and politics',
     accepts: () => true,
-    cubes: [['middle', 0, 1], ['middle', 3, 1], ['middle', 0, 2], ['middle', 1, 2], ['middle', 2, 2], ['middle', 3, 2]],
+    cubes: [['middle', 0, 1], ['middle', 3, 1], ['middle', 0, 2], ['middle', 3, 2], ['middle', 0, 3], ['middle', 3, 3], ['right', 0, 3], ['right', 1, 3]],
   },
 ];
 

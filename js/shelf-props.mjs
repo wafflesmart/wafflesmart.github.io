@@ -2,7 +2,8 @@
 // and lamp. Each function returns a THREE.Group, so a model made in Blender can take
 // its place later: load the file, return its scene, keep the size and the origin.
 //
-//   turntable()  origin at the middle of its foot, front towards +z, 0.43 wide
+//   turntable()  origin at the middle of its foot, front towards +z, 0.43 wide.
+//                userData holds what moves when an album plays: see the function
 //   speaker()    origin at the middle of its foot, front towards +z, 0.27 high
 //   lamp()       origin on the floor under the pole, leaning towards +x
 
@@ -91,6 +92,18 @@ export function speaker() {
 
 // ---------- turntable ----------
 
+/**
+ * userData:
+ *   platter  the turning part; its y axis is the spindle
+ *   record   the record lying on the platter
+ *   label    its label, a circle that takes a cover as its picture
+ *   arm      turns around y: 0 is at rest, ARM.start and ARM.end are on the record.
+ *            Raise its y by ARM.lift to take the needle off.
+ *   lid      turns around x: 0 is closed, LID_OPEN is open
+ */
+export const ARM = { start: -0.4, end: -0.52, lift: 0.012 };
+export const LID_OPEN = -0.62;
+
 export function turntable() {
   const group = new THREE.Group();
   const [W, D] = [0.43, 0.34];
@@ -105,29 +118,37 @@ export function turntable() {
   add(group, lying(slab(plate(W, D, 0.012), 0.036, 0.004)), silver, 0, 0.026, 0);
   const top = 0.062;
 
-  const [px, pz] = [-0.045, 0];
-  add(group, drum(0.152, 0.012, 72), bright, px, top + 0.006, pz);
-  add(group, drum(0.147, 0.004, 64), black, px, top + 0.014, pz);
-  add(group, drum(0.15, 0.0022, 72), vinyl, px, top + 0.017, pz);
+  const platter = new THREE.Group();
+  platter.position.set(-0.045, top, 0);
+  group.add(platter);
+  add(platter, drum(0.152, 0.012, 72), bright, 0, 0.006);
+  add(platter, drum(0.147, 0.004, 64), black, 0, 0.014);
+  const record = new THREE.Group();
+  record.position.y = 0.017;
+  platter.add(record);
+  add(record, drum(0.15, 0.0022, 72), vinyl);
   const groove = new THREE.MeshStandardMaterial({ color: '#2b2b2e', roughness: 0.4 });
   for (const r of [0.07, 0.092, 0.114, 0.136]) {
-    const line = add(group, new THREE.TorusGeometry(r, 0.0005, 5, 72), groove, px, top + 0.0181, pz);
+    const line = add(record, new THREE.TorusGeometry(r, 0.0005, 5, 72), groove, 0, 0.0011);
     line.rotation.x = Math.PI / 2;
   }
-  add(group, drum(0.05, 0.0026, 40), paint('#b5533c', 0.8), px, top + 0.0171, pz);
-  add(group, drum(0.0028, 0.012, 12), bright, px, top + 0.023, pz);
+  const label = add(record, new THREE.CircleGeometry(0.05, 40), paint('#b5533c', 0.8), 0, 0.0014);
+  label.rotation.x = -Math.PI / 2;
+  add(platter, drum(0.0028, 0.012, 12), bright, 0, 0.023);
 
-  // The arm rests beside the record.
+  // The arm rests beside the record and turns around its own post.
   const [ax, az] = [0.165, -0.105];
-  const reach = top + 0.031;
   add(group, drum(0.028, 0.009, 40), black, ax, top + 0.0045, az);
   add(group, drum(0.011, 0.03, 24), bright, ax, top + 0.02, az);
+  const arm = new THREE.Group();
+  arm.position.set(ax, top + 0.031, az);
+  group.add(arm);
   const bend = new THREE.CatmullRomCurve3([[0, 0.004], [0, 0.07], [0.008, 0.12], [-0.003, 0.175], [-0.012, 0.205]]
-    .map(([x, z]) => new THREE.Vector3(ax + x, reach, az + z)));
-  add(group, new THREE.TubeGeometry(bend, 40, 0.0034, 10), bright);
-  const weight = add(group, drum(0.0125, 0.026, 28), bright, ax, reach, az - 0.03);
+    .map(([x, z]) => new THREE.Vector3(x, 0, z)));
+  add(arm, new THREE.TubeGeometry(bend, 40, 0.0034, 10), bright);
+  const weight = add(arm, drum(0.0125, 0.026, 28), bright, 0, 0, -0.03);
   weight.rotation.x = Math.PI / 2;
-  const head = add(group, new THREE.BoxGeometry(0.015, 0.006, 0.03), black, ax - 0.017, reach - 0.002, az + 0.219);
+  const head = add(arm, new THREE.BoxGeometry(0.015, 0.006, 0.03), black, -0.017, -0.002, 0.219);
   head.rotation.y = -0.35;
 
   // Start button, and the speed slider at the front right.
@@ -135,19 +156,21 @@ export function turntable() {
   add(group, new THREE.BoxGeometry(0.012, 0.001, 0.07), black, 0.196, top + 0.0005, 0.105);
   add(group, new THREE.BoxGeometry(0.014, 0.005, 0.008), bright, 0.196, top + 0.003, 0.1);
 
-  group.add(lid(W - 0.008, 0.078, D - 0.008, top));
+  const cover = lid(W - 0.008, 0.078, D - 0.008, top);
+  group.add(cover);
+  group.userData = { platter, record, label, arm, lid: cover };
   return group;
 }
 
-/** The clear cover over the turntable, closed. */
+/** The clear cover over the turntable, closed. It opens around its lower back edge. */
 function lid(w, h, d, y) {
   const group = new THREE.Group();
-  group.position.y = y;
+  group.position.set(0, y, -d / 2);
   const clear = new THREE.MeshStandardMaterial({ color: '#8b9095', roughness: 0.12, transparent: true, opacity: 0.16, depthWrite: false });
   const edge = new THREE.MeshStandardMaterial({ color: '#c4c9cd', roughness: 0.3, transparent: true, opacity: 0.42, depthWrite: false });
   const part = (material, pw, ph, pd, x, py, z) => {
     const mesh = new THREE.Mesh(new THREE.BoxGeometry(pw, ph, pd), material);
-    mesh.position.set(x, py, z);
+    mesh.position.set(x, py, z + d / 2);
     group.add(mesh);
   };
   const t = 0.0024;

@@ -404,12 +404,97 @@
     line-height: 1.18;
 }
 
-.book-detail-creator {
-    margin-bottom: 0.25rem;
-}
-
 .book-detail-note {
     white-space: pre-line;
+}
+
+.book-detail-by {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.75rem;
+    margin-bottom: 0.9rem;
+}
+
+.book-detail-year {
+    font-size: var(--small);
+    color: var(--soft);
+}
+
+.book-detail-about { margin-bottom: 0.9rem; }
+
+.play {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 0 1rem;
+}
+
+.play-btn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
+    border: 0;
+    border-radius: 4px;
+    background: var(--accent);
+    color: var(--paper);
+    font: inherit;
+    font-size: var(--small);
+    cursor: pointer;
+}
+
+.play-btn:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+}
+
+/* A triangle, and a square while something plays */
+.play-icon {
+    width: 0.7rem;
+    height: 0.8rem;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.is-on .play-icon {
+    height: 0.7rem;
+    clip-path: none;
+}
+
+.play-song {
+    flex: 1;
+    min-width: 0;
+}
+
+.play-song p { margin: 0; }
+
+.play-title {
+    font-size: var(--small);
+    line-height: 1.35;
+}
+
+.play-track {
+    height: 2px;
+    margin: 0.35rem 0;
+    background: var(--rule);
+}
+
+.play-line {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s linear;
+}
+
+.play-note {
+    font-size: 0.75rem;
+    line-height: 1.35;
+    color: var(--soft);
 }
 
 .book-detail-text .tag-chips {
@@ -452,7 +537,7 @@
         bottom: 0;
         left: 0;
         width: auto;
-        max-height: 46%;
+        max-height: 50%;
         padding: 1.25rem 1.5rem max(1.5rem, env(safe-area-inset-bottom));
         border-radius: 0;
         transform: none;

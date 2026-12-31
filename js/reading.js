@@ -117,6 +117,127 @@
     host.replaceChildren(el('p', { class: 'muted', text: text }));
   }
 
+  // ---------- playing an album ----------
+
+  var sound = null; // one for the whole page: iPhones only let it start late if a tap has started it once
+  var hush = null;  // stops what is playing
+
+  function quiet() {
+    if (hush) hush();
+    hush = null;
+  }
+
+  /**
+   * The button that plays an album's first song, with the song's name and a line that fills up.
+   * deck is the turntable: { play(item), progress(part), rest() }. Without it, in the list, the
+   * song starts at once.
+   */
+  function playBlock(item, deck) {
+    var song = item.song;
+    var turn = 0; // goes up with every press, so that a late answer to an old press is ignored
+    var state = 'idle';
+    var retried = false;
+    var label = el('span', { text: 'Play' });
+    var button = el('button', { type: 'button', class: 'play-btn', 'aria-label': 'Play ' + song.title }, [
+      el('span', { class: 'play-icon', 'aria-hidden': 'true' }), label
+    ]);
+    var line = el('span', { class: 'play-line' });
+    // Apple asks for this line, and for the album link below it, wherever a sample plays.
+    var credit = '30-second sample, courtesy of iTunes';
+    var note = el('p', { class: 'play-note', role: 'status', text: credit });
+
+    function set(next) {
+      state = next;
+      var on = state === 'placing' || state === 'playing';
+      button.classList.toggle('is-on', on);
+      label.textContent = on ? 'Stop' : state === 'done' ? 'Play again' : 'Play';
+      button.setAttribute('aria-label', label.textContent + ' ' + song.title);
+      if (!on) line.style.transform = '';
+    }
+
+    /** Stops the sound. The turntable is left to whoever asked. */
+    function stop() {
+      turn += 1;
+      if (sound) sound.pause();
+      set('idle');
+    }
+
+    function fail() {
+      if (state === 'playing' && deck) deck.rest();
+      stop();
+      note.textContent = 'The sample would not play here.';
+    }
+
+    /** Sound files move now and then, so ask Apple once where this one is now. */
+    function onError() {
+      if (retried) return fail();
+      retried = true;
+      var mine = turn;
+      fetch('https://itunes.apple.com/lookup?id=' + song.id)
+        .then(function (response) { return response.json(); })
+        .then(function (found) {
+          if (mine !== turn) return;
+          sound.src = found.results[0].previewUrl;
+          if (state === 'playing') return begin();
+          sound.load();
+        })
+        .catch(function () { if (mine === turn) fail(); });
+    }
+
+    function begin() {
+      var mine = turn;
+      set('playing');
+      sound.play().catch(function (err) {
+        // A file that does not load is handled by onError.
+        if (mine === turn && err.name === 'NotAllowedError') fail();
+      });
+    }
+
+    function start() {
+      quiet();
+      hush = stop;
+      turn += 1;
+      var mine = turn;
+      retried = false;
+      note.textContent = credit;
+      sound = sound || new Audio();
+      sound.onerror = onError;
+      sound.ontimeupdate = function () {
+        if (state !== 'playing' || !sound.duration) return;
+        var part = sound.currentTime / sound.duration;
+        line.style.transform = 'scaleX(' + part + ')';
+        if (deck) deck.progress(part);
+      };
+      sound.onended = function () {
+        set('done');
+        if (deck) deck.rest();
+      };
+      sound.src = song.preview;
+      if (!deck) return begin();
+      set('placing');
+      sound.play().catch(function () { /* stopped on the next line, until the needle is down */ });
+      sound.pause();
+      deck.play(item).then(function (landed) {
+        if (landed && mine === turn) begin();
+      });
+    }
+
+    button.addEventListener('click', function () {
+      if (state !== 'placing' && state !== 'playing') return start();
+      stop();
+      if (deck) deck.rest();
+    });
+
+    return el('div', { class: 'play' }, [
+      button,
+      el('div', { class: 'play-song' }, [
+        el('p', { class: 'play-title', text: '\u201c' + song.title.replace(/"([^"]*)"/g, '\u2018$1\u2019') + '\u201d' }),
+        el('div', { class: 'play-track' }, [line]),
+        note
+      ])
+    ]);
+  }
+
   // ---------- intake page ----------
 
   function intake() {
@@ -134,7 +255,7 @@
       onOpen: function (item) { setHash(item); },
       onClose: function () { setHash(null); },
       onFail: function () { show('list', true); openFromHash(); },
-      detail: function (item) { return detail(item, tags); }
+      detail: function (item, deck) { return detail(item, tags, deck); }
     });
 
     function setHash(item) {
@@ -221,7 +342,7 @@
     dialog.addEventListener('click', function (event) {
       if (event.target === dialog) dialog.close(); // the backdrop
     });
-    dialog.addEventListener('close', function () { setHash(null); });
+    dialog.addEventListener('close', function () { quiet(); setHash(null); });
 
     document.querySelectorAll('[data-view]').forEach(function (node) {
       node.addEventListener('click', function () {
@@ -258,6 +379,7 @@
   }
 
   function renderDialog(dialog, item, tags) {
+    quiet();
     var close = closeButton();
     close.addEventListener('click', function () { dialog.close(); });
     dialog.replaceChildren(close, el('div', { class: 'book-detail' }, [
@@ -266,14 +388,34 @@
     ]));
   }
 
-  /** Title, creator, note and tags of one item. */
-  function detail(item, tags) {
+  var LINKS = { book: 'Read more about the book', movie: 'More about the film', speech: 'Read it here' };
+
+  function outLink(url, text) {
+    return el('a', { href: safeLink(url), target: '_blank', rel: 'noopener', text: text });
+  }
+
+  /** 1949 -> "Published 1949". Old works have words instead: "Written about 500 BC". */
+  function yearText(item) {
+    if (typeof item.year !== 'number') return item.year || '';
+    return ({ book: 'Published ', speech: 'Given in ' }[item.type] || 'Released ') + item.year;
+  }
+
+  /** Title, creator, year, a line about it, a note, a link out and tags. deck: see playBlock. */
+  function detail(item, tags, deck) {
     var link = safeLink(item.link);
+    var year = yearText(item);
     return el('div', { class: 'book-detail-text' }, [
       el('h2', { id: 'book-title', text: item.title }),
-      item.creator ? el('p', { class: 'book-detail-creator', text: item.creator }) : null,
+      el('p', { class: 'book-detail-by' }, [
+        item.creator ? el('span', { text: item.creator }) : null,
+        year ? el('span', { class: 'book-detail-year', text: year }) : null
+      ]),
+      item.song ? playBlock(item, deck) : null,
+      item.about ? el('p', { class: 'book-detail-about', text: item.about }) : null,
       item.comment ? el('p', { class: 'book-detail-note', text: item.comment }) : null,
-      link ? el('p', null, [el('a', { href: link, target: '_blank', rel: 'noopener', text: 'Read it here' })]) : null,
+      item.song ? el('p', { class: 'book-detail-link' }, [
+        'Listen on ', outLink(item.song.album, 'Apple Music'), ' or ', outLink(link, 'Spotify')
+      ]) : link ? el('p', { class: 'book-detail-link' }, [outLink(link, LINKS[item.type])]) : null,
       (item.tags || []).length ? MKE.tagChips(item.tags, tags) : null
     ]);
   }
@@ -337,7 +479,8 @@
     function showCard(item) {
       var close = closeButton();
       close.addEventListener('click', function () { withRoom(function (room) { room.close(); room.focus(); }); });
-      card.replaceChildren(close, hooks.detail(item));
+      quiet();
+      card.replaceChildren(close, hooks.detail(item, deck));
       card.scrollTop = 0;
       card.hidden = false;
       stage.classList.add('is-holding');
@@ -346,6 +489,7 @@
     }
 
     function hideCard() {
+      quiet();
       card.hidden = true;
       stage.classList.remove('is-holding');
       hooks.onClose();
@@ -354,6 +498,13 @@
     function withRoom(run) {
       if (loading) loading.then(run, function () { /* already on the list */ });
     }
+
+    // The turntable, as playBlock uses it.
+    var deck = {
+      play: function (item) { return loading.then(function (room) { return room.play(item); }); },
+      progress: function (part) { withRoom(function (room) { room.progress(part); }); },
+      rest: function () { withRoom(function (room) { room.rest(); }); }
+    };
 
     card.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') withRoom(function (room) { room.close(); room.focus(); });
@@ -375,6 +526,7 @@
     slugOf: slugOf,
     search: search,
     sortItems: sortItems,
-    sections: sections
+    sections: sections,
+    yearText: yearText
   };
 });
