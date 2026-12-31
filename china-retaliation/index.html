@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>China retaliation tracker</title>
-<meta name="claude:search" content="A tracker of 138 moves by the Chinese government since October 2022 (export bans, tariffs, sanctions, blacklistings and investigations) and the US and allied actions they may answer. It shows whether China's own announcement names the foreign action behind it. Readers can filter by country, type and reason, and open any row for the Chinese source and an English translation.">
+<title>China retaliation tracker (draft, unverified)</title>
+<meta name="claude:search" content="A tracker of 138 moves by the Chinese government since October 2022 (export bans, tariffs, sanctions, blacklistings, and investigations) and the US and allied actions they may answer. It shows whether China's own announcement names the foreign action behind it. Readers can filter by country, type, and reason, and open any row for the Chinese source and an English translation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#16181b);--ink:light-dark(#1a1817,#ecebe8);--soft:light-dark(#5c5853,#a8a49e);--line:light-dark(#e3dfda,#30333a);--panel:light-dark(#f6f4f1,#1f2226);
 --econ:light-dark(#0d7680,#3fb5bf);--trade:light-dark(#7a9a3a,#a7c46a);--pol:light-dark(#6a4c93,#a98bd6);--none:light-dark(#b9b2aa,#5d5954);
---named:light-dark(#990f3d,#e0567f);--cls:light-dark(#d4688a,#b0405f);--ment:light-dark(#efc3d0,#6e3145);--tim:light-dark(#e3cd98,#6a5a30);--stmt:light-dark(#d9d3cc,#454950);--nil:light-dark(#f1eeea,#26292e)}
+--named:light-dark(#990f3d,#e0567f);--cls:light-dark(#d4688a,#b0405f);--ment:light-dark(#efc3d0,#6e3145);--same:light-dark(#dba23a,#8f6516);--tim:light-dark(#eddfb8,#4f4527);--stmt:light-dark(#d9d3cc,#454950);--nil:light-dark(#f1eeea,#26292e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
@@ -23,7 +23,8 @@ h2{font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:0 0 
 p{max-width:70ch}
 .lede{font-size:18px;margin:0 0 10px}
 .note{color:var(--soft);font-size:14px;margin:0}
-.draft{display:inline-block;border:1px solid var(--line);color:var(--soft);font-size:13px;padding:2px 10px;border-radius:999px;margin-bottom:14px}
+.draft{display:inline-block;border:1px solid var(--ink);color:var(--ink);font-size:14px;font-weight:600;padding:3px 12px;border-radius:999px;margin:0 0 14px}
+.dl{margin:12px 0 0;font-size:13px;color:var(--soft)}
 .topbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
 .topbar .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{font-weight:800;color:var(--ink);text-decoration:none;margin-right:auto}
@@ -71,6 +72,15 @@ p{max-width:70ch}
 .lrow .bar i{display:block;height:100%;font-style:normal;font-size:13px;line-height:28px;text-align:center;overflow:hidden;color:#fff}
 .lrow .bar i.l{color:var(--ink)}
 .lrow small{display:block;color:var(--soft);font-size:13px}
+.vols{margin-top:16px;display:grid;gap:7px;position:relative}
+.vrow{display:grid;grid-template-columns:19em minmax(0,1fr);gap:4px 16px;align-items:center;font-size:15px}
+.vrow small{color:var(--soft);font-size:13px;margin-left:6px}
+.vbar{position:relative;height:22px;border-right:2px solid var(--ink)}
+.vbar i{display:block;height:100%;background:var(--econ)}
+.vbar span{position:absolute;top:0;line-height:22px;font-size:13px;padding-left:6px}
+.vbar span.in{color:var(--bg);transform:translateX(-100%);padding:0 6px 0 0}
+.vhead{font-size:13px;color:var(--soft)}.vhead div:last-child{text-align:right}
+@media(max-width:700px){.vrow{grid-template-columns:minmax(0,1fr)}.vhead div:first-child{display:none}}
 .browse{background:var(--panel)}
 .tabs{display:flex;gap:8px;margin:16px 0}
 button,select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:8px 12px}
@@ -110,6 +120,7 @@ a{color:var(--econ);overflow-wrap:anywhere}
 <li><a href="#findings">Findings</a></li>
 <li><a href="#who-names">By type</a></li>
 <li><a href="#responses">By trigger</a></li>
+<li><a href="#effects">Effects</a></li>
 <li><a href="#over-time">Timeline</a></li>
 <li><a href="#browse">Search</a></li>
 <li><a href="#method">Method</a></li>
@@ -120,10 +131,12 @@ a{color:var(--econ);overflow-wrap:anywhere}
 </nav>
 <header class="band" id="top">
 <div class="wrap">
+<p class="draft">Draft, unverified</p>
 <h1>How China retaliates</h1>
 <p class="sub">When China hits back with tariffs or sanctions, its announcement almost always says which foreign action it is answering. When it hits back with export controls, the announcement never does.</p>
-<p class="intro">This tracker follows 138 moves the Chinese government has made since October 2022: export bans, tariffs, sanctions, blacklistings and investigations that hit foreign countries and firms. For each one, it checks whether China's own announcement says which foreign action prompted it.</p>
+<p class="intro">This tracker follows 138 moves the Chinese government has made since October 2022: export bans, tariffs, sanctions, blacklistings, and investigations that hit foreign countries and firms. For each one, it checks whether China's own announcement says which foreign action prompted it.</p>
 <p class="intro">That matters most for computer chips. When the United States limits chip sales, China usually protests. When it does more, it most often restricts its own exports. In most of those cases, timing is the only sign of a connection. It has never named a US chip rule as the one it was answering. Readers have to work out the connection from timing or from a spokesperson's remarks. This tracker puts those clues in one place.</p>
+<p class="intro"><b>An unsigned move can still be retaliation.</b> The tracker records what China put in writing and how strong the other clues are. It leaves the question of motive open.</p>
 <p class="note" id="status">Loading the tables…</p>
 </div>
 </header>
@@ -154,6 +167,7 @@ a{color:var(--econ);overflow-wrap:anywhere}
 <h2>Four findings</h2>
 <div id="key-findings" data-share data-title="How China retaliates: four findings" data-image="graphics/key-findings.png" data-data="measures.csv">
 <div class="cards" id="figs"></div>
+<p class="dl">Draft, unverified</p>
 </div>
 </div>
 </section>
@@ -165,6 +179,7 @@ a{color:var(--econ);overflow-wrap:anywhere}
 <figure id="moves-by-type" data-share data-title="Which Chinese moves say what they are answering" data-image="graphics/moves-by-type.png" data-data="measures.csv" style="margin:0">
 <ul class="key" id="mkey"></ul>
 <div class="ladder" id="mladder"></div>
+<p class="dl">Draft, unverified</p>
 </figure>
 </div>
 </section>
@@ -173,11 +188,26 @@ a{color:var(--econ);overflow-wrap:anywhere}
 <div class="wrap">
 <h2>How does China answer each kind of foreign action?</h2>
 <p class="note">Each bar is one kind of foreign action against China. China usually protests every kind. Its announcements name some tariffs, one round of Russia sanctions, and no chip rule or blacklisting.</p>
-<figure id="responses-by-action" data-share data-title="How China answers tariffs, chip rules, blacklistings and sanctions over Russia" data-image="graphics/responses-by-action.png" data-data="triggers.csv" style="margin:0">
+<figure id="responses-by-action" data-share data-title="How China answers tariffs, chip rules, blacklistings, and sanctions over Russia" data-image="graphics/responses-by-action.png" data-data="triggers.csv" style="margin:0">
 <ul class="key" id="lkey"></ul>
 <div class="ladder" id="ladder"></div>
+<p class="dl">Draft, unverified</p>
 </figure>
 <p class="small">China named seven of the 25 tariff decisions. The European Union set duties on Chinese electric cars in stages in 2024, and no Chinese announcement named them. The chart leaves out arms sales to Taiwan and other foreign actions, such as port fees and government investigations.</p>
+</div>
+</section>
+
+<section class="band" id="effects">
+<div class="wrap">
+<h2>Exports of ten controlled materials fell by more than half</h2>
+<p class="note">China's exports of 14 materials in early 2026, as a share of exports just before it announced controls. A bar that reaches the line means exports are back where they started.</p>
+<figure id="exports-after-controls" data-share data-title="China's exports of controlled materials, early 2026 against the level before controls" data-image="graphics/exports-after-controls.png" data-data="export-volumes.csv" style="margin:0">
+<div class="vols" id="vols"></div>
+<p class="small">Data: <a href="https://sinolytics.de/" rel="noopener">Sinolytics</a> Research, August 2026, by weight, apparently from China Customs figures. Used with permission. The chart is our own. The figures appear to be three-month averages, the latest ending around April 2026.</p>
+<p class="dl">Draft, unverified</p>
+</figure>
+<p class="intro" style="margin-top:22px">Five Chinese orders, issued between July 2023 and April 2025, cover these materials, in some cases only certain forms. The magnet figures appear to count all rare earth magnets, though only some are controlled. All five cited national security, and none named a foreign action. Controls may not explain the whole drop. Germanium exports jumped after the July 2023 announcement, before the rules took effect, so buyers may have stocked up.</p>
+<p class="intro"><b>The blacklist now reaches abroad.</b> China has put foreign organizations on its export blacklist 11 times. The six announcements in 2025 told exporters in China to stop selling them goods with military uses. The five in 2026 also forbid anyone in any other country to pass on such goods from China.</p>
 </div>
 </section>
 
@@ -189,6 +219,7 @@ a{color:var(--econ);overflow-wrap:anywhere}
 <div class="chart" id="chart" role="img" aria-label="Number of Chinese moves per quarter, by the reason each announcement gives"></div>
 <div class="axis" id="axis"></div>
 <ul class="key" id="gkey"></ul>
+<p class="dl">Draft, unverified</p>
 </figure>
 <p class="intro" style="margin-top:22px"><b>What China has taken back.</b> China has fully withdrawn or suspended 22 of the 138 moves, 19 of them under its deals with Washington since May 2025. Moves eased only in part are not counted. Eleven of those 19 are pauses that run into January 2027. China has not withdrawn any of the 39 moves whose announcements give a political reason, such as support for Taiwan.</p>
 </div>
@@ -203,7 +234,7 @@ a{color:var(--econ);overflow-wrap:anywhere}
 <button id="tab-t" aria-pressed="false">Foreign actions</button>
 </div>
 <div class="filters">
-<label>Search<input id="q" type="search" placeholder="Company, product or document number"></label>
+<label>Search<input id="q" type="search" placeholder="Company, product, or document number"></label>
 <label id="l-country">Country targeted<select id="f-country"></select></label>
 <label id="l-tool">Type of move<select id="f-tool"></select></label>
 <label id="l-ground">Reason given<select id="f-ground"></select></label>
@@ -223,17 +254,17 @@ a{color:var(--econ);overflow-wrap:anywhere}
 <p>On December 21, 2026, the final independent checks reopened 20 random rows in each main table and found 18 of 20 right. A sample that small cannot rule out an error rate as high as three in ten. The table of Chinese moves needed five rounds of checks and corrections to reach that mark. Treat any count under five as a clue to follow up, since one or two corrections could change it.</p>
 <p>The tracker includes 109 of the 115 Chinese moves that Global Trade Alert, an independent monitor, lists for the same period with a published government text. No check found an invented source or quotation.</p></details>
 <details class="fold"><summary>What counts as a Chinese move?</summary>
-<p>An official act with legal force that burdens a foreign country, company, person or product. Examples are an export ban, a blacklisting, sanctions, an extra tariff, a trade or antitrust investigation, port fees on foreign ships and an order telling companies to ignore a foreign law. The tracker includes a move even when nothing links it to a foreign action; 39 of the 138 have no link. Statements by spokespeople do not count as moves. The tracker lists them beside the foreign action they answer.</p></details>
+<p>An official act with legal force that burdens a foreign country, company, person, or product. Examples are an export ban, a blacklisting, sanctions, an extra tariff, a trade or antitrust investigation, port fees on foreign ships, and an order telling companies to ignore a foreign law. The tracker includes a move even when nothing links it to a foreign action; 39 of the 138 have no link. Statements by spokespeople do not count as moves. The tracker lists them beside the foreign action they answer.</p></details>
 <details class="fold"><summary>What counts as a foreign action?</summary>
-<p>The table aims to cover four groups in full: US rules that add Chinese firms to the Commerce Department's export blacklist, called the Entity List, along with the main US chip export rules; Japanese and Dutch limits on chipmaking tools; EU, UK and Canadian sanctions over Russia that hit Chinese firms; and tariff decisions aimed at Chinese goods by the United States and 11 other governments.</p>
+<p>The table aims to cover four groups in full: US rules that add Chinese firms to the Commerce Department's export blacklist, called the Entity List, along with the main US chip export rules; Japanese and Dutch limits on chipmaking tools; EU, UK, and Canadian sanctions over Russia that hit Chinese firms; and tariff decisions aimed at Chinese goods by the United States and 11 other governments.</p>
 <p>The tariff list leaves out anti-dumping cases that companies asked for, tariffs on a product from every country, and threats that no order carried out, such as President Trump's October 2025 threat of a further 100 percent tariff. The search for tariffs was short outside the United States and the European Union, so a few may be missing. The table covers other sanctions and other economic measures only in part.</p>
 <p>Another 27 entries are political acts, such as arms sales to Taiwan and visits by foreign lawmakers. They appear only because a Chinese announcement cites them, so the data cannot show how often China ignored one.</p></details>
 <details class="fold"><summary>How does the tracker link a Chinese move to a foreign action?</summary>
-<p>It looks for four kinds of evidence, from strongest to weakest. First, China's announcement names the foreign action. Second, the announcement mentions a group of such actions, as when a September 2025 investigation listed the four months in which US chip rules came out. Third, a separate Chinese government text makes the link. This has been a Commerce Ministry spokesperson every time but one, when the ministry's final ruling on Mexico's tariffs named the law Mexico had passed. Fourth, China moved within 30 days after the foreign action, or up to a week before it, and no Chinese text connects the two. The fourth kind could be coincidence. A few links are missing: a spokesperson tied the January 2026 export ban on Japan to Japanese remarks on Taiwan, and another tied the April 2026 blacklisting of seven EU organizations to Taiwan. The table does not yet hold either link.</p></details>
+<p>It looks for five kinds of evidence, from strongest to weakest. First, China's announcement names the foreign action. Second, the announcement mentions a group of such actions, as when a September 2025 investigation listed the four months in which US chip rules came out. Third, a separate Chinese government text makes the link. This has been a Commerce Ministry spokesperson every time but one, when the ministry's final ruling on Mexico's tariffs named the law Mexico had passed. Fourth, the move came out on the same day as another Chinese announcement that names the foreign action. Eight moves fit, and retaliation is the likely reading. Fifth, China moved within 30 days after the foreign action, or up to a week before it, and no Chinese text connects the two. The fifth kind could be coincidence. A few links are missing: a spokesperson tied the January 2026 export ban on Japan to Japanese remarks on Taiwan, and another tied the April 2026 blacklisting of seven EU organizations to Taiwan. The table does not yet hold either link.</p></details>
 <details class="fold"><summary>Who decides that a move was political?</summary>
 <p>China does. The tracker uses the reason in China's own announcement. That creates a gray area. China has eased three blacklistings of US firms that a ministry spokesperson had linked to Taiwan arms sales or military cooperation. Their announcements gave only a general security reason, so the tracker counts them under national security.</p></details>
 <details class="fold"><summary>Where do the sources and translations come from?</summary>
-<p>Every Chinese move rests on a Chinese government web page. News reports and other trackers served only as leads. A script copied the Chinese sentences from those pages. One AI model translated them and a second checked the translations. A human reader has not yet checked them.</p></details>
+<p>Every Chinese move rests on a Chinese government web page. News reports and other trackers served only as leads. The export figures come from Sinolytics, a consultancy focused on China, which gave permission to use them. We read the values off its charts. We compared two materials with outside customs figures: magnets matched closely and antimony followed the same path. We have not checked the other twelve. A script copied the Chinese sentences from those pages. One AI model translated them and a second checked the translations. A human reader has not yet checked them.</p></details>
 <p class="note" id="foot" style="margin-top:20px"></p>
 </div>
 </section>
@@ -247,22 +278,22 @@ setTheme(saved=="dark"?"dark":"light");
 tb.addEventListener("click",()=>setTheme(root.dataset.theme=="dark"?"light":"dark"));
 }
 {
-const G=[["economic-security","National security and technology","--econ"],["trade","Trade","--trade"],["political-security","Politics, such as Taiwan, Hong Kong or Tibet","--pol"],["none stated","No clear reason given","--none"]];
-const R=[["named","China's announcement names the action","--named"],["class named","The announcement mentions a group of such actions","--cls"],["mentioned","A separate Chinese statement made the link","--ment"],["timing only","China moved close in time; no stated link","--tim"],["statement","China only protested","--stmt"],["none","No response found","--nil"]];
+const G=[["economic-security","National security and technology","--econ"],["trade","Trade","--trade"],["political-security","Politics, such as Taiwan, Hong Kong, or Tibet","--pol"],["none stated","No clear reason given","--none"]];
+const R=[["named","China's announcement names the action","--named"],["class named","The announcement mentions a group of such actions","--cls"],["mentioned","A separate Chinese statement made the link","--ment"],["same day","Out the same day as an announcement that names the action","--same"],["timing only","China moved close in time; no stated link","--tim"],["statement","China only protested","--stmt"],["none","No response found","--nil"]];
 const GL=Object.fromEntries(G.map(([g,l])=>[g,l]));
 const RL=Object.fromEntries(R.map(([r,l])=>[r,l]));
-const TAG={"named":"Names the foreign action","class named":"Mentions a group of actions","mentioned":"Linked in a separate statement","timing only":"Close in time only"};
+const TAG={"named":"Names the foreign action","class named":"Mentions a group of actions","mentioned":"Linked in a separate statement","same day":"Same day as a move that names it","timing only":"Close in time only"};
 const BODY={"MOFCOM":"Ministry of Commerce","MFA":"Ministry of Foreign Affairs","MOJ":"Ministry of Justice","Tariff Commission":"Customs Tariff Commission of the State Council","CAC":"Cyberspace Administration of China","SAMR":"State Administration for Market Regulation","MOT":"Ministry of Transport","MOF":"Ministry of Finance","GACC":"General Administration of Customs","other (CNCA)":"Certification and Accreditation Administration","other":"Taiwan Affairs Office of the State Council"};
 const TOOL={"countermeasure":"Sanctions on foreign people or firms","commodity export control":"Export control on a product or technology","trade remedy":"Import-protection case, such as anti-dumping","unreliable entity list":"Unreliable Entity List (can ban trade with and investment in China)","export control list":"Export blacklisting (bans sales of goods with military uses)","watch list":"Export watch list (stricter license checks)","tariff":"Tariff increase","regulatory case":"Antitrust or cybersecurity case against a firm","anti-extraterritoriality":"Order to ignore a foreign law or demand","anti-discrimination investigation":"Investigation of foreign discrimination against China","procurement":"Government purchasing ban or limit","port fee":"Port fees on foreign ships","import ban":"Import ban","other":"Other"};
 const ACT={"entity listing":"Blacklisting of Chinese firms","export control":"Export-control rule","sanctions":"Sanctions","tariff":"Tariff","investment screening":"Investment screening order","arms sale":"Arms sale","other":"Other"};
-const WHO={"government":"The foreign state: its officials, or its economy as a whole","firm for obeying":"Firms that carried out, helped or would comply with the foreign action","firm as proxy":"Firms, groups or people targeted over what their government did","firm for own conduct":"A firm or person, for their own products or conduct","global":"All countries; the announcement names no one"};
+const WHO={"government":"The foreign state: its officials, or its economy as a whole","firm for obeying":"Firms that carried out, helped, or would comply with the foreign action","firm as proxy":"Firms, groups, or people targeted over what their government did","firm for own conduct":"A firm or person, for their own products or conduct","global":"All countries; the announcement names no one"};
 const STATUS={"in force":"In force, in whole or in part","traded":"Withdrawn or suspended under a deal","suspended":"Suspended","reversed":"Reversed","expired":"Expired","open":"Investigation still open","pending":"Not yet in effect"};
 const CLS={"economic-security":"Economic or technology action","political-security":"Political act"};
 const lab=(m,k)=>m[k]??k;
 const ctry=c=>c=="global"?"All countries":c;
 const SWAP=[[/^BIS\b/,"US Commerce Department"],[/\bBIS\b/g,"US Commerce Department"],[/^USTR\b/,"US Trade Representative"],[/\bUSTR\b/g,"US Trade Representative"],[/\bFR (\d{4}-\d+)/g,"Federal Register $1"],[/\bMOFCOM\b/g,"Commerce Ministry"],[/\bSAMR\b/g,"China's market regulator"],[/\bCNCA\b/g,"China's certification regulator"],[/\bMOT, with MIIT and others,/g,"The Transport Ministry, with other agencies,"],[/\bMETI\b/g,"Japan's trade ministry"],[/\bDHS\b/g,"US Homeland Security"],[/\bUFLPA list\b/g,"forced-labor blacklist (UFLPA)"],[/\bUEL\b/g,"Unreliable Entity List"],[/\bECFA\b/g,"cross-strait trade deal (ECFA)"],[/\bSDF\b/g,"Self-Defense Forces"],[/export control control list/g,"export blacklist"],[/export control list/g,"export blacklist"],[/\bentities\b/g,"organizations"],[/\blicence/g,"license"],[/\borganisations\b/g,"organizations"],[/\bfibre\b/g,"fiber"],[/\baluminium\b/g,"aluminum"],[/\bdual-use\b/g,"civil-military (dual-use)"],[/\bincl\./g,"including"]];
 const plain=t=>{t=SWAP.reduce((a,[x,y])=>a.replace(x,y),String(t??""));return t.charAt(0).toUpperCase()+t.slice(1)};
-const RANK={"named":0,"class named":1,"mentioned":2,"timing only":3};
+const RANK={"named":0,"class named":1,"mentioned":2,"same day":3,"timing only":4};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const fmt=s=>{if(!s)return"undated";const[y,m,d]=s.split("-").map(Number);return new Date(Date.UTC(y,m-1,d)).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"})};
@@ -270,7 +301,7 @@ const fmt=s=>{if(!s)return"undated";const[y,m,d]=s.split("-").map(Number);return
 function parseCSV(text){const rows=[];let row=[],f="",q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c=='"'){if(text[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==","){row.push(f);f=""}else if(c=="\n"){row.push(f);rows.push(row);row=[];f=""}else if(c!="\r")f+=c}if(f||row.length){row.push(f);rows.push(row)}const h=rows.shift();return rows.filter(r=>r.length>1).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??""])))}
 async function load(name){let got=0;for(const p of[name,"../"+name]){try{const r=await fetch(p);if(!r.ok)continue;const rd=r.body.getReader();const parts=[];for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$("status").textContent=`Loading the tables… ${Math.round(got/1024)} KB of ${name}`}return parseCSV(new TextDecoder().decode(await new Blob(parts).arrayBuffer()))}catch(e){}}throw new Error(name)}
 
-let M=[],T=[],L=[],byM={},byT={},Mi={},Ti={},view="m",shown=60;
+let M=[],T=[],L=[],X=[],byM={},byT={},Mi={},Ti={},view="m",shown=60;
 
 function best(ls){let b=null;for(const l of ls)if(b===null||RANK[l.link_type]<RANK[b])b=l.link_type;return b}
 function rung(t){const ls=byT[t.trigger_id]||[];if(ls.length)return best(ls);return t.statement_date?"statement":"none"}
@@ -286,8 +317,8 @@ function figs(){
  const F=[
   [`${tar.filter(m=>mlink(m)=="named").length} of ${tar.length}`,"Chinese orders raising tariffs on US or Canadian goods","Every order names the tariff it is answering","All six came in 2025, five aimed at the United States and one at Canada.",""],
   [`${said(san)} of ${san.length}`,"rounds of Chinese sanctions on foreign people and firms","China says what it is punishing","Arms sales to Taiwan are the most common reason. Across sanctions and blacklistings, 17 announcements cite US arms sales or arms aid to the island.",""],
-  [`${said(exp)} of ${exp.length}`,"Chinese export controls and export blacklistings","No announcement names the foreign action it is answering","Most cite national security. A Commerce Ministry spokesperson tied four of them to a foreign action. For six more, all from October 2025, a spokesperson called the controls normal and listed recent US moves in the same answer.","acc"],
-  [`${chip.filter(t=>rung(t)=="named").length} of ${chip.length}`,"US, Japanese and Dutch export rules and blacklistings","No Chinese announcement names any of them as the action it answers",`It publicly protested ${chip.filter(t=>t.statement_date).length} of them. It came closest in September 2025, when it opened an investigation into US chip limits and listed the four months in which the rules came out.`,"acc"]];
+  [`${said(exp)} of ${exp.length}`,"Chinese export controls and export blacklistings","No announcement names the foreign action it is answering","Most cite national security. A Commerce Ministry spokesperson tied four of them to a foreign action. For six more, all from October 2025, a spokesperson called the controls normal and listed recent US moves in the same answer. Another five came out the same day as a tariff order that named the US action.","acc"],
+  [`${chip.filter(t=>rung(t)=="named").length} of ${chip.length}`,"US, Japanese, and Dutch export rules and blacklistings","No Chinese announcement names any of them as the action it answers",`It publicly protested ${chip.filter(t=>t.statement_date).length} of them. It came closest in September 2025, when it opened an investigation into US chip limits and listed the four months in which the rules came out.`,"acc"]];
  $("figs").innerHTML=F.map(([b,u,h,t,c])=>`<div class="card"><b class="${c}">${esc(b)}</b><span class="unit">${esc(u)}</span><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join("");
 }
 
@@ -302,16 +333,21 @@ function chart(){
 }
 
 function bars(rows){return rows.map(([name,what,items,sub])=>{const n=items.length;const c={};for(const r of items)c[r]=(c[r]||0)+1;
-  return`${sub?`<p class="lsub">${esc(sub)}</p>`:""}<div class="lrow"><div><b>${esc(name)}</b> (${n})<small>${esc(what)}</small></div><div class="bar">${R.map(([r,l,col])=>c[r]?`<i class="${["statement","none","timing only","mentioned"].includes(r)?"l":""}" style="width:${c[r]/n*100}%;background:var(${col})" title="${l}: ${c[r]}">${c[r]}</i>`:"").join("")}</div></div>`}).join("")}
+  return`${sub?`<p class="lsub">${esc(sub)}</p>`:""}<div class="lrow"><div><b>${esc(name)}</b> (${n})<small>${esc(what)}</small></div><div class="bar">${R.map(([r,l,col])=>c[r]?`<i class="${["statement","none","timing only","same day","mentioned"].includes(r)?"l":""}" style="width:${c[r]/n*100}%;background:var(${col})" title="${l}: ${c[r]}">${c[r]}</i>`:"").join("")}</div></div>`}).join("")}
 function ladder(){
  const mt=f=>M.filter(f).map(m=>mlink(m)||"none");const is=(...a)=>m=>a.includes(m.measure_type);
- const main=[["Tariffs on US and Canadian goods","Extra tariffs China added in 2025",m=>m.measure_type=="tariff"&&m.target_country!="Taiwan"],["Sanctions","Asset freezes, travel bans and bans on doing business",is("countermeasure")],["Unreliable Entity List","A blacklist that can bar foreign firms from trading with or investing in China",is("unreliable entity list")],["Import cases","Anti-dumping and similar cases against foreign goods",is("trade remedy")],["Export controls","Limits on selling Chinese goods and technology abroad, and blacklists of foreign buyers",is(...EXPORT)]];
- const rest=["Other moves","Antitrust cases, trade investigations, port fees, buying bans and others",m=>!main.some(([,,f])=>f(m))];
+ const main=[["Tariffs on US and Canadian goods","Extra tariffs China added in 2025",m=>m.measure_type=="tariff"&&m.target_country!="Taiwan"],["Sanctions","Asset freezes, travel bans, and bans on doing business",is("countermeasure")],["Unreliable Entity List","A blacklist that can bar foreign firms from trading with or investing in China",is("unreliable entity list")],["Import cases","Anti-dumping and similar cases against foreign goods",is("trade remedy")],["Export controls","Limits on selling Chinese goods and technology abroad, and blacklists of foreign buyers",is(...EXPORT)]];
+ const rest=["Other moves","Antitrust cases, trade investigations, port fees, buying bans, and others",m=>!main.some(([,,f])=>f(m))];
  $("mladder").innerHTML=bars([...main,rest].map(([a,b,f])=>[a,b,mt(f)]));
  $("mkey").innerHTML=R.filter(([r])=>r!="statement").map(([r,l,col])=>`<li style="--c:var(${col})">${r=="none"?"No link found":l.replace("the action","a foreign action")}</li>`).join("");
  const econ=T.filter(t=>t.trigger_class=="economic-security");const tr=f=>econ.filter(f).map(rung);
- $("ladder").innerHTML=bars([["Tariffs","Decisions by the United States, European Union, Canada, Mexico and Turkey to raise tariffs on Chinese goods, or to propose it",tr(t=>t.trigger_type=="tariff")],["Blacklistings","US and Japanese decisions to restrict business with named Chinese firms",tr(t=>t.trigger_type=="entity listing")],["Export rules","US, Japanese and Dutch limits on selling technology to China, mostly chips and chipmaking tools",tr(t=>t.trigger_type=="export control")],["Sanctions over Russia","EU, UK and Canadian sanctions that hit Chinese firms",tr(t=>t.census_group=="D")],["Japan and the Netherlands","Their limits on chip technology and one Japanese blacklisting",tr(t=>t.census_group=="B"),"A closer look at two countries already counted above"]]);
- $("lkey").innerHTML=R.map(([r,l,col])=>`<li style="--c:var(${col})">${l}</li>`).join("");
+ $("ladder").innerHTML=bars([["Tariffs","Decisions by the United States, European Union, Canada, Mexico, and Turkey to raise tariffs on Chinese goods, or to propose it",tr(t=>t.trigger_type=="tariff")],["Blacklistings","US and Japanese decisions to restrict business with named Chinese firms",tr(t=>t.trigger_type=="entity listing")],["Export rules","US, Japanese, and Dutch limits on selling technology to China, mostly chips and chipmaking tools",tr(t=>t.trigger_type=="export control")],["Sanctions over Russia","EU, UK, and Canadian sanctions that hit Chinese firms",tr(t=>t.census_group=="D")],["Japan and the Netherlands","Their limits on chip technology and one Japanese blacklisting",tr(t=>t.census_group=="B"),"A closer look at two countries already counted above"]]);
+ $("lkey").innerHTML=R.filter(([r])=>r!="same day").map(([r,l,col])=>`<li style="--c:var(${col})">${l}</li>`).join("");
+}
+
+function vols(){
+ $("vols").innerHTML=`<div class="vrow vhead"><div>Material, and when China announced controls</div><div>Level before controls</div></div>`+X.map(x=>{const v=+x.latest_index;const y=new Date(x.control_announced+"T00:00Z").toLocaleDateString("en-US",{month:"short",year:"numeric",timeZone:"UTC"});
+  return`<div class="vrow"><div><b>${esc(x.material)}</b><small>${y}</small></div><div class="vbar" title="Lowest point after controls: ${esc(x.lowest_index)} percent"><i style="width:${v}%"></i><span class="${v>85?"in":""}" style="left:${v}%">${v}%</span></div></div>`}).join("");
 }
 
 function opts(id,vals,all){const cur=$(id).value;$(id).innerHTML=`<option value="">${all}</option>`+vals.map(v=>`<option value="${esc(v[0])}">${esc(v[1])}</option>`).join("");if(vals.some(v=>v[0]==cur))$(id).value=cur}
@@ -327,7 +363,7 @@ function setFilters(){
  $("l-ground").firstChild.textContent=view=="m"?"Reason given":"Kind of action";
  $("l-link").firstChild.textContent=view=="m"?"Link to a foreign action":"China's response";
  opts("f-ground",view=="m"?G.map(([g,l])=>[g,l]):Object.entries(CLS),"All");
- opts("f-link",view=="m"?[...R.slice(0,4).map(([r])=>[r,TAG[r]]),["nolink","No link found"]]:R.map(([r,l])=>[r,l]),"Any");
+ opts("f-link",view=="m"?[...R.slice(0,5).map(([r])=>[r,TAG[r]]),["nolink","No link found"]]:R.map(([r,l])=>[r,l]),"Any");
  opts("f-year",uniq(rows.map(r=>(view=="m"?r.measure_date:r.trigger_date).slice(0,4))).map(v=>[v,v]),"All years");
 }
 
@@ -343,7 +379,7 @@ function filtered(){
 
 const days=n=>`${n} day${n==1?"":"s"}`;
 const lagTxt=(d,side)=>{if(d==="")return"";const n=+d;return n===0?"China moved the same day.":n>0?`China moved ${days(n)} later.`:`China moved ${days(-n)} earlier.`};
-const WHY={"named":"China's announcement names this action.","class named":"China's announcement mentions a group of actions that includes this one.","mentioned":"A separate Commerce Ministry text about the move cited this action.","timing only":"No Chinese text links the two."};
+const WHY={"named":"China's announcement names this action.","class named":"China's announcement mentions a group of actions that includes this one.","mentioned":"A separate Commerce Ministry text about the move cited this action.","same day":"This move's announcement names no foreign action. Another Chinese announcement issued the same day names this one.","timing only":"No Chinese text links the two."};
 const linkLine=(l,other)=>`<li>${other}<br>${esc([lagTxt(l.lag_days),WHY[l.link_type]].filter(Boolean).join(" "))}${l.link_source?` <a href="${esc(l.link_source)}" rel="noopener">See the page</a>`:""}</li>`;
 
 function mItem(m){
@@ -376,12 +412,12 @@ $("more").addEventListener("click",()=>{shown+=60;render()});
 addEventListener("claude:export",e=>e.detail.setRows("#list",filtered().map(r=>view=="m"?{Date:r.measure_date,Measure:r.measure_en,Country:r.target_country,Tool:r.measure_type,Ground:r.stated_ground_class,Link:best(byM[r.measure_id]||[])||"no link",Status:r.outcome,Source:r.source_url}:{Date:r.trigger_date,Trigger:r.trigger,Country:r.trigger_country,Class:r.trigger_class,Answer:rung(r),Source:r.trigger_source})));
 
 (async()=>{
- try{[M,T,L]=await Promise.all(["measures.csv","triggers.csv","links.csv"].map(load))}catch(e){$("status").textContent="The tables did not load. Keep measures.csv, triggers.csv and links.csv beside this page.";return}
+ try{[M,T,L,X]=await Promise.all(["measures.csv","triggers.csv","links.csv","export-volumes.csv"].map(load))}catch(e){$("status").textContent="The tables did not load. Keep measures.csv, triggers.csv, links.csv and export-volumes.csv beside this page.";return}
  for(const l of L){(byM[l.measure_id]??=[]).push(l);(byT[l.trigger_id]??=[]).push(l)}
  for(const m of M)Mi[m.measure_id]=m;for(const t of T)Ti[t.trigger_id]=t;
  $("status").textContent=`Covers October 7, 2022, to December 20, 2026: ${M.length} Chinese moves and ${T.length} actions by the United States and other governments.`;
- $("foot").innerHTML=`The page reads three tables you can download: <a href="measures.csv">Chinese moves</a>, <a href="triggers.csv">foreign actions</a> and <a href="links.csv">the links between them</a>. <a href="data.html">Data, codebook and method</a>. By Matthew Eitel, December 2026.`;
- figs();chart();ladder();setFilters();render();
+ $("foot").innerHTML=`The page reads four tables you can download: <a href="measures.csv">Chinese moves</a>, <a href="triggers.csv">foreign actions</a>, <a href="links.csv">the links between them</a>, and <a href="export-volumes.csv">export volumes</a>. <a href="data.html">Data, codebook, and method</a>. By Matthew Eitel, December 2026.`;
+ figs();chart();ladder();vols();setFilters();render();
  for(const b of document.querySelectorAll("[data-row]"))b.addEventListener("click",()=>{for(const id of["f-country","f-tool","f-ground","f-link","f-year"])$(id).value="";$("q").value=b.dataset.row;setView("m");const d=document.querySelector("#list details");if(d){d.open=true;$("browse").scrollIntoView();d.querySelector("summary").focus({preventScroll:true})}});
 })();
 }
