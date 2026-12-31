@@ -16,6 +16,14 @@
     padding-right: var(--edge);
 }
 
+/* A trip is a long page, so the way to the rest of the site stays at the top of the window */
+.bar {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--paper);
+}
+
 /* The list of trips, all on one screen. On a phone, rows with a small photo at the left;
    on a wide window, equal cards with the photo on top. */
 .trip-list { margin: 1.25rem var(--edge) 0; }
@@ -126,6 +134,7 @@
 
 .trip-photos a {
     display: block;
+    scroll-margin: 4rem 0 1rem;
     width: calc((100% - var(--photo-gap) * var(--gaps)) * var(--share) - 0.1px);
     cursor: zoom-in;
 }

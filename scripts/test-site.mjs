@@ -860,6 +860,7 @@ test('putting personal entries back brings their pages back, and emptying the fi
       const html = readFileSync(join(dir, page), 'utf8');
       assert.doesNotMatch(html, /mke:template/);
       assert.match(html, /class="bar-name"[\s\S]*class="credit"/);
+      assert.match(html, /class="bar-name" href="\/"/, 'the name in the top bar goes home');
     }
     const output = readFileSync(join(dir, 'output/index.html'), 'utf8');
     assert.match(output, /<a href="\/series\/\?id=sample-series">Sample series<\/a>[\s\S]*href="\/syllabi\/"[\s\S]*href="\/annotations\/"/);

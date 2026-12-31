@@ -1,7 +1,8 @@
 /*
  * The photo viewer on the Captures pages: one photo at a time, as large as the window allows.
  * Swipe, arrow keys or the buttons move within the same trip. Each photo has its own address
- * (#file-00006-jpeg), and the browser's Back button closes the viewer.
+ * (#file-00006-jpeg), and the browser's Back button closes the viewer. A photo opened from
+ * another page of the site, such as home, closes back to that page.
  * Without this script the photos still show, and each one links to its large copy.
  * On the list of trips it only sends an older photo address, /captures/#file-00006-jpeg, to the
  * page of that photo's trip.
@@ -45,6 +46,16 @@
   var index = 0;
   var trackWidth = 0;
   var sharpenTimer = 0;
+
+  var origin = photoFromAddress() ? pageBefore() : ''; // the page whose link opened a photo here
+
+  /** The page of this site that a visitor came from, or ''. Not Captures, which only passes photo addresses on. */
+  function pageBefore() {
+    if (!document.referrer) return '';
+    var from = new URL(document.referrer);
+    var skip = from.origin !== location.origin || from.pathname === location.pathname || /^\/captures\/(index\.html)?$/.test(from.pathname);
+    return skip ? '' : from.href;
+  }
 
   function photoFromAddress() {
     var id = decodeURIComponent(location.hash.slice(1));
@@ -161,6 +172,12 @@
 
   function leave() {
     var opened = history.state && history.state.viewer;
+    if (origin && !opened) {
+      // Back keeps the visitor's place on that page. A photo opened in a new tab has no page to go back to.
+      if (history.length > 1) history.back();
+      else location.replace(origin);
+      return;
+    }
     hide(); // first, so closing never waits on the browser's history
     if (opened) history.back();
     else history.replaceState(null, '', location.pathname + location.search);
@@ -170,7 +187,10 @@
   function sync() {
     var link = photoFromAddress();
     if (link) open(link);
-    else hide();
+    else {
+      origin = ''; // the visitor is on this page now, so later photos close to it
+      hide();
+    }
   }
 
   document.addEventListener('click', function (event) {

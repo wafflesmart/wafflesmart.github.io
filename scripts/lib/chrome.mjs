@@ -183,7 +183,7 @@ export function barLines(ctx, url) {
     '<!-- mke:bar -->',
     '<a class="skip-link" href="#main">Skip to content</a>',
     '<header class="bar">',
-    `    <a class="bar-name" href="/about/">${text(site.title)}</a>`,
+    `    <a class="bar-name" href="/">${text(site.title)}</a>`,
     '    <nav class="bar-nav" aria-label="Main">',
     '        <ul class="bar-sections">',
     ...items,
