@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "1730-1780",
+    "years": [1730, 1780],
+    "gaps": {
+      "opening": "Your words: what mattered most in these years? A few sentences, spoken or typed.",
+      "shelf": "Your pick: one book you want to read about these years."
+    }
+  },
+  {
+    "slug": "1780-1830",
+    "years": [1780, 1830],
+    "gaps": {
+      "opening": "Your words: what mattered most in these years? A few sentences, spoken or typed.",
+      "shelf": "Your pick: one book you want to read about these years."
+    }
+  },
+  {
+    "slug": "1830-1880",
+    "years": [1830, 1880],
+    "gaps": {
+      "opening": "Your words: what mattered most in these years? A few sentences, spoken or typed.",
+      "shelf": "Your words: four of these are about the American Civil War. What keeps you coming back to it?"
+    }
+  },
+  {
+    "slug": "1880-1930",
+    "years": [1880, 1930],
+    "gaps": {
+      "opening": "Your words: what mattered most in these years? A few sentences, spoken or typed.",
+      "shelf": "Your words: which one of these would you hand to someone first, and why?"
+    }
+  },
+  {
+    "slug": "1930-1980",
+    "years": [1930, 1980],
+    "notes": {
+      "post": "thinking-historically-01",
+      "lists": [
+        "All responses to US domestic unrest and soul-searching",
+        "Domestic",
+        "Geopolitical tensions",
+        "Cold War / Nuclear"
+      ]
+    },
+    "gaps": {
+      "opening": "Your words: what mattered most in these years? A few sentences, spoken or typed.",
+      "notes": "Your words: why these songs, and why Dr. Strangelove? One line on any of them.",
+      "shelf": "Your words: which one of these would you hand to someone first, and why?",
+      "records": "Your pick: a record from these years that belongs here."
+    }
+  },
+  {
+    "slug": "1980-2030",
+    "years": [1980, 2030],
+    "gaps": {
+      "opening": "Your words: what has mattered most so far? You are living in this one.",
+      "records": "Your words: which record would you play first, and why?",
+      "shelf": "Your words: which one of these would you hand to someone first, and why?"
+    }
+  }
+]
