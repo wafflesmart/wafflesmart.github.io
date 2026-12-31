@@ -1,77 +1,117 @@
 /* Home and About. Loads after style.css and components.css. */
 
+/* One hundredth of the window's height, with the phone browser's own bars showing where it knows that */
+:root { --vh: 1vh; }
+
+@supports (height: 1svh) {
+    :root { --vh: 1svh; }
+}
+
 /* ---------- Home ---------- */
 
+/* The whole page fits one screen: the sizes below follow the height of the window.
+   It can still grow, for a very short window or enlarged text. */
+
+.main.home { padding: 0; }
+
+.home-photo { position: relative; }
+
+/* On a phone the photo is a band across the top */
 .home-photo img {
     display: block;
     width: 100%;
-    height: auto;
+    height: calc(25 * var(--vh));
+    object-fit: cover;
+    object-position: center 30%;
 }
 
 .home-photo figcaption {
-    padding: 0.6rem var(--edge) 0;
+    position: absolute;
+    bottom: 0.6rem;
+    left: var(--edge);
     font-size: 0.8125rem;
     line-height: 1.4;
-    color: var(--soft);
+    color: #fff;
+    text-shadow: 0 0 12px #000;
 }
-
-.main.home { padding: 0; }
 
 .home-text { padding: 0 var(--edge); }
 
 .home h1 {
-    margin-top: 2.25rem;
+    margin-top: clamp(0.9rem, 2.8 * var(--vh), 2.25rem);
     font-size: min(15vw, 7rem);
     line-height: 0.94;
+    letter-spacing: -0.035em;
 }
 
-.home-line {
-    max-width: 30rem;
-    margin: 1.1rem 0 0;
-    font-size: var(--item);
-    line-height: 1.4;
+.home h1 a { text-decoration: none; }
+
+.home h1 a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.12em;
 }
 
-.home .contents { margin-top: 3rem; }
+.home .contents { margin-top: clamp(0.9rem, 2.8 * var(--vh), 2.25rem); }
+.home .contents li { padding: clamp(0.3rem, 4.4 * var(--vh) - 1.25rem, 1.05rem) 0; }
+.home .contents-name { font-size: 1.75rem; }
 #contents { scroll-margin-top: 1.5rem; }
 
-.home-latest { margin-top: 3.25rem; }
-
-.home-latest h2 {
-    font-size: 1.625rem;
-    line-height: 1.18;
+/* A row of small photos: three on a phone, four on a wider window */
+.home-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: clamp(0.75rem, 2.2 * var(--vh), 1.5rem);
+    list-style: none;
 }
 
-.home-latest .meta { margin: 0.6rem 0 0; }
+.home-strip li:nth-child(n + 4) { display: none; }
 
-/* The photo fills the left side and stays while the text goes by */
+.home-strip a { display: block; }
+
+.home-strip img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    background: var(--rule);
+}
+
+.home .credit { padding: clamp(0.6rem, 2 * var(--vh), 1.25rem) 0; }
+
+@media (min-width: 40rem) {
+    .home-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .home-strip li:nth-child(n + 4) { display: block; }
+}
+
+/* The photo fills the left side, and the text fills the height beside it */
 @media (min-width: 60rem) {
     .main.home {
         display: grid;
         grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-        align-items: start;
+        min-height: calc(100 * var(--vh));
     }
 
     .home-photo {
         position: sticky;
         top: 0;
-        height: 100vh;
+        align-self: start;
     }
 
     .home-photo img {
-        height: 100vh;
-        object-fit: cover;
+        height: calc(100 * var(--vh));
+        object-position: center;
     }
 
-    .home-photo figcaption {
-        position: absolute;
-        bottom: 1rem;
-        left: 0;
-        color: #fff;
-        text-shadow: 0 0 12px #000;
-    }
+    .home-photo figcaption { bottom: 1rem; }
 
-    .home-text { padding: 4rem 5rem 0 4.5rem; }
+    .home-text {
+        display: flex;
+        flex-direction: column;
+        padding: clamp(1.5rem, 6 * var(--vh), 5rem) 5rem 0 4.5rem;
+    }
 
     /* As large as the column allows: the name is five to five and a half times its own
        height, more at small sizes, where the letters are drawn wider */
@@ -80,8 +120,14 @@
         font-size: min(7rem, (6 / 11 * 100vw - 9.5rem) / 5.6);
     }
 
+    .home .contents { margin-top: clamp(1rem, 4.5 * var(--vh), 3.5rem); }
+    .home .contents li { padding: clamp(0.4rem, 2.7 * var(--vh), 2.1rem) 0; }
+    .home .contents-name { font-size: 2rem; }
+    .home-strip { margin-top: clamp(0.9rem, 3 * var(--vh), 2rem); }
+    .home .credit { margin-top: auto; }
+
     /* The contents are beside the photo here, so a link to them shows the page from the top */
-    #contents { scroll-margin-top: 100vh; }
+    #contents { scroll-margin-top: calc(100 * var(--vh)); }
 }
 
 /* ---------- About ---------- */
@@ -95,31 +141,62 @@
     text-wrap: balance;
 }
 
-.about-photo {
-    display: block;
-    width: calc(100% + 2 * var(--edge));
-    max-width: none;
-    height: auto;
-    margin: 2.5rem calc(-1 * var(--edge)) 0;
+/* Everything fits one screen. On a phone the photo takes the height the text leaves,
+   cropped above and below so that he stays in the frame. */
+.main.about {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100 * var(--vh) - 3.25rem);
 }
 
+.about-text h1 { margin-bottom: 1rem; }
+
+.about-text p {
+    margin-bottom: 0.75rem;
+    font-size: 1.125rem;
+    line-height: 1.42;
+}
+
+.about-text .about-links { margin-top: 0.5rem; }
+
+.about-photo {
+    display: block;
+    flex: 1 1 0;
+    width: calc(100% + 2 * var(--edge));
+    max-width: none;
+    min-height: 11rem;
+    max-height: 133vw;
+    margin: 0.75rem calc(-1 * var(--edge)) 0;
+    object-fit: cover;
+    object-position: center 35%;
+}
 
 @media (min-width: 60rem) {
     .main.about {
         display: grid;
-        grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+        grid-template-columns: minmax(0, 1fr) auto;
         column-gap: 5rem;
         align-items: start;
-        padding-bottom: 5rem;
+        min-height: 0;
     }
 
     .about-text { max-width: var(--measure); }
+    .about-text h1 { margin-bottom: 1.75rem; }
 
+    .about-text p {
+        margin-bottom: 1.25rem;
+        font-size: 1.5rem;
+        line-height: 1.45;
+    }
+
+    .about-text .about-links { margin-top: 1.5rem; }
+
+    /* Whole, never cropped */
     .about-photo {
-        width: 100%;
-        max-height: calc(100vh - 6rem);
-        object-fit: contain;
-        object-position: right top;
-        margin: 2.1rem 0 0;
+        width: min(36vw, 30rem, calc((100 * var(--vh) - 8.5rem) * 0.75));
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        margin: 1.5rem 0 0;
     }
 }

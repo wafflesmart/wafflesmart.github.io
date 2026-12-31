@@ -2,13 +2,13 @@
 // script; js/captures.js adds the full-window viewer.
 //
 // While there is one trip, captures/index.html shows all of its photos, by place. With more,
-// it is a list with one row per trip, and each trip has a page of its own at
+// it is one card per trip, all on one screen, and each trip has a page of its own at
 // captures/<name>/index.html, written whole by the build (MKE.tripSlugs in js/site.js gives
 // the names).
 //
 // A trip is every photo with the same "section" in captures/photos/photos.json. Its title and
 // dates come from its photos. "trips" in data/site.json can give a trip its own title, say
-// which place comes first, or choose the photo in its row.
+// which place comes first, or choose the photo on its card.
 
 import { MKE } from './data.mjs';
 import { attr, joinWords, text } from './html.mjs';
@@ -163,7 +163,7 @@ function coverImage(photo, first) {
   const display = MKE.photoUrl('/photos/', photo.display);
   const thumb = MKE.photoUrl('/photos/', photo.thumb);
   const srcset = thumb && photo.thumbWidth
-    ? ` srcset="${attr(thumb)} ${photo.thumbWidth}w, ${attr(display)} ${photo.width}w" sizes="(max-width: 47.99rem) 88vw, 36vw"`
+    ? ` srcset="${attr(thumb)} ${photo.thumbWidth}w, ${attr(display)} ${photo.width}w" sizes="(max-width: 47.99rem) 7rem, 30vw"`
     : '';
   return `<img class="trip-cover" src="${attr(thumb || display)}"${srcset} alt="${attr(photo.alt || MKE.placeDate(photo))}"` +
     ` width="${photo.width}" height="${photo.height}"${first ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;

@@ -1,13 +1,13 @@
-// The home page body: one tall photo, the name, the contents list (which is the menu),
-// and a closing photo. Stamped into index.html by scripts/build.mjs.
+// The home page body: one tall photo, the name (a link to About), the contents list
+// (which is the menu), and a strip of small photos. It fits one screen (css/home.css). Stamped into index.html by scripts/build.mjs.
 //
 // Choices live in data/site.json: "nav" gives the rows and the line under each one (without
-// one, Captures says where its photos are from), and "home" picks the two photos. The Projects
+// one, Captures says where its photos are from), and "home" picks the tall photo and the first one in the strip. The Projects
 // row comes from data/projects.json (projects.mjs).
 
 import { MKE, menuItems } from './data.mjs';
 import { attr, contentsRow, text } from './html.mjs';
-import { closingPhoto, closingPhotoLines, creditLine, dailyScript, outputCount, photoAlt } from './output.mjs';
+import { creditLine, dailyScript, outputCount, photoAlt, stripPhotos } from './output.mjs';
 import { projectsRow } from './projects.mjs';
 
 /** The capture named in site.home.photo, else the newest landscape capture, else null. */
@@ -40,18 +40,28 @@ export function homeLines(data) {
     '<!-- mke:home -->',
     ...photoLines(data, homePhoto(site, MKE.normalizeAll(data))),
     '<div class="home-text">',
-    `    <h1>${text(site.title)}</h1>`,
-    ...(site.description ? [`    <p class="home-line">${text(site.description)}</p>`] : []),
+    `    <h1><a href="/about/">${text(site.title)}</a></h1>`,
     '    <nav id="contents" aria-label="Contents">',
     '        <ol class="contents">',
     ...rows.map((line) => '            ' + line),
     '        </ol>',
     '    </nav>',
-    ...closingPhotoLines(closingPhoto(data, '/')).map((line) => '    ' + line),
+    ...stripLines(stripPhotos(data)).map((line) => '    ' + line),
     '    ' + creditLine(data),
     ...dailyScript(site).map((line) => '    ' + line),
     '</div>',
     '<!-- /mke:home -->',
+  ];
+}
+
+/** Small photos in one row. With "closingPhotos": "daily", js/closing.js picks new ones each day. */
+function stripLines(photos) {
+  if (!photos.length) return [];
+  return [
+    '<ul class="home-strip" aria-label="Photos from Captures">',
+    ...photos.map((photo) =>
+      `    <li><a href="${attr(photo.url)}"><img src="${attr(photo.thumb)}" alt="${attr(photo.alt)}" decoding="async"></a></li>`),
+    '</ul>',
   ];
 }
 

@@ -114,6 +114,81 @@
 
 /* ---------- Output (scripts/lib/output.mjs) ---------- */
 
+/* One scale: page title, section, piece, quiet line */
+.main.output {
+    --item: 1.25rem;
+    --small: 1rem;
+}
+
+.output .contents--small .contents-name { font-size: 1.375rem; }
+.output .contents--small .contents-count { font-size: 1.25rem; }
+.output .row-year,
+.output .note p,
+.output .more summary,
+.output .more-links { font-size: var(--small); }
+
+/* Titles that open something say so */
+.output .row h3 a {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+}
+
+.output .row h3 a:hover { text-decoration-color: currentColor; }
+
+.row-lead {
+    margin: 0;
+    line-height: 1.28;
+    overflow-wrap: break-word;
+}
+
+/* Mentioned: the outlet, then the headline; side by side when there is room */
+.row--mention .row-lead {
+    margin-bottom: 0.2rem;
+    font-size: var(--small);
+    font-weight: 600;
+}
+
+/* Cited: the institution is the large line, and the report sits under it */
+.row--citation .row-lead {
+    margin-bottom: 0.35rem;
+    font-size: 1.375rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+}
+
+.row--citation h3 {
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+}
+
+@media (min-width: 48rem) {
+    .main.output {
+        --item: 1.375rem;
+        --small: 1.0625rem;
+    }
+
+    .output .contents--small .contents-name { font-size: 1.5rem; }
+
+    .row--mention {
+        display: grid;
+        grid-template-columns: 10rem minmax(0, 1fr);
+        column-gap: 1.5rem;
+    }
+
+    .row--mention .row-lead {
+        grid-row: 1 / span 2;
+        margin: 0.25rem 0 0;
+    }
+
+    .row--mention > :not(.row-lead) { grid-column: 2; }
+
+    .row--citation .row-lead { font-size: 1.5rem; }
+    .row--citation h3 { font-size: 1.1875rem; }
+}
+
 .output-head .contents { margin-top: 1.75rem; }
 
 .group {
@@ -121,10 +196,10 @@
 }
 
 .group-intro {
-    max-width: 30rem;
-    margin: 0.35rem 0 0;
-    font-size: 0.9375rem;
-    color: var(--soft);
+    max-width: 34rem;
+    margin: 0.5rem 0 0;
+    font-size: 1.25rem;
+    line-height: 1.4;
 }
 
 .group > h2 + .rows,
@@ -189,6 +264,9 @@
     }
 
     .output > :not(.output-head) { grid-column: 2; }
+
+    /* The first heading starts level with the page title */
+    .output .group:first-child { padding-top: 2.1rem; }
 }
 
 /* ---------- Projects (scripts/lib/projects.mjs) ---------- */
@@ -562,8 +640,6 @@ h3.page-section-title {
 .latest { margin: 0 0 2.5rem; }
 .latest h3 { margin: 0.4rem 0 0; font-size: 1.5rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; }
 .latest .meta { margin: 0.5rem 0 0; }
-.about-text h1 { margin-bottom: 1.5rem; }
-
 .about-links { display: flex; gap: 0.5rem; list-style: none; margin: 2rem 0 0 -0.625rem; padding: 0; }
 .about-links a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--ink); text-decoration: none; }
 .about-links a:hover { color: var(--accent); }

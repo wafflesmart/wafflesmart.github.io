@@ -91,10 +91,11 @@ out of date, `check-site` says so.
 
 ### Home page and About
 
-The build also writes the home page: a tall photo, the name, the contents list, the newest
-piece of writing, and a closing photo. Run it after any data change. In `data/site.json`:
+The build also writes the home page: a tall photo, the name (a link to About), the contents
+list, and a strip of small photos. It all fits one screen. Run it after any data change. In `data/site.json`:
 
-- `home.photo` and `home.closingPhoto` are photo slugs from `data/index.json`. Their
+- `home.photo` and `home.closingPhoto` are photo slugs from `data/index.json`. The strip on the home
+  page starts from `closingPhoto` and, with `"closingPhotos": "daily"`, shows different photos each day. Their
   descriptions come from `alt` in the photo catalog.
 - `nav` gives the rows; `text` is the line under a name. Without it, Captures says where its photos are from. The numbers are counted from the data.
 - `photoCredit` is the name in "Photographs by ...".
@@ -103,8 +104,8 @@ piece of writing, and a closing photo. Run it after any data change. In `data/si
 
 Pieces on this site come from `output/posts.json`. Everything published elsewhere is a line in
 `data/elsewhere.json`: `kind` is `writing`, `mention`, `citation` or `talk`, `date` can be a year,
-a month or a day, and a line without a `url` shows as plain text. The newest eight pieces and four
-mentions show; the rest fold away. In `data/site.json`, `newsletter` is the note above the pieces
+a month or a day, and a line without a `url` shows as plain text. The newest eight pieces
+show and the rest fold away; mentions and citations all show. A mention without a `url` says "Subscribers only". In `data/site.json`, `newsletter` is the note above the pieces
 (add a `url` when it opens).
 
 The Personal group is for series, courses, and playlist notes. While `data/series.json`,
@@ -141,7 +142,7 @@ copy the `.status` and `.status-banner` rules and put its own text colour in pla
 ### Captures page
 
 The build writes this page too. While there is one trip, it shows all the photos. From the second
-trip on, it is a list with one row per trip, and the build writes each trip its own page at
+trip on, it shows one card per trip, and the build writes each trip its own page at
 `captures/<name>/index.html`. Commit those folders; do not edit them. If a trip goes away, the
 build removes its page. The name is the end of the section, so `03.26 | TYO` is `/captures/tyo/`.
 If a later trip has the same code, it gets its year, as in `/captures/tyo-2027/`. Renaming a
@@ -150,8 +151,8 @@ section changes its address.
 Photos that share a `section` in `captures/photos/photos.json`
 are one trip; the newest trip comes first, and its title and dates come from the photos. To name
 a trip yourself, or to choose which place comes first, add it to `trips` in `data/site.json`:
-`"11.25 | BER-PAR": { "title": "A week away", "places": ["Berlin", "Paris"] }`. A trip's row shows
-its first landscape photo; `"cover": "file-00006-jpeg"` picks another. Photos are never cropped. `alt` in the catalog describes a photo for people who cannot see it.
+`"11.25 | BER-PAR": { "title": "A week away", "places": ["Berlin", "Paris"] }`. A trip's card shows
+its first landscape photo; `"cover": "file-00006-jpeg"` picks another. Only the photo on the card is cropped. `alt` in the catalog describes a photo for people who cannot see it.
 
 ## Adding photos
 
