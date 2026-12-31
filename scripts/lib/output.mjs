@@ -346,13 +346,13 @@ export function closingPhotoLines(photo) {
   ];
 }
 
-/** "Photographs by MKE, CC BY-NC 4.0", then the way to browse by tag and, once the feed has something in it, to follow the site. */
-export function creditLine(data) {
+/** "Photographs by MKE, CC BY-NC 4.0", then the way to browse by tag and, once the feed has something in it, to follow the site. Home leaves the tags out. */
+export function creditLine(data, { tags = true } = {}) {
   const { site } = data;
   const feed = feedEntries(site, MKE.normalizeAll(data)).length ? ' <a class="credit-link" href="/feed.xml">RSS</a>' : '';
   const { license } = site;
   const terms = license?.url ? `<a href="${attr(license.url)}" rel="license">${text(license.name)}</a>` : text(license?.name);
-  return `<footer class="credit">Photographs by ${text(site.photoCredit || site.author)}${terms ? `, ${terms}` : ''} <a class="credit-link" href="/tags/">Tags</a>${feed}</footer>`;
+  return `<footer class="credit">Photographs by ${text(site.photoCredit || site.author)}${terms ? `, ${terms}` : ''}${tags ? ' <a class="credit-link" href="/tags/">Tags</a>' : ''}${feed}</footer>`;
 }
 
 /** On a piece's own page: its tags, the pieces before and after it, and the way back. */
