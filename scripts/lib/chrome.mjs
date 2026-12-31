@@ -9,6 +9,7 @@
 //   <!-- mke:captures --> ... <!-- /mke:captures --> Captures page only: photos by trip (captures.mjs)
 //   <!-- mke:output --> ... <!-- /mke:output -->     Output page only: every piece and the series (output.mjs)
 //   <!-- mke:foot --> ... <!-- /mke:foot -->         pages under Output and the 404 page: closing photo (output.mjs)
+//   <!-- mke:end --> ... <!-- /mke:end -->           last line of every page: photo credit, tags, feed
 //
 // Everything outside the markers belongs to the page: <title>, meta description,
 // canonical, og:title, og:description, og:type, og:url, page styles and scripts.
@@ -129,6 +130,7 @@ export function sidebarLines(site, url, updated) {
   const active = activeNavPath(site, url);
   const lines = [
     '<!-- mke:sidebar -->',
+    '<a class="skip-link" href="#main">Skip to content</a>',
     '<aside class="sidebar">',
     `    <a href="/" class="sidebar-logo">${text(site.title)}</a>`,
     '    <nav aria-label="Main">',
@@ -150,6 +152,22 @@ export function sidebarLines(site, url, updated) {
   }
   lines.push('</aside>', '<!-- /mke:sidebar -->');
   return lines;
+}
+
+/** The last line of every page: who made the photos, and two ways to find things. The covers on Intake are not ours to credit. */
+export function endLines(site, url) {
+  const license = site.license
+    ? `, <a href="${attr(site.license.url)}" rel="license">${text(site.license.name)}</a>`
+    : '';
+  return [
+    '<!-- mke:end -->',
+    '<footer class="site-end">',
+    url === '/intake/' ? null : `    <p>Photos by ${text(site.author)}${license}</p>`,
+    '    <p><a href="/tags/">Tags</a></p>',
+    '    <p><a href="/feed.xml">RSS</a></p>',
+    '</footer>',
+    '<!-- /mke:end -->',
+  ].filter((line) => line !== null);
 }
 
 function indentBlock(lines, indent) {
@@ -180,7 +198,7 @@ export function stampPage(html, relPath, ctx) {
   if (url === '/captures/' && ctx.captures) out = stampBlock(out, 'captures', ctx.captures);
   if (url === '/output/' && ctx.output) out = stampBlock(out, 'output', ctx.output);
   if (ctx.foot && hasFoot(ctx.site, url)) out = stampFoot(out, ctx.foot(url));
-  return out;
+  return stampLast(out, 'end', endLines(ctx.site, url));
 }
 
 function stampHead(html, site) {
@@ -238,9 +256,18 @@ function hasFoot(site, url) {
   return url === '/404.html' || activeNavPath(site, url) === '/output/';
 }
 
-/** A page without the foot markers gets them as the last thing inside <main>. */
+/** The foot goes last inside <main>, but above the end line when a page already has one. */
 function stampFoot(html, lines) {
-  if (html.includes('<!-- mke:foot -->')) return stampBlock(html, 'foot', lines);
+  const end = /^([ \t]*)<!-- mke:end -->/m;
+  if (!html.includes('<!-- mke:foot -->') && end.test(html)) {
+    return html.replace(end, (match, indent) => indentBlock(lines, indent) + '\n' + match);
+  }
+  return stampLast(html, 'foot', lines);
+}
+
+/** A page without this block's markers gets them as the last thing inside <main>. */
+function stampLast(html, name, lines) {
+  if (html.includes(`<!-- mke:${name} -->`)) return stampBlock(html, name, lines);
   const close = /^([ \t]*)<\/main>[ \t]*$/m;
   return html.replace(close, (match, indent) => indentBlock(lines, indent + '    ') + '\n' + match);
 }

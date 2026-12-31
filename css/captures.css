@@ -11,8 +11,7 @@
 .captures-title,
 .trip-head,
 .trip-index,
-.trip-place,
-.captures-rights {
+.trip-place {
     padding-left: 2rem;
     padding-right: 2rem;
 }
@@ -66,12 +65,6 @@
     width: 100%;
     height: auto;
     background: var(--surface);
-}
-
-.captures-rights {
-    margin: 3rem 0 0;
-    font-size: 0.85rem;
-    color: var(--text-secondary);
 }
 
 /* ---------- the viewer ---------- */
@@ -182,8 +175,7 @@ html.viewer-open { overflow: hidden; }
     .captures-title,
     .trip-head,
     .trip-index,
-    .trip-place,
-    .captures-rights {
+    .trip-place {
         padding-left: 1.5rem;
         padding-right: 1.5rem;
     }

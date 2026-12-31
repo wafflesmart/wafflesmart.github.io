@@ -242,6 +242,12 @@
     ]);
   }
 
+  function printButton() {
+    var button = el('button', { type: 'button', class: 'filter-btn print-button', text: 'Print or save as PDF' });
+    button.addEventListener('click', function () { window.print(); });
+    return button;
+  }
+
   function coursePage() {
     var course = findBySlug(state.syllabi, param('id'));
     if (!course) return render(notFound('./', 'All syllabi'));
@@ -272,6 +278,7 @@
       draftNote(course.status),
       course.premise ? el('div', { class: 'lede' }, paragraphs(course.premise)) :
         course.summary ? el('p', { class: 'lede', text: course.summary }) : null,
+      weekNodes.length ? printButton() : null,
       weekNodes.length ? el('div', { class: 'weeks' }, weekNodes) : empty('No weeks yet.'),
       el('p', { class: 'back-link' }, [el('a', { href: './', text: 'All syllabi' })])
     ]);

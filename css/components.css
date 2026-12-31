@@ -525,3 +525,104 @@ article > h1,
         margin: -0.5rem 0;
     }
 }
+
+/* ---------- The last line of every page (scripts/lib/chrome.mjs) ---------- */
+
+.site-end {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
+    margin-top: 4rem;
+    font-size: 0.85rem;
+}
+
+.site-end p {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+.site-end a { color: inherit; }
+
+/* These pages run to the edge of the window, so the line brings its own margin */
+.home > .site-end,
+.about > .site-end,
+.captures > .site-end {
+    padding: 0 2rem;
+}
+
+.about > .site-end {
+    grid-column: 1 / -1;
+    margin-top: 0;
+}
+
+/* First stop for a keyboard; out of sight until it is reached */
+.skip-link {
+    position: absolute;
+    top: -4rem;
+    left: 1rem;
+    z-index: 10;
+    padding: 0.6rem 0.9rem;
+    background: var(--text);
+    color: var(--bg);
+}
+
+.skip-link:focus { top: 0.75rem; }
+
+.print-button { margin-bottom: 2rem; }
+
+@media (max-width: 768px) {
+    .home > .site-end,
+    .about > .site-end,
+    .captures > .site-end { padding: 0 1.5rem; }
+
+    .site-end { gap: 0 1.5rem; }
+
+    .site-end a {
+        display: inline-block;
+        padding: 0.65rem 0;
+    }
+}
+
+/* ---------- On paper, or saved as a PDF ---------- */
+
+@media print {
+    :root {
+        --bg: #fff;
+        --text: #000;
+        --text-secondary: #444;
+        --text-muted: #555;
+        --text-body: #000;
+        --border: #ccc;
+        --surface: #fff;
+    }
+
+    .sidebar,
+    .skip-link,
+    .print-button,
+    .closing-photo,
+    .piece-nav,
+    .series-nav,
+    .back-link,
+    .site-end { display: none; }
+
+    .container { display: block; }
+
+    .main {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .main > article { max-width: none; font-size: 11pt; line-height: 1.5; }
+
+    h1, h2, h3 { break-after: avoid; }
+    li, blockquote, figure, .week { break-inside: avoid; }
+
+    /* A paper link needs its address */
+    .source-list a[href^="http"]::after,
+    .readings a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        color: var(--text-secondary);
+        overflow-wrap: anywhere;
+    }
+}

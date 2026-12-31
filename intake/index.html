@@ -29,6 +29,7 @@
 <body>
     <div class="container">
         <!-- mke:sidebar -->
+        <a class="skip-link" href="#main">Skip to content</a>
         <aside class="sidebar">
             <a href="/" class="sidebar-logo">MKE</a>
             <nav aria-label="Main">
@@ -45,7 +46,7 @@
         </aside>
         <!-- /mke:sidebar -->
 
-        <main class="main">
+        <main id="main" class="main">
             <div class="reading-head">
                 <h1>Intake</h1>
                 <div class="reading-views">
@@ -68,6 +69,10 @@
             <div id="list-view">
                 <p class="muted" id="shelves-note" hidden>The shelves could not open here, so this is the list.</p>
                 <div class="reading-controls" id="intake-controls" hidden>
+                    <div class="reading-search">
+                        <input type="search" id="book-search" aria-label="Search titles, authors and tags" placeholder="Title, author or tag" autocomplete="off" spellcheck="false" enterkeyhint="search">
+                        <span class="muted" id="book-found" role="status"></span>
+                    </div>
                     <div class="intake-filters" id="status-filters" role="group" aria-label="Status"></div>
                     <label class="reading-select">Show
                         <select id="book-type"></select>
@@ -84,6 +89,12 @@
                     <p class="muted">Loading...</p>
                 </div>
             </div>
+            <!-- mke:end -->
+            <footer class="site-end">
+                <p><a href="/tags/">Tags</a></p>
+                <p><a href="/feed.xml">RSS</a></p>
+            </footer>
+            <!-- /mke:end -->
         </main>
     </div>
 

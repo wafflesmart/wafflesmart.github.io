@@ -498,3 +498,30 @@
 @media (prefers-reduced-motion: reduce) {
     .room-canvas { transition: none; }
 }
+
+/* ---------- search ---------- */
+
+.reading-search {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 0.9rem;
+    font-size: 0.85rem;
+}
+
+.reading-search input {
+    width: min(100%, 20rem);
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 1rem; /* smaller text makes iPhones zoom in on tap */
+}
+
+.reading-search input::placeholder { color: var(--text-muted); opacity: 1; }
+.reading-search span { white-space: nowrap; }
+
+/* The shelves fill the window, so the last line waits for the list. */
+.room-open .site-end { display: none; }

@@ -17,7 +17,7 @@ import { buildOutputs, atomDate, feedTitle } from './build.mjs';
 import { homeIntake, homeLines, homePhoto, linkedDescription, underConstructionLines } from './lib/home.mjs';
 import { capturesLines, groupTrips, monthSpan, rowsFor } from './lib/captures.mjs';
 import { closingPhoto, footLines, outputLines, pieces } from './lib/output.mjs';
-import { activeNavPath, pageUrl, stampPage, lastUpdated } from './lib/chrome.mjs';
+import { activeNavPath, htmlPages, pageUrl, stampPage, lastUpdated } from './lib/chrome.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const Reading = createRequire(import.meta.url)('../js/reading.js');
@@ -112,6 +112,24 @@ test('intake groups: no status means shelf only, queued counts as want', () => {
   assert.deepEqual(view({ status: 'on-shelf' }), [['on-shelf', ['Owned', 'Read']]]);
   assert.deepEqual(view({ status: 'finished', type: 'book' }), [['finished', ['Read']]]);
   assert.deepEqual(view({ status: 'reading' }), []);
+});
+
+test('intake search needs every word, and looks past accents and curly quotes', () => {
+  const items = [
+    { type: 'book', title: "'Salem\u2019s Lot", creator: 'Stephen King', status: 'finished' },
+    { type: 'book', title: 'Strength to Love', creator: 'Martin Luther King Jr.', status: 'finished', tags: ['speeches'] },
+    { type: 'book', title: 'Love in the Time of Cholera', creator: 'Gabriel Garc\u00eda M\u00e1rquez', status: 'want' },
+  ];
+  const find = (query, over) => Reading.sections(items, { status: 'all', type: 'all', order: 'added', query, ...over })
+    .flatMap((s) => s.items.map((i) => i.creator.split(' ')[0]));
+  assert.deepEqual(find('king'), ['Stephen', 'Martin']);
+  assert.deepEqual(find(' KING  love '), ['Martin']);
+  assert.deepEqual(find("salem's"), ['Stephen']);
+  assert.deepEqual(find('marquez'), ['Gabriel']);
+  assert.deepEqual(find('speeches'), ['Martin']);
+  assert.deepEqual(find('love', { status: 'want' }), ['Gabriel']);
+  assert.deepEqual(find('zebra'), []);
+  assert.equal(find('   ').length, 3);
 });
 
 test('intake sorting ignores articles and uses surnames, blanks last', () => {
@@ -501,9 +519,27 @@ test('the foot is stamped once inside main on Output pages only', () => {
   const ctx = { site: { nav: [{ label: 'Output', path: '/output/', includes: ['/series/'] }] }, foot: () => ['<!-- mke:foot -->', '<p>x</p>', '<!-- /mke:foot -->'] };
   const page = '<html>\n<head>\n    <meta charset="UTF-8">\n</head>\n<body>\n    <main class="main">\n    </main>\n</body>\n</html>';
   const once = stampPage(page, 'series/index.html', ctx);
-  assert.match(once, /<p>x<\/p>\n\s*<!-- \/mke:foot -->\n    <\/main>/);
+  assert.match(once, /<p>x<\/p>\n\s*<!-- \/mke:foot -->\n\s*<!-- mke:end -->/);
   assert.equal(stampPage(once, 'series/index.html', ctx), once);
-  assert.doesNotMatch(stampPage(page, 'about/index.html', ctx), /mke:foot/);
+  const about = stampPage(page, 'about/index.html', ctx);
+  assert.doesNotMatch(about, /mke:foot/);
+  // A page that already has its end line gets the foot above it.
+  assert.equal(stampPage(about, 'series/index.html', ctx), once);
+});
+
+test('every page ends with one line, and only Intake leaves out the photo credit', () => {
+  const site = { author: 'MKE', license: { name: 'CC BY-NC 4.0', url: 'https://example.org/by-nc' } };
+  const page = '<body>\n    <main id="main" class="main">\n    </main>\n</body>';
+  const about = stampPage(page, 'about/index.html', { site });
+  assert.match(about, /Photos by MKE, <a href="https:\/\/example.org\/by-nc"/);
+  assert.equal(stampPage(about, 'about/index.html', { site }), about);
+  const intake = stampPage(page, 'intake/index.html', { site });
+  assert.match(intake, /site-end/);
+  assert.doesNotMatch(intake, /Photos by/);
+});
+
+test('every page has somewhere for "Skip to content" to go', () => {
+  for (const page of htmlPages(ROOT)) assert.match(readFileSync(join(ROOT, page), 'utf8'), /<main id="main"/, page);
 });
 
 function copyRepo() {

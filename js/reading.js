@@ -73,13 +73,25 @@
     return list;
   }
 
+  /** Lower case, without accents: "Köln" -> "koln". */
+  function plain(value) {
+    return String(value || '').normalize('NFD').replace(/\p{M}/gu, '').replace(/[\u2018\u2019]/g, "'").toLowerCase();
+  }
+
+  /** True when every word of the query is somewhere in the title, the creator or the tags. */
+  function matches(item, query) {
+    var text = plain([item.title, item.creator].concat(item.tags || []).join(' '));
+    return plain(query).split(/\s+/).every(function (word) { return text.indexOf(word) !== -1; });
+  }
+
   /**
    * [{ key, label, items }] for the chosen view, without empty sections.
-   * view: { status: 'all' | a group key | 'on-shelf', type: 'all' | a type, order }
+   * view: { status: 'all' | a group key | 'on-shelf', type: 'all' | a type, order, query }
    */
   function sections(items, view) {
     var shown = items.filter(function (item) {
       if (view.type !== 'all' && item.type !== view.type) return false;
+      if (view.query && !matches(item, view.query)) return false;
       if (view.status === 'all') return true;
       if (view.status === 'on-shelf') return Boolean(item.onShelf);
       return groupOf(item) === view.status;
@@ -129,7 +141,7 @@
   function intake() {
     var host = document.getElementById('intake-list');
     var dialog = document.getElementById('book-dialog');
-    var view = { status: 'all', type: 'all', order: 'added' };
+    var view = { status: 'all', type: 'all', order: 'added', query: '' };
     var items = [];
     var tags = {};
     var mode = 'list';
@@ -199,7 +211,9 @@
 
     function render() {
       var list = sections(items, view);
-      if (!list.length) return message(host, 'Nothing here yet.');
+      var found = list.reduce(function (sum, section) { return sum + section.items.length; }, 0);
+      document.getElementById('book-found').textContent = view.query.trim() ? found + ' of ' + items.length : '';
+      if (!list.length) return message(host, view.query.trim() ? 'Nothing matches that search.' : 'Nothing here yet.');
       host.replaceChildren.apply(host, list.map(renderSection));
     }
 
@@ -248,6 +262,12 @@
       typeSelect.replaceChildren.apply(typeSelect, ['all'].concat(types).map(function (type) {
         return el('option', { value: type, text: TYPE_LABELS[type] || 'Everything' });
       }));
+      var search = document.getElementById('book-search');
+      view.query = search.value;
+      search.addEventListener('input', function () {
+        view.query = search.value;
+        render();
+      });
       bindSelect('book-type', 'type');
       bindSelect('book-order', 'order');
       document.getElementById('intake-controls').hidden = false;
