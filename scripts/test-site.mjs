@@ -268,7 +268,9 @@ test('build output has the expected shape', () => {
   }
   assert.match(out['feed.xml'], /<feed xmlns="http:\/\/www.w3.org\/2005\/Atom">/);
   assert.match(out['feed.xml'], /\(draft\)<\/title>/);
-  assert.match(out['sitemap.xml'], /<loc>https:\/\/wafflesmart.github.io\/output\/<\/loc>/);
+  const { baseUrl } = JSON.parse(readFileSync(join(ROOT, 'data/site.json'), 'utf8'));
+  assert.ok(out['sitemap.xml'].includes(`<loc>${baseUrl}/output/</loc>`));
+  assert.ok(out['robots.txt'].includes(`Sitemap: ${baseUrl}/sitemap.xml`));
   assert.doesNotMatch(out['sitemap.xml'], /#/);
   assert.match(out['index.html'], /<meta property="og:image" content="https:\/\/[^"]+\.jpg">/);
 });
@@ -407,6 +409,13 @@ test('homeIntake falls back from reading to newest dated to first', () => {
   assert.equal(homeIntake({ intake: items }).title, 'c');
   assert.equal(homeIntake({ intake: [items[0]] }).title, 'a');
   assert.equal(homeIntake({}), null);
+});
+
+test('a page\'s own address follows baseUrl', () => {
+  const page = '<link rel="canonical" href="https://old.example/about/">\n<meta property="og:url" content="https://old.example/about/">';
+  const html = stampPage(page, 'about/index.html', { site: { title: 'T', baseUrl: 'https://new.example' } });
+  assert.doesNotMatch(html, /old\.example/);
+  assert.equal(html.match(/https:\/\/new\.example\/about\//g).length, 2);
 });
 
 // ---------- captures page ----------

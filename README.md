@@ -23,7 +23,8 @@ site itself. GitHub Pages serves the files exactly as they are in this repo.
 - `css/style.css` - the main styling, including dark mode
 - `404.html` - the "Nothing here." page
 - `favicon.svg`, `apple-touch-icon.png` - the site icon
-- `robots.txt` - tells search engines they are welcome
+- `robots.txt` - tells search engines they are welcome (written by the build)
+- `wrangler.jsonc`, `.assetsignore`, `_headers` - settings for Cloudflare (see Hosting)
 - `docs/` - planning notes
 
 ## Preview on your computer
@@ -39,7 +40,7 @@ pages load their data files from the site root.
 ## Checks before a commit
 
 ```bash
-node scripts/build.mjs          # rebuild data/index.json, feed.xml, sitemap.xml and the shared page parts
+node scripts/build.mjs          # rebuild data/index.json, feed.xml, sitemap.xml, robots.txt and the shared page parts
 node scripts/check-site.mjs     # data files, tags, links, images, shared page parts up to date
 node scripts/test-site.mjs      # tests for the scripts and js/site.js
 npm --prefix scripts test       # photo intake tests (needs npm --prefix scripts install once)
@@ -48,6 +49,21 @@ npm --prefix scripts run check  # no GPS or camera metadata in published images
 
 GitHub runs the same checks on every pull request and push
 (`.github/workflows/check.yml`). It only checks; it does not publish anything.
+
+## Hosting
+
+The same files work on GitHub Pages, Vercel and Cloudflare. Nothing has to be built first.
+
+- `wrangler.jsonc` - tells Cloudflare to publish this folder as plain files. Its `name` must match the project name in Cloudflare.
+- `.assetsignore` - what Cloudflare leaves out: tools, notes and settings. A new top-level folder is published unless it is listed here.
+- `_headers` - how long phones keep photos, and a line that keeps the free test address out of search.
+
+To try it as Cloudflare would serve it: `npx wrangler dev`.
+
+**Changing the site's address:** edit `baseUrl` in `data/site.json`, then run
+`node scripts/build.mjs`. That updates the canonical and share links on every page, the feed,
+the sitemap and `robots.txt`. Links between pages carry no address, so they work anywhere.
+Once Cloudflare has the site's own address, also set `workers_dev` to `false` in `wrangler.jsonc`.
 
 ### Shared page parts
 
@@ -64,7 +80,7 @@ Do not edit inside the markers. To change the menu, edit `nav` in `data/site.jso
 and run the build. The "Updated" date in the sidebar is the newest date in the data.
 A menu item's `includes` lists other folders that belong to it (series, syllabi and tags sit
 under Output). A page's own title, description and share tags stay outside the markers and are
-edited by hand. A new page anywhere in the site gets the markers on the next build.
+edited by hand, except its address (canonical and `og:url`), which the build fills in. A new page anywhere in the site gets the markers on the next build.
 A file containing `<!-- mke:template -->` is left alone. If a page's shared parts are
 out of date, `check-site` says so.
 
