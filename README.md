@@ -66,7 +66,8 @@ To try it as Cloudflare would serve it: `npx wrangler dev`.
 **Changing the site's address:** edit `baseUrl` in `data/site.json`, then run
 `node scripts/build.mjs`. That updates the canonical and share links on every page, the feed,
 the sitemap, and `robots.txt`. Links between pages carry no address, so they work anywhere.
-Once Cloudflare has the site's own address, also set `workers_dev` to `false` in `wrangler.jsonc`.
+The free test address is off (`workers_dev` is `false` in `wrangler.jsonc`). Custom domains are added in the
+Cloudflare dashboard, not in this file.
 
 ### Shared page parts
 
