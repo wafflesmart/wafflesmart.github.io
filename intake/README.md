@@ -10,6 +10,9 @@ To add items to your Intake feed:
   "title": "Book Title",
   "creator": "Author Name",
   "cover": "cover-image.jpg",
+  "year": 1985,
+  "about": "One short sentence that says what it is.",
+  "link": "https://books.google.com/books?id=...",
   "comment": "Your thoughts on this book...",
   "tags": ["fiction"],
   "spine": "#1f3f74"
@@ -20,15 +23,18 @@ To add items to your Intake feed:
 - `title`: The title
 - `creator`: Author, artist, director, or speaker
 - `cover` (optional): Filename of the cover image (upload to `/intake/covers/`)
+- `year`: When it was published, released, or given. Old works have words instead: `"Written about 1606"`
+- `about`: One short sentence, for books, films, and speeches
+- `link`: A page with more about it. Books lead to Google Books, albums to Apple Music
+- `song` (albums): The first song, `{ "title", "id", "preview" }`, which "Play" puts on the turntable. Skips short intros and skits. Look it up at `https://itunes.apple.com/lookup?entity=song&id=<album number>`: `trackId` is the id, `previewUrl` the preview. Apple asks for the line "courtesy of iTunes" and the link to the album beside it
 - `comment` (optional): Your notes
 - `tags`: Keys from `tags.json`. The first one is the genre that "Sort by Genre" uses.
 - `spine` (optional): The colour of the spine on the 3D shelves
 
-Three more, only when needed:
+Two more, only when needed:
 
 - `creatorSort`: the name to sort by, when it is not the last word of the first creator's name ("García Márquez").
 - `slug`: its own address, when two items share a title.
-- `link`: where to read or watch it. Shown as "Read it here".
 
 There is no reading status. An item without a cover is listed as plain text under the covers.
 `/intake/#chip-war` opens one item directly.

@@ -167,6 +167,25 @@ test('Input items have no reading status, in the data or anywhere it is used', (
   assert.doesNotMatch(readFileSync(join(ROOT, 'intake/index.html'), 'utf8'), /Reading now|Finished|Want|status-filters|on the shelf/i);
 });
 
+test('Input details: every book says when, what, and where to read more; every album has a first song', () => {
+  const items = JSON.parse(readFileSync(join(ROOT, 'intake/intake.json'), 'utf8'));
+  for (const item of items) {
+    if (item.type === 'book') {
+      assert.ok(item.about && item.link, item.title);
+      assert.ok(item.year || item.title === 'Holy Bible', `${item.title}: no year`);
+    }
+    if (item.type === 'music') assert.ok(item.song && item.year && /^https:\/\/music\.apple\.com\//.test(item.link), item.title);
+    assert.doesNotMatch(item.about || '', /\u2014|\u2013/, item.title);
+  }
+  const ids = items.filter((i) => i.song).map((i) => i.song.id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.equal(Reading.yearText({ type: 'book', year: 1949 }), 'Published 1949');
+  assert.equal(Reading.yearText({ type: 'music', year: 1998 }), 'Released 1998');
+  assert.equal(Reading.yearText({ type: 'speech', year: 1838 }), 'Given in 1838');
+  assert.equal(Reading.yearText({ type: 'book', year: 'Written about 1606' }), 'Written about 1606');
+  assert.equal(Reading.yearText({ type: 'book' }), '');
+});
+
 test('shelf plan: every item of the real list gets a place, and nothing overlaps', () => {
   const items = JSON.parse(readFileSync(join(ROOT, 'intake/intake.json'), 'utf8'));
   const { placed, groups, overflow } = planShelves(items);
