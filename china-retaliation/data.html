@@ -15,12 +15,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="How China retaliates. Draft, unverified.">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/css/bar.css">
 <style>
 @font-face{font-family:"Libre Franklin";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/libre-franklin-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Libre Franklin";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/libre-franklin-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 html:not(.has-exports) [data-exports],html.has-exports [data-no-exports]{display:none!important}
   :root { color-scheme: light dark; --bg: light-dark(#ffffff,#16181b); --ink: light-dark(#1a1817,#ecebe8); --soft: light-dark(#5c5853,#a8a49e); --line: light-dark(#e3dfda,#30333a); --econ: light-dark(#0d7680,#3fb5bf); }
-  body { font: 16px/1.55 "Libre Franklin", system-ui, sans-serif; background: var(--bg); color: var(--ink); max-width: 720px; margin: 48px auto; padding: 0 20px; }
+  body { font: 16px/1.55 "Libre Franklin", system-ui, sans-serif; background: var(--bg); color: var(--ink); max-width: 720px; margin: 0 auto 48px; padding: 0 20px; }
   h1 { font-weight: 800; font-size: 30px; line-height: 1.1; margin-bottom: 6px; }
   .sub { color: var(--soft); margin-top: 0; }
   h2 { font-weight: 800; font-size: 20px; margin-top: 36px; }
@@ -34,12 +35,28 @@ html:not(.has-exports) [data-exports],html.has-exports [data-no-exports]{display
   #theme { font: inherit; font-size: 14px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; min-height: 36px; padding: 4px 12px; cursor: pointer; }
   :focus-visible { outline: 3px solid var(--econ); outline-offset: 2px; }
   .draft { display: inline-block; border: 1px solid var(--ink); font-size: 14px; font-weight: 600; padding: 3px 12px; border-radius: 999px; margin: 0 0 14px; }
-.topbar .home{color:var(--soft);font-size:14px;text-decoration:none}.topbar .home:hover{color:var(--ink);text-decoration:underline}@media(max-width:700px){.topbar{flex-wrap:wrap}.topbar .home{width:100%}}
+header.bar,.skip-link{--paper:var(--bg);--accent:light-dark(#990000,#e8777b);--rule:var(--line);--face:"Bricolage Grotesque",system-ui,sans-serif;--edge:0px}
+@media(max-width:59.99rem){.bar .bar-sections{padding:0 20px 8px}}
 </style>
 </head>
 <body>
+<!-- mke:bar -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="bar">
+    <a class="bar-name" href="/">Matthew Eitel</a>
+    <nav class="bar-nav" aria-label="Main">
+        <button type="button" class="bar-contents" popovertarget="bar-sections">Contents</button>
+        <ul class="bar-sections" id="bar-sections" popover>
+            <li><a href="/output/">Output</a></li>
+            <li><a href="/intake/">Input</a></li>
+            <li><a href="/projects/" class="active">Projects</a></li>
+            <li><a href="/captures/">Captures</a></li>
+            <li><a href="/about/">About</a></li>
+        </ul>
+    </nav>
+</header>
+<!-- /mke:bar -->
 <nav class="topbar" aria-label="Site">
-<a class="home" href="/">Matthew Eitel</a>
 <a class="brand" href="./">China retaliation tracker</a>
 <button id="theme" type="button" aria-label="Switch to dark mode">Dark mode</button>
 </nav>
@@ -50,10 +67,9 @@ const setTheme=t=>{root.dataset.theme=t;tb.textContent=t=="dark"?"Light mode":"D
 let saved=null;try{saved=localStorage.getItem("cr-theme")}catch(e){}
 setTheme(saved=="dark"?"dark":"light");
 tb.addEventListener("click",()=>setTheme(root.dataset.theme=="dark"?"light":"dark"));
-// Everything marked data-exports stays hidden unless the export table is there
-fetch("export-volumes.csv").then(r=>r.ok?r.text():"").then(t=>root.classList.toggle("has-exports",t.startsWith("material,"))).catch(()=>{});
 }
 </script>
+<main id="main">
 <p class="draft">Draft, unverified</p>
 <h1>The data behind "How China retaliates"</h1>
 <p class="sub">By Matthew Eitel. Data through December 20, 2026. Updated December 28, 2026.</p>
@@ -98,5 +114,6 @@ fetch("export-volumes.csv").then(r=>r.ok?r.text():"").then(t=>root.classList.tog
 
 <p class="note">Free to use with credit: Matthew Eitel, China retaliation dataset, December 2026. Corrections are welcome.</p>
 
+</main>
 </body>
 </html>

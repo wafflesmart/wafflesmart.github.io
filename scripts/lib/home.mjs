@@ -67,9 +67,11 @@ function stripLines(photos) {
 
 function photoLines(data, photo) {
   if (!photo) return [];
+  // Which part of the tall photo the phone's wide band shows; each photo needs its own.
+  const crop = data.site.home?.phoneCrop ? ` style="--phone-crop: ${attr(data.site.home.phoneCrop)}"` : '';
   return [
     '<figure class="home-photo">',
-    `    <a href="${attr(photo.url)}"><img src="${attr(photo.display)}" alt="${attr(photoAlt(data, photo))}" width="${photo.width}" height="${photo.height}" fetchpriority="high"></a>`,
+    `    <a href="${attr(photo.url)}"><img src="${attr(photo.display)}" alt="${attr(photoAlt(data, photo))}" width="${photo.width}" height="${photo.height}" fetchpriority="high"${crop}></a>`,
     `    <figcaption>${text(photo.summary)}</figcaption>`,
     '</figure>',
   ];

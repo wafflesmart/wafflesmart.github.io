@@ -1,6 +1,6 @@
 /* The Captures pages: the list of trips, a trip's photos, and the full-window viewer (js/captures.js).
    Loads after style.css and components.css.
-   A trip's photos run to the edge of the window and are never cropped; only its cover in the list is. */
+   A trip's photos run to the edge of the window and are never cropped, except as squares on a phone and in the list of trips. */
 
 .main.captures {
     padding: 0;
@@ -24,17 +24,9 @@
     background: var(--paper);
 }
 
-/* The list of trips, all on one screen. On a phone, rows with a small photo at the left;
-   on a wide window, equal cards with the photo on top. */
+/* The list of trips, all on one screen. On a phone the photos are bands that share the height
+   the text leaves; on a wide window, equal cards with the photo on top. */
 .trip-list { margin: 1.25rem var(--edge) 0; }
-
-.trip-list li {
-    display: grid;
-    grid-template-columns: 6.5rem minmax(0, 1fr);
-    column-gap: 1rem;
-    align-items: center;
-    padding: 0.75rem 0;
-}
 
 .trip-cover {
     display: block;
@@ -45,7 +37,46 @@
 }
 
 .trip-list .contents-name { font-size: 1.375rem; }
-.trip-list .trip-row p { margin-top: 0.2rem; font-size: 1rem; }
+.trip-list .trip-row p { margin-top: 0.1rem; font-size: 1rem; }
+
+@media (max-width: 47.99rem) {
+    .captures:has(> .trip-list) {
+        display: flex;
+        flex-direction: column;
+        min-height: calc(100vh - 3.2rem);
+        min-height: calc(100svh - 3.2rem);
+    }
+
+    .captures:has(> .trip-list) > h1 { margin-top: 0.75rem; }
+    .captures:has(> .trip-list) > .credit { padding: 0.75rem var(--edge); }
+
+    .trip-list {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-top: 0.9rem;
+    }
+
+    .trip-list li,
+    .trip-list li:last-child {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        max-height: 80vw;
+        padding: 0;
+        border: 0;
+    }
+
+    .trip-cover {
+        flex: 1 1 0;
+        height: 0;
+        min-height: 4.5rem;
+        aspect-ratio: auto;
+    }
+
+    .trip-row { margin-top: 0.45rem; }
+}
 
 @media (min-width: 48rem) {
     .trip-list {
@@ -122,10 +153,29 @@
     color: var(--soft);
 }
 
-.trip-head + .trip-place { padding-top: 1.5rem; }
+nav + .trip-place { padding-top: 1rem; }
+
+/* The places on a trip, each a link down to its photos */
+.trip-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin: 0.4rem var(--edge) 0;
+    list-style: none;
+    font-size: 1.125rem;
+}
+
+.trip-jump a {
+    display: block;
+    padding: 0.6rem 0;
+}
+
+.trip-place { scroll-margin-top: 2.5rem; }
+
 .trip-head + .trip-photos { margin-top: 1.5rem; }
 
-/* The build works out each photo's share of its row, for a wide window and for a phone. */
+/* The build works out each photo's share of its row. A phone shows small squares, three across;
+   a tap opens the whole photo. */
 .trip-photos {
     display: flex;
     flex-wrap: wrap;
@@ -154,8 +204,16 @@
 }
 
 @media (max-width: 47.99rem) {
-    .trip-photos a {
-        width: calc((100% - var(--photo-gap) * var(--phone-gaps)) * var(--phone-share) - 0.1px);
+    .trip-photos {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .trip-photos a { width: auto; }
+
+    .trip-photos img {
+        aspect-ratio: 1;
+        object-fit: cover;
     }
 }
 

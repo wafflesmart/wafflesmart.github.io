@@ -4,7 +4,7 @@
 // In a page the stamped parts sit between marker comments:
 //
 //   <!-- mke:head --> ... <!-- /mke:head -->         favicon, color scheme, CSS, feed, og:site_name, link preview picture
-//   <!-- mke:bar --> ... <!-- /mke:bar -->           every page but home: the name, the sections and Contents
+//   <!-- mke:bar --> ... <!-- /mke:bar -->           every page but home: the name and the sections (behind Contents on a phone)
 //   <!-- mke:home --> ... <!-- /mke:home -->         home page only: the whole page (home.mjs)
 //   <!-- mke:captures --> ... <!-- /mke:captures --> Captures page only: its photos, or the list of trips (captures.mjs)
 //   <!-- mke:output --> ... <!-- /mke:output -->     Output page only: everything written, mentions, Personal (output.mjs)
@@ -37,7 +37,11 @@ import { attr, text } from './html.mjs';
 
 /** Folders that never hold site pages. */
 // china-retaliation is a standalone research page with its own head, styles, and draft label.
+// It takes only the bar (BAR_ONLY).
 export const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'photo-intake', 'docs', 'scripts', 'china-retaliation']);
+
+/** Pages outside the rest of the build that still carry the site's bar. They load css/bar.css themselves. */
+export const BAR_ONLY = ['china-retaliation/index.html', 'china-retaliation/data.html'];
 
 export const TEMPLATE_MARKER = '<!-- mke:template -->';
 
@@ -88,8 +92,11 @@ function pageSource(root, page, ctx) {
 export function stampPages(root, ctx) {
   const leftover = new Set(leftoverPages(root, ctx));
   const pages = new Set([...htmlPages(root), ...Object.keys(ctx.trips), ...ctx.sections]);
-  return Object.fromEntries([...pages].filter((page) => !leftover.has(page)).sort()
-    .map((page) => [page, stampPage(pageSource(root, page, ctx), page, ctx)]));
+  const stamped = [...pages].filter((page) => !leftover.has(page)).sort()
+    .map((page) => [page, stampPage(pageSource(root, page, ctx), page, ctx)]);
+  const barOnly = BAR_ONLY.filter((page) => existsSync(join(root, page)))
+    .map((page) => [page, stampBar(readFileSync(join(root, page), 'utf8'), barLines(ctx, pageUrl(page)))]);
+  return Object.fromEntries([...stamped, ...barOnly]);
 }
 
 export function isTemplate(html) {
@@ -144,6 +151,7 @@ export function headLines(site, url = '') {
     `<link rel="alternate" type="application/atom+xml" title="${title}" href="/feed.xml">`,
     `<meta property="og:site_name" content="${title}">`,
     ...shareImageLines(site, url),
+    '<link rel="stylesheet" href="/css/bar.css">',
     '<link rel="stylesheet" href="/css/style.css">',
     '<link rel="stylesheet" href="/css/components.css">',
     '<!-- /mke:head -->',
@@ -167,7 +175,7 @@ function shareImageLines(site, url) {
   ];
 }
 
-/** The slim bar: the name (a link to About), the sections on a wide window, and the way back to the contents. */
+/** The slim bar: the name (the way home) and the sections. On a narrow window Contents opens them (css/bar.css). */
 export function barLines(ctx, url) {
   const { site } = ctx;
   const menu = menuItems(ctx);
@@ -185,10 +193,10 @@ export function barLines(ctx, url) {
     '<header class="bar">',
     `    <a class="bar-name" href="/">${text(site.title)}</a>`,
     '    <nav class="bar-nav" aria-label="Main">',
-    '        <ul class="bar-sections">',
+    '        <button type="button" class="bar-contents" popovertarget="bar-sections">Contents</button>',
+    '        <ul class="bar-sections" id="bar-sections" popover>',
     ...items,
     '        </ul>',
-    '        <a class="bar-contents" href="/#contents">Contents</a>',
     '    </nav>',
     '</header>',
     '<!-- /mke:bar -->',
@@ -209,7 +217,7 @@ const SHARED_HEAD_LINE = new RegExp(
     '<link rel="apple-touch-icon"[^>]*>',
     '<link rel="alternate" type="application/atom\\+xml"[^>]*>',
     '<meta property="og:site_name"[^>]*>',
-    '<link rel="stylesheet" href="/css/(?:style|components)\\.css"[^>]*>',
+    '<link rel="stylesheet" href="/css/(?:bar|style|components)\\.css"[^>]*>',
   ].join('|') + ')[ \\t]*$',
 );
 

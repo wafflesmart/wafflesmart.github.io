@@ -111,10 +111,11 @@ function rowLines(row, withYear) {
     : text(row.title);
   const rest = [...row.kind, rowDate(row.date, withYear), row.coauthors.length ? `with ${joinWords(row.coauthors)}` : '']
     .filter(Boolean).map((part) => `, ${text(part)}`).join('');
+  const latest = row.latest ? ' <span class="row-latest">Most recent</span>' : '';
   return [
     '<li class="row">',
     `    <h3>${title}${statusAfter(row.status)}</h3>`,
-    `    <p class="meta"><span class="row-where">${text(row.outlet)}</span>${rest}</p>`,
+    `    <p class="meta"><span class="row-where">${text(row.outlet)}</span>${rest}${latest}</p>`,
     '</li>',
   ];
 }
@@ -170,7 +171,7 @@ function foldedRows(rows, show, label) {
 }
 
 function newsletterLines({ newsletter }) {
-  if (!newsletter) return [];
+  if (!newsletter?.show) return []; // off until its first post is up
   const title = newsletter.url
     ? `<a href="${attr(newsletter.url)}" rel="noopener">${text(newsletter.title)}</a>` : text(newsletter.title);
   return [
@@ -196,14 +197,13 @@ function seriesRows(data) {
   });
 }
 
-/** Series, courses and playlist notes. While all three data files are empty, one quiet line. */
+/** Series, courses and playlist notes. While all three data files are empty there are none, and the group is hidden. */
 function personalLines(data) {
   const rows = seriesRows(data);
   const more = [
     ...(data.syllabi?.length ? ['<a href="/syllabi/">Syllabi</a>'] : []),
     ...(data.annotations?.length ? ['<a href="/annotations/">Playlist notes</a>'] : []),
   ];
-  if (!rows.length && !more.length) return ['<p class="muted">Under construction.</p>'];
   return [
     ...(rows.length ? ['<ul class="rows">'] : []),
     ...indent(rows.flatMap((row) => [
@@ -223,12 +223,13 @@ export function outputLines(data) {
   const mentions = elsewhereRows(data, 'mention');
   const citations = elsewhereRows(data, 'citation');
   const talks = elsewhereRows(data, 'talk');
+  const personal = personalLines(data);
+  if (writing.length) writing[0].latest = true;
   const groups = [
     {
       id: 'writing', label: 'Writing', count: writing.length, always: true,
       lines: [
         ...newsletterLines(site),
-        ...latestLines(writing[0]),
         ...(writing.length ? foldedRows(writing, SHOW_WRITING, 'Earlier writing') : ['<p class="muted">Nothing here yet.</p>']),
       ],
     },
@@ -240,11 +241,11 @@ export function outputLines(data) {
       id: 'cited', label: 'Cited', count: citations.length, intro: 'Reports and papers that cite my work.',
       lines: ['<ol class="rows rows--ruled">', ...indent(citations.flatMap((row) => sourceRowLines(row, 'citation', true))), '</ol>'],
     },
-    { id: 'personal', label: 'Personal', always: true, lines: personalLines(data) }, // never counted
+    { id: 'personal', label: 'Personal', always: personal.length > 0, lines: personal }, // never counted
   ].filter((group) => group.always || group.count);
   // One quiet row, not a section of its own: it is not in the jump list or the count.
   const spoke = talks.length
-    ? ['<p class="row-year">Spoke at</p>', '<ol class="rows">', ...indent(talks.flatMap((row) => rowLines(row, true))), '</ol>'] : [];
+    ? ['<div class="spoke">', ...indent(['<p class="row-year">Spoke at</p>', '<ol class="rows">', ...indent(talks.flatMap((row) => rowLines(row, true))), '</ol>']), '</div>'] : [];
   const spokeAfter = groups.some((g) => g.id === 'mentioned') ? 'mentioned' : 'writing';
 
   return [
@@ -268,21 +269,6 @@ export function outputLines(data) {
     ])),
     '</div>',
     '<!-- /mke:output -->',
-  ];
-}
-
-/** "Most recent": the newest piece, here or elsewhere. It follows the data, so it updates by itself. */
-function latestLines(row) {
-  if (!row) return [];
-  const title = row.href
-    ? `<a href="${attr(row.href)}"${row.outside ? ' rel="noopener"' : ''}>${text(row.title)}</a>`
-    : text(row.title);
-  return [
-    '<div class="latest">',
-    '    <p class="row-year">Most recent</p>',
-    `    <h3>${title}${statusAfter(row.status)}</h3>`,
-    `    <p class="meta">${text([row.outlet, ...row.kind, rowDate(row.date)].filter(Boolean).join(', '))}</p>`,
-    '</div>',
   ];
 }
 

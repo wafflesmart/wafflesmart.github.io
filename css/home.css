@@ -16,20 +16,38 @@
 
 .home-photo { position: relative; }
 
-/* On a phone the photo is a band across the top */
+/* On a phone the photo is a band across the top, as tall as the rest of the page leaves room for */
+@media (max-width: 59.99rem) {
+    .main.home {
+        display: flex;
+        flex-direction: column;
+        min-height: calc(100 * var(--vh));
+    }
+
+    .home-photo {
+        flex: 1 0 calc(25 * var(--vh));
+        max-height: 100vw;
+    }
+
+    .home-photo a {
+        position: absolute;
+        inset: 0;
+    }
+}
+
 .home-photo img {
     display: block;
     width: 100%;
-    height: calc(25 * var(--vh));
+    height: 100%;
     object-fit: cover;
-    object-position: center 30%;
+    object-position: var(--phone-crop, center); /* home.phoneCrop in data/site.json */
 }
 
 .home-photo figcaption {
     position: absolute;
     bottom: 0.6rem;
     left: var(--edge);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     line-height: 1.4;
     color: #fff;
     text-shadow: 0 0 12px #000;

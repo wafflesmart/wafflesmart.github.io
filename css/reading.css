@@ -46,10 +46,6 @@
     cursor: default;
 }
 
-@media (max-width: 22.5rem) {
-    .reading-types button { padding-left: 0.5rem; padding-right: 0.5rem; }
-}
-
 /* ---------- the shelves ---------- */
 
 .room-open .container {
@@ -337,6 +333,20 @@
     border-bottom: 1px solid var(--rule);
 }
 
+.book-more {
+    margin-top: 0.4rem;
+    padding: 0.7rem 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+}
+
 .book-row {
     padding: 0.6rem 0;
 }
@@ -505,14 +515,64 @@
 /* ---------- phone ---------- */
 
 @media (max-width: 600px) {
-    .book-covers {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1.5rem 0.9rem;
+    /* Every shelf's button shows, on as many lines as it takes */
+    .stage-places {
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        padding-left: var(--edge);
+        padding-right: var(--edge);
     }
 
-    .book-tile .book-title { font-size: 0.8125rem; }
-    .book-tile .book-creator,
-    .book-tile .book-genre { font-size: 0.72rem; }
+    .stage-place {
+        flex: 1 1 auto;
+        min-height: 2.75rem;
+        padding: 0 0.7rem;
+        font-size: 0.9375rem;
+    }
+
+    /* Room for a thumb */
+    .reading-toggle button,
+    .reading-views .filter-btn {
+        min-height: 2.75rem;
+        font-size: 0.9375rem;
+    }
+
+    .reading-controls { gap: 0.75rem; }
+    .reading-types { display: flex; flex: 1 0 100%; }
+    .reading-types button { flex: 1 1 auto; padding-left: 0.3rem; padding-right: 0.3rem; }
+    .reading-search { min-height: 2.75rem; max-width: none; }
+    .reading-select { font-size: 0.9375rem; }
+    .reading-select select { min-height: 2.75rem; }
+
+    /* Rows: a small cover, the title, and the author */
+    .book-covers { display: block; }
+    .book-covers li { border-bottom: 1px solid var(--rule); }
+
+    .book-tile {
+        display: grid;
+        grid-template-columns: 2.5rem minmax(0, 1fr);
+        column-gap: 0.9rem;
+        align-content: center;
+        min-height: 4.75rem;
+        padding: 0.5rem 0;
+    }
+
+    .book-cover {
+        grid-row: 1 / span 4;
+        align-items: center;
+        align-self: center;
+        width: 2.5rem;
+        height: 3.75rem;
+        aspect-ratio: auto;
+        margin: 0;
+    }
+
+    .book-tile > :not(.book-cover) { grid-column: 2; }
+    .book-tile .book-title,
+    .book-row .book-title { font-size: 1.0625rem; font-weight: 400; letter-spacing: 0; }
+    .book-tile :is(.book-creator, .book-genre, .book-has-note),
+    .book-row :is(.book-creator, .book-genre, .book-has-note) { font-size: 0.875rem; }
+    .book-covers + .book-rows { margin-top: 0; }
 
     .book-rows { columns: 1; }
 
@@ -546,7 +606,7 @@
 
 /* A phone held sideways: the card moves to the side, as on a wide screen. */
 @media (max-width: 960px) and (orientation: landscape) and (max-height: 500px) {
-    .bar { padding-top: 0; }
+    header.bar { padding-top: 0; }
     .room-open .reading-head { padding-bottom: 0.5rem; }
     .room-open h1 { margin-top: 0; font-size: 1.875rem; }
 

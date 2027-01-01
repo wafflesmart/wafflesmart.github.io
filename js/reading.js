@@ -23,6 +23,9 @@
     { key: 'speech', label: 'Speeches' }
   ];
 
+  // How many of each type the list starts with on a phone.
+  var SHORT = 8;
+
   // ---------- pure helpers ----------
 
   function slugOf(item) {
@@ -247,6 +250,7 @@
     var searchBox = document.getElementById('book-search');
     var typeButtons = document.getElementById('book-types');
     var onlyType = ''; // '' shows every type
+    var phone = matchMedia('(max-width: 600px)');
     var items = [];
     var tags = {};
     var mode = 'list';
@@ -302,19 +306,37 @@
       return titleLines(item, orderSelect.value === 'genre' ? genreOf(item, tags) : '');
     }
 
-    function renderSection(section) {
+    function pickType(key) {
+      onlyType = key;
+      typeButtons.querySelectorAll('button').forEach(function (node) {
+        node.setAttribute('aria-pressed', String(node.dataset.type === key));
+      });
+      render();
+    }
+
+    /** On a phone "All" shows the start of each type, and a button goes to the rest. */
+    function shortened(section) {
+      if (!phone.matches || onlyType || searchBox.value.trim() || section.items.length <= SHORT + 2) return section;
+      return { key: section.key, label: section.label, total: section.items.length, items: section.items.slice(0, SHORT) };
+    }
+
+    function renderSection(whole) {
+      var section = shortened(whole);
+      var more = section.total ? el('button', { type: 'button', class: 'book-more', text: 'Show all ' + section.total + ' ' + section.label.toLowerCase() }) : null;
+      if (more) more.addEventListener('click', function () { pickType(section.key); scrollTo(0, 0); });
       var covers = section.items.filter(function (i) { return i.cover; });
       var plain = section.items.filter(function (i) { return !i.cover; });
       return el('section', { class: 'book-section' }, [
         el('h2', { class: 'page-section-title' }, [
-          section.label, el('span', { class: 'book-count', text: String(section.items.length) })
+          section.label, el('span', { class: 'book-count', text: String(section.total || section.items.length) })
         ]),
         covers.length ? el('ul', { class: 'book-covers' }, covers.map(function (item) {
           return button(item, 'book-tile', [el('span', { class: 'book-cover' }, [coverImage(item, true)])].concat(lines(item)));
         })) : null,
         plain.length ? el('ul', { class: 'book-rows' }, plain.map(function (item) {
           return button(item, 'book-row', lines(item));
-        })) : null
+        })) : null,
+        more
       ]);
     }
 
@@ -325,17 +347,12 @@
     }
 
     [{ key: '', label: 'All' }].concat(TYPES).forEach(function (type) {
-      var node = el('button', { type: 'button', 'aria-pressed': String(type.key === onlyType), text: type.label });
-      node.addEventListener('click', function () {
-        onlyType = type.key;
-        typeButtons.querySelectorAll('button').forEach(function (other) {
-          other.setAttribute('aria-pressed', String(other === node));
-        });
-        render();
-      });
+      var node = el('button', { type: 'button', 'data-type': type.key, 'aria-pressed': String(type.key === onlyType), text: type.label });
+      node.addEventListener('click', function () { pickType(type.key); });
       typeButtons.appendChild(node);
     });
 
+    phone.addEventListener('change', function () { if (items.length) render(); });
     orderSelect.addEventListener('change', render);
     searchBox.addEventListener('input', render);
 
