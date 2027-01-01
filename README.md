@@ -98,6 +98,7 @@ list, and a strip of small photos. It all fits one screen. Run it after any data
   page starts from `closingPhoto` and, with `"closingPhotos": "daily"`, shows different photos each day. Their
   descriptions come from `alt` in the photo catalog.
 - `nav` gives the rows; `text` is the line under a name. Without it, Captures says where its photos are from. The numbers are counted from the data.
+- `home.phoneCrop` is the part of the tall photo a phone shows ("50% 88%" is near the bottom). Change it with the photo.
 - `photoCredit` is the name in "Photographs by ...".
 
 ### Output page
@@ -105,11 +106,12 @@ list, and a strip of small photos. It all fits one screen. Run it after any data
 Pieces on this site come from `output/posts.json`. Everything published elsewhere is a line in
 `data/elsewhere.json`: `kind` is `writing`, `mention`, `citation` or `talk`, `date` can be a year,
 a month or a day, and a line without a `url` shows as plain text. The newest eight pieces
-show and the rest fold away; mentions and citations all show. A mention without a `url` says "Subscribers only". In `data/site.json`, `newsletter` is the note above the pieces
-(add a `url` when it opens).
+show and the rest fold away; mentions and citations all show. A mention without a `url` says "Subscribers only". The newest piece is
+marked "Most recent". On a phone the groups are tabs that start with the newest five (`js/output.js`).
+In `data/site.json`, `newsletter` is the note above the pieces; set `"show": true` when its first post is up.
 
 The Personal group is for series, courses, and playlist notes. While `data/series.json`,
-`data/syllabi.json` and `data/annotations.json` are empty lists, it says "Under construction." and
+`data/syllabi.json` and `data/annotations.json` are empty lists, the group is hidden and
 those pages do not exist. Put entries in a file and run the build: it makes the pages from
 `templates/pages/` and lists them under Personal. Empty the file again and the build removes them.
 Personal is never part of the count on the home page. This repo can be read by anyone, so an

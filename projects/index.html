@@ -16,6 +16,7 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Projects, by Matthew Eitel.">
     <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="/css/bar.css">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/components.css">
     <!-- /mke:head -->
@@ -29,16 +30,16 @@
         <!-- mke:bar -->
         <a class="skip-link" href="#main">Skip to content</a>
         <header class="bar">
-            <a class="bar-name" href="/about/">Matthew Eitel</a>
+            <a class="bar-name" href="/">Matthew Eitel</a>
             <nav class="bar-nav" aria-label="Main">
-                <ul class="bar-sections">
+                <button type="button" class="bar-contents" popovertarget="bar-sections">Contents</button>
+                <ul class="bar-sections" id="bar-sections" popover>
                     <li><a href="/output/">Output</a></li>
                     <li><a href="/intake/">Input</a></li>
                     <li><a href="/projects/" class="active" aria-current="page">Projects</a></li>
                     <li><a href="/captures/">Captures</a></li>
                     <li><a href="/about/">About</a></li>
                 </ul>
-                <a class="bar-contents" href="/#contents">Contents</a>
             </nav>
         </header>
         <!-- /mke:bar -->
@@ -46,7 +47,6 @@
         <main id="main" class="main projects">
             <!-- mke:projects -->
             <h1>Projects</h1>
-            <p class="muted projects-lede">Work in progress.</p>
             <ul class="rows rows--ruled">
                 <li class="row">
                     <h2><a href="/china-retaliation/">China retaliation tracker</a>&ensp;<span class="status">Draft, unverified</span></h2>

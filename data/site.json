@@ -24,15 +24,17 @@
   "nav": [
     { "label": "Output", "path": "/output/", "includes": ["/series/", "/syllabi/", "/annotations/"] },
     { "label": "Input", "path": "/intake/", "includes": ["/tags/"] },
-    { "label": "Projects", "path": "/projects/" },
+    { "label": "Projects", "path": "/projects/", "includes": ["/china-retaliation/"] },
     { "label": "Captures", "path": "/captures/" },
     { "label": "About", "path": "/about/" }
   ],
   "home": {
     "photo": "file-00004-jpeg",
+    "phoneCrop": "50% 88%",
     "closingPhoto": "file-00007-jpeg"
   },
   "newsletter": {
+    "show": false,
     "title": "Terminus",
     "url": "https://readterminus.substack.com/",
     "text": "My newsletter on Substack. Under construction."

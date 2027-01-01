@@ -16,6 +16,7 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Output: writing, mentioned, and cited.">
     <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="/css/bar.css">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/components.css">
     <!-- /mke:head -->
@@ -30,16 +31,16 @@
         <!-- mke:bar -->
         <a class="skip-link" href="#main">Skip to content</a>
         <header class="bar">
-            <a class="bar-name" href="/about/">Matthew Eitel</a>
+            <a class="bar-name" href="/">Matthew Eitel</a>
             <nav class="bar-nav" aria-label="Main">
-                <ul class="bar-sections">
+                <button type="button" class="bar-contents" popovertarget="bar-sections">Contents</button>
+                <ul class="bar-sections" id="bar-sections" popover>
                     <li><a href="/output/" class="active" aria-current="page">Output</a></li>
                     <li><a href="/intake/">Input</a></li>
                     <li><a href="/projects/">Projects</a></li>
                     <li><a href="/captures/">Captures</a></li>
                     <li><a href="/about/">About</a></li>
                 </ul>
-                <a class="bar-contents" href="/#contents">Contents</a>
             </nav>
         </header>
         <!-- /mke:bar -->
@@ -59,29 +60,17 @@
                         <li>
                             <a href="#cited"><span class="contents-name">Cited</span><span class="contents-dots" aria-hidden="true"></span><span class="contents-count">3</span></a>
                         </li>
-                        <li>
-                            <a href="#personal"><span class="contents-name">Personal</span></a>
-                        </li>
                     </ol>
                 </nav>
             </header>
             <div class="output-groups">
                 <section class="group" id="writing" aria-labelledby="writing-title">
                     <h2 id="writing-title">Writing</h2>
-                    <div class="note">
-                        <h3><a href="https://readterminus.substack.com/" rel="noopener">Terminus</a></h3>
-                        <p>My newsletter on Substack. Under construction.</p>
-                    </div>
-                    <div class="latest">
-                        <p class="row-year">Most recent</p>
-                        <h3><a href="https://cepa.org/article/lighting-the-match-us-export-controls-squeeze-allies/" rel="noopener">Lighting the MATCH: US Export Controls Squeeze Allies</a></h3>
-                        <p class="meta">CEPA, Dec 14 2026</p>
-                    </div>
                     <p class="row-year">2026</p>
                     <ol class="rows">
                         <li class="row">
                             <h3><a href="https://cepa.org/article/lighting-the-match-us-export-controls-squeeze-allies/" rel="noopener">Lighting the MATCH: US Export Controls Squeeze Allies</a></h3>
-                            <p class="meta"><span class="row-where">CEPA</span>, Dec 14</p>
+                            <p class="meta"><span class="row-where">CEPA</span>, Dec 14 <span class="row-latest">Most recent</span></p>
                         </li>
                     </ol>
                     <p class="row-year">2025</p>
@@ -274,13 +263,15 @@
                             <p class="meta">May 30</p>
                         </li>
                     </ol>
-                    <p class="row-year">Spoke at</p>
-                    <ol class="rows">
-                        <li class="row">
-                            <h3><a href="https://ghum.kuleuven.be/ggs/research/america-europefund/summary-report-a-united-transatlantic-approach-on.pdf" rel="noopener">Towards a United Transatlantic Approach on Export Controls for Dual-Use Technology</a></h3>
-                            <p class="meta"><span class="row-where">KU Leuven, Centre for Global Governance Studies</span>, Feb 20 2024</p>
-                        </li>
-                    </ol>
+                    <div class="spoke">
+                        <p class="row-year">Spoke at</p>
+                        <ol class="rows">
+                            <li class="row">
+                                <h3><a href="https://ghum.kuleuven.be/ggs/research/america-europefund/summary-report-a-united-transatlantic-approach-on.pdf" rel="noopener">Towards a United Transatlantic Approach on Export Controls for Dual-Use Technology</a></h3>
+                                <p class="meta"><span class="row-where">KU Leuven, Centre for Global Governance Studies</span>, Feb 20 2024</p>
+                            </li>
+                        </ol>
+                    </div>
                 </section>
                 <section class="group" id="cited" aria-labelledby="cited-title">
                     <h2 id="cited-title">Cited</h2>
@@ -303,10 +294,6 @@
                         </li>
                     </ol>
                 </section>
-                <section class="group" id="personal" aria-labelledby="personal-title">
-                    <h2 id="personal-title">Personal</h2>
-                    <p class="muted">Under construction.</p>
-                </section>
             </div>
             <!-- /mke:output -->
             <!-- mke:foot -->
@@ -319,5 +306,7 @@
             <!-- /mke:foot -->
         </main>
     </div>
+
+    <script src="/js/output.js"></script>
 </body>
 </html>

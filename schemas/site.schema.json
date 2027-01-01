@@ -56,6 +56,7 @@
       "description": "The home page's two photos. Without a photo the newest landscape capture is used.",
       "properties": {
         "photo": { "type": "string", "minLength": 1, "description": "Slug of a capture in data/index.json." },
+        "phoneCrop": { "type": "string", "pattern": "^\\d{1,3}% \\d{1,3}%$", "description": "The part of that photo a phone's wide band shows: across, then down. 50% 50% is the middle." },
         "closingPhoto": { "type": "string", "minLength": 1, "description": "Slug of the landscape capture that ends the page." }
       }
     },
@@ -63,8 +64,9 @@
       "type": "object",
       "required": ["title", "text"],
       "additionalProperties": false,
-      "description": "The note at the top of Writing on the Output page. Add url once there is something to link to.",
+      "description": "The note at the top of Writing on the Output page. It shows once show is true.",
       "properties": {
+        "show": { "type": "boolean" },
         "title": { "type": "string", "minLength": 1 },
         "text": { "type": "string", "minLength": 1 },
         "url": { "type": "string", "pattern": "^https://" }

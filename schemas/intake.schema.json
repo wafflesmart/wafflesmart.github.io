@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://wafflesmart.github.io/schemas/intake.schema.json",
   "title": "Intake",
-  "description": "intake/intake.json: books, music, films, and speeches. cover is a file name in intake/covers/. tags: the first one is the genre in the list. creatorSort is the name to sort by when it is not the last word of the first creator. slug is needed only when two items share a title.",
+  "description": "intake/intake.json: books, music, films, and speeches. cover is a file name in intake/covers/. tags: the first one is the genre in the list. creatorSort is the name to sort by when it is not the last word of the first creator. slug is needed only when two items share a title. year is when it was published, released, or given; old works have words instead. about is one short sentence. link leads to a page with more about it. song is the album's first song, with Apple's 30-second sample.",
   "type": "array",
   "items": {
     "type": "object",
@@ -16,6 +16,18 @@
       "cover": { "type": "string" },
       "link": { "$ref": "entry.schema.json#/$defs/link" },
       "comment": { "type": "string" },
+      "year": { "type": ["integer", "string"] },
+      "about": { "type": "string", "minLength": 1, "maxLength": 200 },
+      "song": {
+        "type": "object",
+        "required": ["title", "id", "preview", "album"],
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "id": { "type": "integer", "description": "Apple's number for the song. Used to find the sample again if it moves." },
+          "album": { "type": "string", "pattern": "^https://music\\.apple\\.com/", "description": "The album on Apple Music, shown beside the Spotify link. Apple asks for it wherever the sample plays." },
+          "preview": { "type": "string", "pattern": "^https://audio-ssl\\.itunes\\.apple\\.com/" }
+        }
+      },
       "spine": { "type": "string", "pattern": "^#[0-9a-f]{6}$", "description": "Spine colour in the 3D room." },
       "tags": { "$ref": "entry.schema.json#/$defs/tagList" }
     }

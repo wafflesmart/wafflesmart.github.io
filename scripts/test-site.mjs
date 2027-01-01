@@ -19,7 +19,7 @@ import { capturesLines, capturesText, groupTrips, monthSpan, rowsFor, tripPages 
 import { projectsLines } from './lib/projects.mjs';
 import { statusTag } from './lib/html.mjs';
 import { closingPhoto, creditLine, footLines, outputCount, outputLines, pieces, rowDate, stripPhotos, writingRows } from './lib/output.mjs';
-import { activeNavPath, htmlPages, pageUrl, stampPage } from './lib/chrome.mjs';
+import { BAR_ONLY, activeNavPath, chromeContext, htmlPages, pageUrl, stampPage, stampPages } from './lib/chrome.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const Reading = createRequire(import.meta.url)('../js/reading.js');
@@ -165,6 +165,25 @@ test('Input items have no reading status, in the data or anywhere it is used', (
   const [entry] = MKE.normalizeAll({ intake: [{ type: 'book', title: 'Old entry', status: 'want' }] });
   assert.equal(entry.status, '');
   assert.doesNotMatch(readFileSync(join(ROOT, 'intake/index.html'), 'utf8'), /Reading now|Finished|Want|status-filters|on the shelf/i);
+});
+
+test('Input details: every book says when, what, and where to read more; every album has a first song', () => {
+  const items = JSON.parse(readFileSync(join(ROOT, 'intake/intake.json'), 'utf8'));
+  for (const item of items) {
+    if (item.type === 'book') {
+      assert.ok(item.about && item.link, item.title);
+      assert.ok(item.year || item.title === 'Holy Bible', `${item.title}: no year`);
+    }
+    if (item.type === 'music') assert.ok(item.song && item.year && /^https:\/\/open\.spotify\.com\/album\/\w{22}$/.test(item.link), item.title);
+    assert.doesNotMatch(item.about || '', /\u2014|\u2013/, item.title);
+  }
+  const ids = items.filter((i) => i.song).map((i) => i.song.id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.equal(Reading.yearText({ type: 'book', year: 1949 }), 'Published 1949');
+  assert.equal(Reading.yearText({ type: 'music', year: 1998 }), 'Released 1998');
+  assert.equal(Reading.yearText({ type: 'speech', year: 1838 }), 'Given in 1838');
+  assert.equal(Reading.yearText({ type: 'book', year: 'Written about 1606' }), 'Written about 1606');
+  assert.equal(Reading.yearText({ type: 'book' }), '');
 });
 
 test('shelf plan: every item of the real list gets a place, and nothing overlaps', () => {
@@ -364,7 +383,7 @@ test('stampPage adds markers to a plain page, moves shared lines, and is idempot
   assert.match(once, /href="\/feed.xml"/);
   assert.match(once, /<div class="container">\n        <!-- mke:bar -->/);
   assert.match(once, /<a href="\/output\/" class="active">Output<\/a>/);
-  assert.match(once, /<a class="bar-contents" href="\/#contents">Contents<\/a>/);
+  assert.match(once, /<button type="button" class="bar-contents" popovertarget="bar-sections">Contents<\/button>\n\s*<ul class="bar-sections" id="bar-sections" popover>/);
   assert.match(once, /<title>X<\/title>/);
 });
 
@@ -438,7 +457,21 @@ test('home page lists the sections with real counts and keeps the newest piece f
   assert.match(html, /contents-name">Output<\/span>.*contents-count">4<\/span><\/a>\n\s*<p>Essays<\/p>/);
   assert.match(html, /<a href="\/about\/"><span class="contents-name">About<\/span><\/a>/);
   assert.doesNotMatch(html, /Part one|home-latest|Only an idea|Old essay/);
-  assert.match(outputLines(data).join('\n'), /<p class="row-year">Most recent<\/p>\n\s*<h3><a href="\/output\/part-1\/">Part one<\/a><\/h3>\n\s*<p class="meta">Here, research, Mar 2026</);
+  assert.match(outputLines(data).join('\n'), /Part one<\/a><\/h3>\n\s*<p class="meta"><span class="row-where">Here<\/span>, research, Mar <span class="row-latest">Most recent<\/span><\/p>/);
+});
+
+test('the newsletter shows on Output only once it is switched on', () => {
+  const newsletter = { title: 'Letter', url: 'https://example.com/', text: 'Hello.' };
+  const page = (show) => outputLines({ ...HOME, site: { ...HOME.site, newsletter: { ...newsletter, show } } }).join('\n');
+  assert.doesNotMatch(page(false), /Letter/);
+  assert.match(page(true), /Letter<\/a><\/h3>/);
+});
+
+test('the China retaliation tracker carries the same bar as every other page', () => {
+  const pages = stampPages(ROOT, chromeContext(loadSiteData(ROOT)));
+  const bar = (html) => /<header class="bar">[\s\S]*?<\/header>/.exec(html)[0].replace(/^\s+/gm, '');
+  const strip = (html) => bar(html).replace(' aria-current="page"', '');
+  for (const page of BAR_ONLY) assert.equal(strip(pages[page]), strip(pages['projects/index.html']), page);
 });
 
 // ---------- projects and the "Draft, unverified" tag ----------
@@ -486,7 +519,8 @@ test('an unverified piece has the tag after its title on Output and as the most 
   assert.ok(html.includes(`<h3><a href="https://example.com/" rel="noopener">Away</a>${TAG}</h3>`), html);
   assert.ok(html.includes(`<h3><a href="/output/here/">Here</a>${TAG}</h3>`), html);
   assert.match(html, /Here<\/span>, research, Jan</);
-  assert.match(html, /Most recent<\/p>\n\s*<h3><a href="https:\/\/example\.com\/" rel="noopener">Away<\/a>/);
+  assert.match(html, /CEPA<\/span>, Feb <span class="row-latest">Most recent</);
+  assert.equal(html.split('Most recent').length, 2);
   assert.doesNotMatch(outputLines({ site: {}, posts: HOME.posts }).join('\n'), /class="status"/);
 });
 
@@ -736,7 +770,7 @@ test('output page mixes pieces here and elsewhere, newest first', () => {
   const data = { ...OUTPUT_DATA, elsewhere: ELSEWHERE };
   assert.deepEqual(writingRows(data).map((r) => r.title), ['Newer <one>', 'Biden’s “big” rule', 'Older one', 'No day known']);
   const html = outputLines(data).join('\n');
-  assert.match(html, /<a href="\/output\/newer\/">Newer &lt;one&gt;<\/a><\/h3>\n\s*<p class="meta"><span class="row-where">Here<\/span>, essay, draft, Jan</);
+  assert.match(html, /<a href="\/output\/newer\/">Newer &lt;one&gt;<\/a><\/h3>\n\s*<p class="meta"><span class="row-where">Here<\/span>, essay, draft, Jan <span class="row-latest">/);
   assert.match(html, /<a href="https:\/\/example\.com\/a" rel="noopener">[\s\S]*?CEPA<\/span>, Oct 7, with A B, C D, and E F</);
   assert.match(html, /<h3>Behind a paywall<\/h3>/);
   assert.match(html, /<p class="row-lead">Daily<\/p>[\s\S]*?<p class="meta">Subscribers only, Feb 3</);
@@ -826,14 +860,13 @@ function writePersonal(dir, data) {
   for (const [name, path] of Object.entries(PERSONAL_FILES)) writeFileSync(join(dir, path), JSON.stringify(data[name] || []));
 }
 
-test('with no personal entries, Output says so and nothing else mentions them', () => {
+test('with no personal entries, Output and everything else leave them out', () => {
   const dir = copyRepo();
   try {
     writePersonal(dir, {});
     writeOutputs(dir);
     const html = readFileSync(join(dir, 'output/index.html'), 'utf8');
-    assert.match(html, /<h2 id="personal-title">Personal<\/h2>\n\s*<p class="muted">Under construction\.<\/p>\n\s*<\/section>/);
-    assert.match(html, /<a href="#personal"><span class="contents-name">Personal<\/span><\/a>/); // no count
+    assert.doesNotMatch(html, /Personal|Under construction/);
     const data = loadSiteData(dir);
     const counted = data.elsewhere.filter((e) => ['writing', 'mention', 'citation'].includes(e.kind)).length;
     assert.equal(outputCount(data), counted);
@@ -860,10 +893,11 @@ test('putting personal entries back brings their pages back, and emptying the fi
       const html = readFileSync(join(dir, page), 'utf8');
       assert.doesNotMatch(html, /mke:template/);
       assert.match(html, /class="bar-name"[\s\S]*class="credit"/);
+      assert.match(html, /class="bar-name" href="\/"/, 'the name in the top bar goes home');
     }
     const output = readFileSync(join(dir, 'output/index.html'), 'utf8');
     assert.match(output, /<a href="\/series\/\?id=sample-series">Sample series<\/a>[\s\S]*href="\/syllabi\/"[\s\S]*href="\/annotations\/"/);
-    assert.doesNotMatch(output, /Under construction\.<\/p>\n\s*<\/section>/);
+    assert.match(output, /<a href="#personal"><span class="contents-name">Personal<\/span><\/a>/); // no count
     assert.match(readFileSync(join(dir, 'sitemap.xml'), 'utf8'), /\/syllabi\/course\.html\?id=sample-course</);
     assert.match(readFileSync(join(dir, 'feed.xml'), 'utf8'), /Sample playlist \(draft\)<\/title>/);
 

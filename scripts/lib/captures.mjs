@@ -18,7 +18,6 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 
 /** How wide a row of photos should be for its height. Lower means larger photos. */
 const ROW_WINDOW = 2.4;
-const ROW_PHONE = 1.5;
 
 /**
  * [{ id, slug, title, dates, count, cover, places: [{ id, name, photos }] }], newest trip first.
@@ -163,7 +162,7 @@ function coverImage(photo, first) {
   const display = MKE.photoUrl('/photos/', photo.display);
   const thumb = MKE.photoUrl('/photos/', photo.thumb);
   const srcset = thumb && photo.thumbWidth
-    ? ` srcset="${attr(thumb)} ${photo.thumbWidth}w, ${attr(display)} ${photo.width}w" sizes="(max-width: 47.99rem) 7rem, 30vw"`
+    ? ` srcset="${attr(thumb)} ${photo.thumbWidth}w, ${attr(display)} ${photo.width}w" sizes="(max-width: 47.99rem) 90vw, 30vw"`
     : '';
   return `<img class="trip-cover" src="${attr(thumb || display)}"${srcset} alt="${attr(photo.alt || MKE.placeDate(photo))}"` +
     ` width="${photo.width}" height="${photo.height}"${first ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
@@ -254,9 +253,17 @@ function tripLines(trip, ownPage = false) {
     `        <p>${trip.dates ? `${text(trip.dates)}. ` : ''}${photographs(trip.count)}.` +
       `${ownPage ? ' <a href="/captures/">All trips</a>' : ''}</p>`,
     '    </header>',
+    ...(ownPage && several ? jumpLines(trip) : []),
     ...trip.places.flatMap((group, i) => placeLines(group, several && place, i === 0)).map((line) => '    ' + line),
     '</section>',
   ];
+}
+
+/** Links to each place's photos, at the top of a trip's own page. */
+function jumpLines(trip) {
+  const links = trip.places.filter((place) => place.name)
+    .map((place) => `<li><a href="#${attr(place.id)}">${text(place.name)}</a></li>`);
+  return ['    <nav aria-label="Places">', `        <ul class="trip-jump">${links.join('')}</ul>`, '    </nav>'];
 }
 
 /** The trip's title, with each place name in it linked to that place's photos. */
@@ -272,28 +279,27 @@ function linkedTitle(trip) {
 function placeLines(place, heading, first) {
   const ratios = place.photos.map((photo) => photo.width / photo.height);
   const inWindow = shares(ratios, ROW_WINDOW);
-  const onPhone = shares(ratios, ROW_PHONE);
   return [
     ...(heading && place.name ? [`<${heading} class="trip-place" id="${attr(place.id)}">${text(place.name)}</${heading}>`] : []),
     '<div class="trip-photos">',
-    ...place.photos.map((photo, i) => '    ' + photoLink(photo, inWindow[i], onPhone[i], first && i === 0)),
+    ...place.photos.map((photo, i) => '    ' + photoLink(photo, inWindow[i], first && i === 0)),
     '</div>',
   ];
 }
 
 /** Opens the large copy on its own; js/captures.js opens it in the viewer instead. */
-function photoLink(photo, inWindow, onPhone, first) {
+function photoLink(photo, inWindow, first) {
   const caption = [MKE.placeDate(photo), (photo.caption || '').trim()].filter(Boolean).join('. ');
   const display = MKE.photoUrl('/photos/', photo.display);
   const thumb = MKE.photoUrl('/photos/', photo.thumb);
   const srcset = thumb && photo.thumbWidth
     ? ` srcset="${attr(thumb)} ${photo.thumbWidth}w, ${attr(display)} ${photo.width}w"` +
-      ` sizes="(max-width: 47.99rem) ${Math.round(onPhone.share * 100)}vw, ${Math.round(inWindow.share * 100)}vw"`
+      ` sizes="(max-width: 47.99rem) ${Math.round(33 * Math.max(1, photo.width / photo.height))}vw, ${Math.round(inWindow.share * 100)}vw"`
     : '';
   const full = MKE.photoUrl('/photos/', photo.full);
   return `<a href="${attr(display)}" id="${attr(photoId(photo))}" data-caption="${attr(caption)}"` +
     (full ? ` data-full="${attr(full)}" data-full-width="${photo.fullWidth}"` : '') +
-    ` style="--share: ${inWindow.share}; --gaps: ${inWindow.gaps}; --phone-share: ${onPhone.share}; --phone-gaps: ${onPhone.gaps}">` +
+    ` style="--share: ${inWindow.share}; --gaps: ${inWindow.gaps}">` +
     `<img src="${attr(display)}"${srcset} alt="${attr(photo.alt || caption)}" width="${photo.width}" height="${photo.height}"` +
     `${first ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></a>`;
 }

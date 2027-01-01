@@ -24,7 +24,6 @@ export function projectsLines(data) {
     '<!-- mke:projects -->',
     '<h1>Projects</h1>',
     ...(projects.length ? [
-      '<p class="muted projects-lede">Work in progress.</p>',
       '<ul class="rows rows--ruled">',
       ...projects.flatMap(projectLines).map((line) => '    ' + line),
       '</ul>',
