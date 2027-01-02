@@ -186,12 +186,14 @@ test('Input details: every book says when, what, and where to read more; every a
   assert.equal(Reading.yearText({ type: 'book' }), '');
 });
 
-test('shelf plan: every item of the real list gets a place, and nothing overlaps', () => {
+test('shelf plan: every owned item of the real list gets a place, and no other does, and nothing overlaps', () => {
   const items = JSON.parse(readFileSync(join(ROOT, 'intake/intake.json'), 'utf8'));
   const { placed, groups, overflow } = planShelves(items);
+  const owned = items.filter((item) => !item.listOnly);
+  assert.ok(placed.every((p) => !p.item.listOnly));
   assert.deepEqual(overflow, []);
-  assert.equal(new Set(placed.map((p) => p.item)).size, items.length);
-  assert.equal(groups.reduce((sum, g) => sum + g.count, 0), items.length);
+  assert.equal(new Set(placed.map((p) => p.item)).size, owned.length);
+  assert.equal(groups.reduce((sum, g) => sum + g.count, 0), owned.length);
   const cubes = Map.groupBy(placed, (p) => [p.unit, p.col, p.row].join());
   for (const [cube, spots] of cubes) {
     let edge = 0;
