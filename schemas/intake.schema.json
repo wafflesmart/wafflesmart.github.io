@@ -29,6 +29,7 @@
         }
       },
       "spine": { "type": "string", "pattern": "^#[0-9a-f]{6}$", "description": "Spine colour in the 3D room." },
+      "listOnly": { "const": true, "description": "Known but not owned: in the list, not on the 3D shelves." },
       "tags": { "$ref": "entry.schema.json#/$defs/tagList" }
     }
   }

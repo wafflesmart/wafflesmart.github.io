@@ -30,6 +30,7 @@ To add items to your Intake feed:
 - `comment` (optional): Your notes
 - `tags`: Keys from `tags.json`. The first one is the genre that "Sort by Genre" uses.
 - `spine` (optional): The colour of the spine on the 3D shelves
+- `listOnly` (optional): `true` for something read, heard, or seen but not owned. It is in the list, and not on the 3D shelves, which hold only what is owned
 
 Two more, only when needed:
 

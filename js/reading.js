@@ -267,6 +267,7 @@
     }
 
     function openItem(item) {
+      if (item.listOnly && mode === 'shelves') show('list'); // it does not stand on the shelves
       if (mode === 'shelves') return shelves.open(item);
       renderDialog(dialog, item, tags);
       if (!dialog.open) dialog.showModal();
@@ -369,7 +370,8 @@
       });
     });
     document.getElementById('random-item').addEventListener('click', function () {
-      openItem(items[Math.floor(Math.random() * items.length)]);
+      var choice = mode === 'shelves' ? items.filter(function (item) { return !item.listOnly; }) : items;
+      openItem(choice[Math.floor(Math.random() * choice.length)]);
     });
 
     return Promise.all([MKE.fetchJSON('/intake/intake.json'), MKE.fetchJSON('/tags.json')])

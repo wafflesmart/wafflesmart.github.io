@@ -71,7 +71,7 @@ export function sizeOf(item) {
 }
 
 /**
- * Places every item. Returns { placed, groups, overflow }:
+ * Places every item except those marked listOnly. Returns { placed, groups, overflow }:
  *   placed  [{ item, group, unit, col, row, x, y, lean, faceOut, size }]
  *           x is the item's centre from the cube's left inside wall; y is its foot
  *           above the cube's floor; lean is in radians.
@@ -81,7 +81,8 @@ export function sizeOf(item) {
  */
 export function planShelves(items) {
   const buckets = new Map(GROUPS.map((g) => [g.key, []]));
-  for (const item of items) buckets.get(GROUPS.find((g) => g.accepts(item)).key).push(item);
+  const owned = items.filter((item) => !item.listOnly);
+  for (const item of owned) buckets.get(GROUPS.find((g) => g.accepts(item)).key).push(item);
 
   const placed = [];
   const groups = [];
