@@ -57,6 +57,7 @@ duties older than the window, and domestic legal groundwork with no foreign targ
 | quote_zh, quote_en | The sentence that states the measure or its ground, copied by script from the page, and an English translation. |
 | outcome | Status on the cut-off: in force, pending, suspended, reversed, traded, expired, open (an investigation not yet concluded). A measure stays "in force" when only one clause was suspended. "Traded" needs an official text tying the lift to a move by the other side. |
 | outcome_date, outcome_source | Date and page of the act that set the outcome. |
+| since_cutoff, since_cutoff_source | What happened to this move after December 20, 2026, and the page that says so. Filled for 17 rows, last checked January 2, 2027. It changes no count or status. |
 
 ## triggers.csv, one row per foreign act
 

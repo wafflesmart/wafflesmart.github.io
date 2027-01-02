@@ -158,6 +158,7 @@ header.bar,.skip-link{--paper:var(--bg);--accent:light-dark(#990000,#e8777b);--r
 <li><a href="#responses">By trigger</a></li>
 <li><a href="#effects">Effects</a></li>
 <li><a href="#over-time">Timeline</a></li>
+<li><a href="#updates">Updates</a></li>
 <li><a href="#browse">Search</a></li>
 <li><a href="#method">Method</a></li>
 <li><a href="data.html">Data</a></li>
@@ -250,7 +251,18 @@ header.bar,.skip-link{--paper:var(--bg);--accent:light-dark(#990000,#e8777b);--r
 <ul class="key" id="gkey"></ul>
 <p class="dl">Draft, unverified</p>
 </figure>
-<p class="intro" style="margin-top:22px"><b>What China has taken back.</b> China has fully withdrawn or suspended 22 of the 138 moves, 19 of them under its deals with Washington since May 2025. Moves eased only in part are not counted. Eleven of those 19 are pauses that run into January 2027. China has not withdrawn any of the 39 moves whose announcements give a political reason, such as support for Taiwan.</p>
+<p class="intro" style="margin-top:22px"><b>What China has taken back.</b> China has fully withdrawn or suspended 22 of the 138 moves, 19 of them under its deals with Washington since May 2025. Moves eased only in part are not counted. Eleven of those 19 are pauses that formally end on January 10, 2027, though both governments have <a href="#updates">agreed to extend the deal</a> to July 10. China has not withdrawn any of the 39 moves whose announcements give a political reason, such as support for Taiwan.</p>
+</div>
+</section>
+
+<section class="band" id="updates">
+<div class="wrap">
+<h2>What has changed since December 20, 2026</h2>
+<p class="note">The counts and charts on this page stop at December 20, 2026. These later events are not in them. Last checked January 2, 2027.</p>
+<p class="intro" style="margin-top:20px"><b>The trade deal got six more months.</b> Washington and Beijing <a href="https://www.mofcom.gov.cn/xwfb/rcxwfb/art/2026/art_ad459360529c4a17ac03431e17383c3c.html" rel="noopener">agreed to extend it</a> from January 10 to July 10, 2027. Eleven Chinese moves are fully on hold under the deal, including the October 2025 rare earth rules and the port fees on US ships. Two more are paused in part: most of a 34 percent tariff on US goods, and a ban on selling gallium and similar materials to the US. China still has to publish notices extending those pauses, and the tracker had found none by January 2.</p>
+<p class="intro"><b>China threatened to answer two US laws.</b> The <a href="https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm" rel="noopener">Export Controls Modernization Act</a> requires a license for every export of advanced data-center chips to China, bars the most powerful ones outright, and presses allies to match US limits on chipmaking tools. President Trump said he would not sign it but would let it move forward. His ten days to veto it ended on January 1, so by the tracker's count it is now law, though no official record showed that on January 2. The <a href="https://www.govinfo.gov/content/pkg/BILLS-119hr8730enr/html/BILLS-119hr8730enr.htm" rel="noopener">Connected Vehicle Security Act</a>, signed December 30, bans cars designed or made mainly in China or by Chinese-controlled companies, and by stages Chinese software and connectivity parts, from the US market. China's Commerce Ministry promised countermeasures to <a href="https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2026/art_a9a02d7d0315477ea8d2fe44b020cdc5.html" rel="noopener">the first</a> if it went ahead and to <a href="https://www.mofcom.gov.cn/syxwfb/art/2027/art_2a85ebda58ee4f839532a50eb5093383.html" rel="noopener">the second</a>. The tracker had found none by January 2.</p>
+<p class="intro"><b>Canada got longer and wider tariff relief.</b> China <a href="https://gss.mof.gov.cn/gzdt/zhengcefabu/202612/t20261231_4007735.htm" rel="noopener">extended its exemptions</a> for Canadian oilcake, peas, lobster, and crab through 2028, and added some pork, fish, and shellfish. The notice does not list canola oil.</p>
+<p class="intro"><b>China finished two investigations of US trade barriers.</b> The Commerce Ministry <a href="https://www.mofcom.gov.cn/syxwfb/art/2026/art_fbaaf51cf0b84caa83dee6e48b2c063b.html" rel="noopener">said on December 27</a> that it had reached conclusions on US practices that it says disrupt supply chains and block trade in green products. It has not published them.</p>
 </div>
 </section>
 
@@ -416,7 +428,7 @@ const linkLine=(l,other)=>`<li>${other}<br>${esc([lagTxt(l.lag_days),WHY[l.link_
 function mItem(m){
  const ls=byM[m.measure_id]||[];const b=best(ls);
  return`<li><details><summary><span class="d">${fmt(m.measure_date)}</span><span class="t">${esc(plain(m.measure_en))}</span><span class="tags"><span class="tag">${esc(ctry(m.target_country.split(";")[0]))}${m.target_country.includes(";")?" and "+(m.target_country.split(";").length-1)+" more":""}</span><span class="tag g-${esc(m.stated_ground_class.replace(" ","-"))}">${esc(lab(GL,m.stated_ground_class).split(" (")[0])}</span><span class="tag">${esc(b?TAG[b]:"No link found")}</span></span></summary>
- <div class="body"><dl><dt>Issued by</dt><dd>${esc(lab(BODY,m.issuing_body))}${m.instrument?", "+esc(m.instrument):""}</dd><dt>Type of move</dt><dd>${esc(lab(TOOL,m.measure_type))}</dd><dt>Aimed at</dt><dd>${esc(ctry(m.target_country).replace(/;\s*/g,", "))}${m.targets_named?": "+esc(m.targets_named):""}</dd><dt>Who it hits</dt><dd>${esc(lab(WHO,m.who_hit))}</dd><dt>Reason China gives</dt><dd>${esc(plain(m.stated_ground))}</dd><dt>Status on December 20, 2026</dt><dd>${esc(lab(STATUS,m.outcome))}${m.outcome_date?", "+fmt(m.outcome_date):""}${m.outcome_source?` · <a href="${esc(m.outcome_source)}" rel="noopener">source</a>`:""}</dd><dt>Source</dt><dd><a href="${esc(m.source_url)}" rel="noopener">Chinese government page</a> (row ${esc(m.measure_id)} in the data)</dd></dl>
+ <div class="body"><dl><dt>Issued by</dt><dd>${esc(lab(BODY,m.issuing_body))}${m.instrument?", "+esc(m.instrument):""}</dd><dt>Type of move</dt><dd>${esc(lab(TOOL,m.measure_type))}</dd><dt>Aimed at</dt><dd>${esc(ctry(m.target_country).replace(/;\s*/g,", "))}${m.targets_named?": "+esc(m.targets_named):""}</dd><dt>Who it hits</dt><dd>${esc(lab(WHO,m.who_hit))}</dd><dt>Reason China gives</dt><dd>${esc(plain(m.stated_ground))}</dd><dt>Status on December 20, 2026</dt><dd>${esc(lab(STATUS,m.outcome))}${m.outcome_date?", "+fmt(m.outcome_date):""}${m.outcome_source?` · <a href="${esc(m.outcome_source)}" rel="noopener">source</a>`:""}</dd>${m.since_cutoff?`<dt>Since then</dt><dd>${esc(m.since_cutoff)} <a href="${esc(m.since_cutoff_source)}" rel="noopener">source</a></dd>`:""}<dt>Source</dt><dd><a href="${esc(m.source_url)}" rel="noopener">Chinese government page</a> (row ${esc(m.measure_id)} in the data)</dd></dl>
  <blockquote lang="zh">${esc(m.quote_zh)}</blockquote><blockquote>${esc(m.quote_en)} <span class="note">(machine translation)</span></blockquote>
  ${ls.length?`<div><b>Foreign actions this move may answer</b><ul>${ls.map(l=>{const t=Ti[l.trigger_id];return linkLine(l,t?`${esc(t.trigger_country)}, ${fmt(t.trigger_date)}: ${esc(plain(t.trigger))}`:esc(l.trigger_id))}).join("")}</ul></div>`:`<p class="note">The tracker found no foreign action linked to this move, by text or by timing.</p>`}</div></details></li>`;
 }
@@ -450,7 +462,7 @@ addEventListener("claude:export",e=>e.detail.setRows("#list",filtered().map(r=>v
  for(const l of L){(byM[l.measure_id]??=[]).push(l);(byT[l.trigger_id]??=[]).push(l)}
  for(const m of M)Mi[m.measure_id]=m;for(const t of T)Ti[t.trigger_id]=t;
  $("status").textContent=`Covers October 7, 2022, to December 20, 2026: ${M.length} Chinese moves and ${T.length} actions by the United States and other governments.`;
- $("foot").innerHTML=`The page reads ${X.length?"four":"three"} tables you can download: <a href="measures.csv">Chinese moves</a>, <a href="triggers.csv">foreign actions</a>, ${X.length?'<a href="links.csv">the links between them</a>, and <a href="export-volumes.csv">export volumes</a>':'and <a href="links.csv">the links between them</a>'}. <a href="data.html">Data, codebook, and method</a>. By Matthew Eitel, December 2026.`;
+ $("foot").innerHTML=`The page reads ${X.length?"four":"three"} tables you can download: <a href="measures.csv">Chinese moves</a>, <a href="triggers.csv">foreign actions</a>, ${X.length?'<a href="links.csv">the links between them</a>, and <a href="export-volumes.csv">export volumes</a>':'and <a href="links.csv">the links between them</a>'}. <a href="data.html">Data, codebook, and method</a>. By Matthew Eitel. Updated January 2, 2027.`;
  figs();chart();ladder();if(X.length)vols();setFilters();render();
  for(const b of document.querySelectorAll("[data-row]"))b.addEventListener("click",()=>{for(const id of["f-country","f-tool","f-ground","f-link","f-year"])$(id).value="";$("q").value=b.dataset.row;setView("m");const d=document.querySelector("#list details");if(d){d.open=true;$("browse").scrollIntoView();d.querySelector("summary").focus({preventScroll:true})}});
 })();
